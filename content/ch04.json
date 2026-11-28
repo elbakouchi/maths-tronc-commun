@@ -1,0 +1,319 @@
+{
+  "id": "ch04",
+  "section": 5,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "🧩",
+  "fr": {
+    "title": "Polynômes",
+    "hook": "Une boîte sans couvercle se fabrique avec un carton carré de 20 cm. On coupe un carré de côté $x$ à chaque coin. Son volume est $V(x) = x(20 - 2x)^2 = 4x^3 - 80x^2 + 400x$. C'est un polynôme ! Ce chapitre t'apprend à manipuler ces expressions, à trouver leurs racines et à les factoriser.",
+    "objectives": [
+      "Reconnaître un polynôme et donner son degré.",
+      "Utiliser l'égalité de deux polynômes pour trouver des coefficients.",
+      "Vérifier qu'un nombre est une racine d'un polynôme.",
+      "Diviser un polynôme par $x - a$ (tableau de Horner ou division euclidienne).",
+      "Factoriser un polynôme quand on connaît une racine."
+    ],
+    "prerequisites": [
+      "Le développement et les identités remarquables.",
+      "Le calcul avec les puissances : $x^2 \\times x^3 = x^5$.",
+      "Le calcul de la valeur d'une expression : si $x = 2$, alors $3x^2 = 12$."
+    ],
+    "lesson": [
+      {
+        "title": "Monômes et polynômes",
+        "body": "<p>Un <b>monôme</b> est une expression $a x^n$ avec $a$ un réel non nul et $n \\in \\mathbb{N}$. Exemples : $5x^3$, $-2x$, $7$.</p><p>Un <b>polynôme</b> est une somme de monômes. Exemple : $P(x) = 3x^3 - 2x + 5$.</p><p>Les nombres 3, $-2$ et 5 sont les <b>coefficients</b> de $P$. Le coefficient de $x^2$ est 0 : il n'est pas écrit.</p><p>Contre-exemple : $\\frac{1}{x} + 2$ n'est pas un polynôme, car $x$ est au dénominateur.</p>",
+        "key": "Polynôme = somme de termes $a x^n$ avec $n \\in \\mathbb{N}$.",
+        "check": { "q": "Est-ce que $\\sqrt{x} + 1$ est un polynôme ?", "a": "Non, car $\\sqrt{x}$ n'est pas de la forme $a x^n$ avec $n \\in \\mathbb{N}$." }
+      },
+      {
+        "title": "Le degré",
+        "body": "<p>Le <b>degré</b> d'un polynôme non nul est le plus grand exposant de $x$ dont le coefficient n'est pas nul. On le note $\\deg P$.</p><p>Exemples : $\\deg(3x^3 - 2x + 5) = 3$ ; $\\deg(4x - 1) = 1$ ; $\\deg(7) = 0$.</p><p>Le polynôme nul ($P(x) = 0$) n'a pas de degré.</p><p>Propriété : $\\deg(P\\times Q) = \\deg P + \\deg Q$.</p><p>Attention : il faut d'abord <b>réduire</b>. Exemple : $(x^2+1)^2 - x^4 = 2x^2 + 1$ a pour degré 2, pas 4.</p>",
+        "key": "$\\deg(P\\times Q) = \\deg P + \\deg Q$",
+        "check": { "q": "Quel est le degré de $(x - 1)(2x^2 + 3)$ ?", "a": "$1 + 2 = 3$." }
+      },
+      {
+        "title": "Égalité de deux polynômes",
+        "body": "<p>Deux polynômes sont <b>égaux</b> si et seulement s'ils ont le même degré et les <b>mêmes coefficients</b> pour chaque puissance de $x$.</p><p>Exemple : trouver $a$, $b$, $c$ tels que $ax^2 + (b-1)x + c = 2x^2 + 3x - 4$ pour tout $x$.</p><p>On identifie les coefficients : $a = 2$ ; $b - 1 = 3$, donc $b = 4$ ; $c = -4$.</p><p>Cette méthode s'appelle l'<b>identification</b>.</p>",
+        "key": "$P = Q \\iff$ mêmes coefficients pour chaque puissance de $x$.",
+        "check": { "q": "Trouve $a$ et $b$ tels que $ax^2 + b = 5x^2 - 1$.", "a": "$a = 5$ et $b = -1$." }
+      },
+      {
+        "title": "Racine d'un polynôme",
+        "body": "<p>On dit que le réel $a$ est une <b>racine</b> du polynôme $P$ si $P(a) = 0$.</p><p>Exemple : $P(x) = x^3 - 2x^2 - 5x + 6$.</p><ul><li>$P(1) = 1 - 2 - 5 + 6 = 0$, donc 1 est une racine.</li><li>$P(2) = 8 - 8 - 10 + 6 = -4 \\ne 0$, donc 2 n'est pas une racine.</li><li>$P(-2) = -8 - 8 + 10 + 6 = 0$, donc $-2$ est une racine.</li></ul><p>Astuce : on essaie d'abord des valeurs simples comme $1$, $-1$, $2$, $-2$.</p>",
+        "key": "$a$ est une racine de $P \\iff P(a) = 0$",
+        "check": { "q": "Est-ce que 3 est une racine de $P(x) = x^3 - 2x^2 - 5x + 6$ ?", "a": "Oui : $P(3) = 27 - 18 - 15 + 6 = 0$." }
+      },
+      {
+        "title": "Division par x − a",
+        "body": "<p>Pour tout polynôme $P$ et tout réel $a$, il existe un polynôme $Q$ tel que : $P(x) = (x - a)Q(x) + P(a)$.</p><p>Le nombre $P(a)$ est le <b>reste</b> de la division de $P$ par $x - a$. On a $\\deg Q = \\deg P - 1$.</p><p>Conséquence importante : $P$ est <b>divisible</b> par $x - a$ si et seulement si $P(a) = 0$.</p><p>Exemple : le reste de la division de $P(x) = x^2 + 3x + 1$ par $x - 2$ est $P(2) = 4 + 6 + 1 = 11$.</p>",
+        "key": "$P$ divisible par $x - a \\iff P(a) = 0$",
+        "check": { "q": "Quel est le reste de la division de $x^3 + 1$ par $x + 1$ ?", "a": "$x + 1 = x - (-1)$, donc le reste est $P(-1) = -1 + 1 = 0$." }
+      },
+      {
+        "title": "Factoriser par identification",
+        "body": "<p>Si $a$ est une racine de $P$, alors $P(x) = (x - a)Q(x)$. On trouve $Q$ par identification.</p><p>Exemple : $P(x) = x^3 - 2x^2 - 5x + 6$ et $P(1) = 0$. On pose $P(x) = (x - 1)(ax^2 + bx + c)$.</p><p>On développe : $(x-1)(ax^2+bx+c) = ax^3 + (b - a)x^2 + (c - b)x - c$.</p><p>On identifie : $a = 1$ ; $b - a = -2$, donc $b = -1$ ; $c - b = -5$, donc $c = -6$ ; et $-c = 6$ (c'est bon).</p><p>Donc $P(x) = (x - 1)(x^2 - x - 6) = (x - 1)(x + 2)(x - 3)$.</p>",
+        "key": "$P(a) = 0 \\Rightarrow P(x) = (x - a)Q(x)$ avec $\\deg Q = \\deg P - 1$",
+        "check": { "q": "Vérifie que $(x+2)(x-3) = x^2 - x - 6$.", "a": "$x^2 - 3x + 2x - 6 = x^2 - x - 6$." }
+      },
+      {
+        "title": "Le tableau de Horner",
+        "body": "<p>Le tableau de Horner donne $Q$ et le reste très vite. Exemple : $P(x) = x^3 - 2x^2 - 5x + 6$ divisé par $x - 1$.</p><table><tr><td></td><td>$1$</td><td>$-2$</td><td>$-5$</td><td>$6$</td></tr><tr><td>$a = 1$</td><td></td><td>$1$</td><td>$-1$</td><td>$-6$</td></tr><tr><td></td><td>$1$</td><td>$-1$</td><td>$-6$</td><td><b>$0$</b></td></tr></table><ul><li>Ligne 1 : les coefficients de $P$, du plus grand degré au plus petit.</li><li>On descend le premier coefficient : $1$.</li><li>On multiplie par $a$ et on écrit le résultat sous le coefficient suivant : $1\\times1 = 1$. On additionne : $-2 + 1 = -1$.</li><li>On recommence : $-1\\times1 = -1$, puis $-5 + (-1) = -6$. Puis $-6\\times1 = -6$, puis $6 + (-6) = 0$.</li></ul><p>La dernière case est le <b>reste</b> : 0. Les autres cases donnent $Q(x) = x^2 - x - 6$.</p><p>Attention : si une puissance manque, on écrit son coefficient <b>0</b>.</p>",
+        "key": "Horner : descendre, multiplier par $a$, additionner. Dernière case = reste.",
+        "check": { "q": "Quels coefficients écrit-on dans la ligne 1 pour $P(x) = x^3 - 4x + 1$ ?", "a": "$1$, $0$, $-4$, $1$ (le coefficient de $x^2$ est 0)." }
+      },
+      {
+        "title": "La division euclidienne posée",
+        "body": "<p>On peut aussi poser la division comme pour les nombres. Exemple : $P(x) = 2x^3 - 3x^2 + 4x - 3$ divisé par $x - 1$.</p><ul><li>$2x^3 \\div x = 2x^2$. On soustrait $2x^2(x - 1) = 2x^3 - 2x^2$. Il reste $-x^2 + 4x - 3$.</li><li>$-x^2 \\div x = -x$. On soustrait $-x(x - 1) = -x^2 + x$. Il reste $3x - 3$.</li><li>$3x \\div x = 3$. On soustrait $3(x - 1) = 3x - 3$. Il reste $0$.</li></ul><p>Donc $Q(x) = 2x^2 - x + 3$ et le reste est 0 : $P(x) = (x - 1)(2x^2 - x + 3)$.</p><p>Vérification : $P(1) = 2 - 3 + 4 - 3 = 0$.</p>",
+        "key": "À chaque étape : diviser le terme de plus haut degré par $x$, multiplier, soustraire.",
+        "check": { "q": "Dans cette division, pourquoi le reste est-il 0 ?", "a": "Parce que $P(1) = 0$ : 1 est une racine de $P$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Trouver le degré après réduction",
+        "problem": "Soit $P(x) = (2x - 1)(x^2 + 3) - 2x^3$. Réduis $P$ et donne son degré.",
+        "steps": [
+          { "do": "$(2x - 1)(x^2 + 3) = 2x^3 + 6x - x^2 - 3$.", "why": "On développe avec la distributivité." },
+          { "do": "$P(x) = 2x^3 - x^2 + 6x - 3 - 2x^3 = -x^2 + 6x - 3$.", "why": "Les termes $2x^3$ et $-2x^3$ s'annulent." },
+          { "do": "Le plus grand exposant avec un coefficient non nul est 2.", "why": "C'est la définition du degré." }
+        ],
+        "answer": "$P(x) = -x^2 + 6x - 3$, de degré 2."
+      },
+      {
+        "title": "Trouver des coefficients avec deux racines",
+        "problem": "Trouve $a$ et $b$ pour que 1 et 2 soient des racines de $P(x) = x^3 + ax^2 + bx - 6$.",
+        "steps": [
+          { "do": "$P(1) = 1 + a + b - 6 = 0$, donc $a + b = 5$.", "why": "1 est une racine, donc $P(1) = 0$." },
+          { "do": "$P(2) = 8 + 4a + 2b - 6 = 0$, donc $4a + 2b = -2$, soit $2a + b = -1$.", "why": "2 est une racine, donc $P(2) = 0$. On divise par 2." },
+          { "do": "On soustrait : $(2a + b) - (a + b) = -1 - 5$, donc $a = -6$.", "why": "On élimine $b$." },
+          { "do": "$b = 5 - a = 5 + 6 = 11$.", "why": "On remplace $a$ dans $a + b = 5$." }
+        ],
+        "answer": "$a = -6$ et $b = 11$ : $P(x) = x^3 - 6x^2 + 11x - 6$."
+      },
+      {
+        "title": "Factoriser avec Horner",
+        "problem": "Factorise $P(x) = 2x^3 - 3x^2 - 3x + 2$.",
+        "steps": [
+          { "do": "$P(2) = 16 - 12 - 6 + 2 = 0$.", "why": "On cherche une racine simple : 2 marche." },
+          { "do": "Horner avec $a = 2$ et les coefficients $2, -3, -3, 2$ : on obtient $2$ ; $-3 + 4 = 1$ ; $-3 + 2 = -1$ ; $2 + (-2) = 0$.", "why": "On descend, on multiplie par 2, on additionne." },
+          { "do": "$P(x) = (x - 2)(2x^2 + x - 1)$.", "why": "Le reste est 0 et $Q(x) = 2x^2 + x - 1$." },
+          { "do": "$2x^2 + x - 1 = (2x - 1)(x + 1)$.", "why": "On vérifie : $2x^2 + 2x - x - 1 = 2x^2 + x - 1$." }
+        ],
+        "answer": "$P(x) = (x - 2)(2x - 1)(x + 1)$."
+      },
+      {
+        "title": "Calculer un reste sans diviser",
+        "problem": "Quel est le reste de la division de $P(x) = x^4 - 3x^2 + x - 1$ par $x + 2$ ?",
+        "steps": [
+          { "do": "$x + 2 = x - (-2)$, donc $a = -2$.", "why": "On écrit le diviseur sous la forme $x - a$." },
+          { "do": "$P(-2) = 16 - 12 - 2 - 1 = 1$.", "why": "Le reste de la division par $x - a$ est $P(a)$." }
+        ],
+        "answer": "Le reste est 1."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "Pour $P(x) = x^3 - 2x + 1$, la ligne de Horner est $1, -2, 1$.", "right": "La ligne est $1, 0, -2, 1$.", "why": "Le terme en $x^2$ manque : son coefficient 0 doit être écrit." },
+      { "wrong": "$-2$ est une racine, donc $P(x) = (x - 2)Q(x)$.", "right": "$-2$ est une racine, donc $P(x) = (x + 2)Q(x)$.", "why": "La racine $a$ donne le facteur $x - a$, ici $x - (-2) = x + 2$." },
+      { "wrong": "$\\deg\\big((x^2 + 1)(x^3 - x)\\big) = 2\\times3 = 6$.", "right": "$\\deg\\big((x^2 + 1)(x^3 - x)\\big) = 2 + 3 = 5$.", "why": "Pour un produit, on additionne les degrés." },
+      { "wrong": "$P(x) = 2x^3 + x - 2x^3$ est de degré 3.", "right": "$P(x) = x$ est de degré 1.", "why": "On réduit d'abord : les termes en $x^3$ s'annulent." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Donne le degré et le coefficient du terme de plus haut degré de $P(x) = 4 - 3x^2 + 5x^4 - x$.", "hints": ["Range les termes du plus grand exposant au plus petit."], "answer": "$P(x) = 5x^4 - 3x^2 - x + 4$ : degré 4, coefficient 5." },
+      { "level": 1, "q": "Est-ce que 3 est une racine de $P(x) = x^2 - 5x + 6$ ? Et $-1$ ?", "hints": ["Calcule $P(3)$ et $P(-1)$."], "answer": "$P(3) = 9 - 15 + 6 = 0$ : oui. $P(-1) = 1 + 5 + 6 = 12 \\ne 0$ : non." },
+      { "level": 2, "q": "Trouve $a$, $b$, $c$ tels que $3x^3 - 5x^2 - x - 2 = (x - 2)(ax^2 + bx + c)$.", "hints": ["Développe : $(x-2)(ax^2+bx+c) = ax^3 + (b - 2a)x^2 + (c - 2b)x - 2c$.", "Identifie les coefficients un par un."], "answer": "$a = 3$ ; $b - 6 = -5$ donc $b = 1$ ; $c - 2 = -1$ donc $c = 1$ ; et $-2c = -2$ (c'est bon). Donc $a = 3$, $b = 1$, $c = 1$." },
+      { "level": 2, "q": "Soit $P(x) = 2x^3 + x^2 - 4x + 3$. Donne le reste de la division de $P$ par $x - 1$, puis par $x + 1$.", "hints": ["Le reste de la division par $x - a$ est $P(a)$.", "$x + 1 = x - (-1)$."], "answer": "$P(1) = 2 + 1 - 4 + 3 = 2$ et $P(-1) = -2 + 1 + 4 + 3 = 6$." },
+      { "level": 3, "q": "Factorise complètement $P(x) = x^3 - 7x + 6$.", "hints": ["Calcule $P(1)$.", "Dans Horner, écris 0 pour le coefficient de $x^2$ : $1, 0, -7, 6$."], "answer": "$P(1) = 0$. Horner donne $Q(x) = x^2 + x - 6 = (x + 3)(x - 2)$. Donc $P(x) = (x - 1)(x - 2)(x + 3)$." },
+      { "level": 3, "q": "Trouve le réel $m$ pour que $P(x) = x^3 + mx^2 - 2x + 4$ soit divisible par $x + 1$. Puis factorise $P$ par $x + 1$.", "hints": ["Divisible par $x + 1$ veut dire $P(-1) = 0$.", "Utilise Horner avec $a = -1$."], "answer": "$P(-1) = -1 + m + 2 + 4 = m + 5 = 0$, donc $m = -5$. Puis $P(x) = (x + 1)(x^2 - 6x + 4)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Quel est le degré de $P(x) = 3x^2 - x^5 + 2$ ?", "choices": ["$2$", "$3$", "$5$", "$-1$"], "answer": 2, "explain": "Le plus grand exposant avec un coefficient non nul est 5 (terme $-x^5$)." },
+      { "level": 1, "q": "Si $P(x) = x^2 - 3x + 1$, alors $P(2) = $", "choices": ["$-1$", "$3$", "$1$", "$11$"], "answer": 0, "explain": "$P(2) = 4 - 6 + 1 = -1$." },
+      { "level": 1, "q": "Quel nombre est une racine de $x^2 - 4x + 3$ ?", "choices": ["$-1$", "$3$", "$4$", "$-3$"], "answer": 1, "explain": "$3^2 - 4\\times3 + 3 = 9 - 12 + 3 = 0$." },
+      { "level": 1, "q": "Laquelle de ces expressions n'est pas un polynôme ?", "choices": ["$x^3 - 1$", "$\\frac{1}{x} + 2$", "$5$", "$\\sqrt{2}\\,x$"], "answer": 1, "explain": "$\\frac{1}{x} = x^{-1}$ : l'exposant n'est pas un entier naturel. Les coefficients, eux, peuvent être des réels comme $\\sqrt{2}$." },
+      { "level": 2, "q": "Si 2 est une racine de $P$, alors $P(x)$ est divisible par :", "choices": ["$x + 2$", "$x - 2$", "$2x$", "$x^2 - 2$"], "answer": 1, "explain": "$P(a) = 0 \\iff P$ est divisible par $x - a$. Ici $a = 2$." },
+      { "level": 2, "q": "Le degré de $(x^2 + 1)(x^3 - 2x)$ est :", "choices": ["$6$", "$3$", "$5$", "$2$"], "answer": 2, "explain": "Pour un produit, on additionne les degrés : $2 + 3 = 5$." },
+      { "level": 2, "q": "Le reste de la division de $P(x) = x^3 + 2x - 5$ par $x - 1$ est :", "choices": ["$-5$", "$8$", "$0$", "$-2$"], "answer": 3, "explain": "Le reste est $P(1) = 1 + 2 - 5 = -2$." },
+      { "level": 2, "q": "On a $ax^2 + bx + c = 3x^2 - 5$ pour tout $x$ si :", "choices": ["$a = 3$, $b = 0$, $c = -5$", "$a = 3$, $b = -5$, $c = 0$", "$a = 0$, $b = 3$, $c = -5$", "$a = -5$, $b = 0$, $c = 3$"], "answer": 0, "explain": "On identifie : coefficient de $x^2$ : 3 ; de $x$ : 0 (absent) ; constante : $-5$." },
+      { "level": 3, "q": "On divise $P(x) = x^3 - 3x^2 + 4$ par $x - 2$. Le quotient est :", "choices": ["$x^2 + x + 2$", "$x^2 - 5x + 10$", "$x^2 - x - 2$", "$x^2 - x + 2$"], "answer": 2, "explain": "Horner avec $1, -3, 0, 4$ et $a = 2$ : $1$ ; $-3 + 2 = -1$ ; $0 - 2 = -2$ ; $4 - 4 = 0$. Donc $Q(x) = x^2 - x - 2$." },
+      { "level": 3, "q": "Pour quelle valeur de $m$ le nombre 1 est-il une racine de $x^3 + mx - 3$ ?", "choices": ["$m = 3$", "$m = 2$", "$m = -2$", "$m = 4$"], "answer": 1, "explain": "$1 + m - 3 = 0$, donc $m = 2$." },
+      { "level": 3, "q": "Les racines de $P(x) = (x - 1)(x + 3)(2x - 1)$ sont :", "choices": ["$-1$, $3$, $-\\frac{1}{2}$", "$1$, $-3$, $2$", "$1$, $3$, $\\frac{1}{2}$", "$1$, $-3$, $\\frac{1}{2}$"], "answer": 3, "explain": "Un produit est nul si un facteur est nul : $x = 1$, $x = -3$ ou $2x = 1$, soit $x = \\frac{1}{2}$." }
+    ],
+    "cards": [
+      { "front": "Qu'est-ce qu'un polynôme ?", "back": "Une somme de monômes $a x^n$ avec $n \\in \\mathbb{N}$." },
+      { "front": "Degré d'un polynôme", "back": "Le plus grand exposant de $x$ avec un coefficient non nul (après réduction)." },
+      { "front": "Degré d'un produit", "back": "$\\deg(P\\times Q) = \\deg P + \\deg Q$" },
+      { "front": "Égalité de deux polynômes", "back": "Mêmes coefficients pour chaque puissance de $x$." },
+      { "front": "Définition d'une racine $a$ de $P$", "back": "$P(a) = 0$" },
+      { "front": "Reste de la division de $P$ par $x - a$", "back": "$P(a)$" },
+      { "front": "Quand $P$ est-il divisible par $x - a$ ?", "back": "Si et seulement si $P(a) = 0$." },
+      { "front": "Si $P(a) = 0$ et $\\deg P = n$, alors…", "back": "$P(x) = (x - a)Q(x)$ avec $\\deg Q = n - 1$." },
+      { "front": "Les trois gestes du tableau de Horner", "back": "Descendre, multiplier par $a$, additionner." },
+      { "front": "Piège du tableau de Horner", "back": "Écrire 0 pour chaque puissance qui manque." }
+    ],
+    "summary": [
+      "Un polynôme est une somme de termes $a x^n$ ; son degré est le plus grand exposant (après réduction).",
+      "$\\deg(P\\times Q) = \\deg P + \\deg Q$.",
+      "Deux polynômes sont égaux quand ils ont les mêmes coefficients (identification).",
+      "$a$ est une racine de $P \\iff P(a) = 0 \\iff P$ est divisible par $x - a$.",
+      "Le reste de la division de $P$ par $x - a$ est $P(a)$.",
+      "Pour trouver $Q$ : identification, tableau de Horner ou division posée."
+    ]
+  },
+  "ar": {
+    "title": "الحدوديات",
+    "hook": "نصنع علبة بدون غطاء من ورق مقوى مربع طول ضلعه 20 cm. نقطع مربعا طول ضلعه $x$ من كل ركن. حجمها هو $V(x) = x(20 - 2x)^2 = 4x^3 - 80x^2 + 400x$. إنها حدودية! في هذا الدرس ستتعلم التعامل مع هذه التعابير، وإيجاد جذورها وتعميلها.",
+    "objectives": [
+      "التعرف على حدودية وتحديد درجتها.",
+      "استعمال تساوي حدوديتين لإيجاد معاملات.",
+      "التحقق من أن عددا جذر لحدودية.",
+      "قسمة حدودية على $x - a$ (جدول هورنر أو القسمة الإقليدية).",
+      "تعميل حدودية عندما نعرف أحد جذورها."
+    ],
+    "prerequisites": [
+      "النشر والمتطابقات الهامة.",
+      "الحساب على القوى: $x^2 \\times x^3 = x^5$.",
+      "حساب القيمة العددية لتعبير: إذا كان $x = 2$، فإن $3x^2 = 12$."
+    ],
+    "lesson": [
+      {
+        "title": "الحدانيات والحدوديات",
+        "body": "<p><b>الحدانية</b> تعبير على شكل $a x^n$ حيث $a$ عدد حقيقي غير منعدم و $n \\in \\mathbb{N}$. أمثلة: $5x^3$ و $-2x$ و $7$.</p><p><b>الحدودية</b> مجموع حدانيات. مثال: $P(x) = 3x^3 - 2x + 5$.</p><p>الأعداد 3 و $-2$ و 5 هي <b>معاملات</b> الحدودية $P$. معامل $x^2$ هو 0: لا نكتبه.</p><p>مثال مضاد: $\\frac{1}{x} + 2$ ليس حدودية، لأن $x$ في المقام.</p>",
+        "key": "الحدودية = مجموع حدود على شكل $a x^n$ مع $n \\in \\mathbb{N}$.",
+        "check": { "q": "هل $\\sqrt{x} + 1$ حدودية؟", "a": "لا، لأن $\\sqrt{x}$ ليس على شكل $a x^n$ مع $n \\in \\mathbb{N}$." }
+      },
+      {
+        "title": "الدرجة",
+        "body": "<p><b>درجة</b> حدودية غير منعدمة هي أكبر أس للمتغير $x$ معامله غير منعدم. نرمز لها بـ $\\deg P$.</p><p>أمثلة: $\\deg(3x^3 - 2x + 5) = 3$ ؛ $\\deg(4x - 1) = 1$ ؛ $\\deg(7) = 0$.</p><p>الحدودية المنعدمة ($P(x) = 0$) ليست لها درجة.</p><p>خاصية: $\\deg(P\\times Q) = \\deg P + \\deg Q$.</p><p>انتبه: يجب <b>التبسيط</b> أولا. مثال: $(x^2+1)^2 - x^4 = 2x^2 + 1$ درجتها 2 وليس 4.</p>",
+        "key": "$\\deg(P\\times Q) = \\deg P + \\deg Q$",
+        "check": { "q": "ما درجة $(x - 1)(2x^2 + 3)$؟", "a": "$1 + 2 = 3$." }
+      },
+      {
+        "title": "تساوي حدوديتين",
+        "body": "<p>تكون حدوديتان <b>متساويتين</b> إذا وفقط إذا كانت لهما نفس الدرجة و<b>نفس المعاملات</b> لكل قوة من قوى $x$.</p><p>مثال: أوجد $a$ و $b$ و $c$ بحيث $ax^2 + (b-1)x + c = 2x^2 + 3x - 4$ لكل $x$.</p><p>نطابق المعاملات: $a = 2$ ؛ $b - 1 = 3$ إذن $b = 4$ ؛ $c = -4$.</p><p>تسمى هذه الطريقة <b>المطابقة</b>.</p>",
+        "key": "$P = Q \\iff$ نفس المعاملات لكل قوة من قوى $x$.",
+        "check": { "q": "أوجد $a$ و $b$ بحيث $ax^2 + b = 5x^2 - 1$.", "a": "$a = 5$ و $b = -1$." }
+      },
+      {
+        "title": "جذر حدودية",
+        "body": "<p>نقول إن العدد الحقيقي $a$ <b>جذر</b> للحدودية $P$ إذا كان $P(a) = 0$.</p><p>مثال: $P(x) = x^3 - 2x^2 - 5x + 6$.</p><ul><li>$P(1) = 1 - 2 - 5 + 6 = 0$، إذن 1 جذر.</li><li>$P(2) = 8 - 8 - 10 + 6 = -4 \\ne 0$، إذن 2 ليس جذرا.</li><li>$P(-2) = -8 - 8 + 10 + 6 = 0$، إذن $-2$ جذر.</li></ul><p>حيلة: نجرب أولا قيما بسيطة مثل $1$ و $-1$ و $2$ و $-2$.</p>",
+        "key": "$a$ جذر للحدودية $P \\iff P(a) = 0$",
+        "check": { "q": "هل 3 جذر للحدودية $P(x) = x^3 - 2x^2 - 5x + 6$؟", "a": "نعم: $P(3) = 27 - 18 - 15 + 6 = 0$." }
+      },
+      {
+        "title": "القسمة على x − a",
+        "body": "<p>لكل حدودية $P$ ولكل عدد حقيقي $a$، توجد حدودية $Q$ بحيث: $P(x) = (x - a)Q(x) + P(a)$.</p><p>العدد $P(a)$ هو <b>باقي</b> قسمة $P$ على $x - a$. ولدينا $\\deg Q = \\deg P - 1$.</p><p>نتيجة مهمة: $P$ <b>تقبل القسمة</b> على $x - a$ إذا وفقط إذا كان $P(a) = 0$.</p><p>مثال: باقي قسمة $P(x) = x^2 + 3x + 1$ على $x - 2$ هو $P(2) = 4 + 6 + 1 = 11$.</p>",
+        "key": "$P$ تقبل القسمة على $x - a \\iff P(a) = 0$",
+        "check": { "q": "ما باقي قسمة $x^3 + 1$ على $x + 1$؟", "a": "$x + 1 = x - (-1)$، إذن الباقي هو $P(-1) = -1 + 1 = 0$." }
+      },
+      {
+        "title": "التعميل بالمطابقة",
+        "body": "<p>إذا كان $a$ جذرا للحدودية $P$، فإن $P(x) = (x - a)Q(x)$. نجد $Q$ بالمطابقة.</p><p>مثال: $P(x) = x^3 - 2x^2 - 5x + 6$ و $P(1) = 0$. نضع $P(x) = (x - 1)(ax^2 + bx + c)$.</p><p>ننشر: $(x-1)(ax^2+bx+c) = ax^3 + (b - a)x^2 + (c - b)x - c$.</p><p>نطابق: $a = 1$ ؛ $b - a = -2$ إذن $b = -1$ ؛ $c - b = -5$ إذن $c = -6$ ؛ و $-c = 6$ (صحيح).</p><p>إذن $P(x) = (x - 1)(x^2 - x - 6) = (x - 1)(x + 2)(x - 3)$.</p>",
+        "key": "$P(a) = 0 \\Rightarrow P(x) = (x - a)Q(x)$ مع $\\deg Q = \\deg P - 1$",
+        "check": { "q": "تحقق من أن $(x+2)(x-3) = x^2 - x - 6$.", "a": "$x^2 - 3x + 2x - 6 = x^2 - x - 6$." }
+      },
+      {
+        "title": "جدول هورنر",
+        "body": "<p>يعطي جدول هورنر $Q$ والباقي بسرعة كبيرة. مثال: قسمة $P(x) = x^3 - 2x^2 - 5x + 6$ على $x - 1$.</p><table><tr><td></td><td>$1$</td><td>$-2$</td><td>$-5$</td><td>$6$</td></tr><tr><td>$a = 1$</td><td></td><td>$1$</td><td>$-1$</td><td>$-6$</td></tr><tr><td></td><td>$1$</td><td>$-1$</td><td>$-6$</td><td><b>$0$</b></td></tr></table><ul><li>السطر 1: معاملات $P$، من الدرجة الكبرى إلى الدرجة الصغرى.</li><li>ننزل المعامل الأول: $1$.</li><li>نضرب في $a$ ونكتب النتيجة تحت المعامل الموالي: $1\\times1 = 1$. ثم نجمع: $-2 + 1 = -1$.</li><li>نعيد: $-1\\times1 = -1$، ثم $-5 + (-1) = -6$. ثم $-6\\times1 = -6$، ثم $6 + (-6) = 0$.</li></ul><p>الخانة الأخيرة هي <b>الباقي</b>: 0. الخانات الأخرى تعطي $Q(x) = x^2 - x - 6$.</p><p>انتبه: إذا غابت قوة ما، نكتب معاملها <b>0</b>.</p>",
+        "key": "هورنر: ننزل، نضرب في $a$، نجمع. الخانة الأخيرة = الباقي.",
+        "check": { "q": "ما المعاملات التي نكتبها في السطر 1 بالنسبة لـ $P(x) = x^3 - 4x + 1$؟", "a": "$1$ و $0$ و $-4$ و $1$ (معامل $x^2$ هو 0)." }
+      },
+      {
+        "title": "القسمة الإقليدية المنجزة",
+        "body": "<p>يمكن أيضا إنجاز القسمة كما في الأعداد. مثال: قسمة $P(x) = 2x^3 - 3x^2 + 4x - 3$ على $x - 1$.</p><ul><li>$2x^3 \\div x = 2x^2$. نطرح $2x^2(x - 1) = 2x^3 - 2x^2$. يبقى $-x^2 + 4x - 3$.</li><li>$-x^2 \\div x = -x$. نطرح $-x(x - 1) = -x^2 + x$. يبقى $3x - 3$.</li><li>$3x \\div x = 3$. نطرح $3(x - 1) = 3x - 3$. يبقى $0$.</li></ul><p>إذن $Q(x) = 2x^2 - x + 3$ والباقي 0: $P(x) = (x - 1)(2x^2 - x + 3)$.</p><p>تحقق: $P(1) = 2 - 3 + 4 - 3 = 0$.</p>",
+        "key": "في كل مرحلة: نقسم الحد الأعلى درجة على $x$، نضرب، ثم نطرح.",
+        "check": { "q": "في هذه القسمة، لماذا الباقي هو 0؟", "a": "لأن $P(1) = 0$: العدد 1 جذر للحدودية $P$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "إيجاد الدرجة بعد التبسيط",
+        "problem": "لتكن $P(x) = (2x - 1)(x^2 + 3) - 2x^3$. بسّط $P$ وأعط درجتها.",
+        "steps": [
+          { "do": "$(2x - 1)(x^2 + 3) = 2x^3 + 6x - x^2 - 3$.", "why": "ننشر باستعمال التوزيعية." },
+          { "do": "$P(x) = 2x^3 - x^2 + 6x - 3 - 2x^3 = -x^2 + 6x - 3$.", "why": "الحدان $2x^3$ و $-2x^3$ يحذف أحدهما الآخر." },
+          { "do": "أكبر أس معامله غير منعدم هو 2.", "why": "هذا هو تعريف الدرجة." }
+        ],
+        "answer": "$P(x) = -x^2 + 6x - 3$، ودرجتها 2."
+      },
+      {
+        "title": "إيجاد معاملات بواسطة جذرين",
+        "problem": "أوجد $a$ و $b$ لكي يكون 1 و 2 جذرين للحدودية $P(x) = x^3 + ax^2 + bx - 6$.",
+        "steps": [
+          { "do": "$P(1) = 1 + a + b - 6 = 0$، إذن $a + b = 5$.", "why": "1 جذر، إذن $P(1) = 0$." },
+          { "do": "$P(2) = 8 + 4a + 2b - 6 = 0$، إذن $4a + 2b = -2$، أي $2a + b = -1$.", "why": "2 جذر، إذن $P(2) = 0$. نقسم على 2." },
+          { "do": "نطرح: $(2a + b) - (a + b) = -1 - 5$، إذن $a = -6$.", "why": "نحذف $b$." },
+          { "do": "$b = 5 - a = 5 + 6 = 11$.", "why": "نعوض $a$ في $a + b = 5$." }
+        ],
+        "answer": "$a = -6$ و $b = 11$: $P(x) = x^3 - 6x^2 + 11x - 6$."
+      },
+      {
+        "title": "التعميل بواسطة هورنر",
+        "problem": "عمّل $P(x) = 2x^3 - 3x^2 - 3x + 2$.",
+        "steps": [
+          { "do": "$P(2) = 16 - 12 - 6 + 2 = 0$.", "why": "نبحث عن جذر بسيط: العدد 2 يصلح." },
+          { "do": "هورنر مع $a = 2$ والمعاملات $2, -3, -3, 2$: نحصل على $2$ ؛ $-3 + 4 = 1$ ؛ $-3 + 2 = -1$ ؛ $2 + (-2) = 0$.", "why": "ننزل، نضرب في 2، نجمع." },
+          { "do": "$P(x) = (x - 2)(2x^2 + x - 1)$.", "why": "الباقي 0 و $Q(x) = 2x^2 + x - 1$." },
+          { "do": "$2x^2 + x - 1 = (2x - 1)(x + 1)$.", "why": "نتحقق: $2x^2 + 2x - x - 1 = 2x^2 + x - 1$." }
+        ],
+        "answer": "$P(x) = (x - 2)(2x - 1)(x + 1)$."
+      },
+      {
+        "title": "حساب باق بدون قسمة",
+        "problem": "ما باقي قسمة $P(x) = x^4 - 3x^2 + x - 1$ على $x + 2$؟",
+        "steps": [
+          { "do": "$x + 2 = x - (-2)$، إذن $a = -2$.", "why": "نكتب القاسم على شكل $x - a$." },
+          { "do": "$P(-2) = 16 - 12 - 2 - 1 = 1$.", "why": "باقي القسمة على $x - a$ هو $P(a)$." }
+        ],
+        "answer": "الباقي هو 1."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "بالنسبة لـ $P(x) = x^3 - 2x + 1$، سطر هورنر هو $1, -2, 1$.", "right": "السطر هو $1, 0, -2, 1$.", "why": "الحد الذي فيه $x^2$ غائب: يجب كتابة معامله 0." },
+      { "wrong": "$-2$ جذر، إذن $P(x) = (x - 2)Q(x)$.", "right": "$-2$ جذر، إذن $P(x) = (x + 2)Q(x)$.", "why": "الجذر $a$ يعطي العامل $x - a$، وهنا $x - (-2) = x + 2$." },
+      { "wrong": "$\\deg\\big((x^2 + 1)(x^3 - x)\\big) = 2\\times3 = 6$.", "right": "$\\deg\\big((x^2 + 1)(x^3 - x)\\big) = 2 + 3 = 5$.", "why": "في الجداء، نجمع الدرجات." },
+      { "wrong": "$P(x) = 2x^3 + x - 2x^3$ درجتها 3.", "right": "$P(x) = x$ درجتها 1.", "why": "نبسط أولا: الحدان اللذان فيهما $x^3$ يحذف أحدهما الآخر." }
+    ],
+    "practice": [
+      { "level": 1, "q": "أعط درجة الحدودية $P(x) = 4 - 3x^2 + 5x^4 - x$ ومعامل الحد الأعلى درجة.", "hints": ["رتب الحدود من الأس الأكبر إلى الأس الأصغر."], "answer": "$P(x) = 5x^4 - 3x^2 - x + 4$: الدرجة 4، والمعامل 5." },
+      { "level": 1, "q": "هل 3 جذر للحدودية $P(x) = x^2 - 5x + 6$؟ وهل $-1$ جذر لها؟", "hints": ["احسب $P(3)$ و $P(-1)$."], "answer": "$P(3) = 9 - 15 + 6 = 0$: نعم. $P(-1) = 1 + 5 + 6 = 12 \\ne 0$: لا." },
+      { "level": 2, "q": "أوجد $a$ و $b$ و $c$ بحيث $3x^3 - 5x^2 - x - 2 = (x - 2)(ax^2 + bx + c)$.", "hints": ["انشر: $(x-2)(ax^2+bx+c) = ax^3 + (b - 2a)x^2 + (c - 2b)x - 2c$.", "طابق المعاملات واحدا تلو الآخر."], "answer": "$a = 3$ ؛ $b - 6 = -5$ إذن $b = 1$ ؛ $c - 2 = -1$ إذن $c = 1$ ؛ و $-2c = -2$ (صحيح). إذن $a = 3$ و $b = 1$ و $c = 1$." },
+      { "level": 2, "q": "لتكن $P(x) = 2x^3 + x^2 - 4x + 3$. أعط باقي قسمة $P$ على $x - 1$، ثم على $x + 1$.", "hints": ["باقي القسمة على $x - a$ هو $P(a)$.", "$x + 1 = x - (-1)$."], "answer": "$P(1) = 2 + 1 - 4 + 3 = 2$ و $P(-1) = -2 + 1 + 4 + 3 = 6$." },
+      { "level": 3, "q": "عمّل كليا $P(x) = x^3 - 7x + 6$.", "hints": ["احسب $P(1)$.", "في جدول هورنر، اكتب 0 كمعامل لـ $x^2$: $1, 0, -7, 6$."], "answer": "$P(1) = 0$. يعطي هورنر $Q(x) = x^2 + x - 6 = (x + 3)(x - 2)$. إذن $P(x) = (x - 1)(x - 2)(x + 3)$." },
+      { "level": 3, "q": "أوجد العدد الحقيقي $m$ لكي تقبل $P(x) = x^3 + mx^2 - 2x + 4$ القسمة على $x + 1$. ثم عمّل $P$ على $x + 1$.", "hints": ["تقبل القسمة على $x + 1$ يعني $P(-1) = 0$.", "استعمل هورنر مع $a = -1$."], "answer": "$P(-1) = -1 + m + 2 + 4 = m + 5 = 0$، إذن $m = -5$. ثم $P(x) = (x + 1)(x^2 - 6x + 4)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "ما درجة الحدودية $P(x) = 3x^2 - x^5 + 2$؟", "choices": ["$2$", "$3$", "$5$", "$-1$"], "answer": 2, "explain": "أكبر أس معامله غير منعدم هو 5 (الحد $-x^5$)." },
+      { "level": 1, "q": "إذا كان $P(x) = x^2 - 3x + 1$، فإن $P(2) = $", "choices": ["$-1$", "$3$", "$1$", "$11$"], "answer": 0, "explain": "$P(2) = 4 - 6 + 1 = -1$." },
+      { "level": 1, "q": "أي عدد جذر للحدودية $x^2 - 4x + 3$؟", "choices": ["$-1$", "$3$", "$4$", "$-3$"], "answer": 1, "explain": "$3^2 - 4\\times3 + 3 = 9 - 12 + 3 = 0$." },
+      { "level": 1, "q": "أي من هذه التعابير ليس حدودية؟", "choices": ["$x^3 - 1$", "$\\frac{1}{x} + 2$", "$5$", "$\\sqrt{2}\\,x$"], "answer": 1, "explain": "$\\frac{1}{x} = x^{-1}$: الأس ليس عددا صحيحا طبيعيا. أما المعاملات فيمكن أن تكون أعدادا حقيقية مثل $\\sqrt{2}$." },
+      { "level": 2, "q": "إذا كان 2 جذرا للحدودية $P$، فإن $P(x)$ تقبل القسمة على:", "choices": ["$x + 2$", "$x - 2$", "$2x$", "$x^2 - 2$"], "answer": 1, "explain": "$P(a) = 0 \\iff P$ تقبل القسمة على $x - a$. هنا $a = 2$." },
+      { "level": 2, "q": "درجة $(x^2 + 1)(x^3 - 2x)$ هي:", "choices": ["$6$", "$3$", "$5$", "$2$"], "answer": 2, "explain": "في الجداء، نجمع الدرجات: $2 + 3 = 5$." },
+      { "level": 2, "q": "باقي قسمة $P(x) = x^3 + 2x - 5$ على $x - 1$ هو:", "choices": ["$-5$", "$8$", "$0$", "$-2$"], "answer": 3, "explain": "الباقي هو $P(1) = 1 + 2 - 5 = -2$." },
+      { "level": 2, "q": "يكون $ax^2 + bx + c = 3x^2 - 5$ لكل $x$ إذا كان:", "choices": ["$a = 3$، $b = 0$، $c = -5$", "$a = 3$، $b = -5$، $c = 0$", "$a = 0$، $b = 3$، $c = -5$", "$a = -5$، $b = 0$، $c = 3$"], "answer": 0, "explain": "نطابق: معامل $x^2$ هو 3، ومعامل $x$ هو 0 (غائب)، والحد الثابت هو $-5$." },
+      { "level": 3, "q": "نقسم $P(x) = x^3 - 3x^2 + 4$ على $x - 2$. الخارج هو:", "choices": ["$x^2 + x + 2$", "$x^2 - 5x + 10$", "$x^2 - x - 2$", "$x^2 - x + 2$"], "answer": 2, "explain": "هورنر مع $1, -3, 0, 4$ و $a = 2$: $1$ ؛ $-3 + 2 = -1$ ؛ $0 - 2 = -2$ ؛ $4 - 4 = 0$. إذن $Q(x) = x^2 - x - 2$." },
+      { "level": 3, "q": "من أجل أي قيمة لـ $m$ يكون العدد 1 جذرا للحدودية $x^3 + mx - 3$؟", "choices": ["$m = 3$", "$m = 2$", "$m = -2$", "$m = 4$"], "answer": 1, "explain": "$1 + m - 3 = 0$، إذن $m = 2$." },
+      { "level": 3, "q": "جذور الحدودية $P(x) = (x - 1)(x + 3)(2x - 1)$ هي:", "choices": ["$-1$، $3$، $-\\frac{1}{2}$", "$1$، $-3$، $2$", "$1$، $3$، $\\frac{1}{2}$", "$1$، $-3$، $\\frac{1}{2}$"], "answer": 3, "explain": "يكون الجداء منعدما إذا انعدم أحد عوامله: $x = 1$ أو $x = -3$ أو $2x = 1$ أي $x = \\frac{1}{2}$." }
+    ],
+    "cards": [
+      { "front": "ما هي الحدودية؟", "back": "مجموع حدانيات $a x^n$ مع $n \\in \\mathbb{N}$." },
+      { "front": "درجة حدودية", "back": "أكبر أس للمتغير $x$ معامله غير منعدم (بعد التبسيط)." },
+      { "front": "درجة جداء", "back": "$\\deg(P\\times Q) = \\deg P + \\deg Q$" },
+      { "front": "تساوي حدوديتين", "back": "نفس المعاملات لكل قوة من قوى $x$." },
+      { "front": "تعريف جذر $a$ للحدودية $P$", "back": "$P(a) = 0$" },
+      { "front": "باقي قسمة $P$ على $x - a$", "back": "$P(a)$" },
+      { "front": "متى تقبل $P$ القسمة على $x - a$؟", "back": "إذا وفقط إذا كان $P(a) = 0$." },
+      { "front": "إذا كان $P(a) = 0$ و $\\deg P = n$، فإن…", "back": "$P(x) = (x - a)Q(x)$ مع $\\deg Q = n - 1$." },
+      { "front": "الحركات الثلاث في جدول هورنر", "back": "ننزل، نضرب في $a$، نجمع." },
+      { "front": "فخ جدول هورنر", "back": "نكتب 0 لكل قوة غائبة." }
+    ],
+    "summary": [
+      "الحدودية مجموع حدود $a x^n$؛ ودرجتها أكبر أس (بعد التبسيط).",
+      "$\\deg(P\\times Q) = \\deg P + \\deg Q$.",
+      "تتساوى حدوديتان إذا كانت لهما نفس المعاملات (المطابقة).",
+      "$a$ جذر للحدودية $P \\iff P(a) = 0 \\iff P$ تقبل القسمة على $x - a$.",
+      "باقي قسمة $P$ على $x - a$ هو $P(a)$.",
+      "لإيجاد $Q$: المطابقة، أو جدول هورنر، أو القسمة المنجزة."
+    ]
+  }
+}

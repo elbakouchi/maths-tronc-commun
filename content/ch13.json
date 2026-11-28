@@ -1,0 +1,309 @@
+{
+  "id": "ch13",
+  "section": 15,
+  "semester": 2,
+  "weeks": 2,
+  "icon": "🌀",
+  "fr": {
+    "title": "Calcul trigonométrique 2 (équations et inéquations)",
+    "hook": "Sur une grande roue, la hauteur d'une nacelle par rapport au centre dépend du sinus de l'angle de rotation. À quels moments la nacelle est-elle à la moitié du rayon au-dessus du centre ? Il faut résoudre $\\sin x = \\frac{1}{2}$. Ce chapitre t'apprend à résoudre ce genre d'équations.",
+    "objectives": [
+      "Résoudre dans $\\mathbb{R}$ les équations $\\cos x = a$, $\\sin x = a$ et $\\tan x = a$.",
+      "Résoudre ces équations sur un intervalle donné.",
+      "Représenter les solutions d'une équation sur le cercle trigonométrique.",
+      "Résoudre des inéquations simples comme $\\cos x \\ge a$ ou $\\sin x \\le a$ sur un intervalle, à l'aide du cercle.",
+      "Passer des coordonnées cartésiennes aux coordonnées polaires, et inversement."
+    ],
+    "prerequisites": [
+      "Le cercle trigonométrique et l'abscisse curviligne.",
+      "Les valeurs de $\\cos$ et $\\sin$ pour $0$, $\\frac{\\pi}{6}$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{3}$, $\\frac{\\pi}{2}$.",
+      "Les relations $\\cos(-x) = \\cos x$, $\\sin(\\pi - x) = \\sin x$, etc."
+    ],
+    "lesson": [
+      {
+        "title": "Rappels utiles",
+        "body": "<p>Sur le cercle trigonométrique, le point $M$ associé au réel $x$ a pour coordonnées $(\\cos x, \\sin x)$. Donc $-1 \\le \\cos x \\le 1$ et $-1 \\le \\sin x \\le 1$.</p><table><tr><th>$x$</th><td>$0$</td><td>$\\frac{\\pi}{6}$</td><td>$\\frac{\\pi}{4}$</td><td>$\\frac{\\pi}{3}$</td><td>$\\frac{\\pi}{2}$</td><td>$\\pi$</td></tr><tr><th>$\\cos x$</th><td>$1$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{1}{2}$</td><td>$0$</td><td>$-1$</td></tr><tr><th>$\\sin x$</th><td>$0$</td><td>$\\frac{1}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$1$</td><td>$0$</td></tr></table><p>Relations utiles : $\\cos(-x) = \\cos x$ ; $\\sin(-x) = -\\sin x$ ; $\\sin(\\pi - x) = \\sin x$ ; $\\cos(\\pi - x) = -\\cos x$.</p><p>Exemple : $\\cos\\frac{2\\pi}{3} = \\cos(\\pi - \\frac{\\pi}{3}) = -\\frac{1}{2}$.</p>",
+        "key": "$M(x) = (\\cos x, \\sin x)$ et $-1 \\le \\cos x, \\sin x \\le 1$",
+        "check": { "q": "Calcule $\\sin\\left(-\\frac{\\pi}{6}\\right)$.", "a": "$\\sin\\left(-\\frac{\\pi}{6}\\right) = -\\sin\\frac{\\pi}{6} = -\\frac{1}{2}$." }
+      },
+      {
+        "title": "L'équation $\\cos x = a$",
+        "body": "<p>Si $a > 1$ ou $a < -1$, l'équation n'a <b>aucune solution</b>, car $\\cos x$ est toujours entre $-1$ et $1$.</p><p>Si $-1 \\le a \\le 1$, on cherche un réel $\\alpha$ tel que $\\cos\\alpha = a$. Alors :</p><p>$\\cos x = \\cos\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$, avec $k \\in \\mathbb{Z}$.</p><p>Pourquoi ? Sur le cercle, il y a deux points d'abscisse $a$ : ils sont symétriques par rapport à l'axe des abscisses.</p><p>Exemple : $\\cos x = \\frac{1}{2} = \\cos\\frac{\\pi}{3}$, donc $x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = -\\frac{\\pi}{3} + 2k\\pi$, $k \\in \\mathbb{Z}$.</p><p>Cas particuliers : $\\cos x = 1 \\iff x = 2k\\pi$ ; $\\cos x = -1 \\iff x = \\pi + 2k\\pi$ ; $\\cos x = 0 \\iff x = \\frac{\\pi}{2} + k\\pi$.</p>",
+        "key": "$\\cos x = \\cos\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "Résous dans $\\mathbb{R}$ l'équation $\\cos x = \\frac{\\sqrt{3}}{2}$.", "a": "$\\frac{\\sqrt{3}}{2} = \\cos\\frac{\\pi}{6}$, donc $x = \\frac{\\pi}{6} + 2k\\pi$ ou $x = -\\frac{\\pi}{6} + 2k\\pi$, $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "L'équation $\\sin x = a$",
+        "body": "<p>Si $a > 1$ ou $a < -1$, il n'y a <b>aucune solution</b>.</p><p>Si $-1 \\le a \\le 1$, on cherche $\\alpha$ tel que $\\sin\\alpha = a$. Alors :</p><p>$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = \\pi - \\alpha + 2k\\pi$, avec $k \\in \\mathbb{Z}$.</p><p>Pourquoi ? Sur le cercle, il y a deux points d'ordonnée $a$ : ils sont symétriques par rapport à l'axe des ordonnées.</p><p>Exemple : $\\sin x = \\frac{1}{2} = \\sin\\frac{\\pi}{6}$, donc $x = \\frac{\\pi}{6} + 2k\\pi$ ou $x = \\pi - \\frac{\\pi}{6} + 2k\\pi = \\frac{5\\pi}{6} + 2k\\pi$.</p><p>Cas particuliers : $\\sin x = 0 \\iff x = k\\pi$ ; $\\sin x = 1 \\iff x = \\frac{\\pi}{2} + 2k\\pi$ ; $\\sin x = -1 \\iff x = -\\frac{\\pi}{2} + 2k\\pi$.</p>",
+        "key": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = \\pi - \\alpha + 2k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "Résous dans $\\mathbb{R}$ : $\\sin x = \\frac{\\sqrt{2}}{2}$.", "a": "$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = \\frac{3\\pi}{4} + 2k\\pi$, $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "L'équation $\\tan x = a$",
+        "body": "<p>$\\tan x = \\frac{\\sin x}{\\cos x}$ existe seulement si $\\cos x \\ne 0$, c'est-à-dire $x \\ne \\frac{\\pi}{2} + k\\pi$.</p><p>Pour tout réel $a$ (sans condition), on trouve $\\alpha$ tel que $\\tan\\alpha = a$. Alors :</p><p>$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$, avec $k \\in \\mathbb{Z}$.</p><p>Attention : ici c'est $k\\pi$ et non $2k\\pi$, car la tangente se répète tous les $\\pi$.</p><p>Valeurs utiles : $\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$ ; $\\tan\\frac{\\pi}{4} = 1$ ; $\\tan\\frac{\\pi}{3} = \\sqrt{3}$.</p><p>Exemple : $\\tan x = \\sqrt{3} \\iff x = \\frac{\\pi}{3} + k\\pi$, $k \\in \\mathbb{Z}$.</p>",
+        "key": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "Résous dans $\\mathbb{R}$ : $\\tan x = 1$.", "a": "$\\tan x = \\tan\\frac{\\pi}{4}$, donc $x = \\frac{\\pi}{4} + k\\pi$, $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "Résoudre sur un intervalle",
+        "body": "<p>Méthode en 3 étapes :</p><ul><li>On écrit les solutions dans $\\mathbb{R}$.</li><li>On donne à $k$ des valeurs entières : $0$, $1$, $-1$, $2$, …</li><li>On garde seulement les valeurs qui sont dans l'intervalle.</li></ul><p>Exemple : résoudre $\\cos x = \\frac{1}{2}$ sur $[0, 2\\pi]$.</p><ul><li>$x = \\frac{\\pi}{3} + 2k\\pi$ : pour $k = 0$, $x = \\frac{\\pi}{3}$ (gardé) ; pour $k = 1$, $x = \\frac{7\\pi}{3}$ (trop grand).</li><li>$x = -\\frac{\\pi}{3} + 2k\\pi$ : pour $k = 0$, $x = -\\frac{\\pi}{3}$ (trop petit) ; pour $k = 1$, $x = \\frac{5\\pi}{3}$ (gardé).</li></ul><p>Donc $S = \\left\\{\\frac{\\pi}{3}, \\frac{5\\pi}{3}\\right\\}$.</p><p>Sur $]-\\pi, \\pi]$, on trouverait $S = \\left\\{-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right\\}$.</p>",
+        "key": "Solutions dans $\\mathbb{R}$, puis on teste $k = 0, \\pm1, \\pm2, \\dots$",
+        "check": { "q": "Résous $\\sin x = 1$ sur $[0, 2\\pi]$.", "a": "$x = \\frac{\\pi}{2} + 2k\\pi$ ; seul $k = 0$ convient : $S = \\left\\{\\frac{\\pi}{2}\\right\\}$." }
+      },
+      {
+        "title": "Représenter les solutions sur le cercle",
+        "body": "<p>Chaque solution correspond à un point du cercle trigonométrique, appelé <b>point image</b>.</p><ul><li>$x = \\alpha + 2k\\pi$ donne <b>un seul point</b> : on fait des tours complets.</li><li>$x = \\alpha + k\\pi$ donne <b>deux points</b> diamétralement opposés.</li><li>$x = \\alpha + \\frac{k\\pi}{2}$ donne <b>quatre points</b> : les sommets d'un carré inscrit dans le cercle.</li><li>De façon générale, $x = \\alpha + \\frac{2k\\pi}{n}$ donne $n$ points, sommets d'un polygone régulier.</li></ul><p>Exemple : les solutions de $\\cos x = \\frac{1}{2}$ sont représentées par deux points : $M\\left(\\frac{\\pi}{3}\\right)$ en haut à droite et $M\\left(-\\frac{\\pi}{3}\\right)$ en bas à droite. Ils sont sur la droite verticale d'équation $x = \\frac{1}{2}$.</p>",
+        "key": "$2k\\pi$ → 1 point ; $k\\pi$ → 2 points ; $\\frac{k\\pi}{2}$ → 4 points",
+        "check": { "q": "Combien de points images ont les solutions de $\\tan x = 1$ ?", "a": "Deux points : $M\\left(\\frac{\\pi}{4}\\right)$ et $M\\left(\\frac{5\\pi}{4}\\right)$, diamétralement opposés." }
+      },
+      {
+        "title": "Inéquations avec le cercle",
+        "body": "<p>Pour résoudre $\\cos x \\ge a$ (ou $\\le a$) sur un intervalle :</p><ul><li>On trace la droite <b>verticale</b> d'abscisse $a$ (pour le cosinus) ou la droite <b>horizontale</b> d'ordonnée $a$ (pour le sinus).</li><li>On repère les deux points d'intersection avec le cercle.</li><li>On colorie l'arc qui convient : à droite de la droite pour $\\cos x \\ge a$, au-dessus pour $\\sin x \\ge a$.</li><li>On lit l'arc dans l'intervalle demandé.</li></ul><p>Exemple 1 : $\\cos x \\ge \\frac{1}{2}$ sur $]-\\pi, \\pi]$. Les points d'abscisse $\\ge \\frac{1}{2}$ forment l'arc de droite, de $-\\frac{\\pi}{3}$ à $\\frac{\\pi}{3}$. Donc $S = \\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$.</p><p>Exemple 2 : $\\sin x \\le \\frac{1}{2}$ sur $[0, 2\\pi]$. Les points d'ordonnée $\\le \\frac{1}{2}$ sont sous la droite horizontale. Seul l'arc de $\\frac{\\pi}{6}$ à $\\frac{5\\pi}{6}$ est au-dessus. Donc $S = \\left[0, \\frac{\\pi}{6}\\right] \\cup \\left[\\frac{5\\pi}{6}, 2\\pi\\right]$.</p>",
+        "key": "Cosinus : droite verticale $x = a$. Sinus : droite horizontale $y = a$.",
+        "check": { "q": "Résous $\\cos x < 0$ sur $[0, 2\\pi]$.", "a": "Les points d'abscisse négative sont à gauche de l'axe vertical : $S = \\left]\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right[$." }
+      },
+      {
+        "title": "Coordonnées polaires",
+        "body": "<p>Dans un repère orthonormé direct, on prend le point $O$ (le <b>pôle</b>) et la demi-droite $[Ox)$ (l'<b>axe polaire</b>).</p><p>Tout point $M \\ne O$ est repéré par un couple $[r, \\theta]$ : $r = OM > 0$ et $\\theta$ est une mesure de l'angle orienté $(\\vec{i}, \\overrightarrow{OM})$. C'est un couple de <b>coordonnées polaires</b> de $M$.</p><p>Passage polaire → cartésien : $x = r\\cos\\theta$ et $y = r\\sin\\theta$.</p><p>Passage cartésien → polaire : $r = \\sqrt{x^2 + y^2}$, puis $\\cos\\theta = \\frac{x}{r}$ et $\\sin\\theta = \\frac{y}{r}$.</p><p>Exemple : $M(1, \\sqrt{3})$. $r = \\sqrt{1 + 3} = 2$. $\\cos\\theta = \\frac{1}{2}$ et $\\sin\\theta = \\frac{\\sqrt{3}}{2}$, donc $\\theta = \\frac{\\pi}{3}$. Ainsi $M\\left[2, \\frac{\\pi}{3}\\right]$.</p>",
+        "key": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $r = \\sqrt{x^2 + y^2}$",
+        "check": { "q": "Donne des coordonnées polaires de $M(-1, 1)$.", "a": "$r = \\sqrt{2}$, $\\cos\\theta = -\\frac{\\sqrt{2}}{2}$, $\\sin\\theta = \\frac{\\sqrt{2}}{2}$, donc $M\\left[\\sqrt{2}, \\frac{3\\pi}{4}\\right]$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Une équation en cosinus",
+        "problem": "Résous l'équation $2\\cos x - \\sqrt{2} = 0$ dans $\\mathbb{R}$, puis dans $]-\\pi, \\pi]$.",
+        "steps": [
+          { "do": "On isole le cosinus : $\\cos x = \\frac{\\sqrt{2}}{2}$.", "why": "On veut la forme $\\cos x = a$." },
+          { "do": "On reconnaît $\\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4}$.", "why": "C'est une valeur du tableau." },
+          { "do": "Dans $\\mathbb{R}$ : $x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = -\\frac{\\pi}{4} + 2k\\pi$, $k \\in \\mathbb{Z}$.", "why": "On applique la formule de $\\cos x = \\cos\\alpha$." },
+          { "do": "Dans $]-\\pi, \\pi]$, seul $k = 0$ convient : $x = \\frac{\\pi}{4}$ ou $x = -\\frac{\\pi}{4}$.", "why": "Pour $k = 1$ ou $k = -1$, on sort de l'intervalle." }
+        ],
+        "answer": "Dans $\\mathbb{R}$ : $x = \\pm\\frac{\\pi}{4} + 2k\\pi$. Dans $]-\\pi, \\pi]$ : $S = \\left\\{-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right\\}$."
+      },
+      {
+        "title": "Une équation en sinus avec un nombre négatif",
+        "problem": "Résous $\\sin x = -\\frac{\\sqrt{3}}{2}$ sur $[0, 2\\pi]$.",
+        "steps": [
+          { "do": "On cherche $\\alpha$ : $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\sin\\frac{\\pi}{3} = -\\frac{\\sqrt{3}}{2}$, donc $\\alpha = -\\frac{\\pi}{3}$.", "why": "On utilise $\\sin(-x) = -\\sin x$." },
+          { "do": "Dans $\\mathbb{R}$ : $x = -\\frac{\\pi}{3} + 2k\\pi$ ou $x = \\pi + \\frac{\\pi}{3} + 2k\\pi = \\frac{4\\pi}{3} + 2k\\pi$.", "why": "La deuxième famille est $\\pi - \\alpha + 2k\\pi$." },
+          { "do": "Première famille : $k = 1$ donne $x = \\frac{5\\pi}{3}$, qui est dans $[0, 2\\pi]$.", "why": "$k = 0$ donne $-\\frac{\\pi}{3} < 0$." },
+          { "do": "Deuxième famille : $k = 0$ donne $x = \\frac{4\\pi}{3}$.", "why": "$k = 1$ donne $\\frac{10\\pi}{3} > 2\\pi$." },
+          { "do": "Vérification : les deux points sont en bas du cercle, symétriques par rapport à l'axe des ordonnées.", "why": "Un sinus négatif correspond à la moitié basse du cercle." }
+        ],
+        "answer": "$S = \\left\\{\\frac{4\\pi}{3}, \\frac{5\\pi}{3}\\right\\}$."
+      },
+      {
+        "title": "Une inéquation avec le cercle",
+        "problem": "Résous $2\\cos x + 1 > 0$ sur $]-\\pi, \\pi]$.",
+        "steps": [
+          { "do": "On isole le cosinus : $\\cos x > -\\frac{1}{2}$.", "why": "On veut comparer $\\cos x$ à un nombre." },
+          { "do": "On cherche les angles de cosinus $-\\frac{1}{2}$ dans $]-\\pi, \\pi]$ : $\\frac{2\\pi}{3}$ et $-\\frac{2\\pi}{3}$.", "why": "$\\cos\\frac{2\\pi}{3} = \\cos(\\pi - \\frac{\\pi}{3}) = -\\frac{1}{2}$." },
+          { "do": "On trace la droite verticale $x = -\\frac{1}{2}$. Les points d'abscisse $> -\\frac{1}{2}$ sont à droite de cette droite.", "why": "Le cosinus est l'abscisse du point." },
+          { "do": "Cet arc va de $-\\frac{2\\pi}{3}$ à $\\frac{2\\pi}{3}$, en passant par $0$. Les bornes sont exclues (inégalité stricte).", "why": "Pour $x = \\pm\\frac{2\\pi}{3}$, on a égalité, pas $>$." }
+        ],
+        "answer": "$S = \\left]-\\frac{2\\pi}{3}, \\frac{2\\pi}{3}\\right[$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\cos x = \\frac{1}{2}$ donne seulement $x = \\frac{\\pi}{3}$.", "right": "$x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = -\\frac{\\pi}{3} + 2k\\pi$, $k \\in \\mathbb{Z}$.", "why": "Il y a deux points d'abscisse $\\frac{1}{2}$ sur le cercle, et on peut faire autant de tours qu'on veut." },
+      { "wrong": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$.", "right": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = \\pi - \\alpha + 2k\\pi$.", "why": "$-\\alpha$ est la bonne formule pour le cosinus, pas pour le sinus : $\\sin(-\\alpha) = -\\sin\\alpha$." },
+      { "wrong": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + 2k\\pi$.", "right": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$.", "why": "La tangente se répète tous les $\\pi$ : $\\tan(\\alpha + \\pi) = \\tan\\alpha$. Avec $2k\\pi$, on perd la moitié des solutions." },
+      { "wrong": "$\\cos x = 2$ : on cherche $\\alpha$ avec la calculatrice.", "right": "$\\cos x = 2$ n'a aucune solution : $S = \\emptyset$.", "why": "Pour tout réel $x$, $-1 \\le \\cos x \\le 1$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Résous dans $\\mathbb{R}$ l'équation $\\cos x = 0$.", "hints": ["Sur le cercle, quels points ont une abscisse nulle ?", "Ce sont le point du haut et le point du bas."], "answer": "$x = \\frac{\\pi}{2} + k\\pi$, $k \\in \\mathbb{Z}$." },
+      { "level": 1, "q": "Résous $\\sin x = \\frac{\\sqrt{2}}{2}$ sur $[0, 2\\pi]$.", "hints": ["$\\frac{\\sqrt{2}}{2} = \\sin\\frac{\\pi}{4}$.", "L'autre famille est $\\pi - \\frac{\\pi}{4} + 2k\\pi$."], "answer": "$S = \\left\\{\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right\\}$." },
+      { "level": 2, "q": "Résous $\\tan x = -1$ sur $]-\\pi, \\pi]$.", "hints": ["$\\tan\\left(-\\frac{\\pi}{4}\\right) = -1$.", "Les solutions dans $\\mathbb{R}$ sont $-\\frac{\\pi}{4} + k\\pi$ ; teste $k = 0$ et $k = 1$."], "answer": "$S = \\left\\{-\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right\\}$." },
+      { "level": 2, "q": "Résous dans $\\mathbb{R}$ l'équation $2\\sin x + 1 = 0$.", "hints": ["On obtient $\\sin x = -\\frac{1}{2}$.", "$\\sin\\left(-\\frac{\\pi}{6}\\right) = -\\frac{1}{2}$."], "answer": "$x = -\\frac{\\pi}{6} + 2k\\pi$ ou $x = \\frac{7\\pi}{6} + 2k\\pi$, $k \\in \\mathbb{Z}$." },
+      { "level": 3, "q": "Résous $\\cos x \\le \\frac{\\sqrt{3}}{2}$ sur $[0, 2\\pi]$.", "hints": ["Dans $[0, 2\\pi]$, $\\cos x = \\frac{\\sqrt{3}}{2}$ pour $x = \\frac{\\pi}{6}$ et $x = \\frac{11\\pi}{6}$.", "Les points d'abscisse $\\le \\frac{\\sqrt{3}}{2}$ sont à gauche de la droite verticale $x = \\frac{\\sqrt{3}}{2}$."], "answer": "$S = \\left[\\frac{\\pi}{6}, \\frac{11\\pi}{6}\\right]$." },
+      { "level": 3, "q": "Résous $\\cos(2x) = \\frac{1}{2}$ sur $[0, \\pi]$.", "hints": ["Pose $X = 2x$ : $2x = \\frac{\\pi}{3} + 2k\\pi$ ou $2x = -\\frac{\\pi}{3} + 2k\\pi$.", "Divise par 2 : $x = \\frac{\\pi}{6} + k\\pi$ ou $x = -\\frac{\\pi}{6} + k\\pi$."], "answer": "$S = \\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Les solutions dans $\\mathbb{R}$ de $\\cos x = 1$ sont :", "choices": ["$x = 2k\\pi$", "$x = k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$", "$x = \\pi + 2k\\pi$"], "answer": 0, "explain": "Le seul point d'abscisse 1 est le point $M(0)$. On l'atteint pour $x = 2k\\pi$." },
+      { "level": 1, "q": "L'équation $\\cos x = \\frac{3}{2}$ a :", "choices": ["deux solutions dans $[0, 2\\pi]$", "une infinité de solutions", "aucune solution", "une seule solution"], "answer": 2, "explain": "$\\frac{3}{2} > 1$ et $\\cos x \\le 1$ pour tout $x$. Donc $S = \\emptyset$." },
+      { "level": 1, "q": "Une solution de $\\sin x = \\frac{1}{2}$ est :", "choices": ["$\\frac{\\pi}{3}$", "$\\frac{\\pi}{6}$", "$\\frac{\\pi}{4}$", "$\\frac{2\\pi}{3}$"], "answer": 1, "explain": "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$. Les autres : $\\sin\\frac{\\pi}{3} = \\sin\\frac{2\\pi}{3} = \\frac{\\sqrt{3}}{2}$ et $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$." },
+      { "level": 1, "q": "Les solutions dans $\\mathbb{R}$ de $\\tan x = 1$ sont :", "choices": ["$\\frac{\\pi}{4} + 2k\\pi$", "$\\frac{\\pi}{4} + k\\pi$", "$\\frac{\\pi}{4} + \\frac{k\\pi}{2}$", "$-\\frac{\\pi}{4} + k\\pi$"], "answer": 1, "explain": "$\\tan\\frac{\\pi}{4} = 1$ et la tangente se répète tous les $\\pi$ : $x = \\frac{\\pi}{4} + k\\pi$." },
+      { "level": 2, "q": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou :", "choices": ["$x = -\\alpha + 2k\\pi$", "$x = \\pi + \\alpha + 2k\\pi$", "$x = \\alpha + k\\pi$", "$x = \\pi - \\alpha + 2k\\pi$"], "answer": 3, "explain": "Les deux points de même ordonnée sont symétriques par rapport à l'axe des ordonnées, et $\\sin(\\pi - \\alpha) = \\sin\\alpha$." },
+      { "level": 2, "q": "Les solutions de $\\cos x = -\\frac{1}{2}$ dans $[0, 2\\pi]$ sont :", "choices": ["$\\frac{2\\pi}{3}$ et $\\frac{4\\pi}{3}$", "$\\frac{\\pi}{3}$ et $\\frac{5\\pi}{3}$", "$\\frac{2\\pi}{3}$ et $-\\frac{2\\pi}{3}$", "$\\frac{\\pi}{6}$ et $\\frac{5\\pi}{6}$"], "answer": 0, "explain": "$\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$. Les solutions sont $\\pm\\frac{2\\pi}{3} + 2k\\pi$. Dans $[0, 2\\pi]$ : $\\frac{2\\pi}{3}$ et $-\\frac{2\\pi}{3} + 2\\pi = \\frac{4\\pi}{3}$." },
+      { "level": 2, "q": "Combien de points images sur le cercle ont les réels $x = \\frac{\\pi}{6} + \\frac{k\\pi}{2}$, $k \\in \\mathbb{Z}$ ?", "choices": ["1", "2", "3", "4"], "answer": 3, "explain": "$k = 0, 1, 2, 3$ donnent quatre points différents ; $k = 4$ redonne le premier point (un tour complet)." },
+      { "level": 2, "q": "Sur $[-\\pi, \\pi]$, l'inéquation $\\cos x \\ge 0$ a pour solutions :", "choices": ["$[0, \\pi]$", "$\\left[0, \\frac{\\pi}{2}\\right]$", "$[-\\pi, 0]$", "$\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$"], "answer": 3, "explain": "Les points d'abscisse positive ou nulle sont dans la moitié droite du cercle, de $-\\frac{\\pi}{2}$ à $\\frac{\\pi}{2}$." },
+      { "level": 2, "q": "Combien de solutions a l'équation $\\sin x = 0$ dans $[0, 2\\pi]$ ?", "choices": ["1", "2", "3", "4"], "answer": 2, "explain": "$\\sin x = 0 \\iff x = k\\pi$. Dans $[0, 2\\pi]$ : $0$, $\\pi$ et $2\\pi$, donc 3 solutions." },
+      { "level": 3, "q": "Sur $[0, 2\\pi]$, l'inéquation $\\sin x > \\frac{1}{2}$ a pour solutions :", "choices": ["$\\left[\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right]$", "$\\left]\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right[$", "$\\left]\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right[$", "$\\left]0, \\frac{\\pi}{6}\\right[$"], "answer": 2, "explain": "Les points d'ordonnée $> \\frac{1}{2}$ sont au-dessus de la droite $y = \\frac{1}{2}$, entre $\\frac{\\pi}{6}$ et $\\frac{5\\pi}{6}$. Les bornes sont exclues car l'inégalité est stricte." },
+      { "level": 3, "q": "Des coordonnées polaires du point $M(0, 3)$ sont :", "choices": ["$[3, 0]$", "$\\left[3, \\frac{\\pi}{2}\\right]$", "$[3, \\pi]$", "$\\left[3, -\\frac{\\pi}{2}\\right]$"], "answer": 1, "explain": "$r = \\sqrt{0 + 9} = 3$. $\\cos\\theta = 0$ et $\\sin\\theta = 1$, donc $\\theta = \\frac{\\pi}{2}$." },
+      { "level": 3, "q": "Le point de coordonnées polaires $\\left[2, \\frac{\\pi}{6}\\right]$ a pour coordonnées cartésiennes :", "choices": ["$(1, \\sqrt{3})$", "$(\\sqrt{3}, 1)$", "$(2, \\frac{\\pi}{6})$", "$(\\sqrt{3}, -1)$"], "answer": 1, "explain": "$x = 2\\cos\\frac{\\pi}{6} = 2\\times\\frac{\\sqrt{3}}{2} = \\sqrt{3}$ et $y = 2\\sin\\frac{\\pi}{6} = 2\\times\\frac{1}{2} = 1$." }
+    ],
+    "cards": [
+      { "front": "Quand l'équation $\\cos x = a$ a-t-elle des solutions ?", "back": "Seulement si $-1 \\le a \\le 1$ (même chose pour $\\sin x = a$)." },
+      { "front": "Solutions de $\\cos x = \\cos\\alpha$", "back": "$x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$, $k \\in \\mathbb{Z}$" },
+      { "front": "Solutions de $\\sin x = \\sin\\alpha$", "back": "$x = \\alpha + 2k\\pi$ ou $x = \\pi - \\alpha + 2k\\pi$, $k \\in \\mathbb{Z}$" },
+      { "front": "Solutions de $\\tan x = \\tan\\alpha$", "back": "$x = \\alpha + k\\pi$, $k \\in \\mathbb{Z}$" },
+      { "front": "Cas particuliers du cosinus", "back": "$\\cos x = 0 \\iff x = \\frac{\\pi}{2} + k\\pi$ ; $\\cos x = 1 \\iff x = 2k\\pi$ ; $\\cos x = -1 \\iff x = \\pi + 2k\\pi$" },
+      { "front": "Cas particuliers du sinus", "back": "$\\sin x = 0 \\iff x = k\\pi$ ; $\\sin x = 1 \\iff x = \\frac{\\pi}{2} + 2k\\pi$ ; $\\sin x = -1 \\iff x = -\\frac{\\pi}{2} + 2k\\pi$" },
+      { "front": "Comment résoudre sur un intervalle ?", "back": "On écrit les solutions dans $\\mathbb{R}$, on teste $k = 0, \\pm1, \\pm2, \\dots$ et on garde celles de l'intervalle." },
+      { "front": "Nombre de points images de $x = \\alpha + \\frac{2k\\pi}{n}$", "back": "$n$ points, sommets d'un polygone régulier inscrit dans le cercle." },
+      { "front": "Inéquation en cosinus : quelle droite tracer ?", "back": "La droite verticale d'abscisse $a$. Pour $\\cos x \\ge a$, on prend l'arc à droite." },
+      { "front": "Coordonnées polaires → cartésiennes", "back": "$x = r\\cos\\theta$ et $y = r\\sin\\theta$, avec $r = \\sqrt{x^2 + y^2}$." }
+    ],
+    "summary": [
+      "$\\cos x = a$ et $\\sin x = a$ n'ont de solutions que si $-1 \\le a \\le 1$.",
+      "$\\cos x = \\cos\\alpha \\iff x = \\pm\\alpha + 2k\\pi$.",
+      "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ ou $x = \\pi - \\alpha + 2k\\pi$.",
+      "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$ (avec $x \\ne \\frac{\\pi}{2} + k\\pi$).",
+      "Sur un intervalle : on teste les valeurs de $k$ et on garde les solutions de l'intervalle.",
+      "Inéquations : droite verticale $x = a$ pour le cosinus, droite horizontale $y = a$ pour le sinus, puis on lit l'arc.",
+      "Coordonnées polaires : $M[r, \\theta]$ avec $x = r\\cos\\theta$, $y = r\\sin\\theta$."
+    ]
+  },
+  "ar": {
+    "title": "الحساب المثلثي 2 (المعادلات والمتراجحات المثلثية)",
+    "hook": "في العجلة الدوارة، يتعلق ارتفاع العربة بالنسبة للمركز بجيب زاوية الدوران. متى تكون العربة فوق المركز بنصف الشعاع؟ يجب حل المعادلة $\\sin x = \\frac{1}{2}$. في هذا الدرس ستتعلم حل هذا النوع من المعادلات.",
+    "objectives": [
+      "حل المعادلات $\\cos x = a$ و $\\sin x = a$ و $\\tan x = a$ في $\\mathbb{R}$.",
+      "حل هذه المعادلات في مجال معطى.",
+      "تمثيل حلول معادلة على الدائرة المثلثية.",
+      "حل متراجحات بسيطة مثل $\\cos x \\ge a$ أو $\\sin x \\le a$ في مجال، باستعمال الدائرة المثلثية.",
+      "الانتقال من الإحداثيات الديكارتية إلى الإحداثيات القطبية والعكس."
+    ],
+    "prerequisites": [
+      "الدائرة المثلثية والأفصول المنحني.",
+      "قيم $\\cos$ و $\\sin$ للأعداد $0$ و $\\frac{\\pi}{6}$ و $\\frac{\\pi}{4}$ و $\\frac{\\pi}{3}$ و $\\frac{\\pi}{2}$.",
+      "العلاقات $\\cos(-x) = \\cos x$ و $\\sin(\\pi - x) = \\sin x$ وغيرها."
+    ],
+    "lesson": [
+      {
+        "title": "تذكير مفيد",
+        "body": "<p>على الدائرة المثلثية، النقطة $M$ صورة العدد الحقيقي $x$ لها الإحداثيات $(\\cos x, \\sin x)$. إذن $-1 \\le \\cos x \\le 1$ و $-1 \\le \\sin x \\le 1$.</p><table><tr><th>$x$</th><td>$0$</td><td>$\\frac{\\pi}{6}$</td><td>$\\frac{\\pi}{4}$</td><td>$\\frac{\\pi}{3}$</td><td>$\\frac{\\pi}{2}$</td><td>$\\pi$</td></tr><tr><th>$\\cos x$</th><td>$1$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{1}{2}$</td><td>$0$</td><td>$-1$</td></tr><tr><th>$\\sin x$</th><td>$0$</td><td>$\\frac{1}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$1$</td><td>$0$</td></tr></table><p>علاقات مفيدة: $\\cos(-x) = \\cos x$ ؛ $\\sin(-x) = -\\sin x$ ؛ $\\sin(\\pi - x) = \\sin x$ ؛ $\\cos(\\pi - x) = -\\cos x$.</p><p>مثال: $\\cos\\frac{2\\pi}{3} = \\cos(\\pi - \\frac{\\pi}{3}) = -\\frac{1}{2}$.</p>",
+        "key": "$M(x) = (\\cos x, \\sin x)$ و $-1 \\le \\cos x, \\sin x \\le 1$",
+        "check": { "q": "احسب $\\sin\\left(-\\frac{\\pi}{6}\\right)$.", "a": "$\\sin\\left(-\\frac{\\pi}{6}\\right) = -\\sin\\frac{\\pi}{6} = -\\frac{1}{2}$." }
+      },
+      {
+        "title": "المعادلة $\\cos x = a$",
+        "body": "<p>إذا كان $a > 1$ أو $a < -1$، فإن المعادلة <b>ليس لها أي حل</b>، لأن $\\cos x$ محصور دائما بين $-1$ و $1$.</p><p>إذا كان $-1 \\le a \\le 1$، نبحث عن عدد حقيقي $\\alpha$ بحيث $\\cos\\alpha = a$. إذن:</p><p>$\\cos x = \\cos\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = -\\alpha + 2k\\pi$، مع $k \\in \\mathbb{Z}$.</p><p>لماذا؟ على الدائرة توجد نقطتان أفصولهما $a$، وهما متماثلتان بالنسبة لمحور الأفاصيل.</p><p>مثال: $\\cos x = \\frac{1}{2} = \\cos\\frac{\\pi}{3}$، إذن $x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = -\\frac{\\pi}{3} + 2k\\pi$، $k \\in \\mathbb{Z}$.</p><p>حالات خاصة: $\\cos x = 1 \\iff x = 2k\\pi$ ؛ $\\cos x = -1 \\iff x = \\pi + 2k\\pi$ ؛ $\\cos x = 0 \\iff x = \\frac{\\pi}{2} + k\\pi$.</p>",
+        "key": "$\\cos x = \\cos\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = -\\alpha + 2k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "حل في $\\mathbb{R}$ المعادلة $\\cos x = \\frac{\\sqrt{3}}{2}$.", "a": "$\\frac{\\sqrt{3}}{2} = \\cos\\frac{\\pi}{6}$، إذن $x = \\frac{\\pi}{6} + 2k\\pi$ أو $x = -\\frac{\\pi}{6} + 2k\\pi$، $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "المعادلة $\\sin x = a$",
+        "body": "<p>إذا كان $a > 1$ أو $a < -1$، فإن المعادلة <b>ليس لها أي حل</b>.</p><p>إذا كان $-1 \\le a \\le 1$، نبحث عن $\\alpha$ بحيث $\\sin\\alpha = a$. إذن:</p><p>$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = \\pi - \\alpha + 2k\\pi$، مع $k \\in \\mathbb{Z}$.</p><p>لماذا؟ على الدائرة توجد نقطتان أرتوبهما $a$، وهما متماثلتان بالنسبة لمحور الأراتيب.</p><p>مثال: $\\sin x = \\frac{1}{2} = \\sin\\frac{\\pi}{6}$، إذن $x = \\frac{\\pi}{6} + 2k\\pi$ أو $x = \\pi - \\frac{\\pi}{6} + 2k\\pi = \\frac{5\\pi}{6} + 2k\\pi$.</p><p>حالات خاصة: $\\sin x = 0 \\iff x = k\\pi$ ؛ $\\sin x = 1 \\iff x = \\frac{\\pi}{2} + 2k\\pi$ ؛ $\\sin x = -1 \\iff x = -\\frac{\\pi}{2} + 2k\\pi$.</p>",
+        "key": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = \\pi - \\alpha + 2k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "حل في $\\mathbb{R}$: $\\sin x = \\frac{\\sqrt{2}}{2}$.", "a": "$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = \\frac{3\\pi}{4} + 2k\\pi$، $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "المعادلة $\\tan x = a$",
+        "body": "<p>$\\tan x = \\frac{\\sin x}{\\cos x}$ معرف فقط إذا كان $\\cos x \\ne 0$، أي $x \\ne \\frac{\\pi}{2} + k\\pi$.</p><p>لكل عدد حقيقي $a$ (بدون شرط)، نجد $\\alpha$ بحيث $\\tan\\alpha = a$. إذن:</p><p>$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$، مع $k \\in \\mathbb{Z}$.</p><p>انتبه: هنا نكتب $k\\pi$ وليس $2k\\pi$، لأن الظل يتكرر كل $\\pi$.</p><p>قيم مفيدة: $\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$ ؛ $\\tan\\frac{\\pi}{4} = 1$ ؛ $\\tan\\frac{\\pi}{3} = \\sqrt{3}$.</p><p>مثال: $\\tan x = \\sqrt{3} \\iff x = \\frac{\\pi}{3} + k\\pi$، $k \\in \\mathbb{Z}$.</p>",
+        "key": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$ ($k \\in \\mathbb{Z}$)",
+        "check": { "q": "حل في $\\mathbb{R}$: $\\tan x = 1$.", "a": "$\\tan x = \\tan\\frac{\\pi}{4}$، إذن $x = \\frac{\\pi}{4} + k\\pi$، $k \\in \\mathbb{Z}$." }
+      },
+      {
+        "title": "الحل في مجال",
+        "body": "<p>طريقة من 3 مراحل:</p><ul><li>نكتب الحلول في $\\mathbb{R}$.</li><li>نعطي للعدد $k$ قيما صحيحة: $0$، $1$، $-1$، $2$، …</li><li>نحتفظ فقط بالقيم التي تنتمي إلى المجال.</li></ul><p>مثال: حل $\\cos x = \\frac{1}{2}$ في $[0, 2\\pi]$.</p><ul><li>$x = \\frac{\\pi}{3} + 2k\\pi$: من أجل $k = 0$، $x = \\frac{\\pi}{3}$ (مقبول)؛ من أجل $k = 1$، $x = \\frac{7\\pi}{3}$ (كبير جدا).</li><li>$x = -\\frac{\\pi}{3} + 2k\\pi$: من أجل $k = 0$، $x = -\\frac{\\pi}{3}$ (صغير جدا)؛ من أجل $k = 1$، $x = \\frac{5\\pi}{3}$ (مقبول).</li></ul><p>إذن $S = \\left\\{\\frac{\\pi}{3}, \\frac{5\\pi}{3}\\right\\}$.</p><p>في $]-\\pi, \\pi]$ نجد $S = \\left\\{-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right\\}$.</p>",
+        "key": "الحلول في $\\mathbb{R}$، ثم نجرب $k = 0, \\pm1, \\pm2, \\dots$",
+        "check": { "q": "حل $\\sin x = 1$ في $[0, 2\\pi]$.", "a": "$x = \\frac{\\pi}{2} + 2k\\pi$ ؛ القيمة $k = 0$ وحدها مناسبة: $S = \\left\\{\\frac{\\pi}{2}\\right\\}$." }
+      },
+      {
+        "title": "تمثيل الحلول على الدائرة",
+        "body": "<p>كل حل يوافق نقطة من الدائرة المثلثية تسمى <b>صورة</b> هذا الحل.</p><ul><li>$x = \\alpha + 2k\\pi$ يعطي <b>نقطة واحدة</b>: نقوم بدورات كاملة.</li><li>$x = \\alpha + k\\pi$ يعطي <b>نقطتين</b> متقابلتين قطريا.</li><li>$x = \\alpha + \\frac{k\\pi}{2}$ يعطي <b>أربع نقط</b>: رؤوس مربع محاط بالدائرة.</li><li>بصفة عامة، $x = \\alpha + \\frac{2k\\pi}{n}$ يعطي $n$ نقطة، هي رؤوس مضلع منتظم.</li></ul><p>مثال: حلول $\\cos x = \\frac{1}{2}$ تمثلها نقطتان: $M\\left(\\frac{\\pi}{3}\\right)$ في الأعلى على اليمين و $M\\left(-\\frac{\\pi}{3}\\right)$ في الأسفل على اليمين. توجدان على المستقيم الرأسي الذي معادلته $x = \\frac{1}{2}$.</p>",
+        "key": "$2k\\pi$ ← نقطة واحدة ؛ $k\\pi$ ← نقطتان ؛ $\\frac{k\\pi}{2}$ ← 4 نقط",
+        "check": { "q": "كم عدد صور حلول المعادلة $\\tan x = 1$ على الدائرة؟", "a": "نقطتان: $M\\left(\\frac{\\pi}{4}\\right)$ و $M\\left(\\frac{5\\pi}{4}\\right)$، متقابلتان قطريا." }
+      },
+      {
+        "title": "المتراجحات باستعمال الدائرة",
+        "body": "<p>لحل $\\cos x \\ge a$ (أو $\\le a$) في مجال:</p><ul><li>نرسم المستقيم <b>الرأسي</b> الذي أفصوله $a$ (بالنسبة لجيب التمام) أو المستقيم <b>الأفقي</b> الذي أرتوبه $a$ (بالنسبة للجيب).</li><li>نحدد نقطتي تقاطعه مع الدائرة.</li><li>نلون القوس المناسب: على يمين المستقيم بالنسبة لـ $\\cos x \\ge a$، وفوقه بالنسبة لـ $\\sin x \\ge a$.</li><li>نقرأ القوس في المجال المطلوب.</li></ul><p>مثال 1: $\\cos x \\ge \\frac{1}{2}$ في $]-\\pi, \\pi]$. النقط التي أفصولها $\\ge \\frac{1}{2}$ تكون القوس الأيمن، من $-\\frac{\\pi}{3}$ إلى $\\frac{\\pi}{3}$. إذن $S = \\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$.</p><p>مثال 2: $\\sin x \\le \\frac{1}{2}$ في $[0, 2\\pi]$. النقط التي أرتوبها $\\le \\frac{1}{2}$ توجد تحت المستقيم الأفقي. القوس من $\\frac{\\pi}{6}$ إلى $\\frac{5\\pi}{6}$ وحده فوقه. إذن $S = \\left[0, \\frac{\\pi}{6}\\right] \\cup \\left[\\frac{5\\pi}{6}, 2\\pi\\right]$.</p>",
+        "key": "جيب التمام: المستقيم الرأسي $x = a$. الجيب: المستقيم الأفقي $y = a$.",
+        "check": { "q": "حل $\\cos x < 0$ في $[0, 2\\pi]$.", "a": "النقط ذات الأفصول السالب توجد على يسار المحور الرأسي: $S = \\left]\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right[$." }
+      },
+      {
+        "title": "الإحداثيات القطبية",
+        "body": "<p>في معلم متعامد ممنظم مباشر، نأخذ النقطة $O$ (<b>القطب</b>) ونصف المستقيم $[Ox)$ (<b>المحور القطبي</b>).</p><p>كل نقطة $M \\ne O$ تُعلم بزوج $[r, \\theta]$: $r = OM > 0$ و $\\theta$ قياس للزاوية الموجهة $(\\vec{i}, \\overrightarrow{OM})$. هذا الزوج هو زوج <b>إحداثيات قطبية</b> للنقطة $M$.</p><p>من القطبية إلى الديكارتية: $x = r\\cos\\theta$ و $y = r\\sin\\theta$.</p><p>من الديكارتية إلى القطبية: $r = \\sqrt{x^2 + y^2}$، ثم $\\cos\\theta = \\frac{x}{r}$ و $\\sin\\theta = \\frac{y}{r}$.</p><p>مثال: $M(1, \\sqrt{3})$. $r = \\sqrt{1 + 3} = 2$. $\\cos\\theta = \\frac{1}{2}$ و $\\sin\\theta = \\frac{\\sqrt{3}}{2}$، إذن $\\theta = \\frac{\\pi}{3}$. وبالتالي $M\\left[2, \\frac{\\pi}{3}\\right]$.</p>",
+        "key": "$x = r\\cos\\theta$، $y = r\\sin\\theta$، $r = \\sqrt{x^2 + y^2}$",
+        "check": { "q": "أعط زوج إحداثيات قطبية للنقطة $M(-1, 1)$.", "a": "$r = \\sqrt{2}$، $\\cos\\theta = -\\frac{\\sqrt{2}}{2}$، $\\sin\\theta = \\frac{\\sqrt{2}}{2}$، إذن $M\\left[\\sqrt{2}, \\frac{3\\pi}{4}\\right]$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "معادلة بجيب التمام",
+        "problem": "حل المعادلة $2\\cos x - \\sqrt{2} = 0$ في $\\mathbb{R}$، ثم في $]-\\pi, \\pi]$.",
+        "steps": [
+          { "do": "نعزل جيب التمام: $\\cos x = \\frac{\\sqrt{2}}{2}$.", "why": "نريد الشكل $\\cos x = a$." },
+          { "do": "نلاحظ أن $\\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4}$.", "why": "إنها قيمة من الجدول." },
+          { "do": "في $\\mathbb{R}$: $x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = -\\frac{\\pi}{4} + 2k\\pi$، $k \\in \\mathbb{Z}$.", "why": "نطبق صيغة $\\cos x = \\cos\\alpha$." },
+          { "do": "في $]-\\pi, \\pi]$ القيمة $k = 0$ وحدها مناسبة: $x = \\frac{\\pi}{4}$ أو $x = -\\frac{\\pi}{4}$.", "why": "من أجل $k = 1$ أو $k = -1$ نخرج من المجال." }
+        ],
+        "answer": "في $\\mathbb{R}$: $x = \\pm\\frac{\\pi}{4} + 2k\\pi$. في $]-\\pi, \\pi]$: $S = \\left\\{-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right\\}$."
+      },
+      {
+        "title": "معادلة بالجيب مع عدد سالب",
+        "problem": "حل $\\sin x = -\\frac{\\sqrt{3}}{2}$ في $[0, 2\\pi]$.",
+        "steps": [
+          { "do": "نبحث عن $\\alpha$: $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\sin\\frac{\\pi}{3} = -\\frac{\\sqrt{3}}{2}$، إذن $\\alpha = -\\frac{\\pi}{3}$.", "why": "نستعمل $\\sin(-x) = -\\sin x$." },
+          { "do": "في $\\mathbb{R}$: $x = -\\frac{\\pi}{3} + 2k\\pi$ أو $x = \\pi + \\frac{\\pi}{3} + 2k\\pi = \\frac{4\\pi}{3} + 2k\\pi$.", "why": "العائلة الثانية هي $\\pi - \\alpha + 2k\\pi$." },
+          { "do": "العائلة الأولى: $k = 1$ يعطي $x = \\frac{5\\pi}{3}$، وهو ينتمي إلى $[0, 2\\pi]$.", "why": "$k = 0$ يعطي $-\\frac{\\pi}{3} < 0$." },
+          { "do": "العائلة الثانية: $k = 0$ يعطي $x = \\frac{4\\pi}{3}$.", "why": "$k = 1$ يعطي $\\frac{10\\pi}{3} > 2\\pi$." },
+          { "do": "تحقق: النقطتان في أسفل الدائرة، ومتماثلتان بالنسبة لمحور الأراتيب.", "why": "الجيب السالب يوافق النصف السفلي من الدائرة." }
+        ],
+        "answer": "$S = \\left\\{\\frac{4\\pi}{3}, \\frac{5\\pi}{3}\\right\\}$."
+      },
+      {
+        "title": "متراجحة باستعمال الدائرة",
+        "problem": "حل $2\\cos x + 1 > 0$ في $]-\\pi, \\pi]$.",
+        "steps": [
+          { "do": "نعزل جيب التمام: $\\cos x > -\\frac{1}{2}$.", "why": "نريد مقارنة $\\cos x$ بعدد." },
+          { "do": "نبحث عن الزوايا التي جيب تمامها $-\\frac{1}{2}$ في $]-\\pi, \\pi]$: $\\frac{2\\pi}{3}$ و $-\\frac{2\\pi}{3}$.", "why": "$\\cos\\frac{2\\pi}{3} = \\cos(\\pi - \\frac{\\pi}{3}) = -\\frac{1}{2}$." },
+          { "do": "نرسم المستقيم الرأسي $x = -\\frac{1}{2}$. النقط التي أفصولها $> -\\frac{1}{2}$ توجد على يمين هذا المستقيم.", "why": "جيب التمام هو أفصول النقطة." },
+          { "do": "هذا القوس يمتد من $-\\frac{2\\pi}{3}$ إلى $\\frac{2\\pi}{3}$ مرورا بـ $0$. الطرفان مستثنيان (متفاوتة قطعية).", "why": "من أجل $x = \\pm\\frac{2\\pi}{3}$ لدينا تساوٍ وليس $>$." }
+        ],
+        "answer": "$S = \\left]-\\frac{2\\pi}{3}, \\frac{2\\pi}{3}\\right[$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\cos x = \\frac{1}{2}$ يعطي فقط $x = \\frac{\\pi}{3}$.", "right": "$x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = -\\frac{\\pi}{3} + 2k\\pi$، $k \\in \\mathbb{Z}$.", "why": "توجد على الدائرة نقطتان أفصولهما $\\frac{1}{2}$، ويمكن القيام بأي عدد من الدورات." },
+      { "wrong": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = -\\alpha + 2k\\pi$.", "right": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = \\pi - \\alpha + 2k\\pi$.", "why": "$-\\alpha$ صيغة جيب التمام وليست صيغة الجيب: $\\sin(-\\alpha) = -\\sin\\alpha$." },
+      { "wrong": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + 2k\\pi$.", "right": "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$.", "why": "الظل يتكرر كل $\\pi$: $\\tan(\\alpha + \\pi) = \\tan\\alpha$. مع $2k\\pi$ نضيع نصف الحلول." },
+      { "wrong": "$\\cos x = 2$: نبحث عن $\\alpha$ بالآلة الحاسبة.", "right": "المعادلة $\\cos x = 2$ ليس لها أي حل: $S = \\emptyset$.", "why": "لكل عدد حقيقي $x$ لدينا $-1 \\le \\cos x \\le 1$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "حل في $\\mathbb{R}$ المعادلة $\\cos x = 0$.", "hints": ["ما هي نقط الدائرة التي أفصولها منعدم؟", "إنها النقطة العليا والنقطة السفلى."], "answer": "$x = \\frac{\\pi}{2} + k\\pi$، $k \\in \\mathbb{Z}$." },
+      { "level": 1, "q": "حل $\\sin x = \\frac{\\sqrt{2}}{2}$ في $[0, 2\\pi]$.", "hints": ["$\\frac{\\sqrt{2}}{2} = \\sin\\frac{\\pi}{4}$.", "العائلة الأخرى هي $\\pi - \\frac{\\pi}{4} + 2k\\pi$."], "answer": "$S = \\left\\{\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right\\}$." },
+      { "level": 2, "q": "حل $\\tan x = -1$ في $]-\\pi, \\pi]$.", "hints": ["$\\tan\\left(-\\frac{\\pi}{4}\\right) = -1$.", "الحلول في $\\mathbb{R}$ هي $-\\frac{\\pi}{4} + k\\pi$؛ جرب $k = 0$ و $k = 1$."], "answer": "$S = \\left\\{-\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right\\}$." },
+      { "level": 2, "q": "حل في $\\mathbb{R}$ المعادلة $2\\sin x + 1 = 0$.", "hints": ["نحصل على $\\sin x = -\\frac{1}{2}$.", "$\\sin\\left(-\\frac{\\pi}{6}\\right) = -\\frac{1}{2}$."], "answer": "$x = -\\frac{\\pi}{6} + 2k\\pi$ أو $x = \\frac{7\\pi}{6} + 2k\\pi$، $k \\in \\mathbb{Z}$." },
+      { "level": 3, "q": "حل $\\cos x \\le \\frac{\\sqrt{3}}{2}$ في $[0, 2\\pi]$.", "hints": ["في $[0, 2\\pi]$، $\\cos x = \\frac{\\sqrt{3}}{2}$ من أجل $x = \\frac{\\pi}{6}$ و $x = \\frac{11\\pi}{6}$.", "النقط التي أفصولها $\\le \\frac{\\sqrt{3}}{2}$ توجد على يسار المستقيم الرأسي $x = \\frac{\\sqrt{3}}{2}$."], "answer": "$S = \\left[\\frac{\\pi}{6}, \\frac{11\\pi}{6}\\right]$." },
+      { "level": 3, "q": "حل $\\cos(2x) = \\frac{1}{2}$ في $[0, \\pi]$.", "hints": ["ضع $X = 2x$: $2x = \\frac{\\pi}{3} + 2k\\pi$ أو $2x = -\\frac{\\pi}{3} + 2k\\pi$.", "اقسم على 2: $x = \\frac{\\pi}{6} + k\\pi$ أو $x = -\\frac{\\pi}{6} + k\\pi$."], "answer": "$S = \\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "حلول المعادلة $\\cos x = 1$ في $\\mathbb{R}$ هي:", "choices": ["$x = 2k\\pi$", "$x = k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$", "$x = \\pi + 2k\\pi$"], "answer": 0, "explain": "النقطة الوحيدة التي أفصولها 1 هي $M(0)$. نصل إليها من أجل $x = 2k\\pi$." },
+      { "level": 1, "q": "المعادلة $\\cos x = \\frac{3}{2}$ لها:", "choices": ["حلان في $[0, 2\\pi]$", "ما لا نهاية من الحلول", "لا حل", "حل واحد فقط"], "answer": 2, "explain": "$\\frac{3}{2} > 1$ و $\\cos x \\le 1$ لكل $x$. إذن $S = \\emptyset$." },
+      { "level": 1, "q": "أحد حلول المعادلة $\\sin x = \\frac{1}{2}$ هو:", "choices": ["$\\frac{\\pi}{3}$", "$\\frac{\\pi}{6}$", "$\\frac{\\pi}{4}$", "$\\frac{2\\pi}{3}$"], "answer": 1, "explain": "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$. أما الباقي: $\\sin\\frac{\\pi}{3} = \\sin\\frac{2\\pi}{3} = \\frac{\\sqrt{3}}{2}$ و $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$." },
+      { "level": 1, "q": "حلول المعادلة $\\tan x = 1$ في $\\mathbb{R}$ هي:", "choices": ["$\\frac{\\pi}{4} + 2k\\pi$", "$\\frac{\\pi}{4} + k\\pi$", "$\\frac{\\pi}{4} + \\frac{k\\pi}{2}$", "$-\\frac{\\pi}{4} + k\\pi$"], "answer": 1, "explain": "$\\tan\\frac{\\pi}{4} = 1$ والظل يتكرر كل $\\pi$: $x = \\frac{\\pi}{4} + k\\pi$." },
+      { "level": 2, "q": "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو:", "choices": ["$x = -\\alpha + 2k\\pi$", "$x = \\pi + \\alpha + 2k\\pi$", "$x = \\alpha + k\\pi$", "$x = \\pi - \\alpha + 2k\\pi$"], "answer": 3, "explain": "النقطتان اللتان لهما نفس الأرتوب متماثلتان بالنسبة لمحور الأراتيب، و $\\sin(\\pi - \\alpha) = \\sin\\alpha$." },
+      { "level": 2, "q": "حلول المعادلة $\\cos x = -\\frac{1}{2}$ في $[0, 2\\pi]$ هي:", "choices": ["$\\frac{2\\pi}{3}$ و $\\frac{4\\pi}{3}$", "$\\frac{\\pi}{3}$ و $\\frac{5\\pi}{3}$", "$\\frac{2\\pi}{3}$ و $-\\frac{2\\pi}{3}$", "$\\frac{\\pi}{6}$ و $\\frac{5\\pi}{6}$"], "answer": 0, "explain": "$\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$. الحلول هي $\\pm\\frac{2\\pi}{3} + 2k\\pi$. في $[0, 2\\pi]$: $\\frac{2\\pi}{3}$ و $-\\frac{2\\pi}{3} + 2\\pi = \\frac{4\\pi}{3}$." },
+      { "level": 2, "q": "كم عدد صور الأعداد $x = \\frac{\\pi}{6} + \\frac{k\\pi}{2}$، $k \\in \\mathbb{Z}$، على الدائرة؟", "choices": ["1", "2", "3", "4"], "answer": 3, "explain": "القيم $k = 0, 1, 2, 3$ تعطي أربع نقط مختلفة؛ و $k = 4$ تعيد النقطة الأولى (دورة كاملة)." },
+      { "level": 2, "q": "في $[-\\pi, \\pi]$، حلول المتراجحة $\\cos x \\ge 0$ هي:", "choices": ["$[0, \\pi]$", "$\\left[0, \\frac{\\pi}{2}\\right]$", "$[-\\pi, 0]$", "$\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$"], "answer": 3, "explain": "النقط ذات الأفصول الموجب أو المنعدم توجد في النصف الأيمن من الدائرة، من $-\\frac{\\pi}{2}$ إلى $\\frac{\\pi}{2}$." },
+      { "level": 2, "q": "كم عدد حلول المعادلة $\\sin x = 0$ في $[0, 2\\pi]$؟", "choices": ["1", "2", "3", "4"], "answer": 2, "explain": "$\\sin x = 0 \\iff x = k\\pi$. في $[0, 2\\pi]$: $0$ و $\\pi$ و $2\\pi$، إذن 3 حلول." },
+      { "level": 3, "q": "في $[0, 2\\pi]$، حلول المتراجحة $\\sin x > \\frac{1}{2}$ هي:", "choices": ["$\\left[\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right]$", "$\\left]\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right[$", "$\\left]\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right[$", "$\\left]0, \\frac{\\pi}{6}\\right[$"], "answer": 2, "explain": "النقط التي أرتوبها $> \\frac{1}{2}$ توجد فوق المستقيم $y = \\frac{1}{2}$، بين $\\frac{\\pi}{6}$ و $\\frac{5\\pi}{6}$. الطرفان مستثنيان لأن المتفاوتة قطعية." },
+      { "level": 3, "q": "زوج إحداثيات قطبية للنقطة $M(0, 3)$ هو:", "choices": ["$[3, 0]$", "$\\left[3, \\frac{\\pi}{2}\\right]$", "$[3, \\pi]$", "$\\left[3, -\\frac{\\pi}{2}\\right]$"], "answer": 1, "explain": "$r = \\sqrt{0 + 9} = 3$. $\\cos\\theta = 0$ و $\\sin\\theta = 1$، إذن $\\theta = \\frac{\\pi}{2}$." },
+      { "level": 3, "q": "النقطة التي إحداثياتها القطبية $\\left[2, \\frac{\\pi}{6}\\right]$ إحداثياتها الديكارتية هي:", "choices": ["$(1, \\sqrt{3})$", "$(\\sqrt{3}, 1)$", "$(2, \\frac{\\pi}{6})$", "$(\\sqrt{3}, -1)$"], "answer": 1, "explain": "$x = 2\\cos\\frac{\\pi}{6} = 2\\times\\frac{\\sqrt{3}}{2} = \\sqrt{3}$ و $y = 2\\sin\\frac{\\pi}{6} = 2\\times\\frac{1}{2} = 1$." }
+    ],
+    "cards": [
+      { "front": "متى يكون للمعادلة $\\cos x = a$ حلول؟", "back": "فقط إذا كان $-1 \\le a \\le 1$ (ونفس الشيء بالنسبة لـ $\\sin x = a$)." },
+      { "front": "حلول $\\cos x = \\cos\\alpha$", "back": "$x = \\alpha + 2k\\pi$ أو $x = -\\alpha + 2k\\pi$، $k \\in \\mathbb{Z}$" },
+      { "front": "حلول $\\sin x = \\sin\\alpha$", "back": "$x = \\alpha + 2k\\pi$ أو $x = \\pi - \\alpha + 2k\\pi$، $k \\in \\mathbb{Z}$" },
+      { "front": "حلول $\\tan x = \\tan\\alpha$", "back": "$x = \\alpha + k\\pi$، $k \\in \\mathbb{Z}$" },
+      { "front": "حالات خاصة لجيب التمام", "back": "$\\cos x = 0 \\iff x = \\frac{\\pi}{2} + k\\pi$ ؛ $\\cos x = 1 \\iff x = 2k\\pi$ ؛ $\\cos x = -1 \\iff x = \\pi + 2k\\pi$" },
+      { "front": "حالات خاصة للجيب", "back": "$\\sin x = 0 \\iff x = k\\pi$ ؛ $\\sin x = 1 \\iff x = \\frac{\\pi}{2} + 2k\\pi$ ؛ $\\sin x = -1 \\iff x = -\\frac{\\pi}{2} + 2k\\pi$" },
+      { "front": "كيف نحل في مجال؟", "back": "نكتب الحلول في $\\mathbb{R}$، نجرب $k = 0, \\pm1, \\pm2, \\dots$ ونحتفظ بالحلول التي تنتمي إلى المجال." },
+      { "front": "عدد صور الأعداد $x = \\alpha + \\frac{2k\\pi}{n}$", "back": "$n$ نقطة، هي رؤوس مضلع منتظم محاط بالدائرة." },
+      { "front": "متراجحة بجيب التمام: أي مستقيم نرسم؟", "back": "المستقيم الرأسي الذي أفصوله $a$. بالنسبة لـ $\\cos x \\ge a$ نأخذ القوس الأيمن." },
+      { "front": "من الإحداثيات القطبية إلى الديكارتية", "back": "$x = r\\cos\\theta$ و $y = r\\sin\\theta$، مع $r = \\sqrt{x^2 + y^2}$." }
+    ],
+    "summary": [
+      "المعادلتان $\\cos x = a$ و $\\sin x = a$ لهما حلول فقط إذا كان $-1 \\le a \\le 1$.",
+      "$\\cos x = \\cos\\alpha \\iff x = \\pm\\alpha + 2k\\pi$.",
+      "$\\sin x = \\sin\\alpha \\iff x = \\alpha + 2k\\pi$ أو $x = \\pi - \\alpha + 2k\\pi$.",
+      "$\\tan x = \\tan\\alpha \\iff x = \\alpha + k\\pi$ (مع $x \\ne \\frac{\\pi}{2} + k\\pi$).",
+      "في مجال: نجرب قيم $k$ ونحتفظ بالحلول التي تنتمي إلى المجال.",
+      "المتراجحات: المستقيم الرأسي $x = a$ لجيب التمام، والمستقيم الأفقي $y = a$ للجيب، ثم نقرأ القوس.",
+      "الإحداثيات القطبية: $M[r, \\theta]$ مع $x = r\\cos\\theta$ و $y = r\\sin\\theta$."
+    ]
+  }
+}

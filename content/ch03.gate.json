@@ -1,0 +1,183 @@
+{
+  "id": "ch03",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Comparer des nombres relatifs",
+        "reminder": "<p>Sur la droite graduée, le plus grand nombre est le plus à droite. Entre deux nombres négatifs, le plus grand est celui qui est le plus proche de 0.</p><p>Exemple : $-3 \\gt -5$ car $-3$ est à droite de $-5$. Et $0{,}7 \\gt 0{,}65$ car $0{,}70 \\gt 0{,}65$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Quelle inégalité est vraie ?", "choices": ["$-3 \\lt -5$", "$-3 \\gt -5$", "$-8 \\gt -2$", "$-1 \\lt -4$"], "answer": 1, "explain": "$-3$ est plus proche de 0 que $-5$, donc $-3 \\gt -5$. De même $-8 \\lt -2$ et $-1 \\gt -4$." },
+          { "q": "Quel est le rangement dans l'ordre croissant ?", "choices": ["$0 \\lt -0{,}5 \\lt 1{,}2 \\lt -2$", "$-0{,}5 \\lt -2 \\lt 0 \\lt 1{,}2$", "$-2 \\lt -0{,}5 \\lt 0 \\lt 1{,}2$", "$1{,}2 \\lt 0 \\lt -0{,}5 \\lt -2$"], "answer": 2, "explain": "Le plus petit est le plus à gauche : $-2$, puis $-0{,}5$, puis $0$, puis $1{,}2$." },
+          { "q": "Quelle inégalité est vraie ?", "choices": ["$0{,}7 \\lt 0{,}65$", "$0{,}7 = 0{,}65$", "$0{,}09 \\gt 0{,}1$", "$0{,}7 \\gt 0{,}65$"], "answer": 3, "explain": "$0{,}7 = 0{,}70$ et $70 \\gt 65$, donc $0{,}7 \\gt 0{,}65$. Le nombre de chiffres ne compte pas : $0{,}09 \\lt 0{,}10$." }
+        ]
+      },
+      {
+        "concept": "Fractions au même dénominateur",
+        "reminder": "<p>Pour soustraire deux fractions, on les écrit avec le même dénominateur, puis on soustrait les numérateurs.</p><p>Exemple : $\\frac{3}{7} - \\frac{2}{5} = \\frac{15}{35} - \\frac{14}{35} = \\frac{1}{35}$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $\\frac{2}{3} - \\frac{3}{5}$ ?", "choices": ["$\\frac{1}{15}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{15}$"], "answer": 0, "explain": "$\\frac{2}{3} - \\frac{3}{5} = \\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$. On ne soustrait pas les dénominateurs entre eux." },
+          { "q": "Combien fait $\\frac{5}{6} - \\frac{3}{4}$ ?", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{24}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "Dénominateur commun 12 : $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. Le choix $\\frac{2}{2}$ vient de la soustraction des numérateurs et des dénominateurs." }
+        ]
+      },
+      {
+        "concept": "Identités remarquables",
+        "reminder": "<p>$(a+b)^2 = a^2 + 2ab + b^2$, $(a-b)^2 = a^2 - 2ab + b^2$ et $(a-b)(a+b) = a^2 - b^2$. Un carré est toujours positif ou nul.</p><p>Exemple : $a^2 - 2a + 1 = (a-1)^2 \\ge 0$.</p>",
+        "from": "ch02",
+        "questions": [
+          { "q": "Développe $(a-1)^2$.", "choices": ["$a^2 - 1$", "$a^2 - 2a + 1$", "$a^2 + 2a + 1$", "$a^2 - 2a - 1$"], "answer": 1, "explain": "$(a-b)^2 = a^2 - 2ab + b^2$ avec $b = 1$ : $a^2 - 2a + 1$." },
+          { "q": "Factorise $x^2 + 6x + 9$.", "choices": ["$(x+9)^2$", "$(x+3)(x-3)$", "$(x-3)^2$", "$(x+3)^2$"], "answer": 3, "explain": "$x^2 + 2\\times x\\times3 + 3^2 = (x+3)^2$." },
+          { "q": "Développe $(x-4)(x+4)$.", "choices": ["$x^2 - 16$", "$x^2 + 16$", "$x^2 - 8x + 16$", "$x^2 - 8$"], "answer": 0, "explain": "$(a-b)(a+b) = a^2 - b^2$, donc $x^2 - 4^2 = x^2 - 16$." }
+        ]
+      },
+      {
+        "concept": "Racines carrées",
+        "reminder": "<p>Pour $a \\ge 0$, $(\\sqrt{a})^2 = a$. Pour tout réel $a$, $\\sqrt{a^2} = |a|$, qui est positif. On a aussi $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$.</p><p>Exemple : $(2\\sqrt{3})^2 = 4\\times3 = 12$ et $\\sqrt{12} = \\sqrt{4\\times3} = 2\\sqrt{3}$.</p>",
+        "from": "ch02",
+        "questions": [
+          { "q": "Combien vaut $(3\\sqrt{2})^2$ ?", "choices": ["$6$", "$18$", "$36$", "$12$"], "answer": 1, "explain": "$(3\\sqrt{2})^2 = 3^2\\times(\\sqrt{2})^2 = 9\\times2 = 18$. Le résultat 6 oublie de mettre 3 au carré." },
+          { "q": "Combien vaut $\\sqrt{(-5)^2}$ ?", "choices": ["$-5$", "$25$", "$5$", "$\\sqrt{5}$"], "answer": 2, "explain": "$(-5)^2 = 25$ et $\\sqrt{25} = 5$. Une racine carrée est toujours positive : $\\sqrt{(-5)^2} = |-5| = 5$." },
+          { "q": "Simplifie $\\sqrt{20}$.", "choices": ["$4\\sqrt{5}$", "$5\\sqrt{2}$", "$10\\sqrt{2}$", "$2\\sqrt{5}$"], "answer": 3, "explain": "$\\sqrt{20} = \\sqrt{4\\times5} = 2\\sqrt{5}$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "Pour comparer $\\frac{5}{8}$ et $\\frac{3}{5}$, on calcule leur différence. Quel est le bon résultat ?", "choices": ["$\\frac{5}{8} - \\frac{3}{5} = \\frac{1}{40}$, donc $\\frac{5}{8} \\gt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = \\frac{1}{40}$, donc $\\frac{5}{8} \\lt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = \\frac{2}{3}$, donc $\\frac{5}{8} \\gt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = -\\frac{1}{40}$, donc $\\frac{5}{8} \\lt \\frac{3}{5}$"], "answer": 0, "explain": "$\\frac{5}{8} - \\frac{3}{5} = \\frac{25}{40} - \\frac{24}{40} = \\frac{1}{40} \\gt 0$. La différence est positive, donc $\\frac{5}{8} \\gt \\frac{3}{5}$." },
+        { "q": "Pour tout réel $a$, on a $a^2 + 9 - 6a = (a-3)^2$. Que peut-on conclure ?", "choices": ["$a^2 + 9 \\le 6a$ pour tout réel $a$", "$a^2 + 9 \\gt 6a$ pour tout réel $a$", "$a^2 + 9 \\ge 6a$ pour tout réel $a$", "$a^2 + 9 = 6a$ pour tout réel $a$"], "answer": 2, "explain": "$(a-3)^2 \\ge 0$, donc $a^2 + 9 - 6a \\ge 0$, c'est-à-dire $a^2 + 9 \\ge 6a$. L'inégalité stricte est fausse : pour $a = 3$, on a $18 = 18$." }
+      ],
+      [
+        { "q": "Si $x + 5 \\gt 2$, alors :", "choices": ["$x \\gt -3$", "$x \\gt 7$", "$x \\lt -3$", "$x \\gt 3$"], "answer": 0, "explain": "On ajoute $-5$ aux deux membres : $x \\gt 2 - 5$, donc $x \\gt -3$. Ajouter un nombre ne change pas le sens." },
+        { "q": "On sait que $a \\le 4$ et $b \\le 6$. Que peut-on conclure ?", "choices": ["$a - b \\le -2$", "$a + b \\ge 10$", "$a\\times b \\le 24$", "$a + b \\le 10$"], "answer": 3, "explain": "On additionne deux inégalités de même sens : $a + b \\le 4 + 6 = 10$. On ne soustrait pas les inégalités. Pour le produit, il faut des nombres positifs : avec $a = b = -10$, on a $ab = 100$." }
+      ],
+      [
+        { "q": "Si $x \\gt 3$, alors :", "choices": ["$-2x \\gt -6$", "$-2x \\lt -6$", "$-2x \\gt 6$", "$-2x \\ge -6$"], "answer": 1, "explain": "On multiplie par $-2$, qui est négatif : le sens change. $x \\gt 3$ donne $-2x \\lt -6$." },
+        { "q": "Résous $-3x \\gt 12$.", "choices": ["$x \\gt -4$", "$x \\gt 4$", "$x \\lt -4$", "$x \\lt 4$"], "answer": 2, "explain": "On divise par $-3$ (négatif), donc le sens change : $x \\lt \\frac{12}{-3}$, c'est-à-dire $x \\lt -4$." }
+      ],
+      [
+        { "q": "Compare $3\\sqrt{3}$ et $2\\sqrt{7}$.", "choices": ["$3\\sqrt{3} \\gt 2\\sqrt{7}$", "$3\\sqrt{3} = 2\\sqrt{7}$", "$3\\sqrt{3} \\lt 2\\sqrt{7}$", "$3\\sqrt{3} \\ge 2\\sqrt{7}$"], "answer": 2, "explain": "Les deux nombres sont positifs. $(3\\sqrt{3})^2 = 9\\times3 = 27$ et $(2\\sqrt{7})^2 = 4\\times7 = 28$. Comme $27 \\lt 28$, on a $3\\sqrt{3} \\lt 2\\sqrt{7}$." },
+        { "q": "Si $0 \\lt a \\lt b$, alors :", "choices": ["$\\frac{1}{a} \\gt \\frac{1}{b}$", "$\\frac{1}{a} \\lt \\frac{1}{b}$", "$a^2 \\gt b^2$", "$\\sqrt{a} \\gt \\sqrt{b}$"], "answer": 0, "explain": "Pour des nombres positifs, le passage à l'inverse change le sens : $\\frac{1}{a} \\gt \\frac{1}{b}$. Les carrés et les racines gardent le sens : $a^2 \\lt b^2$ et $\\sqrt{a} \\lt \\sqrt{b}$." }
+      ],
+      [
+        { "q": "L'ensemble des réels $x$ tels que $x \\gt -1$ est :", "choices": ["$[-1, +\\infty[$", "$]-1, +\\infty[$", "$]-\\infty, -1[$", "$]-1, +\\infty]$"], "answer": 1, "explain": "$-1$ n'est pas compris (inégalité stricte), donc le crochet est ouvert en $-1$. Du côté de $+\\infty$, le crochet est toujours ouvert." },
+        { "q": "Quelle est la réunion $[-2, 4] \\cup [1, 6]$ ?", "choices": ["$[1, 4]$", "$[-2, 1]$", "$[-2, 6]$", "$[4, 6]$"], "answer": 2, "explain": "La réunion contient les nombres qui sont dans l'un ou dans l'autre : de $-2$ à $6$. $[1, 4]$ est l'intersection." }
+      ],
+      [
+        { "q": "Combien vaut $|2 - \\sqrt{5}|$ ?", "choices": ["$2 - \\sqrt{5}$", "$\\sqrt{5} - 2$", "$2 + \\sqrt{5}$", "$-2 - \\sqrt{5}$"], "answer": 1, "explain": "$\\sqrt{5} \\gt \\sqrt{4} = 2$, donc $2 - \\sqrt{5} \\lt 0$. Alors $|2 - \\sqrt{5}| = -(2 - \\sqrt{5}) = \\sqrt{5} - 2$." },
+        { "q": "Quelle est la distance entre $-4$ et $1$ sur la droite ?", "choices": ["$3$", "$-5$", "$-3$", "$5$"], "answer": 3, "explain": "La distance est $|-4 - 1| = |-5| = 5$. Une distance est toujours positive. Le résultat 3 vient de $|-4 + 1|$." }
+      ],
+      [
+        { "q": "Si $2 \\le x \\le 5$, quel est l'encadrement de $-x$ ?", "choices": ["$-5 \\le -x \\le -2$", "$-2 \\le -x \\le -5$", "$2 \\le -x \\le 5$", "$-5 \\le -x \\le 2$"], "answer": 0, "explain": "On multiplie par $-1$, le sens change : $-2 \\ge -x \\ge -5$, c'est-à-dire $-5 \\le -x \\le -2$." },
+        { "q": "Si $1 \\le x \\le 3$ et $2 \\le y \\le 4$, quel est l'encadrement de $xy$ ?", "choices": ["$3 \\le xy \\le 7$", "$4 \\le xy \\le 6$", "$-3 \\le xy \\le 1$", "$2 \\le xy \\le 12$"], "answer": 3, "explain": "Tout est positif, donc on multiplie les bornes : $1\\times2 \\le xy \\le 3\\times4$, c'est-à-dire $2 \\le xy \\le 12$. $3 \\le \\dots \\le 7$ est l'encadrement de $x + y$." }
+      ],
+      [
+        { "q": "On sait que $1{,}73 \\le \\sqrt{3} \\le 1{,}74$. Quelle est une valeur approchée par excès de $\\sqrt{3}$ à $10^{-2}$ près ?", "choices": ["$1{,}73$", "$1{,}74$", "$1{,}7$", "$1{,}8$"], "answer": 1, "explain": "La borne supérieure $1{,}74$ est la valeur approchée par excès, car $1{,}74 - 1{,}73 = 0{,}01 = 10^{-2}$. $1{,}73$ est la valeur par défaut." },
+        { "q": "On sait que $2{,}236 \\le \\sqrt{5} \\le 2{,}237$. Alors $2{,}236$ est :", "choices": ["une valeur approchée par excès de $\\sqrt{5}$ à $10^{-3}$ près", "une valeur approchée par défaut de $\\sqrt{5}$ à $10^{-3}$ près", "une valeur approchée par excès de $\\sqrt{5}$ à $10^{-2}$ près", "la valeur exacte de $\\sqrt{5}$"], "answer": 1, "explain": "$2{,}236$ est la borne inférieure, et $2{,}237 - 2{,}236 = 0{,}001 = 10^{-3}$. C'est donc une valeur approchée par défaut à $10^{-3}$ près. Elle est plus petite que $\\sqrt{5}$, donc elle n'est jamais par excès." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "Si $a - b = -3$, alors :", "choices": ["$a \\gt b$", "$a \\lt b$", "$a = b$", "$a \\ge b$"], "answer": 1, "explain": "La différence $a - b$ est négative, donc $a \\lt b$." },
+      { "level": 1, "q": "Combien vaut $|-7|$ ?", "choices": ["$-7$", "$\\frac{1}{7}$", "$7$", "$49$"], "answer": 2, "explain": "$-7 \\lt 0$, donc $|-7| = -(-7) = 7$. Une valeur absolue est toujours positive." },
+      { "level": 1, "q": "L'inégalité $x \\le 3$ s'écrit :", "choices": ["$x \\in ]-\\infty, 3]$", "$x \\in ]-\\infty, 3[$", "$x \\in [3, +\\infty[$", "$x \\in [-\\infty, 3]$"], "answer": 0, "explain": "3 est compris, donc le crochet est fermé en 3. Du côté de $-\\infty$, le crochet est toujours ouvert." },
+      { "level": 2, "q": "Résous $5 - 2x \\le 1$.", "choices": ["$x \\le 2$", "$x \\ge 2$", "$x \\ge -2$", "$x \\le -2$"], "answer": 1, "explain": "On ajoute $-5$ : $-2x \\le -4$. On divise par $-2$ (négatif), le sens change : $x \\ge 2$." },
+      { "level": 2, "q": "Quelle est l'intersection $]-\\infty, 2] \\cap [-1, +\\infty[$ ?", "choices": ["$\\mathbb{R}$", "$]-1, 2[$", "$\\emptyset$", "$[-1, 2]$"], "answer": 3, "explain": "Il faut $x \\le 2$ et $x \\ge -1$, donc $-1 \\le x \\le 2$. Les deux bornes sont comprises : $[-1, 2]$. $\\mathbb{R}$ est la réunion." },
+      { "level": 2, "q": "L'inéquation $|x + 1| \\le 2$ équivaut à :", "choices": ["$x \\in [-1, 3]$", "$x \\in [-3, 1]$", "$x \\in ]-3, 1[$", "$x \\in [1, 3]$"], "answer": 1, "explain": "$|x + 1| = |x - (-1)|$, donc $a = -1$ et $r = 2$ : $-1 - 2 \\le x \\le -1 + 2$, c'est-à-dire $x \\in [-3, 1]$." },
+      { "level": 2, "q": "Compare $\\frac{7}{9}$ et $\\frac{4}{5}$.", "choices": ["$\\frac{7}{9} \\gt \\frac{4}{5}$", "$\\frac{7}{9} = \\frac{4}{5}$", "$\\frac{7}{9} \\lt \\frac{4}{5}$", "$\\frac{7}{9} \\ge \\frac{4}{5}$"], "answer": 2, "explain": "$\\frac{7}{9} - \\frac{4}{5} = \\frac{35}{45} - \\frac{36}{45} = -\\frac{1}{45} \\lt 0$, donc $\\frac{7}{9} \\lt \\frac{4}{5}$." },
+      { "level": 3, "q": "Si $-2 \\le x \\le 1$, quel est le meilleur encadrement de $x^2$ ?", "choices": ["$1 \\le x^2 \\le 4$", "$0 \\le x^2 \\le 4$", "$-4 \\le x^2 \\le 1$", "$-2 \\le x^2 \\le 1$"], "answer": 1, "explain": "$x$ peut être négatif ou positif, et il peut valoir 0, donc $x^2$ peut valoir 0. La plus grande valeur est $(-2)^2 = 4$. Donc $0 \\le x^2 \\le 4$. On ne met pas les bornes au carré quand elles n'ont pas le même signe." },
+      { "level": 3, "q": "Si $1 \\le x \\le 2$ et $3 \\le y \\le 5$, quel est l'encadrement de $\\frac{x}{y}$ ?", "choices": ["$\\frac{1}{3} \\le \\frac{x}{y} \\le \\frac{2}{5}$", "$\\frac{1}{3} \\le \\frac{x}{y} \\le \\frac{2}{3}$", "$\\frac{1}{5} \\le \\frac{x}{y} \\le \\frac{2}{5}$", "$\\frac{1}{5} \\le \\frac{x}{y} \\le \\frac{2}{3}$"], "answer": 3, "explain": "On encadre l'inverse (le sens change) : $\\frac{1}{5} \\le \\frac{1}{y} \\le \\frac{1}{3}$. Puis on multiplie par $x$ (tout est positif) : $1\\times\\frac{1}{5} \\le \\frac{x}{y} \\le 2\\times\\frac{1}{3}$." },
+      { "level": 3, "q": "Combien vaut $\\sqrt{(1 - \\sqrt{3})^2}$ ?", "choices": ["$1 - \\sqrt{3}$", "$4 - 2\\sqrt{3}$", "$\\sqrt{3} - 1$", "$1 + \\sqrt{3}$"], "answer": 2, "explain": "$\\sqrt{x^2} = |x|$. Comme $\\sqrt{3} \\gt 1$, on a $1 - \\sqrt{3} \\lt 0$, donc $|1 - \\sqrt{3}| = \\sqrt{3} - 1$. Le choix $1 - \\sqrt{3}$ est négatif : une racine ne peut pas l'être." },
+      { "level": 3, "q": "Si $|x - 5| \\le 0{,}01$, alors :", "choices": ["$4{,}99 \\le x \\le 5{,}01$", "$4{,}9 \\le x \\le 5{,}1$", "$5 \\le x \\le 5{,}01$", "$-5{,}01 \\le x \\le 5{,}01$"], "answer": 0, "explain": "$|x - a| \\le r \\iff a - r \\le x \\le a + r$, avec $a = 5$ et $r = 0{,}01$ : $4{,}99 \\le x \\le 5{,}01$. Donc 5 est une valeur approchée de $x$ à $0{,}01$ près." }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "مقارنة الأعداد النسبية",
+        "reminder": "<p>على المستقيم المدرج، العدد الأكبر هو الأبعد نحو اليمين. من بين عددين سالبين، الأكبر هو الأقرب إلى 0.</p><p>مثال: $-3 \\gt -5$ لأن $-3$ يوجد على يمين $-5$. و $0{,}7 \\gt 0{,}65$ لأن $0{,}70 \\gt 0{,}65$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "أي متفاوتة صحيحة؟", "choices": ["$-3 \\lt -5$", "$-3 \\gt -5$", "$-8 \\gt -2$", "$-1 \\lt -4$"], "answer": 1, "explain": "$-3$ أقرب إلى 0 من $-5$، إذن $-3 \\gt -5$. وكذلك $-8 \\lt -2$ و $-1 \\gt -4$." },
+          { "q": "ما هو الترتيب التزايدي الصحيح؟", "choices": ["$0 \\lt -0{,}5 \\lt 1{,}2 \\lt -2$", "$-0{,}5 \\lt -2 \\lt 0 \\lt 1{,}2$", "$-2 \\lt -0{,}5 \\lt 0 \\lt 1{,}2$", "$1{,}2 \\lt 0 \\lt -0{,}5 \\lt -2$"], "answer": 2, "explain": "الأصغر هو الأبعد نحو اليسار: $-2$، ثم $-0{,}5$، ثم $0$، ثم $1{,}2$." },
+          { "q": "أي متفاوتة صحيحة؟", "choices": ["$0{,}7 \\lt 0{,}65$", "$0{,}7 = 0{,}65$", "$0{,}09 \\gt 0{,}1$", "$0{,}7 \\gt 0{,}65$"], "answer": 3, "explain": "$0{,}7 = 0{,}70$ و $70 \\gt 65$، إذن $0{,}7 \\gt 0{,}65$. عدد الأرقام لا يهم: $0{,}09 \\lt 0{,}10$." }
+        ]
+      },
+      {
+        "concept": "توحيد مقامات الكسور",
+        "reminder": "<p>لطرح كسرين، نكتبهما بنفس المقام، ثم نطرح البسطين.</p><p>مثال: $\\frac{3}{7} - \\frac{2}{5} = \\frac{15}{35} - \\frac{14}{35} = \\frac{1}{35}$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $\\frac{2}{3} - \\frac{3}{5}$؟", "choices": ["$\\frac{1}{15}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{15}$"], "answer": 0, "explain": "$\\frac{2}{3} - \\frac{3}{5} = \\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$. لا نطرح المقامات فيما بينها." },
+          { "q": "كم يساوي $\\frac{5}{6} - \\frac{3}{4}$؟", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{24}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "المقام المشترك هو 12: $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. الاختيار $\\frac{2}{2}$ يأتي من طرح البسطين وطرح المقامين." }
+        ]
+      },
+      {
+        "concept": "المتطابقات الهامة",
+        "reminder": "<p>$(a+b)^2 = a^2 + 2ab + b^2$ و $(a-b)^2 = a^2 - 2ab + b^2$ و $(a-b)(a+b) = a^2 - b^2$. المربع دائما موجب أو منعدم.</p><p>مثال: $a^2 - 2a + 1 = (a-1)^2 \\ge 0$.</p>",
+        "from": "ch02",
+        "questions": [
+          { "q": "انشر $(a-1)^2$.", "choices": ["$a^2 - 1$", "$a^2 - 2a + 1$", "$a^2 + 2a + 1$", "$a^2 - 2a - 1$"], "answer": 1, "explain": "$(a-b)^2 = a^2 - 2ab + b^2$ مع $b = 1$: $a^2 - 2a + 1$." },
+          { "q": "عمّل $x^2 + 6x + 9$.", "choices": ["$(x+9)^2$", "$(x+3)(x-3)$", "$(x-3)^2$", "$(x+3)^2$"], "answer": 3, "explain": "$x^2 + 2\\times x\\times3 + 3^2 = (x+3)^2$." },
+          { "q": "انشر $(x-4)(x+4)$.", "choices": ["$x^2 - 16$", "$x^2 + 16$", "$x^2 - 8x + 16$", "$x^2 - 8$"], "answer": 0, "explain": "$(a-b)(a+b) = a^2 - b^2$، إذن $x^2 - 4^2 = x^2 - 16$." }
+        ]
+      },
+      {
+        "concept": "الجذور المربعة",
+        "reminder": "<p>من أجل $a \\ge 0$، $(\\sqrt{a})^2 = a$. ولكل عدد حقيقي $a$، $\\sqrt{a^2} = |a|$، وهو موجب. ولدينا أيضا $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$.</p><p>مثال: $(2\\sqrt{3})^2 = 4\\times3 = 12$ و $\\sqrt{12} = \\sqrt{4\\times3} = 2\\sqrt{3}$.</p>",
+        "from": "ch02",
+        "questions": [
+          { "q": "كم يساوي $(3\\sqrt{2})^2$؟", "choices": ["$6$", "$18$", "$36$", "$12$"], "answer": 1, "explain": "$(3\\sqrt{2})^2 = 3^2\\times(\\sqrt{2})^2 = 9\\times2 = 18$. النتيجة 6 تنسى تربيع العدد 3." },
+          { "q": "كم يساوي $\\sqrt{(-5)^2}$؟", "choices": ["$-5$", "$25$", "$5$", "$\\sqrt{5}$"], "answer": 2, "explain": "$(-5)^2 = 25$ و $\\sqrt{25} = 5$. الجذر المربع دائما موجب: $\\sqrt{(-5)^2} = |-5| = 5$." },
+          { "q": "بسّط $\\sqrt{20}$.", "choices": ["$4\\sqrt{5}$", "$5\\sqrt{2}$", "$10\\sqrt{2}$", "$2\\sqrt{5}$"], "answer": 3, "explain": "$\\sqrt{20} = \\sqrt{4\\times5} = 2\\sqrt{5}$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "لمقارنة $\\frac{5}{8}$ و $\\frac{3}{5}$، نحسب فرقهما. ما هي النتيجة الصحيحة؟", "choices": ["$\\frac{5}{8} - \\frac{3}{5} = \\frac{1}{40}$، إذن $\\frac{5}{8} \\gt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = \\frac{1}{40}$، إذن $\\frac{5}{8} \\lt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = \\frac{2}{3}$، إذن $\\frac{5}{8} \\gt \\frac{3}{5}$", "$\\frac{5}{8} - \\frac{3}{5} = -\\frac{1}{40}$، إذن $\\frac{5}{8} \\lt \\frac{3}{5}$"], "answer": 0, "explain": "$\\frac{5}{8} - \\frac{3}{5} = \\frac{25}{40} - \\frac{24}{40} = \\frac{1}{40} \\gt 0$. الفرق موجب، إذن $\\frac{5}{8} \\gt \\frac{3}{5}$." },
+        { "q": "لكل عدد حقيقي $a$، لدينا $a^2 + 9 - 6a = (a-3)^2$. ماذا نستنتج؟", "choices": ["$a^2 + 9 \\le 6a$ لكل عدد حقيقي $a$", "$a^2 + 9 \\gt 6a$ لكل عدد حقيقي $a$", "$a^2 + 9 \\ge 6a$ لكل عدد حقيقي $a$", "$a^2 + 9 = 6a$ لكل عدد حقيقي $a$"], "answer": 2, "explain": "$(a-3)^2 \\ge 0$، إذن $a^2 + 9 - 6a \\ge 0$، أي $a^2 + 9 \\ge 6a$. المتفاوتة القطعية خطأ: من أجل $a = 3$ لدينا $18 = 18$." }
+      ],
+      [
+        { "q": "إذا كان $x + 5 \\gt 2$، فإن:", "choices": ["$x \\gt -3$", "$x \\gt 7$", "$x \\lt -3$", "$x \\gt 3$"], "answer": 0, "explain": "نضيف $-5$ إلى الطرفين: $x \\gt 2 - 5$، إذن $x \\gt -3$. إضافة عدد لا تغير المنحى." },
+        { "q": "نعلم أن $a \\le 4$ و $b \\le 6$. ماذا نستنتج؟", "choices": ["$a - b \\le -2$", "$a + b \\ge 10$", "$a\\times b \\le 24$", "$a + b \\le 10$"], "answer": 3, "explain": "نجمع متفاوتتين لهما نفس المنحى: $a + b \\le 4 + 6 = 10$. لا نطرح المتفاوتات. بالنسبة للجداء، يجب أن تكون الأعداد موجبة: مع $a = b = -10$ لدينا $ab = 100$." }
+      ],
+      [
+        { "q": "إذا كان $x \\gt 3$، فإن:", "choices": ["$-2x \\gt -6$", "$-2x \\lt -6$", "$-2x \\gt 6$", "$-2x \\ge -6$"], "answer": 1, "explain": "نضرب في $-2$، وهو سالب: يتغير المنحى. $x \\gt 3$ تعطي $-2x \\lt -6$." },
+        { "q": "حل المتراجحة $-3x \\gt 12$.", "choices": ["$x \\gt -4$", "$x \\gt 4$", "$x \\lt -4$", "$x \\lt 4$"], "answer": 2, "explain": "نقسم على $-3$ (سالب)، إذن يتغير المنحى: $x \\lt \\frac{12}{-3}$، أي $x \\lt -4$." }
+      ],
+      [
+        { "q": "قارن $3\\sqrt{3}$ و $2\\sqrt{7}$.", "choices": ["$3\\sqrt{3} \\gt 2\\sqrt{7}$", "$3\\sqrt{3} = 2\\sqrt{7}$", "$3\\sqrt{3} \\lt 2\\sqrt{7}$", "$3\\sqrt{3} \\ge 2\\sqrt{7}$"], "answer": 2, "explain": "العددان موجبان. $(3\\sqrt{3})^2 = 9\\times3 = 27$ و $(2\\sqrt{7})^2 = 4\\times7 = 28$. بما أن $27 \\lt 28$، فإن $3\\sqrt{3} \\lt 2\\sqrt{7}$." },
+        { "q": "إذا كان $0 \\lt a \\lt b$، فإن:", "choices": ["$\\frac{1}{a} \\gt \\frac{1}{b}$", "$\\frac{1}{a} \\lt \\frac{1}{b}$", "$a^2 \\gt b^2$", "$\\sqrt{a} \\gt \\sqrt{b}$"], "answer": 0, "explain": "بالنسبة للأعداد الموجبة، الانتقال إلى المقلوب يغير المنحى: $\\frac{1}{a} \\gt \\frac{1}{b}$. المربعات والجذور تحافظ على المنحى: $a^2 \\lt b^2$ و $\\sqrt{a} \\lt \\sqrt{b}$." }
+      ],
+      [
+        { "q": "مجموعة الأعداد الحقيقية $x$ التي تحقق $x \\gt -1$ هي:", "choices": ["$[-1, +\\infty[$", "$]-1, +\\infty[$", "$]-\\infty, -1[$", "$]-1, +\\infty]$"], "answer": 1, "explain": "العدد $-1$ لا ينتمي (متفاوتة قطعية)، إذن المعقوف مفتوح عند $-1$. من جهة $+\\infty$، يكون المعقوف دائما مفتوحا." },
+        { "q": "ما هو الاتحاد $[-2, 4] \\cup [1, 6]$؟", "choices": ["$[1, 4]$", "$[-2, 1]$", "$[-2, 6]$", "$[4, 6]$"], "answer": 2, "explain": "الاتحاد يضم الأعداد التي تنتمي إلى أحد المجالين: من $-2$ إلى $6$. أما $[1, 4]$ فهو التقاطع." }
+      ],
+      [
+        { "q": "كم يساوي $|2 - \\sqrt{5}|$؟", "choices": ["$2 - \\sqrt{5}$", "$\\sqrt{5} - 2$", "$2 + \\sqrt{5}$", "$-2 - \\sqrt{5}$"], "answer": 1, "explain": "$\\sqrt{5} \\gt \\sqrt{4} = 2$، إذن $2 - \\sqrt{5} \\lt 0$. ومنه $|2 - \\sqrt{5}| = -(2 - \\sqrt{5}) = \\sqrt{5} - 2$." },
+        { "q": "ما هي المسافة بين $-4$ و $1$ على المستقيم؟", "choices": ["$3$", "$-5$", "$-3$", "$5$"], "answer": 3, "explain": "المسافة هي $|-4 - 1| = |-5| = 5$. المسافة دائما موجبة. النتيجة 3 تأتي من $|-4 + 1|$." }
+      ],
+      [
+        { "q": "إذا كان $2 \\le x \\le 5$، ما هو تأطير $-x$؟", "choices": ["$-5 \\le -x \\le -2$", "$-2 \\le -x \\le -5$", "$2 \\le -x \\le 5$", "$-5 \\le -x \\le 2$"], "answer": 0, "explain": "نضرب في $-1$، فيتغير المنحى: $-2 \\ge -x \\ge -5$، أي $-5 \\le -x \\le -2$." },
+        { "q": "إذا كان $1 \\le x \\le 3$ و $2 \\le y \\le 4$، ما هو تأطير $xy$؟", "choices": ["$3 \\le xy \\le 7$", "$4 \\le xy \\le 6$", "$-3 \\le xy \\le 1$", "$2 \\le xy \\le 12$"], "answer": 3, "explain": "كل الأعداد موجبة، إذن نضرب الحدود: $1\\times2 \\le xy \\le 3\\times4$، أي $2 \\le xy \\le 12$. أما $3 \\le \\dots \\le 7$ فهو تأطير $x + y$." }
+      ],
+      [
+        { "q": "نعلم أن $1{,}73 \\le \\sqrt{3} \\le 1{,}74$. ما هي قيمة مقربة بإفراط للعدد $\\sqrt{3}$ إلى $10^{-2}$؟", "choices": ["$1{,}73$", "$1{,}74$", "$1{,}7$", "$1{,}8$"], "answer": 1, "explain": "الحد الأعلى $1{,}74$ هو القيمة المقربة بإفراط، لأن $1{,}74 - 1{,}73 = 0{,}01 = 10^{-2}$. أما $1{,}73$ فهي القيمة بتفريط." },
+        { "q": "نعلم أن $2{,}236 \\le \\sqrt{5} \\le 2{,}237$. إذن $2{,}236$ هو:", "choices": ["قيمة مقربة بإفراط للعدد $\\sqrt{5}$ إلى $10^{-3}$", "قيمة مقربة بتفريط للعدد $\\sqrt{5}$ إلى $10^{-3}$", "قيمة مقربة بإفراط للعدد $\\sqrt{5}$ إلى $10^{-2}$", "القيمة المضبوطة للعدد $\\sqrt{5}$"], "answer": 1, "explain": "$2{,}236$ هو الحد الأدنى، و $2{,}237 - 2{,}236 = 0{,}001 = 10^{-3}$. إذن هو قيمة مقربة بتفريط إلى $10^{-3}$. وهو أصغر من $\\sqrt{5}$، فلا يمكن أن يكون قيمة بإفراط." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "إذا كان $a - b = -3$، فإن:", "choices": ["$a \\gt b$", "$a \\lt b$", "$a = b$", "$a \\ge b$"], "answer": 1, "explain": "الفرق $a - b$ سالب، إذن $a \\lt b$." },
+      { "level": 1, "q": "كم يساوي $|-7|$؟", "choices": ["$-7$", "$\\frac{1}{7}$", "$7$", "$49$"], "answer": 2, "explain": "$-7 \\lt 0$، إذن $|-7| = -(-7) = 7$. القيمة المطلقة دائما موجبة." },
+      { "level": 1, "q": "المتفاوتة $x \\le 3$ تُكتب:", "choices": ["$x \\in ]-\\infty, 3]$", "$x \\in ]-\\infty, 3[$", "$x \\in [3, +\\infty[$", "$x \\in [-\\infty, 3]$"], "answer": 0, "explain": "العدد 3 ينتمي، إذن المعقوف مغلق عند 3. من جهة $-\\infty$، يكون المعقوف دائما مفتوحا." },
+      { "level": 2, "q": "حل المتراجحة $5 - 2x \\le 1$.", "choices": ["$x \\le 2$", "$x \\ge 2$", "$x \\ge -2$", "$x \\le -2$"], "answer": 1, "explain": "نضيف $-5$: $-2x \\le -4$. نقسم على $-2$ (سالب)، فيتغير المنحى: $x \\ge 2$." },
+      { "level": 2, "q": "ما هو التقاطع $]-\\infty, 2] \\cap [-1, +\\infty[$؟", "choices": ["$\\mathbb{R}$", "$]-1, 2[$", "$\\emptyset$", "$[-1, 2]$"], "answer": 3, "explain": "يجب أن يكون $x \\le 2$ و $x \\ge -1$، إذن $-1 \\le x \\le 2$. الحدان ينتميان: $[-1, 2]$. أما $\\mathbb{R}$ فهو الاتحاد." },
+      { "level": 2, "q": "المتراجحة $|x + 1| \\le 2$ تكافئ:", "choices": ["$x \\in [-1, 3]$", "$x \\in [-3, 1]$", "$x \\in ]-3, 1[$", "$x \\in [1, 3]$"], "answer": 1, "explain": "$|x + 1| = |x - (-1)|$، إذن $a = -1$ و $r = 2$: $-1 - 2 \\le x \\le -1 + 2$، أي $x \\in [-3, 1]$." },
+      { "level": 2, "q": "قارن $\\frac{7}{9}$ و $\\frac{4}{5}$.", "choices": ["$\\frac{7}{9} \\gt \\frac{4}{5}$", "$\\frac{7}{9} = \\frac{4}{5}$", "$\\frac{7}{9} \\lt \\frac{4}{5}$", "$\\frac{7}{9} \\ge \\frac{4}{5}$"], "answer": 2, "explain": "$\\frac{7}{9} - \\frac{4}{5} = \\frac{35}{45} - \\frac{36}{45} = -\\frac{1}{45} \\lt 0$، إذن $\\frac{7}{9} \\lt \\frac{4}{5}$." },
+      { "level": 3, "q": "إذا كان $-2 \\le x \\le 1$، ما هو أفضل تأطير للعدد $x^2$؟", "choices": ["$1 \\le x^2 \\le 4$", "$0 \\le x^2 \\le 4$", "$-4 \\le x^2 \\le 1$", "$-2 \\le x^2 \\le 1$"], "answer": 1, "explain": "يمكن أن يكون $x$ سالبا أو موجبا، ويمكن أن يساوي 0، إذن يمكن أن يساوي $x^2$ العدد 0. أكبر قيمة هي $(-2)^2 = 4$. إذن $0 \\le x^2 \\le 4$. لا نربّع الحدين إذا كانت إشارتاهما مختلفتين." },
+      { "level": 3, "q": "إذا كان $1 \\le x \\le 2$ و $3 \\le y \\le 5$، ما هو تأطير $\\frac{x}{y}$؟", "choices": ["$\\frac{1}{3} \\le \\frac{x}{y} \\le \\frac{2}{5}$", "$\\frac{1}{3} \\le \\frac{x}{y} \\le \\frac{2}{3}$", "$\\frac{1}{5} \\le \\frac{x}{y} \\le \\frac{2}{5}$", "$\\frac{1}{5} \\le \\frac{x}{y} \\le \\frac{2}{3}$"], "answer": 3, "explain": "نؤطر المقلوب (يتغير المنحى): $\\frac{1}{5} \\le \\frac{1}{y} \\le \\frac{1}{3}$. ثم نضرب في $x$ (كل الأعداد موجبة): $1\\times\\frac{1}{5} \\le \\frac{x}{y} \\le 2\\times\\frac{1}{3}$." },
+      { "level": 3, "q": "كم يساوي $\\sqrt{(1 - \\sqrt{3})^2}$؟", "choices": ["$1 - \\sqrt{3}$", "$4 - 2\\sqrt{3}$", "$\\sqrt{3} - 1$", "$1 + \\sqrt{3}$"], "answer": 2, "explain": "$\\sqrt{x^2} = |x|$. بما أن $\\sqrt{3} \\gt 1$، فإن $1 - \\sqrt{3} \\lt 0$، إذن $|1 - \\sqrt{3}| = \\sqrt{3} - 1$. الاختيار $1 - \\sqrt{3}$ سالب: الجذر لا يمكن أن يكون سالبا." },
+      { "level": 3, "q": "إذا كان $|x - 5| \\le 0{,}01$، فإن:", "choices": ["$4{,}99 \\le x \\le 5{,}01$", "$4{,}9 \\le x \\le 5{,}1$", "$5 \\le x \\le 5{,}01$", "$-5{,}01 \\le x \\le 5{,}01$"], "answer": 0, "explain": "$|x - a| \\le r \\iff a - r \\le x \\le a + r$، مع $a = 5$ و $r = 0{,}01$: $4{,}99 \\le x \\le 5{,}01$. إذن 5 قيمة مقربة للعدد $x$ إلى $0{,}01$." }
+    ]
+  }
+}

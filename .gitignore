@@ -1,0 +1,5 @@
+# Downloaded alloschool PDFs: third-party content, 148 MB. Kept on disk only, never published.
+# The manifest stays: build.js needs it to link to the original PDFs on alloschool.com.
+raw/*
+!raw/manifest.json
+tools/node_modules/

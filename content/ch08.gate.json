@@ -1,0 +1,583 @@
+{
+  "id": "ch08",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Opérations sur les vecteurs",
+        "reminder": "<p>Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. Le vecteur $k\\vec{u}$ a la même direction que $\\vec{u}$. Il a le même sens si $k \\gt 0$, le sens contraire si $k \\lt 0$, et sa longueur est multipliée par $|k|$.</p><p>Exemple : $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$, et $-3\\vec{u}$ est trois fois plus long que $\\vec{u}$, de sens contraire.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "$\\overrightarrow{AB} - \\overrightarrow{CB} =$",
+            "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{0}$", "$2\\overrightarrow{AB}$"],
+            "answer": 0,
+            "explain": "$-\\overrightarrow{CB} = \\overrightarrow{BC}$, donc $\\overrightarrow{AB} - \\overrightarrow{CB} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."
+          },
+          {
+            "q": "On sait que $\\overrightarrow{BA} = k\\overrightarrow{AB}$. Que vaut $k$ ?",
+            "choices": ["$-1$", "$1$", "$0$", "$2$"],
+            "answer": 0,
+            "explain": "$\\overrightarrow{BA}$ a la même longueur que $\\overrightarrow{AB}$ et le sens contraire, donc $\\overrightarrow{BA} = -\\overrightarrow{AB}$."
+          },
+          {
+            "q": "On sait que $\\vec{v} = -2\\vec{u}$, avec $\\vec{u} \\neq \\vec{0}$. Quelle phrase est vraie ?",
+            "choices": ["$\\vec{v}$ et $\\vec{u}$ ont la même direction et des sens contraires.", "$\\vec{v}$ et $\\vec{u}$ ont le même sens.", "$\\vec{v}$ est deux fois plus court que $\\vec{u}$.", "$\\vec{v}$ et $\\vec{u}$ ne sont pas colinéaires."],
+            "answer": 0,
+            "explain": "Le coefficient $-2$ est négatif : même direction, sens contraire, et $\\vec{v}$ est deux fois plus long que $\\vec{u}$."
+          }
+        ]
+      },
+      {
+        "concept": "Équation du premier degré",
+        "reminder": "<p>Pour résoudre $ax + b = 0$ avec $a \\neq 0$, on isole $x$ : $x = -\\dfrac{b}{a}$.</p><p>Exemple : $2x - 6 = 0$ donne $2x = 6$, donc $x = 3$. On vérifie : $2 \\times 3 - 6 = 0$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "La solution de $3x + 12 = 0$ est :",
+            "choices": ["$-4$", "$4$", "$-9$", "$36$"],
+            "answer": 0,
+            "explain": "$3x = -12$, donc $x = -4$. Vérification : $3 \\times (-4) + 12 = 0$."
+          },
+          {
+            "q": "On sait que $2 = 3 \\times 1 + p$. Alors $p =$",
+            "choices": ["$-1$", "$1$", "$5$", "$\\dfrac{2}{3}$"],
+            "answer": 0,
+            "explain": "$2 = 3 + p$, donc $p = 2 - 3 = -1$."
+          },
+          {
+            "q": "La solution de $5 - 2x = 11$ est :",
+            "choices": ["$-3$", "$3$", "$8$", "$-8$"],
+            "answer": 0,
+            "explain": "$-2x = 11 - 5 = 6$, donc $x = -3$. Attention au signe $-$ devant $2x$."
+          }
+        ]
+      },
+      {
+        "concept": "Système de deux équations",
+        "reminder": "<p>Méthode par substitution : on isole une inconnue dans une équation, puis on la remplace dans l'autre équation.</p><p>Exemple : $\\begin{cases} y = 2x \\\\ x + y = 6 \\end{cases}$ donne $x + 2x = 6$, donc $x = 2$ et $y = 4$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "La solution du système $\\begin{cases} y = x + 1 \\\\ 2x + y = 7 \\end{cases}$ est :",
+            "choices": ["$x = 2$ et $y = 3$", "$x = 3$ et $y = 4$", "$x = 2$ et $y = 1$", "$x = 1$ et $y = 2$"],
+            "answer": 0,
+            "explain": "On remplace $y$ : $2x + x + 1 = 7$, donc $3x = 6$, $x = 2$ et $y = 3$."
+          },
+          {
+            "q": "La solution du système $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$ est :",
+            "choices": ["$x = 3$ et $y = 2$", "$x = 2$ et $y = 3$", "$x = 4$ et $y = 1$", "$x = 6$ et $y = -1$"],
+            "answer": 0,
+            "explain": "On additionne les deux équations : $2x = 6$, donc $x = 3$. Puis $y = 5 - 3 = 2$."
+          },
+          {
+            "q": "Quel couple est solution du système $\\begin{cases} 2x - y = 1 \\\\ x + y = 5 \\end{cases}$ ?",
+            "choices": ["$(2;3)$", "$(3;2)$", "$(1;1)$", "$(1;4)$"],
+            "answer": 0,
+            "explain": "On additionne : $3x = 6$, donc $x = 2$ et $y = 3$. Vérification : $2 \\times 2 - 3 = 1$ et $2 + 3 = 5$."
+          }
+        ]
+      },
+      {
+        "concept": "Théorème de Pythagore",
+        "reminder": "<p>Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.</p><p>Exemple : si les côtés de l'angle droit mesurent $3$ et $4$, l'hypoténuse mesure $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Les côtés de l'angle droit d'un triangle rectangle mesurent $6$ et $8$. L'hypoténuse mesure :",
+            "choices": ["$10$", "$14$", "$\\sqrt{14}$", "$48$"],
+            "answer": 0,
+            "explain": "$\\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$. On n'additionne pas les longueurs directement."
+          },
+          {
+            "q": "$\\sqrt{5^2 + 12^2} =$",
+            "choices": ["$13$", "$17$", "$\\sqrt{17}$", "$169$"],
+            "answer": 0,
+            "explain": "$\\sqrt{25 + 144} = \\sqrt{169} = 13$. Attention : $\\sqrt{a^2 + b^2} \\neq a + b$."
+          },
+          {
+            "q": "Un triangle rectangle a une hypoténuse de longueur $10$ et un côté de l'angle droit de longueur $6$. L'autre côté de l'angle droit mesure :",
+            "choices": ["$8$", "$4$", "$\\sqrt{136}$", "$16$"],
+            "answer": 0,
+            "explain": "$10^2 = 6^2 + x^2$, donc $x^2 = 100 - 36 = 64$ et $x = 8$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "On donne $A(3;-1)$ et $B(-2;4)$. Les coordonnées de $\\overrightarrow{AB}$ sont :",
+          "choices": ["$(-5;5)$", "$(5;-5)$", "$(1;3)$", "$(-5;3)$"],
+          "answer": 0,
+          "explain": "Arrivée moins départ : $(-2 - 3 \\,;\\, 4 - (-1)) = (-5;5)$. Le couple $(5;-5)$ donne $\\overrightarrow{BA}$."
+        },
+        {
+          "q": "On donne $\\vec{u}(2;-1)$ et $\\vec{v}(-3;4)$. Les coordonnées de $\\vec{u} + 2\\vec{v}$ sont :",
+          "choices": ["$(-4;7)$", "$(-1;3)$", "$(-2;6)$", "$(-4;3)$"],
+          "answer": 0,
+          "explain": "$2\\vec{v}(-6;8)$, donc $\\vec{u} + 2\\vec{v}(2 - 6 \\,;\\, -1 + 8) = (-4;7)$."
+        }
+      ],
+      [
+        {
+          "q": "On donne $A(-1;5)$ et $B(7;-3)$. Le milieu de $[AB]$ est :",
+          "choices": ["$(3;1)$", "$(4;-4)$", "$(6;2)$", "$(-4;4)$"],
+          "answer": 0,
+          "explain": "$\\left(\\dfrac{-1 + 7}{2} \\,;\\, \\dfrac{5 + (-3)}{2}\\right) = (3;1)$. On fait la moyenne, pas la différence."
+        },
+        {
+          "q": "Le repère est orthonormé. On donne $A(2;-1)$ et $B(5;3)$. La distance $AB$ est :",
+          "choices": ["$5$", "$7$", "$\\sqrt{7}$", "$25$"],
+          "answer": 0,
+          "explain": "$AB = \\sqrt{(5-2)^2 + (3-(-1))^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."
+        }
+      ],
+      [
+        {
+          "q": "On donne $\\vec{u}(3;-2)$ et $\\vec{v}(1;4)$. $\\det(\\vec{u},\\vec{v})$ vaut :",
+          "choices": ["$14$", "$10$", "$-14$", "$11$"],
+          "answer": 0,
+          "explain": "$ab' - a'b = 3 \\times 4 - 1 \\times (-2) = 12 + 2 = 14$. Le nombre $10$ vient d'une erreur de signe."
+        },
+        {
+          "q": "Pour quelle valeur de $k$ les points $A(0;1)$, $B(1;3)$ et $C(3;k)$ sont-ils alignés ?",
+          "choices": ["$7$", "$6$", "$5$", "$9$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AB}(1;2)$ et $\\overrightarrow{AC}(3;k-1)$. $\\det = 1 \\times (k-1) - 3 \\times 2 = k - 7$. Il est nul pour $k = 7$."
+        }
+      ],
+      [
+        {
+          "q": "Quelle est une représentation paramétrique de la droite qui passe par $A(2;-1)$ et de vecteur directeur $\\vec{u}(1;3)$ ?",
+          "choices": ["$\\begin{cases} x = 2 + t \\\\ y = -1 + 3t \\end{cases}$", "$\\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$", "$\\begin{cases} x = 2 + 3t \\\\ y = -1 + t \\end{cases}$", "$\\begin{cases} x = 2t \\\\ y = -t \\end{cases}$"],
+          "answer": 0,
+          "explain": "$x = x_A + at$ et $y = y_A + bt$ avec $(a;b) = (1;3)$. Les coordonnées de $A$ sont les nombres seuls, celles de $\\vec{u}$ multiplient $t$."
+        },
+        {
+          "q": "On considère la droite $\\begin{cases} x = -1 + 2t \\\\ y = 4 - t \\end{cases}$. Quel point obtient-on pour $t = 3$ ?",
+          "choices": ["$(5;1)$", "$(5;7)$", "$(1;3)$", "$(6;-3)$"],
+          "answer": 0,
+          "explain": "$x = -1 + 2 \\times 3 = 5$ et $y = 4 - 3 = 1$. Le point est $(5;1)$."
+        }
+      ],
+      [
+        {
+          "q": "Un vecteur directeur de la droite $4x + y - 2 = 0$ est :",
+          "choices": ["$(-1;4)$", "$(4;1)$", "$(1;4)$", "$(4;-1)$"],
+          "answer": 0,
+          "explain": "Ici $a = 4$ et $b = 1$, donc $\\vec{u}(-b;a) = (-1;4)$. Le couple $(a;b) = (4;1)$ n'est pas directeur."
+        },
+        {
+          "q": "Quel point appartient à la droite $x - 3y - 7 = 0$ ?",
+          "choices": ["$(4;-1)$", "$(-1;4)$", "$(1;2)$", "$(7;1)$"],
+          "answer": 0,
+          "explain": "$4 - 3 \\times (-1) - 7 = 4 + 3 - 7 = 0$. Pour $(7;1)$ : $7 - 3 - 7 = -3 \\neq 0$."
+        }
+      ],
+      [
+        {
+          "q": "L'équation réduite de la droite $6x - 3y + 9 = 0$ est :",
+          "choices": ["$y = 2x + 3$", "$y = -2x - 3$", "$y = 6x + 9$", "$y = 2x - 3$"],
+          "answer": 0,
+          "explain": "$-3y = -6x - 9$, donc $y = 2x + 3$. On divise tous les termes par $-3$."
+        },
+        {
+          "q": "On donne $A(-1;4)$ et $B(2;-5)$. Le coefficient directeur de $(AB)$ est :",
+          "choices": ["$-3$", "$3$", "$-\\dfrac{1}{3}$", "$-1$"],
+          "answer": 0,
+          "explain": "$m = \\dfrac{-5 - 4}{2 - (-1)} = \\dfrac{-9}{3} = -3$. Le nombre $-\\dfrac{1}{3}$ vient de la fraction inversée."
+        }
+      ],
+      [
+        {
+          "q": "Quelle droite est parallèle à $(D) : 2x - y + 3 = 0$ ?",
+          "choices": ["$y = 2x - 7$", "$y = -2x + 3$", "$y = \\dfrac{1}{2}x + 3$", "$2x + y = 0$"],
+          "answer": 0,
+          "explain": "$(D)$ s'écrit $y = 2x + 3$, de coefficient directeur $2$. Seule $y = 2x - 7$ a la même pente."
+        },
+        {
+          "q": "Pour quelle valeur de $a$ les droites $ax + 2y - 1 = 0$ et $3x - y + 4 = 0$ sont-elles parallèles ?",
+          "choices": ["$-6$", "$6$", "$-\\dfrac{3}{2}$", "$\\dfrac{3}{2}$"],
+          "answer": 0,
+          "explain": "$ab' - a'b = a \\times (-1) - 3 \\times 2 = -a - 6$. Il est nul pour $a = -6$."
+        }
+      ],
+      [
+        {
+          "q": "Les droites $y = 2x - 1$ et $y = -x + 5$ se coupent au point :",
+          "choices": ["$(2;3)$", "$(4;1)$", "$(1;1)$", "$(3;2)$"],
+          "answer": 0,
+          "explain": "$2x - 1 = -x + 5$, donc $3x = 6$, $x = 2$ et $y = 3$. Les autres points sont sur une seule des deux droites."
+        },
+        {
+          "q": "On donne $(D) : 2x - 4y + 1 = 0$ et $(D') : x - 2y + 3 = 0$. Les droites $(D)$ et $(D')$ :",
+          "choices": ["sont parallèles et distinctes", "sont sécantes en un seul point", "sont confondues", "sont perpendiculaires"],
+          "answer": 0,
+          "explain": "$2 \\times (-2) - 1 \\times (-4) = 0$ : elles sont parallèles. Elles s'écrivent $y = \\dfrac{1}{2}x + \\dfrac{1}{4}$ et $y = \\dfrac{1}{2}x + \\dfrac{3}{2}$, donc elles sont distinctes."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "Le repère est orthonormé. On donne $A(0;3)$ et $B(4;0)$. La distance $AB$ est :",
+        "choices": ["$5$", "$7$", "$1$", "$25$"],
+        "answer": 0,
+        "explain": "$AB = \\sqrt{(4-0)^2 + (0-3)^2} = \\sqrt{16 + 9} = 5$."
+      },
+      {
+        "level": 1,
+        "q": "L'ordonnée à l'origine de la droite $y = 5x - 2$ est :",
+        "choices": ["$-2$", "$5$", "$2$", "$\\dfrac{2}{5}$"],
+        "answer": 0,
+        "explain": "Dans $y = mx + p$, l'ordonnée à l'origine est $p = -2$. Le nombre $5$ est le coefficient directeur."
+      },
+      {
+        "level": 1,
+        "q": "La droite d'équation $y = 4$ est :",
+        "choices": ["horizontale, de coefficient directeur $0$", "verticale, sans coefficient directeur", "de coefficient directeur $4$", "la droite qui passe par l'origine et par $(1;4)$"],
+        "answer": 0,
+        "explain": "$y = 4$ s'écrit $y = 0x + 4$ : $m = 0$, la droite est horizontale. C'est $x = 4$ qui serait verticale."
+      },
+      {
+        "level": 2,
+        "q": "$I(2;-1)$ est le milieu de $[AB]$, et $A(5;3)$. Les coordonnées de $B$ sont :",
+        "choices": ["$(-1;-5)$", "$(7;1)$", "$(3;4)$", "$(-3;-4)$"],
+        "answer": 0,
+        "explain": "$\\dfrac{5 + x_B}{2} = 2$ donne $x_B = -1$. $\\dfrac{3 + y_B}{2} = -1$ donne $y_B = -5$."
+      },
+      {
+        "level": 2,
+        "q": "Quelle est une équation cartésienne de la droite qui passe par $A(1;2)$ et de vecteur directeur $\\vec{u}(2;1)$ ?",
+        "choices": ["$x - 2y + 3 = 0$", "$2x + y - 4 = 0$", "$x + 2y - 5 = 0$", "$2x - y = 0$"],
+        "answer": 0,
+        "explain": "$\\det(\\overrightarrow{AM},\\vec{u}) = (x-1) \\times 1 - 2(y-2) = x - 2y + 3$. Les quatre droites passent par $A$, mais seule la première a $(-b;a) = (2;1)$ comme vecteur directeur."
+      },
+      {
+        "level": 2,
+        "q": "Pour quelle valeur de $m$ les vecteurs $\\vec{u}(2;m)$ et $\\vec{v}(-4;6)$ sont-ils colinéaires ?",
+        "choices": ["$-3$", "$3$", "$-12$", "$12$"],
+        "answer": 0,
+        "explain": "$\\det = 2 \\times 6 - (-4) \\times m = 12 + 4m$. Il est nul pour $m = -3$. On vérifie : $\\vec{v} = -2\\vec{u}$ avec $\\vec{u}(2;-3)$."
+      },
+      {
+        "level": 2,
+        "q": "La droite $(D)$ a pour représentation paramétrique $\\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$. Que peut-on dire du point $(7;0)$ ?",
+        "choices": ["Il appartient à $(D)$, avec $t = 3$.", "Il appartient à $(D)$, avec $t = 6$.", "Il n'appartient pas à $(D)$.", "Il appartient à $(D)$, avec $t = -3$."],
+        "answer": 0,
+        "explain": "$1 + 2t = 7$ donne $t = 3$. Avec $t = 3$ : $y = 3 - 3 = 0$. Les deux coordonnées marchent avec le même $t$."
+      },
+      {
+        "level": 3,
+        "q": "La droite $(\\Delta)$ passe par $A(2;1)$ et elle est parallèle à $(D) : 3x + y - 4 = 0$. L'équation réduite de $(\\Delta)$ est :",
+        "choices": ["$y = -3x + 7$", "$y = 3x - 5$", "$y = -3x - 5$", "$y = -3x + 4$"],
+        "answer": 0,
+        "explain": "$(D)$ s'écrit $y = -3x + 4$, donc $m = -3$. Avec $A$ : $1 = -6 + p$, donc $p = 7$."
+      },
+      {
+        "level": 3,
+        "q": "Les droites $x + 2y - 4 = 0$ et $3x - y - 5 = 0$ se coupent au point :",
+        "choices": ["$(2;1)$", "$(1;2)$", "$(4;0)$", "$(0;-5)$"],
+        "answer": 0,
+        "explain": "La deuxième donne $y = 3x - 5$. Alors $x + 6x - 10 - 4 = 0$, donc $x = 2$ et $y = 1$. Les points $(4;0)$ et $(0;-5)$ sont sur une seule droite."
+      },
+      {
+        "level": 3,
+        "q": "Les points $A(1;2)$, $B(3;m)$ et $C(-1;-4)$ sont alignés. Alors $m =$",
+        "choices": ["$8$", "$6$", "$-4$", "$5$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB}(2;m-2)$ et $\\overrightarrow{AC}(-2;-6)$. $\\det = 2 \\times (-6) - (-2)(m-2) = 2m - 16$. Il est nul pour $m = 8$."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "العمليات على المتجهات",
+        "reminder": "<p>علاقة شال: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. المتجهة $k\\vec{u}$ لها نفس اتجاه $\\vec{u}$. لها نفس المنحى إذا كان $k \\gt 0$، والمنحى المعاكس إذا كان $k \\lt 0$، وطولها يُضرب في $|k|$.</p><p>مثال: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$، و $-3\\vec{u}$ أطول من $\\vec{u}$ بثلاث مرات، ومنحاها معاكس.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "$\\overrightarrow{AB} - \\overrightarrow{CB} =$",
+            "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{0}$", "$2\\overrightarrow{AB}$"],
+            "answer": 0,
+            "explain": "$-\\overrightarrow{CB} = \\overrightarrow{BC}$، إذن $\\overrightarrow{AB} - \\overrightarrow{CB} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."
+          },
+          {
+            "q": "نعلم أن $\\overrightarrow{BA} = k\\overrightarrow{AB}$. كم يساوي $k$؟",
+            "choices": ["$-1$", "$1$", "$0$", "$2$"],
+            "answer": 0,
+            "explain": "$\\overrightarrow{BA}$ لها نفس طول $\\overrightarrow{AB}$ ومنحى معاكس، إذن $\\overrightarrow{BA} = -\\overrightarrow{AB}$."
+          },
+          {
+            "q": "نعلم أن $\\vec{v} = -2\\vec{u}$ مع $\\vec{u} \\neq \\vec{0}$. أي جملة صحيحة؟",
+            "choices": ["$\\vec{v}$ و $\\vec{u}$ لهما نفس الاتجاه ومنحيان متعاكسان.", "$\\vec{v}$ و $\\vec{u}$ لهما نفس المنحى.", "$\\vec{v}$ أقصر من $\\vec{u}$ بمرتين.", "$\\vec{v}$ و $\\vec{u}$ غير مستقيميتين."],
+            "answer": 0,
+            "explain": "المعامل $-2$ سالب: نفس الاتجاه، منحى معاكس، و $\\vec{v}$ أطول من $\\vec{u}$ بمرتين."
+          }
+        ]
+      },
+      {
+        "concept": "معادلة من الدرجة الأولى",
+        "reminder": "<p>لحل $ax + b = 0$ مع $a \\neq 0$، نعزل $x$: $x = -\\dfrac{b}{a}$.</p><p>مثال: $2x - 6 = 0$ تعطي $2x = 6$، إذن $x = 3$. نتحقق: $2 \\times 3 - 6 = 0$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "حل المعادلة $3x + 12 = 0$ هو:",
+            "choices": ["$-4$", "$4$", "$-9$", "$36$"],
+            "answer": 0,
+            "explain": "$3x = -12$، إذن $x = -4$. تحقق: $3 \\times (-4) + 12 = 0$."
+          },
+          {
+            "q": "نعلم أن $2 = 3 \\times 1 + p$. إذن $p =$",
+            "choices": ["$-1$", "$1$", "$5$", "$\\dfrac{2}{3}$"],
+            "answer": 0,
+            "explain": "$2 = 3 + p$، إذن $p = 2 - 3 = -1$."
+          },
+          {
+            "q": "حل المعادلة $5 - 2x = 11$ هو:",
+            "choices": ["$-3$", "$3$", "$8$", "$-8$"],
+            "answer": 0,
+            "explain": "$-2x = 11 - 5 = 6$، إذن $x = -3$. انتبه للإشارة $-$ أمام $2x$."
+          }
+        ]
+      },
+      {
+        "concept": "نظمة معادلتين",
+        "reminder": "<p>طريقة التعويض: نعزل مجهولا في إحدى المعادلتين، ثم نعوضه في المعادلة الأخرى.</p><p>مثال: $\\begin{cases} y = 2x \\\\ x + y = 6 \\end{cases}$ تعطي $x + 2x = 6$، إذن $x = 2$ و $y = 4$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "حل النظمة $\\begin{cases} y = x + 1 \\\\ 2x + y = 7 \\end{cases}$ هو:",
+            "choices": ["$x = 2$ و $y = 3$", "$x = 3$ و $y = 4$", "$x = 2$ و $y = 1$", "$x = 1$ و $y = 2$"],
+            "answer": 0,
+            "explain": "نعوض $y$: $2x + x + 1 = 7$، إذن $3x = 6$ و $x = 2$ و $y = 3$."
+          },
+          {
+            "q": "حل النظمة $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$ هو:",
+            "choices": ["$x = 3$ و $y = 2$", "$x = 2$ و $y = 3$", "$x = 4$ و $y = 1$", "$x = 6$ و $y = -1$"],
+            "answer": 0,
+            "explain": "نجمع المعادلتين: $2x = 6$، إذن $x = 3$. ثم $y = 5 - 3 = 2$."
+          },
+          {
+            "q": "أي زوج هو حل للنظمة $\\begin{cases} 2x - y = 1 \\\\ x + y = 5 \\end{cases}$؟",
+            "choices": ["$(2;3)$", "$(3;2)$", "$(1;1)$", "$(1;4)$"],
+            "answer": 0,
+            "explain": "نجمع: $3x = 6$، إذن $x = 2$ و $y = 3$. تحقق: $2 \\times 2 - 3 = 1$ و $2 + 3 = 5$."
+          }
+        ]
+      },
+      {
+        "concept": "مبرهنة فيثاغورس",
+        "reminder": "<p>في مثلث قائم الزاوية، مربع الوتر يساوي مجموع مربعي الضلعين الآخرين.</p><p>مثال: إذا كان طولا ضلعي الزاوية القائمة $3$ و $4$، فإن طول الوتر هو $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "طولا ضلعي الزاوية القائمة في مثلث قائم الزاوية هما $6$ و $8$. طول الوتر هو:",
+            "choices": ["$10$", "$14$", "$\\sqrt{14}$", "$48$"],
+            "answer": 0,
+            "explain": "$\\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$. لا نجمع الطولين مباشرة."
+          },
+          {
+            "q": "$\\sqrt{5^2 + 12^2} =$",
+            "choices": ["$13$", "$17$", "$\\sqrt{17}$", "$169$"],
+            "answer": 0,
+            "explain": "$\\sqrt{25 + 144} = \\sqrt{169} = 13$. انتبه: $\\sqrt{a^2 + b^2} \\neq a + b$."
+          },
+          {
+            "q": "مثلث قائم الزاوية طول وتره $10$ وطول أحد ضلعي الزاوية القائمة $6$. طول الضلع الآخر للزاوية القائمة هو:",
+            "choices": ["$8$", "$4$", "$\\sqrt{136}$", "$16$"],
+            "answer": 0,
+            "explain": "$10^2 = 6^2 + x^2$، إذن $x^2 = 100 - 36 = 64$ و $x = 8$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "نعطي $A(3;-1)$ و $B(-2;4)$. إحداثيتا $\\overrightarrow{AB}$ هما:",
+          "choices": ["$(-5;5)$", "$(5;-5)$", "$(1;3)$", "$(-5;3)$"],
+          "answer": 0,
+          "explain": "الوصول ناقص الانطلاق: $(-2 - 3 \\,;\\, 4 - (-1)) = (-5;5)$. الزوج $(5;-5)$ يعطي $\\overrightarrow{BA}$."
+        },
+        {
+          "q": "نعطي $\\vec{u}(2;-1)$ و $\\vec{v}(-3;4)$. إحداثيتا $\\vec{u} + 2\\vec{v}$ هما:",
+          "choices": ["$(-4;7)$", "$(-1;3)$", "$(-2;6)$", "$(-4;3)$"],
+          "answer": 0,
+          "explain": "$2\\vec{v}(-6;8)$، إذن $\\vec{u} + 2\\vec{v}(2 - 6 \\,;\\, -1 + 8) = (-4;7)$."
+        }
+      ],
+      [
+        {
+          "q": "نعطي $A(-1;5)$ و $B(7;-3)$. منتصف $[AB]$ هو:",
+          "choices": ["$(3;1)$", "$(4;-4)$", "$(6;2)$", "$(-4;4)$"],
+          "answer": 0,
+          "explain": "$\\left(\\dfrac{-1 + 7}{2} \\,;\\, \\dfrac{5 + (-3)}{2}\\right) = (3;1)$. نحسب المعدل، وليس الفرق."
+        },
+        {
+          "q": "المعلم متعامد ممنظم. نعطي $A(2;-1)$ و $B(5;3)$. المسافة $AB$ هي:",
+          "choices": ["$5$", "$7$", "$\\sqrt{7}$", "$25$"],
+          "answer": 0,
+          "explain": "$AB = \\sqrt{(5-2)^2 + (3-(-1))^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$."
+        }
+      ],
+      [
+        {
+          "q": "نعطي $\\vec{u}(3;-2)$ و $\\vec{v}(1;4)$. قيمة $\\det(\\vec{u},\\vec{v})$ هي:",
+          "choices": ["$14$", "$10$", "$-14$", "$11$"],
+          "answer": 0,
+          "explain": "$ab' - a'b = 3 \\times 4 - 1 \\times (-2) = 12 + 2 = 14$. العدد $10$ يأتي من خطأ في الإشارة."
+        },
+        {
+          "q": "من أجل أي قيمة لـ $k$ تكون النقط $A(0;1)$ و $B(1;3)$ و $C(3;k)$ مستقيمية؟",
+          "choices": ["$7$", "$6$", "$5$", "$9$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AB}(1;2)$ و $\\overrightarrow{AC}(3;k-1)$. $\\det = 1 \\times (k-1) - 3 \\times 2 = k - 7$. تنعدم من أجل $k = 7$."
+        }
+      ],
+      [
+        {
+          "q": "ما هو تمثيل بارامتري للمستقيم المار من $A(2;-1)$ والموجه بالمتجهة $\\vec{u}(1;3)$؟",
+          "choices": ["$\\begin{cases} x = 2 + t \\\\ y = -1 + 3t \\end{cases}$", "$\\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$", "$\\begin{cases} x = 2 + 3t \\\\ y = -1 + t \\end{cases}$", "$\\begin{cases} x = 2t \\\\ y = -t \\end{cases}$"],
+          "answer": 0,
+          "explain": "$x = x_A + at$ و $y = y_A + bt$ مع $(a;b) = (1;3)$. إحداثيتا $A$ هما العددان الوحيدان، وإحداثيتا $\\vec{u}$ تضربان $t$."
+        },
+        {
+          "q": "نعتبر المستقيم $\\begin{cases} x = -1 + 2t \\\\ y = 4 - t \\end{cases}$. أي نقطة نحصل عليها من أجل $t = 3$؟",
+          "choices": ["$(5;1)$", "$(5;7)$", "$(1;3)$", "$(6;-3)$"],
+          "answer": 0,
+          "explain": "$x = -1 + 2 \\times 3 = 5$ و $y = 4 - 3 = 1$. النقطة هي $(5;1)$."
+        }
+      ],
+      [
+        {
+          "q": "متجهة موجهة للمستقيم $4x + y - 2 = 0$ هي:",
+          "choices": ["$(-1;4)$", "$(4;1)$", "$(1;4)$", "$(4;-1)$"],
+          "answer": 0,
+          "explain": "هنا $a = 4$ و $b = 1$، إذن $\\vec{u}(-b;a) = (-1;4)$. الزوج $(a;b) = (4;1)$ ليس متجهة موجهة."
+        },
+        {
+          "q": "أي نقطة تنتمي إلى المستقيم $x - 3y - 7 = 0$؟",
+          "choices": ["$(4;-1)$", "$(-1;4)$", "$(1;2)$", "$(7;1)$"],
+          "answer": 0,
+          "explain": "$4 - 3 \\times (-1) - 7 = 4 + 3 - 7 = 0$. بالنسبة لـ $(7;1)$: $7 - 3 - 7 = -3 \\neq 0$."
+        }
+      ],
+      [
+        {
+          "q": "المعادلة المختصرة للمستقيم $6x - 3y + 9 = 0$ هي:",
+          "choices": ["$y = 2x + 3$", "$y = -2x - 3$", "$y = 6x + 9$", "$y = 2x - 3$"],
+          "answer": 0,
+          "explain": "$-3y = -6x - 9$، إذن $y = 2x + 3$. نقسم جميع الحدود على $-3$."
+        },
+        {
+          "q": "نعطي $A(-1;4)$ و $B(2;-5)$. المعامل الموجه للمستقيم $(AB)$ هو:",
+          "choices": ["$-3$", "$3$", "$-\\dfrac{1}{3}$", "$-1$"],
+          "answer": 0,
+          "explain": "$m = \\dfrac{-5 - 4}{2 - (-1)} = \\dfrac{-9}{3} = -3$. العدد $-\\dfrac{1}{3}$ يأتي من قلب الكسر."
+        }
+      ],
+      [
+        {
+          "q": "أي مستقيم يوازي $(D) : 2x - y + 3 = 0$؟",
+          "choices": ["$y = 2x - 7$", "$y = -2x + 3$", "$y = \\dfrac{1}{2}x + 3$", "$2x + y = 0$"],
+          "answer": 0,
+          "explain": "$(D)$ يُكتب $y = 2x + 3$، ومعامله الموجه $2$. فقط $y = 2x - 7$ له نفس الميل."
+        },
+        {
+          "q": "من أجل أي قيمة لـ $a$ يكون المستقيمان $ax + 2y - 1 = 0$ و $3x - y + 4 = 0$ متوازيين؟",
+          "choices": ["$-6$", "$6$", "$-\\dfrac{3}{2}$", "$\\dfrac{3}{2}$"],
+          "answer": 0,
+          "explain": "$ab' - a'b = a \\times (-1) - 3 \\times 2 = -a - 6$. ينعدم من أجل $a = -6$."
+        }
+      ],
+      [
+        {
+          "q": "المستقيمان $y = 2x - 1$ و $y = -x + 5$ يتقاطعان في النقطة:",
+          "choices": ["$(2;3)$", "$(4;1)$", "$(1;1)$", "$(3;2)$"],
+          "answer": 0,
+          "explain": "$2x - 1 = -x + 5$، إذن $3x = 6$ و $x = 2$ و $y = 3$. النقط الأخرى تنتمي إلى مستقيم واحد فقط من المستقيمين."
+        },
+        {
+          "q": "نعطي $(D) : 2x - 4y + 1 = 0$ و $(D') : x - 2y + 3 = 0$. المستقيمان $(D)$ و $(D')$:",
+          "choices": ["متوازيان ومختلفان", "متقاطعان في نقطة واحدة", "منطبقان", "متعامدان"],
+          "answer": 0,
+          "explain": "$2 \\times (-2) - 1 \\times (-4) = 0$: إنهما متوازيان. يُكتبان $y = \\dfrac{1}{2}x + \\dfrac{1}{4}$ و $y = \\dfrac{1}{2}x + \\dfrac{3}{2}$، إذن هما مختلفان."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "المعلم متعامد ممنظم. نعطي $A(0;3)$ و $B(4;0)$. المسافة $AB$ هي:",
+        "choices": ["$5$", "$7$", "$1$", "$25$"],
+        "answer": 0,
+        "explain": "$AB = \\sqrt{(4-0)^2 + (0-3)^2} = \\sqrt{16 + 9} = 5$."
+      },
+      {
+        "level": 1,
+        "q": "الأرتوب عند الأصل للمستقيم $y = 5x - 2$ هو:",
+        "choices": ["$-2$", "$5$", "$2$", "$\\dfrac{2}{5}$"],
+        "answer": 0,
+        "explain": "في $y = mx + p$، الأرتوب عند الأصل هو $p = -2$. العدد $5$ هو المعامل الموجه."
+      },
+      {
+        "level": 1,
+        "q": "المستقيم الذي معادلته $y = 4$ هو:",
+        "choices": ["أفقي، ومعامله الموجه $0$", "عمودي، وليس له معامل موجه", "معامله الموجه $4$", "المستقيم المار من الأصل ومن $(1;4)$"],
+        "answer": 0,
+        "explain": "$y = 4$ تُكتب $y = 0x + 4$: $m = 0$، والمستقيم أفقي. المستقيم $x = 4$ هو الذي يكون عموديا."
+      },
+      {
+        "level": 2,
+        "q": "$I(2;-1)$ منتصف $[AB]$، و $A(5;3)$. إحداثيتا $B$ هما:",
+        "choices": ["$(-1;-5)$", "$(7;1)$", "$(3;4)$", "$(-3;-4)$"],
+        "answer": 0,
+        "explain": "$\\dfrac{5 + x_B}{2} = 2$ تعطي $x_B = -1$. $\\dfrac{3 + y_B}{2} = -1$ تعطي $y_B = -5$."
+      },
+      {
+        "level": 2,
+        "q": "ما هي معادلة ديكارتية للمستقيم المار من $A(1;2)$ والموجه بالمتجهة $\\vec{u}(2;1)$؟",
+        "choices": ["$x - 2y + 3 = 0$", "$2x + y - 4 = 0$", "$x + 2y - 5 = 0$", "$2x - y = 0$"],
+        "answer": 0,
+        "explain": "$\\det(\\overrightarrow{AM},\\vec{u}) = (x-1) \\times 1 - 2(y-2) = x - 2y + 3$. المستقيمات الأربعة تمر من $A$، لكن الأول فقط موجه بـ $(-b;a) = (2;1)$."
+      },
+      {
+        "level": 2,
+        "q": "من أجل أي قيمة لـ $m$ تكون المتجهتان $\\vec{u}(2;m)$ و $\\vec{v}(-4;6)$ مستقيميتين؟",
+        "choices": ["$-3$", "$3$", "$-12$", "$12$"],
+        "answer": 0,
+        "explain": "$\\det = 2 \\times 6 - (-4) \\times m = 12 + 4m$. تنعدم من أجل $m = -3$. نتحقق: $\\vec{v} = -2\\vec{u}$ مع $\\vec{u}(2;-3)$."
+      },
+      {
+        "level": 2,
+        "q": "المستقيم $(D)$ تمثيله البارامتري $\\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$. ماذا يمكن القول عن النقطة $(7;0)$؟",
+        "choices": ["تنتمي إلى $(D)$، مع $t = 3$.", "تنتمي إلى $(D)$، مع $t = 6$.", "لا تنتمي إلى $(D)$.", "تنتمي إلى $(D)$، مع $t = -3$."],
+        "answer": 0,
+        "explain": "$1 + 2t = 7$ تعطي $t = 3$. مع $t = 3$: $y = 3 - 3 = 0$. الإحداثيتان تتحققان بنفس القيمة $t$."
+      },
+      {
+        "level": 3,
+        "q": "المستقيم $(\\Delta)$ يمر من $A(2;1)$ ويوازي $(D) : 3x + y - 4 = 0$. المعادلة المختصرة لـ $(\\Delta)$ هي:",
+        "choices": ["$y = -3x + 7$", "$y = 3x - 5$", "$y = -3x - 5$", "$y = -3x + 4$"],
+        "answer": 0,
+        "explain": "$(D)$ يُكتب $y = -3x + 4$، إذن $m = -3$. بالنقطة $A$: $1 = -6 + p$، إذن $p = 7$."
+      },
+      {
+        "level": 3,
+        "q": "المستقيمان $x + 2y - 4 = 0$ و $3x - y - 5 = 0$ يتقاطعان في النقطة:",
+        "choices": ["$(2;1)$", "$(1;2)$", "$(4;0)$", "$(0;-5)$"],
+        "answer": 0,
+        "explain": "المعادلة الثانية تعطي $y = 3x - 5$. إذن $x + 6x - 10 - 4 = 0$، ومنه $x = 2$ و $y = 1$. النقطتان $(4;0)$ و $(0;-5)$ تنتمي كل منهما إلى مستقيم واحد."
+      },
+      {
+        "level": 3,
+        "q": "النقط $A(1;2)$ و $B(3;m)$ و $C(-1;-4)$ مستقيمية. إذن $m =$",
+        "choices": ["$8$", "$6$", "$-4$", "$5$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB}(2;m-2)$ و $\\overrightarrow{AC}(-2;-6)$. $\\det = 2 \\times (-6) - (-2)(m-2) = 2m - 16$. تنعدم من أجل $m = 8$."
+      }
+    ]
+  }
+}

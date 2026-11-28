@@ -1,0 +1,323 @@
+{
+  "id": "ch03",
+  "section": 4,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "📏",
+  "fr": {
+    "title": "Ordre dans ℝ",
+    "hook": "Un médecin dit : « La température normale est entre 36,5 °C et 37,5 °C. » C'est un encadrement ! Une notice dit : « Ce câble mesure 2 m à 1 cm près. » C'est une valeur approchée. Ce chapitre t'apprend à comparer des nombres, à les encadrer et à mesurer des distances sur la droite.",
+    "objectives": [
+      "Comparer deux réels avec le signe de leur différence.",
+      "Utiliser l'ordre avec l'addition et la multiplication.",
+      "Comparer des carrés, des racines et des inverses.",
+      "Écrire un ensemble de réels sous forme d'intervalle.",
+      "Calculer une valeur absolue et l'utiliser comme distance.",
+      "Encadrer une somme, une différence, un produit et donner une valeur approchée."
+    ],
+    "prerequisites": [
+      "Les ensembles de nombres et la droite graduée.",
+      "Les identités remarquables : $(a-b)^2 = a^2 - 2ab + b^2$.",
+      "Le calcul sur les fractions et les racines carrées."
+    ],
+    "lesson": [
+      {
+        "title": "Comparer avec la différence",
+        "body": "<p>Pour comparer deux réels $a$ et $b$, on étudie le <b>signe de $a - b$</b> :</p><ul><li>si $a - b > 0$, alors $a > b$ ;</li><li>si $a - b < 0$, alors $a < b$ ;</li><li>si $a - b = 0$, alors $a = b$.</li></ul><p>Exemple : comparer $\\frac{3}{7}$ et $\\frac{2}{5}$. On calcule $\\frac{3}{7} - \\frac{2}{5} = \\frac{15 - 14}{35} = \\frac{1}{35} > 0$. Donc $\\frac{3}{7} > \\frac{2}{5}$.</p>",
+        "key": "$a \\le b \\iff a - b \\le 0$",
+        "check": { "q": "Montre que $a^2 + 1 \\ge 2a$ pour tout réel $a$.", "a": "$a^2 + 1 - 2a = (a-1)^2 \\ge 0$, donc $a^2 + 1 \\ge 2a$." }
+      },
+      {
+        "title": "Ordre et addition",
+        "body": "<p>On peut <b>ajouter</b> le même nombre aux deux membres : si $a \\le b$, alors $a + c \\le b + c$.</p><p>On peut <b>additionner</b> deux inégalités de même sens : si $a \\le b$ et $c \\le d$, alors $a + c \\le b + d$.</p><p>Exemple : si $x \\le 3$ et $y \\le 5$, alors $x + y \\le 8$.</p><p>Attention : on ne <b>soustrait</b> jamais deux inégalités membre à membre.</p>",
+        "key": "$a \\le b$ et $c \\le d \\Rightarrow a + c \\le b + d$",
+        "check": { "q": "Si $x - 4 \\le 1$, que peut-on dire de $x$ ?", "a": "On ajoute 4 aux deux membres : $x \\le 5$." }
+      },
+      {
+        "title": "Ordre et multiplication",
+        "body": "<p>On multiplie les deux membres par un nombre $c$ :</p><ul><li>si $c > 0$, le sens <b>ne change pas</b> : $a \\le b \\Rightarrow ac \\le bc$ ;</li><li>si $c < 0$, le sens <b>change</b> : $a \\le b \\Rightarrow ac \\ge bc$.</li></ul><p>Exemple : $2 < 5$ donne $-3\\times2 > -3\\times5$, c'est-à-dire $-6 > -15$.</p><p>Pour des nombres <b>positifs</b> : si $0 \\le a \\le b$ et $0 \\le c \\le d$, alors $ac \\le bd$.</p>",
+        "key": "Multiplier par un négatif change le sens de l'inégalité.",
+        "check": { "q": "Résous $-2x \\le 6$.", "a": "On divise par $-2$ (négatif), le sens change : $x \\ge -3$." }
+      },
+      {
+        "title": "Carrés, racines et inverses",
+        "body": "<p>Pour $a \\ge 0$ et $b \\ge 0$ : $a \\le b \\iff a^2 \\le b^2 \\iff \\sqrt{a} \\le \\sqrt{b}$.</p><p>Pour $a > 0$ et $b > 0$ : $a \\le b \\iff \\frac{1}{a} \\ge \\frac{1}{b}$. Le passage à l'inverse <b>change le sens</b>.</p><p>Exemple : comparer $2\\sqrt{3}$ et $3\\sqrt{2}$. Ils sont positifs. $(2\\sqrt{3})^2 = 12$ et $(3\\sqrt{2})^2 = 18$. Comme $12 < 18$, on a $2\\sqrt{3} < 3\\sqrt{2}$.</p><p>À retenir :</p><ul><li>si $0 < a < 1$ : $a^2 < a < \\sqrt{a}$ ;</li><li>si $a > 1$ : $\\sqrt{a} < a < a^2$.</li></ul>",
+        "key": "Pour des positifs : comparer $a$ et $b$ revient à comparer $a^2$ et $b^2$.",
+        "check": { "q": "Compare $\\frac{1}{\\sqrt{5}}$ et $\\frac{1}{\\sqrt{7}}$.", "a": "$\\sqrt{5} < \\sqrt{7}$ et ils sont positifs, donc $\\frac{1}{\\sqrt{5}} > \\frac{1}{\\sqrt{7}}$." }
+      },
+      {
+        "title": "Les intervalles",
+        "body": "<p>Un intervalle est un « morceau » de la droite réelle. Soit $a < b$ :</p><table><tr><th>Inégalité</th><th>Intervalle</th></tr><tr><td>$a \\le x \\le b$</td><td>$[a, b]$</td></tr><tr><td>$a < x < b$</td><td>$]a, b[$</td></tr><tr><td>$a \\le x < b$</td><td>$[a, b[$</td></tr><tr><td>$a < x \\le b$</td><td>$]a, b]$</td></tr><tr><td>$x \\ge a$</td><td>$[a, +\\infty[$</td></tr><tr><td>$x > a$</td><td>$]a, +\\infty[$</td></tr><tr><td>$x \\le b$</td><td>$]-\\infty, b]$</td></tr><tr><td>$x < b$</td><td>$]-\\infty, b[$</td></tr></table><p>Le crochet tourné vers le nombre veut dire « compris ». Du côté de $\\infty$, le crochet est toujours ouvert.</p><p>L'<b>intersection</b> $I \\cap J$ contient les nombres qui sont dans $I$ <b>et</b> dans $J$. La <b>réunion</b> $I \\cup J$ contient ceux qui sont dans $I$ <b>ou</b> dans $J$.</p>",
+        "key": "$[a, b] = \\{x \\in \\mathbb{R} \\mid a \\le x \\le b\\}$",
+        "check": { "q": "Écris « $x \\ge -2$ et $x < 5$ » sous forme d'intervalle.", "a": "$x \\in [-2, 5[$." }
+      },
+      {
+        "title": "Valeur absolue et distance",
+        "body": "<p>La <b>valeur absolue</b> de $x$ est : $|x| = x$ si $x \\ge 0$, et $|x| = -x$ si $x \\le 0$. Elle est toujours positive.</p><p>Exemples : $|5| = 5$, $|-3| = 3$, $|1 - \\sqrt{2}| = \\sqrt{2} - 1$ (car $1 - \\sqrt{2} < 0$).</p><p>La <b>distance</b> entre $x$ et $y$ sur la droite est $|x - y|$. Exemple : la distance entre $-2$ et $3$ est $|-2 - 3| = 5$.</p><p>Propriétés : $|xy| = |x|\\,|y|$ ; $\\sqrt{x^2} = |x|$ ; $|x + y| \\le |x| + |y|$.</p><p>Pour $r > 0$ : $|x - a| \\le r \\iff a - r \\le x \\le a + r \\iff x \\in [a - r, a + r]$.</p>",
+        "key": "$|x - a| \\le r \\iff x \\in [a - r, a + r]$",
+        "check": { "q": "Résous $|x - 3| \\le 2$.", "a": "$3 - 2 \\le x \\le 3 + 2$, donc $x \\in [1, 5]$." }
+      },
+      {
+        "title": "Encadrement",
+        "body": "<p><b>Encadrer</b> $x$, c'est trouver $a$ et $b$ tels que $a \\le x \\le b$. Le nombre $b - a$ est l'<b>amplitude</b> de l'encadrement.</p><p>Exemple : $2 \\le x \\le 3$ et $1 \\le y \\le 4$.</p><ul><li>Somme : $2 + 1 \\le x + y \\le 3 + 4$, donc $3 \\le x + y \\le 7$.</li><li>Différence : on encadre d'abord $-y$ : $-4 \\le -y \\le -1$. Puis $2 - 4 \\le x - y \\le 3 - 1$, donc $-2 \\le x - y \\le 2$.</li><li>Produit (tout est positif) : $2\\times1 \\le xy \\le 3\\times4$, donc $2 \\le xy \\le 12$.</li><li>Inverse : $\\frac{1}{4} \\le \\frac{1}{y} \\le 1$.</li></ul>",
+        "key": "$x - y = x + (-y)$ : on encadre $-y$, puis on additionne.",
+        "check": { "q": "Si $1 \\le x \\le 2$, encadre $3x + 1$.", "a": "$3 \\le 3x \\le 6$, donc $4 \\le 3x + 1 \\le 7$." }
+      },
+      {
+        "title": "Valeur approchée",
+        "body": "<p>Si $a \\le x \\le b$ avec $b - a = r$ :</p><ul><li>$a$ est une <b>valeur approchée par défaut</b> de $x$ à $r$ près ;</li><li>$b$ est une <b>valeur approchée par excès</b> de $x$ à $r$ près.</li></ul><p>Exemple : $1{,}41 \\le \\sqrt{2} \\le 1{,}42$. Donc $1{,}41$ est une valeur approchée par défaut de $\\sqrt{2}$ à $10^{-2}$ près, et $1{,}42$ une valeur approchée par excès.</p><p>Plus généralement, si $|x - a| \\le r$, on dit que $a$ est une valeur approchée de $x$ à $r$ près.</p>",
+        "key": "$a \\le x \\le a + r$ : $a$ est une valeur approchée par défaut de $x$ à $r$ près.",
+        "check": { "q": "On sait que $3{,}14 \\le \\pi \\le 3{,}15$. Donne une valeur approchée par excès de $\\pi$ à $10^{-2}$ près.", "a": "$3{,}15$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Comparer deux fractions",
+        "problem": "Compare $\\frac{5}{8}$ et $\\frac{7}{11}$.",
+        "steps": [
+          { "do": "On calcule la différence : $\\frac{5}{8} - \\frac{7}{11} = \\frac{5\\times11 - 7\\times8}{88}$.", "why": "On met au même dénominateur $8\\times11 = 88$." },
+          { "do": "$\\frac{55 - 56}{88} = -\\frac{1}{88}$.", "why": "On calcule le numérateur." },
+          { "do": "$-\\frac{1}{88} < 0$, donc $\\frac{5}{8} < \\frac{7}{11}$.", "why": "Si $a - b < 0$, alors $a < b$." }
+        ],
+        "answer": "$\\frac{5}{8} < \\frac{7}{11}$."
+      },
+      {
+        "title": "Encadrer des expressions",
+        "problem": "On sait que $1 \\le x \\le 2$ et $-3 \\le y \\le -1$. Encadre $2x + y$ et $x - y$.",
+        "steps": [
+          { "do": "$2 \\le 2x \\le 4$.", "why": "On multiplie par 2, qui est positif : le sens ne change pas." },
+          { "do": "$2 + (-3) \\le 2x + y \\le 4 + (-1)$, donc $-1 \\le 2x + y \\le 3$.", "why": "On additionne deux inégalités de même sens." },
+          { "do": "$1 \\le -y \\le 3$.", "why": "On multiplie par $-1$ : le sens change, et les bornes s'échangent." },
+          { "do": "$1 + 1 \\le x - y \\le 2 + 3$, donc $2 \\le x - y \\le 5$.", "why": "$x - y = x + (-y)$ : on additionne." }
+        ],
+        "answer": "$-1 \\le 2x + y \\le 3$ et $2 \\le x - y \\le 5$."
+      },
+      {
+        "title": "Résoudre une inéquation avec valeur absolue",
+        "problem": "Résous $|2x - 1| \\le 3$.",
+        "steps": [
+          { "do": "$|2x - 1| \\le 3 \\iff -3 \\le 2x - 1 \\le 3$.", "why": "$|X| \\le r \\iff -r \\le X \\le r$." },
+          { "do": "$-2 \\le 2x \\le 4$.", "why": "On ajoute 1 aux trois membres." },
+          { "do": "$-1 \\le x \\le 2$.", "why": "On divise par 2, qui est positif." }
+        ],
+        "answer": "$S = [-1, 2]$."
+      },
+      {
+        "title": "Valeur approchée d'une expression",
+        "problem": "On sait que $1{,}732 \\le \\sqrt{3} \\le 1{,}733$. Encadre $2\\sqrt{3} - 1$ et donne son amplitude.",
+        "steps": [
+          { "do": "$3{,}464 \\le 2\\sqrt{3} \\le 3{,}466$.", "why": "On multiplie par 2, qui est positif." },
+          { "do": "$2{,}464 \\le 2\\sqrt{3} - 1 \\le 2{,}466$.", "why": "On ajoute $-1$ aux trois membres." },
+          { "do": "Amplitude : $2{,}466 - 2{,}464 = 0{,}002$.", "why": "L'amplitude est la borne du haut moins la borne du bas." }
+        ],
+        "answer": "$2{,}464 \\le 2\\sqrt{3} - 1 \\le 2{,}466$, amplitude $2\\times10^{-3}$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$x \\le 3$, donc $-2x \\le -6$.", "right": "$x \\le 3$, donc $-2x \\ge -6$.", "why": "Multiplier par un nombre négatif change le sens de l'inégalité." },
+      { "wrong": "$2 \\le x \\le 3$ et $1 \\le y \\le 4$, donc $2 - 1 \\le x - y \\le 3 - 4$.", "right": "On encadre $-y$ : $-4 \\le -y \\le -1$, donc $-2 \\le x - y \\le 2$.", "why": "On ne soustrait pas des inégalités. On additionne avec l'encadrement de $-y$." },
+      { "wrong": "$2 < 3$, donc $\\frac{1}{2} < \\frac{1}{3}$.", "right": "$2 < 3$, donc $\\frac{1}{2} > \\frac{1}{3}$.", "why": "Pour des nombres positifs, le passage à l'inverse change le sens." },
+      { "wrong": "$a \\le b$, donc $a^2 \\le b^2$ (toujours).", "right": "C'est vrai seulement si $a \\ge 0$ et $b \\ge 0$.", "why": "Contre-exemple : $-5 \\le 1$, mais $25 > 1$." },
+      { "wrong": "$|a + b| = |a| + |b|$.", "right": "$|a + b| \\le |a| + |b|$.", "why": "Contre-exemple : $|3 + (-5)| = 2$, mais $|3| + |-5| = 8$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Compare $\\frac{4}{9}$ et $\\frac{3}{7}$.", "hints": ["Calcule la différence $\\frac{4}{9} - \\frac{3}{7}$.", "Le dénominateur commun est 63."], "answer": "$\\frac{4}{9} - \\frac{3}{7} = \\frac{28 - 27}{63} = \\frac{1}{63} > 0$, donc $\\frac{4}{9} > \\frac{3}{7}$." },
+      { "level": 1, "q": "Écris sous forme d'intervalle : $x \\ge 3$ ; $-1 < x \\le 4$ ; $x < 0$.", "hints": ["Le crochet est fermé quand le nombre est compris.", "Du côté de $\\infty$, le crochet est toujours ouvert."], "answer": "$[3, +\\infty[$ ; $]-1, 4]$ ; $]-\\infty, 0[$." },
+      { "level": 2, "q": "Calcule $|\\sqrt{3} - 2|$ et $|\\pi - 3|$.", "hints": ["$\\sqrt{3} \\approx 1{,}73$ : quel est le signe de $\\sqrt{3} - 2$ ?", "$\\pi \\approx 3{,}14$."], "answer": "$\\sqrt{3} - 2 < 0$, donc $|\\sqrt{3} - 2| = 2 - \\sqrt{3}$. $\\pi - 3 > 0$, donc $|\\pi - 3| = \\pi - 3$." },
+      { "level": 2, "q": "On sait que $2 \\le x \\le 5$ et $1 \\le y \\le 3$. Encadre $x + y$, $x - y$, $xy$ et $\\frac{x}{y}$.", "hints": ["Pour $x - y$, encadre d'abord $-y$.", "Pour $\\frac{x}{y}$, encadre $\\frac{1}{y}$, puis multiplie (tout est positif)."], "answer": "$3 \\le x + y \\le 8$ ; $-1 \\le x - y \\le 4$ ; $2 \\le xy \\le 15$ ; $\\frac{2}{3} \\le \\frac{x}{y} \\le 5$." },
+      { "level": 3, "q": "Résous $|x + 2| \\le 5$, puis $|x - 1| > 3$.", "hints": ["$|x + 2| = |x - (-2)|$ : distance entre $x$ et $-2$.", "$|X| > 3 \\iff X > 3$ ou $X < -3$."], "answer": "$-7 \\le x \\le 3$, donc $S = [-7, 3]$. Puis $x > 4$ ou $x < -2$, donc $S = ]-\\infty, -2[ \\cup ]4, +\\infty[$." },
+      { "level": 3, "q": "Montre que pour tous réels $a > 0$ et $b > 0$ : $\\frac{a}{b} + \\frac{b}{a} \\ge 2$.", "hints": ["Étudie le signe de $\\frac{a}{b} + \\frac{b}{a} - 2$.", "Mets au même dénominateur $ab$."], "answer": "$\\frac{a}{b} + \\frac{b}{a} - 2 = \\frac{a^2 + b^2 - 2ab}{ab} = \\frac{(a-b)^2}{ab} \\ge 0$, car $(a-b)^2 \\ge 0$ et $ab > 0$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Si $x < 4$, alors :", "choices": ["$x + 3 < 7$", "$x + 3 > 7$", "$x + 3 < 4$", "$x + 3 = 7$"], "answer": 0, "explain": "On ajoute 3 aux deux membres : le sens ne change pas." },
+      { "level": 1, "q": "Si $x \\le 2$, alors :", "choices": ["$-3x \\le -6$", "$-3x \\ge -6$", "$-3x \\le 6$", "$-3x \\ge 6$"], "answer": 1, "explain": "On multiplie par $-3$, qui est négatif : le sens change. $-3\\times2 = -6$." },
+      { "level": 1, "q": "L'ensemble des réels $x$ tels que $-1 \\le x < 3$ est :", "choices": ["$]-1, 3]$", "$[-1, 3]$", "$[-1, 3[$", "$]-1, 3[$"], "answer": 2, "explain": "$-1$ est compris (crochet fermé), $3$ ne l'est pas (crochet ouvert)." },
+      { "level": 1, "q": "$|3 - 8| = $", "choices": ["$-5$", "$5$", "$11$", "$-11$"], "answer": 1, "explain": "$3 - 8 = -5$ et $|-5| = 5$. Une valeur absolue n'est jamais négative." },
+      { "level": 2, "q": "Compare $2\\sqrt{5}$ et $3\\sqrt{2}$.", "choices": ["$2\\sqrt{5} < 3\\sqrt{2}$", "$2\\sqrt{5} = 3\\sqrt{2}$", "$2\\sqrt{5} > 3\\sqrt{2}$", "On ne peut pas comparer."], "answer": 2, "explain": "Les deux sont positifs. $(2\\sqrt{5})^2 = 20$ et $(3\\sqrt{2})^2 = 18$. Comme $20 > 18$, $2\\sqrt{5} > 3\\sqrt{2}$." },
+      { "level": 2, "q": "Si $2 \\le x \\le 4$, alors :", "choices": ["$2 \\le \\frac{1}{x} \\le 4$", "$\\frac{1}{4} \\le \\frac{1}{x} \\le \\frac{1}{2}$", "$\\frac{1}{2} \\le \\frac{1}{x} \\le \\frac{1}{4}$", "$-4 \\le \\frac{1}{x} \\le -2$"], "answer": 1, "explain": "Pour des positifs, l'inverse change le sens : $\\frac{1}{4} \\le \\frac{1}{x} \\le \\frac{1}{2}$." },
+      { "level": 2, "q": "$|x - 2| \\le 3$ équivaut à :", "choices": ["$x \\in [-1, 5]$", "$x \\in [-5, 1]$", "$x \\in [2, 3]$", "$x \\in [-3, 3]$"], "answer": 0, "explain": "$2 - 3 \\le x \\le 2 + 3$, donc $-1 \\le x \\le 5$." },
+      { "level": 2, "q": "$[1, 5] \\cap [3, 8] = $", "choices": ["$[1, 8]$", "$[3, 5]$", "$[5, 8]$", "$[1, 3]$"], "answer": 1, "explain": "L'intersection contient les nombres qui sont dans les deux intervalles : de 3 à 5." },
+      { "level": 3, "q": "Si $1 \\le x \\le 3$ et $2 \\le y \\le 5$, alors :", "choices": ["$-1 \\le x - y \\le -2$", "$-4 \\le x - y \\le 1$", "$-1 \\le x - y \\le 2$", "$3 \\le x - y \\le 8$"], "answer": 1, "explain": "$-5 \\le -y \\le -2$. On additionne : $1 - 5 \\le x - y \\le 3 - 2$, donc $-4 \\le x - y \\le 1$." },
+      { "level": 3, "q": "Si $0 < a < 1$, alors :", "choices": ["$a^2 < a < \\sqrt{a}$", "$\\sqrt{a} < a < a^2$", "$a < a^2 < \\sqrt{a}$", "$a^2 < \\sqrt{a} < a$"], "answer": 0, "explain": "Exemple avec $a = 0{,}25$ : $a^2 = 0{,}0625$ et $\\sqrt{a} = 0{,}5$. Donc $a^2 < a < \\sqrt{a}$." },
+      { "level": 3, "q": "On sait que $1{,}41 \\le \\sqrt{2} \\le 1{,}42$. Alors $1{,}41$ est :", "choices": ["une valeur approchée par excès de $\\sqrt{2}$ à $10^{-2}$ près", "une valeur approchée par défaut de $\\sqrt{2}$ à $10^{-2}$ près", "la valeur exacte de $\\sqrt{2}$", "une valeur approchée par excès de $\\sqrt{2}$ à $10^{-1}$ près"], "answer": 1, "explain": "$1{,}41$ est plus petit que $\\sqrt{2}$ (par défaut), et l'amplitude est $1{,}42 - 1{,}41 = 10^{-2}$." }
+    ],
+    "cards": [
+      { "front": "Comment comparer $a$ et $b$ ?", "back": "On étudie le signe de $a - b$." },
+      { "front": "Multiplier une inégalité par $c < 0$", "back": "Le sens de l'inégalité change." },
+      { "front": "Peut-on soustraire deux inégalités ?", "back": "Non. On encadre $-y$, puis on additionne." },
+      { "front": "Comparer des carrés (pour $a, b \\ge 0$)", "back": "$a \\le b \\iff a^2 \\le b^2$" },
+      { "front": "Comparer des inverses (pour $a, b > 0$)", "back": "$a \\le b \\iff \\frac{1}{a} \\ge \\frac{1}{b}$" },
+      { "front": "Définition de $|x|$", "back": "$|x| = x$ si $x \\ge 0$ ; $|x| = -x$ si $x \\le 0$." },
+      { "front": "Distance entre $x$ et $y$", "back": "$|x - y|$" },
+      { "front": "$|x - a| \\le r$ équivaut à…", "back": "$a - r \\le x \\le a + r$, c'est-à-dire $x \\in [a - r, a + r]$." },
+      { "front": "Que veut dire $]a, b]$ ?", "back": "$a < x \\le b$ : $a$ exclu, $b$ compris." },
+      { "front": "Valeur approchée par défaut à $r$ près", "back": "$a$ tel que $a \\le x \\le a + r$." }
+    ],
+    "summary": [
+      "$a \\le b \\iff a - b \\le 0$.",
+      "On peut additionner des inégalités de même sens, jamais les soustraire.",
+      "Multiplier par un négatif change le sens ; passer à l'inverse (positifs) aussi.",
+      "Pour $a, b \\ge 0$ : $a \\le b \\iff a^2 \\le b^2 \\iff \\sqrt{a} \\le \\sqrt{b}$.",
+      "$|x - y|$ est la distance entre $x$ et $y$ ; $|x - a| \\le r \\iff x \\in [a - r, a + r]$.",
+      "Encadrement $a \\le x \\le b$ : amplitude $b - a$ ; $a$ par défaut, $b$ par excès."
+    ]
+  },
+  "ar": {
+    "title": "الترتيب في المجموعة IR",
+    "hook": "يقول الطبيب: «درجة الحرارة العادية بين 36,5 °C و 37,5 °C.» هذا تأطير! وتقول ورقة منتوج: «طول هذا السلك 2 m بتقريب 1 cm.» هذه قيمة مقربة. في هذا الدرس ستتعلم مقارنة الأعداد وتأطيرها وقياس المسافات على المستقيم.",
+    "objectives": [
+      "مقارنة عددين حقيقيين بدراسة إشارة فرقهما.",
+      "استعمال الترتيب مع الجمع والضرب.",
+      "مقارنة المربعات والجذور والمقلوبات.",
+      "كتابة مجموعة من الأعداد الحقيقية على شكل مجال.",
+      "حساب القيمة المطلقة واستعمالها كمسافة.",
+      "تأطير مجموع وفرق وجداء، وإعطاء قيمة مقربة."
+    ],
+    "prerequisites": [
+      "مجموعات الأعداد والمستقيم المدرج.",
+      "المتطابقات الهامة: $(a-b)^2 = a^2 - 2ab + b^2$.",
+      "الحساب على الكسور والجذور المربعة."
+    ],
+    "lesson": [
+      {
+        "title": "المقارنة بواسطة الفرق",
+        "body": "<p>لمقارنة عددين حقيقيين $a$ و $b$، ندرس <b>إشارة $a - b$</b>:</p><ul><li>إذا كان $a - b > 0$، فإن $a > b$؛</li><li>إذا كان $a - b < 0$، فإن $a < b$؛</li><li>إذا كان $a - b = 0$، فإن $a = b$.</li></ul><p>مثال: مقارنة $\\frac{3}{7}$ و $\\frac{2}{5}$. نحسب $\\frac{3}{7} - \\frac{2}{5} = \\frac{15 - 14}{35} = \\frac{1}{35} > 0$. إذن $\\frac{3}{7} > \\frac{2}{5}$.</p>",
+        "key": "$a \\le b \\iff a - b \\le 0$",
+        "check": { "q": "بيّن أن $a^2 + 1 \\ge 2a$ لكل عدد حقيقي $a$.", "a": "$a^2 + 1 - 2a = (a-1)^2 \\ge 0$، إذن $a^2 + 1 \\ge 2a$." }
+      },
+      {
+        "title": "الترتيب والجمع",
+        "body": "<p>يمكن <b>إضافة</b> نفس العدد إلى طرفي متفاوتة: إذا كان $a \\le b$، فإن $a + c \\le b + c$.</p><p>يمكن <b>جمع</b> متفاوتتين لهما نفس المنحى: إذا كان $a \\le b$ و $c \\le d$، فإن $a + c \\le b + d$.</p><p>مثال: إذا كان $x \\le 3$ و $y \\le 5$، فإن $x + y \\le 8$.</p><p>انتبه: لا <b>نطرح</b> أبدا متفاوتتين طرفا بطرف.</p>",
+        "key": "$a \\le b$ و $c \\le d \\Rightarrow a + c \\le b + d$",
+        "check": { "q": "إذا كان $x - 4 \\le 1$، ماذا نستنتج حول $x$؟", "a": "نضيف 4 إلى الطرفين: $x \\le 5$." }
+      },
+      {
+        "title": "الترتيب والضرب",
+        "body": "<p>نضرب طرفي متفاوتة في عدد $c$:</p><ul><li>إذا كان $c > 0$، <b>لا يتغير</b> المنحى: $a \\le b \\Rightarrow ac \\le bc$؛</li><li>إذا كان $c < 0$، <b>يتغير</b> المنحى: $a \\le b \\Rightarrow ac \\ge bc$.</li></ul><p>مثال: $2 < 5$ تعطي $-3\\times2 > -3\\times5$، أي $-6 > -15$.</p><p>بالنسبة للأعداد <b>الموجبة</b>: إذا كان $0 \\le a \\le b$ و $0 \\le c \\le d$، فإن $ac \\le bd$.</p>",
+        "key": "الضرب في عدد سالب يغير منحى المتفاوتة.",
+        "check": { "q": "حل $-2x \\le 6$.", "a": "نقسم على $-2$ (سالب)، فيتغير المنحى: $x \\ge -3$." }
+      },
+      {
+        "title": "المربعات والجذور والمقلوبات",
+        "body": "<p>من أجل $a \\ge 0$ و $b \\ge 0$: $a \\le b \\iff a^2 \\le b^2 \\iff \\sqrt{a} \\le \\sqrt{b}$.</p><p>من أجل $a > 0$ و $b > 0$: $a \\le b \\iff \\frac{1}{a} \\ge \\frac{1}{b}$. الانتقال إلى المقلوب <b>يغير المنحى</b>.</p><p>مثال: مقارنة $2\\sqrt{3}$ و $3\\sqrt{2}$. العددان موجبان. $(2\\sqrt{3})^2 = 12$ و $(3\\sqrt{2})^2 = 18$. بما أن $12 < 18$، فإن $2\\sqrt{3} < 3\\sqrt{2}$.</p><p>تذكر:</p><ul><li>إذا كان $0 < a < 1$: $a^2 < a < \\sqrt{a}$؛</li><li>إذا كان $a > 1$: $\\sqrt{a} < a < a^2$.</li></ul>",
+        "key": "بالنسبة لعددين موجبين: مقارنة $a$ و $b$ تعود إلى مقارنة $a^2$ و $b^2$.",
+        "check": { "q": "قارن $\\frac{1}{\\sqrt{5}}$ و $\\frac{1}{\\sqrt{7}}$.", "a": "$\\sqrt{5} < \\sqrt{7}$ والعددان موجبان، إذن $\\frac{1}{\\sqrt{5}} > \\frac{1}{\\sqrt{7}}$." }
+      },
+      {
+        "title": "المجالات",
+        "body": "<p>المجال «جزء» من المستقيم العددي. ليكن $a < b$:</p><table><tr><th>المتفاوتة</th><th>المجال</th></tr><tr><td>$a \\le x \\le b$</td><td>$[a, b]$</td></tr><tr><td>$a < x < b$</td><td>$]a, b[$</td></tr><tr><td>$a \\le x < b$</td><td>$[a, b[$</td></tr><tr><td>$a < x \\le b$</td><td>$]a, b]$</td></tr><tr><td>$x \\ge a$</td><td>$[a, +\\infty[$</td></tr><tr><td>$x > a$</td><td>$]a, +\\infty[$</td></tr><tr><td>$x \\le b$</td><td>$]-\\infty, b]$</td></tr><tr><td>$x < b$</td><td>$]-\\infty, b[$</td></tr></table><p>المعقوف المتجه نحو العدد يعني أن العدد «ينتمي». من جهة $\\infty$، يكون المعقوف دائما مفتوحا.</p><p><b>التقاطع</b> $I \\cap J$ يضم الأعداد التي تنتمي إلى $I$ <b>و</b> إلى $J$. <b>الاتحاد</b> $I \\cup J$ يضم الأعداد التي تنتمي إلى $I$ <b>أو</b> إلى $J$.</p>",
+        "key": "$[a, b] = \\{x \\in \\mathbb{R} \\mid a \\le x \\le b\\}$",
+        "check": { "q": "اكتب «$x \\ge -2$ و $x < 5$» على شكل مجال.", "a": "$x \\in [-2, 5[$." }
+      },
+      {
+        "title": "القيمة المطلقة والمسافة",
+        "body": "<p><b>القيمة المطلقة</b> للعدد $x$ هي: $|x| = x$ إذا كان $x \\ge 0$، و $|x| = -x$ إذا كان $x \\le 0$. وهي دائما موجبة.</p><p>أمثلة: $|5| = 5$ و $|-3| = 3$ و $|1 - \\sqrt{2}| = \\sqrt{2} - 1$ (لأن $1 - \\sqrt{2} < 0$).</p><p><b>المسافة</b> بين $x$ و $y$ على المستقيم هي $|x - y|$. مثال: المسافة بين $-2$ و $3$ هي $|-2 - 3| = 5$.</p><p>خاصيات: $|xy| = |x|\\,|y|$ ؛ $\\sqrt{x^2} = |x|$ ؛ $|x + y| \\le |x| + |y|$.</p><p>من أجل $r > 0$: $|x - a| \\le r \\iff a - r \\le x \\le a + r \\iff x \\in [a - r, a + r]$.</p>",
+        "key": "$|x - a| \\le r \\iff x \\in [a - r, a + r]$",
+        "check": { "q": "حل $|x - 3| \\le 2$.", "a": "$3 - 2 \\le x \\le 3 + 2$، إذن $x \\in [1, 5]$." }
+      },
+      {
+        "title": "التأطير",
+        "body": "<p><b>تأطير</b> العدد $x$ هو إيجاد عددين $a$ و $b$ بحيث $a \\le x \\le b$. العدد $b - a$ هو <b>سعة</b> التأطير.</p><p>مثال: $2 \\le x \\le 3$ و $1 \\le y \\le 4$.</p><ul><li>المجموع: $2 + 1 \\le x + y \\le 3 + 4$، إذن $3 \\le x + y \\le 7$.</li><li>الفرق: نؤطر أولا $-y$: $-4 \\le -y \\le -1$. ثم $2 - 4 \\le x - y \\le 3 - 1$، إذن $-2 \\le x - y \\le 2$.</li><li>الجداء (كل الأعداد موجبة): $2\\times1 \\le xy \\le 3\\times4$، إذن $2 \\le xy \\le 12$.</li><li>المقلوب: $\\frac{1}{4} \\le \\frac{1}{y} \\le 1$.</li></ul>",
+        "key": "$x - y = x + (-y)$: نؤطر $-y$ ثم نجمع.",
+        "check": { "q": "إذا كان $1 \\le x \\le 2$، أطّر $3x + 1$.", "a": "$3 \\le 3x \\le 6$، إذن $4 \\le 3x + 1 \\le 7$." }
+      },
+      {
+        "title": "القيمة المقربة",
+        "body": "<p>إذا كان $a \\le x \\le b$ مع $b - a = r$:</p><ul><li>$a$ <b>قيمة مقربة بتفريط</b> للعدد $x$ إلى $r$؛</li><li>$b$ <b>قيمة مقربة بإفراط</b> للعدد $x$ إلى $r$.</li></ul><p>مثال: $1{,}41 \\le \\sqrt{2} \\le 1{,}42$. إذن $1{,}41$ قيمة مقربة بتفريط للعدد $\\sqrt{2}$ إلى $10^{-2}$، و $1{,}42$ قيمة مقربة بإفراط.</p><p>بصفة عامة، إذا كان $|x - a| \\le r$، نقول إن $a$ قيمة مقربة للعدد $x$ إلى $r$.</p>",
+        "key": "$a \\le x \\le a + r$: $a$ قيمة مقربة بتفريط للعدد $x$ إلى $r$.",
+        "check": { "q": "نعلم أن $3{,}14 \\le \\pi \\le 3{,}15$. أعط قيمة مقربة بإفراط للعدد $\\pi$ إلى $10^{-2}$.", "a": "$3{,}15$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "مقارنة كسرين",
+        "problem": "قارن $\\frac{5}{8}$ و $\\frac{7}{11}$.",
+        "steps": [
+          { "do": "نحسب الفرق: $\\frac{5}{8} - \\frac{7}{11} = \\frac{5\\times11 - 7\\times8}{88}$.", "why": "نوحد المقامات: $8\\times11 = 88$." },
+          { "do": "$\\frac{55 - 56}{88} = -\\frac{1}{88}$.", "why": "نحسب البسط." },
+          { "do": "$-\\frac{1}{88} < 0$، إذن $\\frac{5}{8} < \\frac{7}{11}$.", "why": "إذا كان $a - b < 0$، فإن $a < b$." }
+        ],
+        "answer": "$\\frac{5}{8} < \\frac{7}{11}$."
+      },
+      {
+        "title": "تأطير تعابير",
+        "problem": "نعلم أن $1 \\le x \\le 2$ و $-3 \\le y \\le -1$. أطّر $2x + y$ و $x - y$.",
+        "steps": [
+          { "do": "$2 \\le 2x \\le 4$.", "why": "نضرب في 2، وهو موجب: المنحى لا يتغير." },
+          { "do": "$2 + (-3) \\le 2x + y \\le 4 + (-1)$، إذن $-1 \\le 2x + y \\le 3$.", "why": "نجمع متفاوتتين لهما نفس المنحى." },
+          { "do": "$1 \\le -y \\le 3$.", "why": "نضرب في $-1$: يتغير المنحى، ويتبادل الحدان مكانيهما." },
+          { "do": "$1 + 1 \\le x - y \\le 2 + 3$، إذن $2 \\le x - y \\le 5$.", "why": "$x - y = x + (-y)$: نجمع." }
+        ],
+        "answer": "$-1 \\le 2x + y \\le 3$ و $2 \\le x - y \\le 5$."
+      },
+      {
+        "title": "حل متراجحة بها قيمة مطلقة",
+        "problem": "حل $|2x - 1| \\le 3$.",
+        "steps": [
+          { "do": "$|2x - 1| \\le 3 \\iff -3 \\le 2x - 1 \\le 3$.", "why": "$|X| \\le r \\iff -r \\le X \\le r$." },
+          { "do": "$-2 \\le 2x \\le 4$.", "why": "نضيف 1 إلى الأطراف الثلاثة." },
+          { "do": "$-1 \\le x \\le 2$.", "why": "نقسم على 2، وهو موجب." }
+        ],
+        "answer": "$S = [-1, 2]$."
+      },
+      {
+        "title": "قيمة مقربة لتعبير",
+        "problem": "نعلم أن $1{,}732 \\le \\sqrt{3} \\le 1{,}733$. أطّر $2\\sqrt{3} - 1$ وأعط سعة التأطير.",
+        "steps": [
+          { "do": "$3{,}464 \\le 2\\sqrt{3} \\le 3{,}466$.", "why": "نضرب في 2، وهو موجب." },
+          { "do": "$2{,}464 \\le 2\\sqrt{3} - 1 \\le 2{,}466$.", "why": "نضيف $-1$ إلى الأطراف الثلاثة." },
+          { "do": "السعة: $2{,}466 - 2{,}464 = 0{,}002$.", "why": "السعة هي الحد الأكبر ناقص الحد الأصغر." }
+        ],
+        "answer": "$2{,}464 \\le 2\\sqrt{3} - 1 \\le 2{,}466$، والسعة $2\\times10^{-3}$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$x \\le 3$، إذن $-2x \\le -6$.", "right": "$x \\le 3$، إذن $-2x \\ge -6$.", "why": "الضرب في عدد سالب يغير منحى المتفاوتة." },
+      { "wrong": "$2 \\le x \\le 3$ و $1 \\le y \\le 4$، إذن $2 - 1 \\le x - y \\le 3 - 4$.", "right": "نؤطر $-y$: $-4 \\le -y \\le -1$، إذن $-2 \\le x - y \\le 2$.", "why": "لا نطرح المتفاوتات. نجمع مع تأطير $-y$." },
+      { "wrong": "$2 < 3$، إذن $\\frac{1}{2} < \\frac{1}{3}$.", "right": "$2 < 3$، إذن $\\frac{1}{2} > \\frac{1}{3}$.", "why": "بالنسبة للأعداد الموجبة، الانتقال إلى المقلوب يغير المنحى." },
+      { "wrong": "$a \\le b$، إذن $a^2 \\le b^2$ (دائما).", "right": "هذا صحيح فقط إذا كان $a \\ge 0$ و $b \\ge 0$.", "why": "مثال مضاد: $-5 \\le 1$، لكن $25 > 1$." },
+      { "wrong": "$|a + b| = |a| + |b|$.", "right": "$|a + b| \\le |a| + |b|$.", "why": "مثال مضاد: $|3 + (-5)| = 2$، لكن $|3| + |-5| = 8$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "قارن $\\frac{4}{9}$ و $\\frac{3}{7}$.", "hints": ["احسب الفرق $\\frac{4}{9} - \\frac{3}{7}$.", "المقام المشترك هو 63."], "answer": "$\\frac{4}{9} - \\frac{3}{7} = \\frac{28 - 27}{63} = \\frac{1}{63} > 0$، إذن $\\frac{4}{9} > \\frac{3}{7}$." },
+      { "level": 1, "q": "اكتب على شكل مجال: $x \\ge 3$ ؛ $-1 < x \\le 4$ ؛ $x < 0$.", "hints": ["يكون المعقوف مغلقا عندما ينتمي العدد.", "من جهة $\\infty$، يكون المعقوف دائما مفتوحا."], "answer": "$[3, +\\infty[$ ؛ $]-1, 4]$ ؛ $]-\\infty, 0[$." },
+      { "level": 2, "q": "احسب $|\\sqrt{3} - 2|$ و $|\\pi - 3|$.", "hints": ["$\\sqrt{3} \\approx 1{,}73$: ما إشارة $\\sqrt{3} - 2$؟", "$\\pi \\approx 3{,}14$."], "answer": "$\\sqrt{3} - 2 < 0$، إذن $|\\sqrt{3} - 2| = 2 - \\sqrt{3}$. و $\\pi - 3 > 0$، إذن $|\\pi - 3| = \\pi - 3$." },
+      { "level": 2, "q": "نعلم أن $2 \\le x \\le 5$ و $1 \\le y \\le 3$. أطّر $x + y$ و $x - y$ و $xy$ و $\\frac{x}{y}$.", "hints": ["بالنسبة لـ $x - y$، أطّر أولا $-y$.", "بالنسبة لـ $\\frac{x}{y}$، أطّر $\\frac{1}{y}$ ثم اضرب (كل الأعداد موجبة)."], "answer": "$3 \\le x + y \\le 8$ ؛ $-1 \\le x - y \\le 4$ ؛ $2 \\le xy \\le 15$ ؛ $\\frac{2}{3} \\le \\frac{x}{y} \\le 5$." },
+      { "level": 3, "q": "حل $|x + 2| \\le 5$، ثم $|x - 1| > 3$.", "hints": ["$|x + 2| = |x - (-2)|$: المسافة بين $x$ و $-2$.", "$|X| > 3 \\iff X > 3$ أو $X < -3$."], "answer": "$-7 \\le x \\le 3$، إذن $S = [-7, 3]$. ثم $x > 4$ أو $x < -2$، إذن $S = ]-\\infty, -2[ \\cup ]4, +\\infty[$." },
+      { "level": 3, "q": "بيّن أنه لكل عددين حقيقيين $a > 0$ و $b > 0$: $\\frac{a}{b} + \\frac{b}{a} \\ge 2$.", "hints": ["ادرس إشارة $\\frac{a}{b} + \\frac{b}{a} - 2$.", "وحّد المقامات: المقام المشترك $ab$."], "answer": "$\\frac{a}{b} + \\frac{b}{a} - 2 = \\frac{a^2 + b^2 - 2ab}{ab} = \\frac{(a-b)^2}{ab} \\ge 0$، لأن $(a-b)^2 \\ge 0$ و $ab > 0$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "إذا كان $x < 4$، فإن:", "choices": ["$x + 3 < 7$", "$x + 3 > 7$", "$x + 3 < 4$", "$x + 3 = 7$"], "answer": 0, "explain": "نضيف 3 إلى الطرفين: المنحى لا يتغير." },
+      { "level": 1, "q": "إذا كان $x \\le 2$، فإن:", "choices": ["$-3x \\le -6$", "$-3x \\ge -6$", "$-3x \\le 6$", "$-3x \\ge 6$"], "answer": 1, "explain": "نضرب في $-3$، وهو سالب: يتغير المنحى. و $-3\\times2 = -6$." },
+      { "level": 1, "q": "مجموعة الأعداد الحقيقية $x$ التي تحقق $-1 \\le x < 3$ هي:", "choices": ["$]-1, 3]$", "$[-1, 3]$", "$[-1, 3[$", "$]-1, 3[$"], "answer": 2, "explain": "$-1$ ينتمي (معقوف مغلق)، و $3$ لا ينتمي (معقوف مفتوح)." },
+      { "level": 1, "q": "$|3 - 8| = $", "choices": ["$-5$", "$5$", "$11$", "$-11$"], "answer": 1, "explain": "$3 - 8 = -5$ و $|-5| = 5$. القيمة المطلقة لا تكون سالبة أبدا." },
+      { "level": 2, "q": "قارن $2\\sqrt{5}$ و $3\\sqrt{2}$.", "choices": ["$2\\sqrt{5} < 3\\sqrt{2}$", "$2\\sqrt{5} = 3\\sqrt{2}$", "$2\\sqrt{5} > 3\\sqrt{2}$", "لا يمكن المقارنة."], "answer": 2, "explain": "العددان موجبان. $(2\\sqrt{5})^2 = 20$ و $(3\\sqrt{2})^2 = 18$. بما أن $20 > 18$، فإن $2\\sqrt{5} > 3\\sqrt{2}$." },
+      { "level": 2, "q": "إذا كان $2 \\le x \\le 4$، فإن:", "choices": ["$2 \\le \\frac{1}{x} \\le 4$", "$\\frac{1}{4} \\le \\frac{1}{x} \\le \\frac{1}{2}$", "$\\frac{1}{2} \\le \\frac{1}{x} \\le \\frac{1}{4}$", "$-4 \\le \\frac{1}{x} \\le -2$"], "answer": 1, "explain": "بالنسبة للأعداد الموجبة، المقلوب يغير المنحى: $\\frac{1}{4} \\le \\frac{1}{x} \\le \\frac{1}{2}$." },
+      { "level": 2, "q": "$|x - 2| \\le 3$ تكافئ:", "choices": ["$x \\in [-1, 5]$", "$x \\in [-5, 1]$", "$x \\in [2, 3]$", "$x \\in [-3, 3]$"], "answer": 0, "explain": "$2 - 3 \\le x \\le 2 + 3$، إذن $-1 \\le x \\le 5$." },
+      { "level": 2, "q": "$[1, 5] \\cap [3, 8] = $", "choices": ["$[1, 8]$", "$[3, 5]$", "$[5, 8]$", "$[1, 3]$"], "answer": 1, "explain": "التقاطع يضم الأعداد التي تنتمي إلى المجالين معا: من 3 إلى 5." },
+      { "level": 3, "q": "إذا كان $1 \\le x \\le 3$ و $2 \\le y \\le 5$، فإن:", "choices": ["$-1 \\le x - y \\le -2$", "$-4 \\le x - y \\le 1$", "$-1 \\le x - y \\le 2$", "$3 \\le x - y \\le 8$"], "answer": 1, "explain": "$-5 \\le -y \\le -2$. نجمع: $1 - 5 \\le x - y \\le 3 - 2$، إذن $-4 \\le x - y \\le 1$." },
+      { "level": 3, "q": "إذا كان $0 < a < 1$، فإن:", "choices": ["$a^2 < a < \\sqrt{a}$", "$\\sqrt{a} < a < a^2$", "$a < a^2 < \\sqrt{a}$", "$a^2 < \\sqrt{a} < a$"], "answer": 0, "explain": "مثال مع $a = 0{,}25$: $a^2 = 0{,}0625$ و $\\sqrt{a} = 0{,}5$. إذن $a^2 < a < \\sqrt{a}$." },
+      { "level": 3, "q": "نعلم أن $1{,}41 \\le \\sqrt{2} \\le 1{,}42$. إذن $1{,}41$ هو:", "choices": ["قيمة مقربة بإفراط للعدد $\\sqrt{2}$ إلى $10^{-2}$", "قيمة مقربة بتفريط للعدد $\\sqrt{2}$ إلى $10^{-2}$", "القيمة المضبوطة للعدد $\\sqrt{2}$", "قيمة مقربة بإفراط للعدد $\\sqrt{2}$ إلى $10^{-1}$"], "answer": 1, "explain": "$1{,}41$ أصغر من $\\sqrt{2}$ (بتفريط)، والسعة هي $1{,}42 - 1{,}41 = 10^{-2}$." }
+    ],
+    "cards": [
+      { "front": "كيف نقارن $a$ و $b$؟", "back": "ندرس إشارة $a - b$." },
+      { "front": "ضرب متفاوتة في $c < 0$", "back": "يتغير منحى المتفاوتة." },
+      { "front": "هل يمكن طرح متفاوتتين؟", "back": "لا. نؤطر $-y$ ثم نجمع." },
+      { "front": "مقارنة المربعات (من أجل $a, b \\ge 0$)", "back": "$a \\le b \\iff a^2 \\le b^2$" },
+      { "front": "مقارنة المقلوبات (من أجل $a, b > 0$)", "back": "$a \\le b \\iff \\frac{1}{a} \\ge \\frac{1}{b}$" },
+      { "front": "تعريف $|x|$", "back": "$|x| = x$ إذا كان $x \\ge 0$ ؛ $|x| = -x$ إذا كان $x \\le 0$." },
+      { "front": "المسافة بين $x$ و $y$", "back": "$|x - y|$" },
+      { "front": "$|x - a| \\le r$ تكافئ…", "back": "$a - r \\le x \\le a + r$، أي $x \\in [a - r, a + r]$." },
+      { "front": "ماذا يعني $]a, b]$؟", "back": "$a < x \\le b$: $a$ لا ينتمي و $b$ ينتمي." },
+      { "front": "قيمة مقربة بتفريط إلى $r$", "back": "العدد $a$ بحيث $a \\le x \\le a + r$." }
+    ],
+    "summary": [
+      "$a \\le b \\iff a - b \\le 0$.",
+      "يمكن جمع متفاوتات لها نفس المنحى، ولا يمكن طرحها أبدا.",
+      "الضرب في عدد سالب يغير المنحى؛ وكذلك الانتقال إلى المقلوب (للأعداد الموجبة).",
+      "من أجل $a, b \\ge 0$: $a \\le b \\iff a^2 \\le b^2 \\iff \\sqrt{a} \\le \\sqrt{b}$.",
+      "$|x - y|$ هي المسافة بين $x$ و $y$ ؛ $|x - a| \\le r \\iff x \\in [a - r, a + r]$.",
+      "التأطير $a \\le x \\le b$: سعته $b - a$ ؛ $a$ بتفريط و $b$ بإفراط."
+    ]
+  }
+}

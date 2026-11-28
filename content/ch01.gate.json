@@ -1,0 +1,175 @@
+{
+  "id": "ch01",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Tables de multiplication",
+        "reminder": "<p>Il faut connaître les tables de 1 à 10 par cœur. Elles servent à trouver les diviseurs d'un nombre.</p><p>Exemple : $7\\times8 = 56$, donc 7 et 8 sont des diviseurs de 56.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $7\\times8$ ?", "choices": ["$54$", "$56$", "$63$", "$48$"], "answer": 1, "explain": "$7\\times8 = 56$. Attention : $7\\times9 = 63$ et $6\\times8 = 48$." },
+          { "q": "Combien fait $9\\times6$ ?", "choices": ["$56$", "$45$", "$54$", "$63$"], "answer": 2, "explain": "$9\\times6 = 54$. Le nombre $45$ est $9\\times5$." },
+          { "q": "Quel produit donne $72$ ?", "choices": ["$7\\times11$", "$8\\times9$", "$8\\times8$", "$6\\times11$"], "answer": 1, "explain": "$8\\times9 = 72$. Les autres donnent $77$, $64$ et $66$." }
+        ]
+      },
+      {
+        "concept": "Division euclidienne",
+        "reminder": "<p>Diviser $a$ par $b$, c'est écrire $a = b\\times q + r$ avec $0 \\le r \\lt b$. Le nombre $q$ est le quotient et $r$ est le reste.</p><p>Exemple : $47 = 6\\times7 + 5$. Le quotient de 47 par 6 est 7 et le reste est 5 (car $5 \\lt 6$).</p>",
+        "from": null,
+        "questions": [
+          { "q": "Dans la division euclidienne de 50 par 7, le quotient $q$ et le reste $r$ sont :", "choices": ["$q = 7$, $r = 1$", "$q = 6$, $r = 8$", "$q = 7$, $r = 2$", "$q = 8$, $r = 1$"], "answer": 0, "explain": "$50 = 7\\times7 + 1$ et $1 \\lt 7$. Avec $q = 6$, le reste 8 est plus grand que 7 : ce n'est pas permis." },
+          { "q": "Quel est le reste de la division euclidienne de 100 par 9 ?", "choices": ["$11$", "$10$", "$1$", "$2$"], "answer": 2, "explain": "$100 = 9\\times11 + 1$, donc le reste est 1. Le reste 10 est faux car il doit être plus petit que 9." },
+          { "q": "Quelle égalité est la division euclidienne de 38 par 5 ?", "choices": ["$38 = 5\\times6 + 8$", "$38 = 5\\times8 - 2$", "$38 = 5\\times7 + 2$", "$38 = 5\\times7 + 3$"], "answer": 3, "explain": "$5\\times7 + 3 = 38$ et $3 \\lt 5$. Le reste ne peut pas être 8 (plus grand que 5), ni négatif. Et $5\\times7 + 2 = 37$." }
+        ]
+      },
+      {
+        "concept": "Puissances",
+        "reminder": "<p>$a^n$ est le produit de $n$ facteurs égaux à $a$. Ce n'est pas $a\\times n$.</p><p>Exemple : $2^3 = 2\\times2\\times2 = 8$, alors que $2\\times3 = 6$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $3^4$ ?", "choices": ["$12$", "$81$", "$64$", "$27$"], "answer": 1, "explain": "$3^4 = 3\\times3\\times3\\times3 = 81$. Le nombre 12 est $3\\times4$ et 27 est $3^3$." },
+          { "q": "Combien fait $2^5$ ?", "choices": ["$10$", "$25$", "$32$", "$16$"], "answer": 2, "explain": "$2^5 = 2\\times2\\times2\\times2\\times2 = 32$. Le nombre 10 est $2\\times5$ et 16 est $2^4$." },
+          { "q": "Combien fait $5^2\\times2^3$ ?", "choices": ["$200$", "$100$", "$16$", "$1000$"], "answer": 0, "explain": "$5^2 = 25$ et $2^3 = 8$, donc $25\\times8 = 200$." }
+        ]
+      },
+      {
+        "concept": "Priorités opératoires",
+        "reminder": "<p>On calcule d'abord les puissances, puis les multiplications, puis les additions et les soustractions.</p><p>Exemple : $2\\times7 + 1 = 14 + 1 = 15$, et $2\\times3^2 = 2\\times9 = 18$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $3 + 4\\times5$ ?", "choices": ["$35$", "$27$", "$23$", "$60$"], "answer": 2, "explain": "On fait d'abord la multiplication : $4\\times5 = 20$, puis $3 + 20 = 23$. Le résultat 35 vient de $(3+4)\\times5$." },
+          { "q": "Combien fait $2\\times3^2$ ?", "choices": ["$36$", "$18$", "$12$", "$11$"], "answer": 1, "explain": "La puissance d'abord : $3^2 = 9$, puis $2\\times9 = 18$. Le résultat 36 vient de $(2\\times3)^2$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "Lequel de ces nombres appartient à $\\mathbb{N}$ ?", "choices": ["$-3$", "$0$", "$2{,}5$", "$\\frac{1}{2}$"], "answer": 1, "explain": "$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$ : 0 est un entier naturel. $-3$ est négatif, $2{,}5$ et $\\frac{1}{2}$ ne sont pas entiers." },
+        { "q": "Avec deux entiers naturels, quelle opération peut donner un résultat qui n'est pas dans $\\mathbb{N}$ ?", "choices": ["L'addition", "La multiplication", "La soustraction", "La mise au carré"], "answer": 2, "explain": "Exemple : $3 - 5 = -2 \\notin \\mathbb{N}$. La somme et le produit de deux entiers naturels restent dans $\\mathbb{N}$." }
+      ],
+      [
+        { "q": "Si $n$ est impair, alors $n + 3$ est :", "choices": ["impair", "pair", "premier", "un multiple de 3"], "answer": 1, "explain": "$n = 2k+1$, donc $n + 3 = 2k + 4 = 2(k+2)$ : c'est pair. Impair + impair = pair." },
+        { "q": "Soit $k$ un entier naturel. Lequel de ces nombres est toujours impair ?", "choices": ["$2k + 6$", "$4k$", "$2(k+1)$", "$2k + 7$"], "answer": 3, "explain": "$2k + 7 = 2(k+3) + 1$, il est de la forme $2m + 1$. Les trois autres s'écrivent $2\\times$ un entier : ils sont pairs." }
+      ],
+      [
+        { "q": "Lequel de ces nombres n'est pas un diviseur de 48 ?", "choices": ["$6$", "$16$", "$18$", "$24$"], "answer": 2, "explain": "$48 = 6\\times8 = 16\\times3 = 24\\times2$. Mais $48 = 18\\times2 + 12$ : 18 ne divise pas 48." },
+        { "q": "On sait que $45 = 5\\times9$. Quelle phrase est vraie ?", "choices": ["45 est un multiple de 9", "45 divise 9", "9 est un multiple de 45", "5 est un multiple de 45"], "answer": 0, "explain": "$45 = 5\\times9$, donc 45 est un multiple de 9 (et de 5), et 9 divise 45. C'est le grand nombre qui est le multiple." }
+      ],
+      [
+        { "q": "Le nombre 7 314 est divisible par :", "choices": ["$9$", "$3$", "$4$", "$5$"], "answer": 1, "explain": "$7+3+1+4 = 15$ : 15 est divisible par 3 mais pas par 9. Le nombre 14 n'est pas divisible par 4, et le dernier chiffre n'est ni 0 ni 5." },
+        { "q": "Lequel de ces nombres est divisible par 4 ?", "choices": ["3 418", "5 126", "2 732", "1 950"], "answer": 2, "explain": "On regarde les deux derniers chiffres : 32 est divisible par 4 ($32 = 4\\times8$). Les nombres 18, 26 et 50 ne sont pas divisibles par 4." }
+      ],
+      [
+        { "q": "Lequel de ces nombres est premier ?", "choices": ["$51$", "$57$", "$53$", "$87$"], "answer": 2, "explain": "53 n'est divisible ni par 2, ni par 3, ni par 5, ni par 7 (et $7^2 = 49 \\le 53 \\lt 64$). Mais $51 = 3\\times17$, $57 = 3\\times19$ et $87 = 3\\times29$." },
+        { "q": "Pour savoir si 113 est premier, quel est le plus grand nombre premier $p$ à tester ?", "choices": ["$11$", "$7$", "$13$", "$56$"], "answer": 1, "explain": "On teste les nombres premiers $p$ tels que $p^2 \\le 113$. $7^2 = 49 \\le 113$ mais $11^2 = 121 \\gt 113$. Le plus grand est donc 7." }
+      ],
+      [
+        { "q": "La décomposition de 90 en facteurs premiers est :", "choices": ["$9\\times10$", "$2\\times3^2\\times5$", "$2\\times45$", "$2^2\\times3\\times5$"], "answer": 1, "explain": "$90 = 2\\times45 = 2\\times3\\times15 = 2\\times3\\times3\\times5 = 2\\times3^2\\times5$. $9\\times10$ et $2\\times45$ contiennent des facteurs non premiers, et $2^2\\times3\\times5 = 60$." },
+        { "q": "Quel nombre a pour décomposition $2^2\\times3\\times5^2$ ?", "choices": ["$150$", "$600$", "$300$", "$90$"], "answer": 2, "explain": "$2^2\\times3\\times5^2 = 4\\times3\\times25 = 300$." }
+      ],
+      [
+        { "q": "Combien vaut $\\text{PPCM}(12, 18)$ ?", "choices": ["$6$", "$72$", "$216$", "$36$"], "answer": 3, "explain": "$12 = 2^2\\times3$ et $18 = 2\\times3^2$. On prend tous les facteurs avec le plus grand exposant : $2^2\\times3^2 = 36$. Le nombre 6 est le PGCD et 216 est le produit $12\\times18$." },
+        { "q": "Combien vaut $\\text{PGCD}(45, 75)$ ?", "choices": ["$15$", "$5$", "$3$", "$225$"], "answer": 0, "explain": "$45 = 3^2\\times5$ et $75 = 3\\times5^2$. Facteurs communs avec le plus petit exposant : $3\\times5 = 15$. Le nombre 225 est le PPCM." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "Lequel de ces nombres est un multiple de 7 ?", "choices": ["$74$", "$84$", "$94$", "$64$"], "answer": 1, "explain": "$84 = 7\\times12$. Les autres ne sont pas dans la table de 7 : $74 = 7\\times10 + 4$, $94 = 7\\times13 + 3$, $64 = 7\\times9 + 1$." },
+      { "level": 1, "q": "Un nombre divisible par 5 a pour chiffre des unités :", "choices": ["5 seulement", "0 seulement", "0 ou 5", "un chiffre impair"], "answer": 2, "explain": "Le critère de divisibilité par 5 : le chiffre des unités est 0 ou 5. Exemple : 20 et 35 sont divisibles par 5." },
+      { "level": 1, "q": "Quel est le seul nombre premier pair ?", "choices": ["$1$", "$4$", "$2$", "$0$"], "answer": 2, "explain": "2 a exactement deux diviseurs : 1 et 2. Tout autre nombre pair est divisible par 2, donc il n'est pas premier. 1 n'est pas premier." },
+      { "level": 2, "q": "La décomposition de 126 en facteurs premiers est :", "choices": ["$2\\times3^2\\times7$", "$2\\times3\\times21$", "$2^2\\times3\\times7$", "$3^2\\times14$"], "answer": 0, "explain": "$126 = 2\\times63 = 2\\times9\\times7 = 2\\times3^2\\times7$. Les nombres 21 et 14 ne sont pas premiers, et $2^2\\times3\\times7 = 84$." },
+      { "level": 2, "q": "Combien vaut $\\text{PGCD}(28, 42)$ ?", "choices": ["$7$", "$84$", "$2$", "$14$"], "answer": 3, "explain": "$28 = 2^2\\times7$ et $42 = 2\\times3\\times7$. Facteurs communs avec le plus petit exposant : $2\\times7 = 14$. Le nombre 84 est le PPCM." },
+      { "level": 2, "q": "Le nombre 3 726 est divisible par :", "choices": ["$4$", "$9$", "$5$", "$10$"], "answer": 1, "explain": "$3+7+2+6 = 18$, divisible par 9. Le nombre 26 n'est pas divisible par 4, et le dernier chiffre 6 n'est ni 0 ni 5." },
+      { "level": 2, "q": "Si $a$ et $b$ sont deux entiers impairs, alors :", "choices": ["$a+b$ est pair et $a\\times b$ est impair", "$a+b$ est impair et $a\\times b$ est impair", "$a+b$ est pair et $a\\times b$ est pair", "$a+b$ est impair et $a\\times b$ est pair"], "answer": 0, "explain": "Impair + impair = pair. Un produit est pair seulement si un facteur est pair : ici aucun ne l'est, donc $a\\times b$ est impair. Exemple : $3+5 = 8$ et $3\\times5 = 15$." },
+      { "level": 2, "q": "Deux bus partent ensemble à 8 h 00. L'un repart toutes les 15 minutes, l'autre toutes les 20 minutes. À quelle heure repartent-ils de nouveau ensemble ?", "choices": ["8 h 35", "13 h 00", "9 h 00", "8 h 05"], "answer": 2, "explain": "On cherche $\\text{PPCM}(15, 20)$. $15 = 3\\times5$ et $20 = 2^2\\times5$, donc PPCM $= 2^2\\times3\\times5 = 60$ minutes. Ils repartent ensemble à 9 h 00. 13 h 00 vient de $15\\times20 = 300$ minutes." },
+      { "level": 3, "q": "Combien de diviseurs a le nombre $24 = 2^3\\times3$ ?", "choices": ["$6$", "$8$", "$5$", "$12$"], "answer": 1, "explain": "Les diviseurs de 24 sont 1, 2, 3, 4, 6, 8, 12, 24 : il y en a 8." },
+      { "level": 3, "q": "On sait que $\\text{PGCD}(15, 40) = 5$. Combien vaut $\\text{PPCM}(15, 40)$ ?", "choices": ["$600$", "$40$", "$3000$", "$120$"], "answer": 3, "explain": "$\\text{PGCD}\\times\\text{PPCM} = 15\\times40 = 600$, donc $\\text{PPCM} = 600 \\div 5 = 120$. Le nombre 600 est le produit, pas le PPCM." },
+      { "level": 3, "q": "Pour tout entier naturel $n$, le nombre $(n+1)(n+2) + 1$ est :", "choices": ["pair", "impair", "premier", "un multiple de 3"], "answer": 1, "explain": "$n+1$ et $n+2$ sont consécutifs, donc leur produit est pair. Pair + 1 = impair. Il n'est pas toujours premier : pour $n = 3$, on obtient $21 = 3\\times7$. Pour $n = 1$, on obtient 7, qui n'est pas un multiple de 3." }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "جداول الضرب",
+        "reminder": "<p>يجب حفظ جداول الضرب من 1 إلى 10. نستعملها لإيجاد قواسم عدد.</p><p>مثال: $7\\times8 = 56$، إذن 7 و 8 قاسمان للعدد 56.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $7\\times8$؟", "choices": ["$54$", "$56$", "$63$", "$48$"], "answer": 1, "explain": "$7\\times8 = 56$. انتبه: $7\\times9 = 63$ و $6\\times8 = 48$." },
+          { "q": "كم يساوي $9\\times6$؟", "choices": ["$56$", "$45$", "$54$", "$63$"], "answer": 2, "explain": "$9\\times6 = 54$. أما العدد $45$ فهو $9\\times5$." },
+          { "q": "أي جداء يساوي $72$؟", "choices": ["$7\\times11$", "$8\\times9$", "$8\\times8$", "$6\\times11$"], "answer": 1, "explain": "$8\\times9 = 72$. الجداءات الأخرى تساوي $77$ و $64$ و $66$." }
+        ]
+      },
+      {
+        "concept": "القسمة الإقليدية",
+        "reminder": "<p>قسمة $a$ على $b$ هي كتابة $a = b\\times q + r$ مع $0 \\le r \\lt b$. العدد $q$ هو الخارج و $r$ هو الباقي.</p><p>مثال: $47 = 6\\times7 + 5$. خارج قسمة 47 على 6 هو 7 والباقي هو 5 (لأن $5 \\lt 6$).</p>",
+        "from": null,
+        "questions": [
+          { "q": "في القسمة الإقليدية للعدد 50 على 7، الخارج $q$ والباقي $r$ هما:", "choices": ["$q = 7$، $r = 1$", "$q = 6$، $r = 8$", "$q = 7$، $r = 2$", "$q = 8$، $r = 1$"], "answer": 0, "explain": "$50 = 7\\times7 + 1$ و $1 \\lt 7$. مع $q = 6$ يكون الباقي 8 أكبر من 7: هذا غير مسموح." },
+          { "q": "ما هو باقي القسمة الإقليدية للعدد 100 على 9؟", "choices": ["$11$", "$10$", "$1$", "$2$"], "answer": 2, "explain": "$100 = 9\\times11 + 1$، إذن الباقي هو 1. الباقي 10 خطأ لأنه يجب أن يكون أصغر من 9." },
+          { "q": "أي متساوية تمثل القسمة الإقليدية للعدد 38 على 5؟", "choices": ["$38 = 5\\times6 + 8$", "$38 = 5\\times8 - 2$", "$38 = 5\\times7 + 2$", "$38 = 5\\times7 + 3$"], "answer": 3, "explain": "$5\\times7 + 3 = 38$ و $3 \\lt 5$. لا يمكن أن يكون الباقي 8 (أكبر من 5) ولا سالبا. و $5\\times7 + 2 = 37$." }
+        ]
+      },
+      {
+        "concept": "القوى",
+        "reminder": "<p>$a^n$ هو جداء $n$ عاملا كلها تساوي $a$. وليس $a\\times n$.</p><p>مثال: $2^3 = 2\\times2\\times2 = 8$، بينما $2\\times3 = 6$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $3^4$؟", "choices": ["$12$", "$81$", "$64$", "$27$"], "answer": 1, "explain": "$3^4 = 3\\times3\\times3\\times3 = 81$. العدد 12 هو $3\\times4$ و 27 هو $3^3$." },
+          { "q": "كم يساوي $2^5$؟", "choices": ["$10$", "$25$", "$32$", "$16$"], "answer": 2, "explain": "$2^5 = 2\\times2\\times2\\times2\\times2 = 32$. العدد 10 هو $2\\times5$ و 16 هو $2^4$." },
+          { "q": "كم يساوي $5^2\\times2^3$؟", "choices": ["$200$", "$100$", "$16$", "$1000$"], "answer": 0, "explain": "$5^2 = 25$ و $2^3 = 8$، إذن $25\\times8 = 200$." }
+        ]
+      },
+      {
+        "concept": "أولويات العمليات",
+        "reminder": "<p>نحسب أولا القوى، ثم الضرب، ثم الجمع والطرح.</p><p>مثال: $2\\times7 + 1 = 14 + 1 = 15$، و $2\\times3^2 = 2\\times9 = 18$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $3 + 4\\times5$؟", "choices": ["$35$", "$27$", "$23$", "$60$"], "answer": 2, "explain": "نبدأ بالضرب: $4\\times5 = 20$، ثم $3 + 20 = 23$. النتيجة 35 تأتي من $(3+4)\\times5$." },
+          { "q": "كم يساوي $2\\times3^2$؟", "choices": ["$36$", "$18$", "$12$", "$11$"], "answer": 1, "explain": "القوة أولا: $3^2 = 9$، ثم $2\\times9 = 18$. النتيجة 36 تأتي من $(2\\times3)^2$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "أي من هذه الأعداد ينتمي إلى $\\mathbb{N}$؟", "choices": ["$-3$", "$0$", "$2{,}5$", "$\\frac{1}{2}$"], "answer": 1, "explain": "$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$: العدد 0 عدد صحيح طبيعي. $-3$ سالب، و $2{,}5$ و $\\frac{1}{2}$ ليسا عددين صحيحين." },
+        { "q": "بعددين صحيحين طبيعيين، أي عملية يمكن أن تعطي نتيجة لا تنتمي إلى $\\mathbb{N}$؟", "choices": ["الجمع", "الضرب", "الطرح", "التربيع"], "answer": 2, "explain": "مثال: $3 - 5 = -2 \\notin \\mathbb{N}$. مجموع وجداء عددين صحيحين طبيعيين يبقيان في $\\mathbb{N}$." }
+      ],
+      [
+        { "q": "إذا كان $n$ فرديا، فإن $n + 3$:", "choices": ["فردي", "زوجي", "أولي", "مضاعف للعدد 3"], "answer": 1, "explain": "$n = 2k+1$، إذن $n + 3 = 2k + 4 = 2(k+2)$: إنه زوجي. فردي + فردي = زوجي." },
+        { "q": "ليكن $k$ عددا صحيحا طبيعيا. أي من هذه الأعداد فردي دائما؟", "choices": ["$2k + 6$", "$4k$", "$2(k+1)$", "$2k + 7$"], "answer": 3, "explain": "$2k + 7 = 2(k+3) + 1$، فهو على شكل $2m + 1$. الأعداد الثلاثة الأخرى تُكتب $2\\times$ عدد صحيح: إنها زوجية." }
+      ],
+      [
+        { "q": "أي من هذه الأعداد ليس قاسما للعدد 48؟", "choices": ["$6$", "$16$", "$18$", "$24$"], "answer": 2, "explain": "$48 = 6\\times8 = 16\\times3 = 24\\times2$. لكن $48 = 18\\times2 + 12$: العدد 18 لا يقسم 48." },
+        { "q": "نعلم أن $45 = 5\\times9$. أي جملة صحيحة؟", "choices": ["45 مضاعف للعدد 9", "45 يقسم 9", "9 مضاعف للعدد 45", "5 مضاعف للعدد 45"], "answer": 0, "explain": "$45 = 5\\times9$، إذن 45 مضاعف للعدد 9 (وللعدد 5)، و 9 يقسم 45. العدد الأكبر هو المضاعف." }
+      ],
+      [
+        { "q": "العدد 7314 يقبل القسمة على:", "choices": ["$9$", "$3$", "$4$", "$5$"], "answer": 1, "explain": "$7+3+1+4 = 15$: العدد 15 يقبل القسمة على 3 وليس على 9. العدد 14 لا يقبل القسمة على 4، ورقم الوحدات ليس 0 ولا 5." },
+        { "q": "أي من هذه الأعداد يقبل القسمة على 4؟", "choices": ["3418", "5126", "2732", "1950"], "answer": 2, "explain": "ننظر إلى الرقمين الأخيرين: 32 يقبل القسمة على 4 ($32 = 4\\times8$). الأعداد 18 و 26 و 50 لا تقبل القسمة على 4." }
+      ],
+      [
+        { "q": "أي من هذه الأعداد أولي؟", "choices": ["$51$", "$57$", "$53$", "$87$"], "answer": 2, "explain": "53 لا يقبل القسمة على 2 ولا على 3 ولا على 5 ولا على 7 (و $7^2 = 49 \\le 53 \\lt 64$). لكن $51 = 3\\times17$ و $57 = 3\\times19$ و $87 = 3\\times29$." },
+        { "q": "لمعرفة هل 113 أولي، ما هو أكبر عدد أولي $p$ يجب تجريبه؟", "choices": ["$11$", "$7$", "$13$", "$56$"], "answer": 1, "explain": "نجرب الأعداد الأولية $p$ التي تحقق $p^2 \\le 113$. $7^2 = 49 \\le 113$ لكن $11^2 = 121 \\gt 113$. إذن أكبرها هو 7." }
+      ],
+      [
+        { "q": "تفكيك العدد 90 إلى جداء عوامل أولية هو:", "choices": ["$9\\times10$", "$2\\times3^2\\times5$", "$2\\times45$", "$2^2\\times3\\times5$"], "answer": 1, "explain": "$90 = 2\\times45 = 2\\times3\\times15 = 2\\times3\\times3\\times5 = 2\\times3^2\\times5$. الكتابتان $9\\times10$ و $2\\times45$ فيهما عوامل غير أولية، و $2^2\\times3\\times5 = 60$." },
+        { "q": "أي عدد تفكيكه هو $2^2\\times3\\times5^2$؟", "choices": ["$150$", "$600$", "$300$", "$90$"], "answer": 2, "explain": "$2^2\\times3\\times5^2 = 4\\times3\\times25 = 300$." }
+      ],
+      [
+        { "q": "كم يساوي $\\text{PPCM}(12, 18)$؟", "choices": ["$6$", "$72$", "$216$", "$36$"], "answer": 3, "explain": "$12 = 2^2\\times3$ و $18 = 2\\times3^2$. نأخذ جميع العوامل بأكبر أس: $2^2\\times3^2 = 36$. العدد 6 هو PGCD و 216 هو الجداء $12\\times18$." },
+        { "q": "كم يساوي $\\text{PGCD}(45, 75)$؟", "choices": ["$15$", "$5$", "$3$", "$225$"], "answer": 0, "explain": "$45 = 3^2\\times5$ و $75 = 3\\times5^2$. العوامل المشتركة بأصغر أس: $3\\times5 = 15$. العدد 225 هو PPCM." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "أي من هذه الأعداد مضاعف للعدد 7؟", "choices": ["$74$", "$84$", "$94$", "$64$"], "answer": 1, "explain": "$84 = 7\\times12$. الأعداد الأخرى ليست في جدول 7: $74 = 7\\times10 + 4$ و $94 = 7\\times13 + 3$ و $64 = 7\\times9 + 1$." },
+      { "level": 1, "q": "العدد الذي يقبل القسمة على 5 يكون رقم وحداته:", "choices": ["5 فقط", "0 فقط", "0 أو 5", "رقما فرديا"], "answer": 2, "explain": "مصداق القابلية للقسمة على 5: رقم الوحدات هو 0 أو 5. مثال: 20 و 35 يقبلان القسمة على 5." },
+      { "level": 1, "q": "ما هو العدد الأولي الزوجي الوحيد؟", "choices": ["$1$", "$4$", "$2$", "$0$"], "answer": 2, "explain": "للعدد 2 قاسمان بالضبط: 1 و 2. كل عدد زوجي آخر يقبل القسمة على 2، إذن ليس أوليا. العدد 1 ليس أوليا." },
+      { "level": 2, "q": "تفكيك العدد 126 إلى جداء عوامل أولية هو:", "choices": ["$2\\times3^2\\times7$", "$2\\times3\\times21$", "$2^2\\times3\\times7$", "$3^2\\times14$"], "answer": 0, "explain": "$126 = 2\\times63 = 2\\times9\\times7 = 2\\times3^2\\times7$. العددان 21 و 14 ليسا أوليين، و $2^2\\times3\\times7 = 84$." },
+      { "level": 2, "q": "كم يساوي $\\text{PGCD}(28, 42)$؟", "choices": ["$7$", "$84$", "$2$", "$14$"], "answer": 3, "explain": "$28 = 2^2\\times7$ و $42 = 2\\times3\\times7$. العوامل المشتركة بأصغر أس: $2\\times7 = 14$. العدد 84 هو PPCM." },
+      { "level": 2, "q": "العدد 3726 يقبل القسمة على:", "choices": ["$4$", "$9$", "$5$", "$10$"], "answer": 1, "explain": "$3+7+2+6 = 18$، وهو يقبل القسمة على 9. العدد 26 لا يقبل القسمة على 4، ورقم الوحدات 6 ليس 0 ولا 5." },
+      { "level": 2, "q": "إذا كان $a$ و $b$ عددين صحيحين فرديين، فإن:", "choices": ["$a+b$ زوجي و $a\\times b$ فردي", "$a+b$ فردي و $a\\times b$ فردي", "$a+b$ زوجي و $a\\times b$ زوجي", "$a+b$ فردي و $a\\times b$ زوجي"], "answer": 0, "explain": "فردي + فردي = زوجي. يكون الجداء زوجيا فقط إذا كان أحد عوامله زوجيا: هنا لا يوجد عامل زوجي، إذن $a\\times b$ فردي. مثال: $3+5 = 8$ و $3\\times5 = 15$." },
+      { "level": 2, "q": "تنطلق حافلتان معا على الساعة 8:00. الأولى تنطلق كل 15 دقيقة، والثانية كل 20 دقيقة. متى تنطلقان معا من جديد؟", "choices": ["8:35", "13:00", "9:00", "8:05"], "answer": 2, "explain": "نبحث عن $\\text{PPCM}(15, 20)$. $15 = 3\\times5$ و $20 = 2^2\\times5$، إذن PPCM $= 2^2\\times3\\times5 = 60$ دقيقة. تنطلقان معا على الساعة 9:00. الساعة 13:00 تأتي من $15\\times20 = 300$ دقيقة." },
+      { "level": 3, "q": "كم عدد قواسم العدد $24 = 2^3\\times3$؟", "choices": ["$6$", "$8$", "$5$", "$12$"], "answer": 1, "explain": "قواسم 24 هي 1، 2، 3، 4، 6، 8، 12، 24: عددها 8." },
+      { "level": 3, "q": "نعلم أن $\\text{PGCD}(15, 40) = 5$. كم يساوي $\\text{PPCM}(15, 40)$؟", "choices": ["$600$", "$40$", "$3000$", "$120$"], "answer": 3, "explain": "$\\text{PGCD}\\times\\text{PPCM} = 15\\times40 = 600$، إذن $\\text{PPCM} = 600 \\div 5 = 120$. العدد 600 هو الجداء وليس PPCM." },
+      { "level": 3, "q": "لكل عدد صحيح طبيعي $n$، العدد $(n+1)(n+2) + 1$:", "choices": ["زوجي", "فردي", "أولي", "مضاعف للعدد 3"], "answer": 1, "explain": "$n+1$ و $n+2$ عددان متتابعان، إذن جداؤهما زوجي. زوجي + 1 = فردي. ليس أوليا دائما: من أجل $n = 3$ نحصل على $21 = 3\\times7$. ومن أجل $n = 1$ نحصل على 7، وهو ليس مضاعفا للعدد 3." }
+    ]
+  }
+}

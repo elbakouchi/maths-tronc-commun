@@ -1,0 +1,635 @@
+{
+  "id": "ch11",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Projeté orthogonal",
+        "reminder": "<p>Le projeté orthogonal $H$ d'un point $M$ sur une droite $(D)$ est le pied de la perpendiculaire à $(D)$ qui passe par $M$. On a $(MH) \\perp (D)$.</p><p>Si $M \\in (D)$, alors $H = M$.</p><p>Exemple : $ABCD$ est un rectangle. Comme $(BC) \\perp (AB)$, le projeté orthogonal de $C$ sur $(AB)$ est $B$.</p>",
+        "from": "ch07",
+        "questions": [
+          {
+            "q": "$ABCD$ est un rectangle. Le projeté orthogonal de $D$ sur la droite $(AB)$ est :",
+            "choices": ["$B$", "$A$", "$C$", "le milieu de $[AB]$"],
+            "answer": 1,
+            "explain": "Dans le rectangle, $(AD) \\perp (AB)$. Donc la perpendiculaire à $(AB)$ qui passe par $D$ coupe $(AB)$ en $A$."
+          },
+          {
+            "q": "Dans un repère orthonormé, le projeté orthogonal de $M(3 \\,;\\, 5)$ sur l'axe des abscisses est :",
+            "choices": ["$(0 \\,;\\, 5)$", "$(5 \\,;\\, 0)$", "$(3 \\,;\\, 0)$", "$(0 \\,;\\, 3)$"],
+            "answer": 2,
+            "explain": "On descend verticalement jusqu'à l'axe des abscisses : l'abscisse reste $3$ et l'ordonnée devient $0$. Le choix $(0 \\,;\\, 5)$ est le projeté sur l'axe des ordonnées."
+          },
+          {
+            "q": "$ABC$ est un triangle rectangle en $B$. Le projeté orthogonal de $C$ sur la droite $(AB)$ est :",
+            "choices": ["$A$", "le milieu de $[AC]$", "le milieu de $[AB]$", "$B$"],
+            "answer": 3,
+            "explain": "L'angle en $B$ est droit, donc $(BC) \\perp (AB)$ et la perpendiculaire à $(AB)$ issue de $C$ coupe $(AB)$ en $B$."
+          }
+        ]
+      },
+      {
+        "concept": "Cosinus des angles remarquables",
+        "reminder": "<p>À connaître : $\\cos 0° = 1$, $\\cos 30° = \\frac{\\sqrt{3}}{2}$, $\\cos 45° = \\frac{\\sqrt{2}}{2}$, $\\cos 60° = \\frac{1}{2}$, $\\cos 90° = 0$, $\\cos 180° = -1$.</p><p>Pour un angle obtus : $\\cos(180° - x) = -\\cos x$.</p><p>Exemple : $\\cos 120° = -\\cos 60° = -\\frac{1}{2}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "$\\cos 60°$ vaut :",
+            "choices": ["$\\frac{\\sqrt{3}}{2}$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$-\\frac{1}{2}$"],
+            "answer": 1,
+            "explain": "$\\cos 60° = \\frac{1}{2}$. La valeur $\\frac{\\sqrt{3}}{2}$ est $\\cos 30°$."
+          },
+          {
+            "q": "$\\cos 120°$ vaut :",
+            "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 0,
+            "explain": "$\\cos 120° = \\cos(180° - 60°) = -\\cos 60° = -\\frac{1}{2}$."
+          },
+          {
+            "q": "$\\cos 150°$ vaut :",
+            "choices": ["$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos 150° = \\cos(180° - 30°) = -\\cos 30° = -\\frac{\\sqrt{3}}{2}$."
+          }
+        ]
+      },
+      {
+        "concept": "Distance dans un repère orthonormé",
+        "reminder": "<p>Dans un repère orthonormé : $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</p><p>Exemple : $A(1 \\,;\\, 2)$ et $B(4 \\,;\\, 6)$. Alors $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "Dans un repère orthonormé, $A(1 \\,;\\, -2)$ et $B(4 \\,;\\, 2)$. La distance $AB$ vaut :",
+            "choices": ["$7$", "$25$", "$5$", "$\\sqrt{5}$"],
+            "answer": 2,
+            "explain": "$AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$. Le choix $7$ ajoute $3 + 4$ sans les carrés."
+          },
+          {
+            "q": "Dans un repère orthonormé, $O(0 \\,;\\, 0)$ et $B(2 \\,;\\, 2)$. La distance $OB$ vaut :",
+            "choices": ["$2\\sqrt{2}$", "$4$", "$2$", "$8$"],
+            "answer": 0,
+            "explain": "$OB = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2}$. Le choix $8$ oublie la racine carrée."
+          }
+        ]
+      },
+      {
+        "concept": "Théorème de Pythagore",
+        "reminder": "<p>Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$ ($[BC]$ est l'hypoténuse).</p><p>Réciproque : si $BC^2 = AB^2 + AC^2$, alors $ABC$ est rectangle en $A$.</p><p>Exemple : $AB = 6$ et $AC = 8$ avec un angle droit en $A$. Alors $BC^2 = 36 + 64 = 100$ et $BC = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Un triangle est rectangle. Les côtés de l'angle droit mesurent $6$ et $8$. L'hypoténuse mesure :",
+            "choices": ["$14$", "$10$", "$100$", "$\\sqrt{14}$"],
+            "answer": 1,
+            "explain": "$6^2 + 8^2 = 36 + 64 = 100$, donc l'hypoténuse mesure $\\sqrt{100} = 10$."
+          },
+          {
+            "q": "Le triangle $ABC$ a $AB = 5$, $AC = 12$ et $BC = 13$. Il est rectangle en :",
+            "choices": ["$B$", "$C$", "$A$", "il n'est pas rectangle"],
+            "answer": 2,
+            "explain": "$5^2 + 12^2 = 25 + 144 = 169 = 13^2$. Le plus grand côté $[BC]$ est l'hypoténuse, et l'angle droit est le sommet opposé : $A$."
+          },
+          {
+            "q": "Un triangle rectangle a une hypoténuse de $13$ et un côté de l'angle droit de $5$. L'autre côté mesure :",
+            "choices": ["$8$", "$18$", "$\\sqrt{194}$", "$12$"],
+            "answer": 3,
+            "explain": "$13^2 - 5^2 = 169 - 25 = 144$, donc l'autre côté mesure $12$."
+          }
+        ]
+      },
+      {
+        "concept": "Identités remarquables",
+        "reminder": "<p>$(a + b)^2 = a^2 + 2ab + b^2$, $(a - b)^2 = a^2 - 2ab + b^2$ et $(a + b)(a - b) = a^2 - b^2$.</p><p>Elles servent à compléter un carré : $x^2 - 6x = (x - 3)^2 - 9$, car $(x - 3)^2 = x^2 - 6x + 9$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "Le développement de $(a + b)^2$ est :",
+            "choices": ["$a^2 + b^2$", "$a^2 + ab + b^2$", "$a^2 + 2ab + b^2$", "$2a + 2b$"],
+            "answer": 2,
+            "explain": "$(a + b)^2 = (a + b)(a + b) = a^2 + 2ab + b^2$. On n'oublie pas le double produit $2ab$."
+          },
+          {
+            "q": "L'expression $x^2 - 6x$ est égale à :",
+            "choices": ["$(x - 3)^2 - 9$", "$(x - 3)^2 + 9$", "$(x - 6)^2 - 36$", "$(x + 3)^2 - 9$"],
+            "answer": 0,
+            "explain": "$(x - 3)^2 = x^2 - 6x + 9$, donc $x^2 - 6x = (x - 3)^2 - 9$."
+          },
+          {
+            "q": "Le produit $(a + b)(a - b)$ est égal à :",
+            "choices": ["$a^2 + b^2$", "$a^2 - b^2$", "$(a - b)^2$", "$a^2 - 2ab - b^2$"],
+            "answer": 1,
+            "explain": "En développant : $a^2 - ab + ab - b^2 = a^2 - b^2$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "$H$ est le projeté orthogonal de $C$ sur $(AB)$. On a $AB = 6$, $AH = 2$, et $H$ est du même côté que $B$ par rapport à $A$. Alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ vaut :",
+          "choices": ["$-12$", "$8$", "$12$", "$3$"],
+          "answer": 2,
+          "explain": "$\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ ont le même sens, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH = 6 \\times 2 = 12$."
+        },
+        {
+          "q": "$ABCD$ est un carré de côté $4$. Le produit $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ vaut :",
+          "choices": ["$16$", "$0$", "$16\\sqrt{2}$", "$8$"],
+          "answer": 0,
+          "explain": "Le projeté orthogonal de $C$ sur $(AB)$ est $B$. Donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AB = 16$. Le choix $16\\sqrt{2}$ multiplie $AB$ par $AC$ sans projeter."
+        }
+      ],
+      [
+        {
+          "q": "$\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 5$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $60°$. Alors $\\vec{u}\\cdot\\vec{v}$ vaut :",
+          "choices": ["$20$", "$10$", "$10\\sqrt{3}$", "$-10$"],
+          "answer": 1,
+          "explain": "$\\vec{u}\\cdot\\vec{v} = 4 \\times 5 \\times \\cos 60° = 20 \\times \\frac{1}{2} = 10$."
+        },
+        {
+          "q": "$\\|\\vec{u}\\| = 3$. Le carré scalaire $\\vec{u}\\cdot\\vec{u}$ vaut :",
+          "choices": ["$3$", "$6$", "$\\sqrt{3}$", "$9$"],
+          "answer": 3,
+          "explain": "$\\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2 = 3^2 = 9$ (l'angle de $\\vec{u}$ avec lui-même est $0°$ et $\\cos 0° = 1$)."
+        }
+      ],
+      [
+        {
+          "q": "$\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 3$ et $\\vec{u}\\cdot\\vec{v} = -1$. Alors $\\|\\vec{u} + \\vec{v}\\|^2$ vaut :",
+          "choices": ["$13$", "$12$", "$11$", "$15$"],
+          "answer": 2,
+          "explain": "$\\|\\vec{u} + \\vec{v}\\|^2 = 4 + 2\\times(-1) + 9 = 11$. Le choix $12$ oublie le facteur $2$ devant $\\vec{u}\\cdot\\vec{v}$."
+        },
+        {
+          "q": "$\\|\\vec{u}\\| = 5$ et $\\|\\vec{v}\\| = 3$. Alors $(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v})$ vaut :",
+          "choices": ["$16$", "$4$", "$34$", "$2$"],
+          "answer": 0,
+          "explain": "$(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 = 25 - 9 = 16$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ est un carré. Le produit $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}$ vaut :",
+          "choices": ["$AC^2$", "$AC \\times BD$", "$0$", "$-AC \\times BD$"],
+          "answer": 2,
+          "explain": "Les diagonales d'un carré sont perpendiculaires, donc $\\overrightarrow{AC}\\cdot\\overrightarrow{BD} = 0$."
+        },
+        {
+          "q": "$\\vec{u}$ et $\\vec{v}$ sont non nuls et $\\vec{u}\\cdot\\vec{v} = 0$. L'angle entre $\\vec{u}$ et $\\vec{v}$ mesure :",
+          "choices": ["$0°$", "$180°$", "$45°$", "$90°$"],
+          "answer": 3,
+          "explain": "$\\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos\\theta = 0$ avec des normes non nulles, donc $\\cos\\theta = 0$ et $\\theta = 90°$."
+        }
+      ],
+      [
+        {
+          "q": "Dans un repère orthonormé, $\\vec{u}(-1 \\,;\\, 4)$ et $\\vec{v}(3 \\,;\\, 2)$. Alors $\\vec{u}\\cdot\\vec{v}$ vaut :",
+          "choices": ["$11$", "$5$", "$-11$", "$(-3 \\,;\\, 8)$"],
+          "answer": 1,
+          "explain": "$\\vec{u}\\cdot\\vec{v} = (-1)\\times3 + 4\\times2 = -3 + 8 = 5$. Le produit scalaire est un nombre, pas un vecteur."
+        },
+        {
+          "q": "Dans un repère orthonormé, la norme de $\\vec{u}(5 \\,;\\, -12)$ vaut :",
+          "choices": ["$13$", "$17$", "$7$", "$169$"],
+          "answer": 0,
+          "explain": "$\\|\\vec{u}\\| = \\sqrt{5^2 + (-12)^2} = \\sqrt{169} = 13$. Le choix $169$ oublie la racine carrée."
+        }
+      ],
+      [
+        {
+          "q": "Dans un triangle $ABC$, $AB = 3$, $AC = 5$ et $\\widehat{BAC} = 60°$. Alors $BC$ vaut :",
+          "choices": ["$\\sqrt{34}$", "$7$", "$19$", "$\\sqrt{19}$"],
+          "answer": 3,
+          "explain": "$BC^2 = 9 + 25 - 2\\times3\\times5\\times\\frac{1}{2} = 34 - 15 = 19$, donc $BC = \\sqrt{19}$. Le choix $7$ correspond à un angle de $120°$."
+        },
+        {
+          "q": "Dans un triangle $ABC$, $AB = 2$, $AC = 3$ et $BC = \\sqrt{7}$. L'angle $\\widehat{BAC}$ mesure :",
+          "choices": ["$60°$", "$30°$", "$120°$", "$90°$"],
+          "answer": 0,
+          "explain": "$7 = 4 + 9 - 12\\cos\\widehat{BAC}$, donc $12\\cos\\widehat{BAC} = 6$ et $\\cos\\widehat{BAC} = \\frac{1}{2}$. L'angle mesure $60°$."
+        }
+      ],
+      [
+        {
+          "q": "Dans un triangle $ABC$, $AB = 4$, $AC = 6$, $BC = 8$ et $I$ est le milieu de $[BC]$. Alors $AI$ vaut :",
+          "choices": ["$10$", "$\\sqrt{10}$", "$\\sqrt{20}$", "$\\sqrt{26}$"],
+          "answer": 1,
+          "explain": "$16 + 36 = 2AI^2 + \\frac{64}{2}$, donc $2AI^2 = 20$, $AI^2 = 10$ et $AI = \\sqrt{10}$."
+        },
+        {
+          "q": "Dans un triangle $ABC$, $I$ est le milieu de $[BC]$, $AI = 5$ et $BC = 6$. Alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ vaut :",
+          "choices": ["$7$", "$-11$", "$16$", "$34$"],
+          "answer": 2,
+          "explain": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AI^2 - \\frac{BC^2}{4} = 25 - \\frac{36}{4} = 25 - 9 = 16$."
+        }
+      ],
+      [
+        {
+          "q": "L'équation du cercle de centre $\\Omega(-1 \\,;\\, 3)$ et de rayon $2$ est :",
+          "choices": ["$(x - 1)^2 + (y + 3)^2 = 4$", "$(x + 1)^2 + (y - 3)^2 = 2$", "$(x + 1)^2 + (y + 3)^2 = 4$", "$(x + 1)^2 + (y - 3)^2 = 4$"],
+          "answer": 3,
+          "explain": "$(x - a)^2 + (y - b)^2 = r^2$ avec $a = -1$, $b = 3$ et $r^2 = 4$ : $(x + 1)^2 + (y - 3)^2 = 4$."
+        },
+        {
+          "q": "L'équation $x^2 + y^2 + 2x - 4y - 4 = 0$ représente le cercle :",
+          "choices": ["de centre $(-1 \\,;\\, 2)$ et de rayon $3$", "de centre $(1 \\,;\\, -2)$ et de rayon $3$", "de centre $(-1 \\,;\\, 2)$ et de rayon $9$", "de centre $(-1 \\,;\\, 2)$ et de rayon $2$"],
+          "answer": 0,
+          "explain": "$x^2 + 2x = (x + 1)^2 - 1$ et $y^2 - 4y = (y - 2)^2 - 4$. On obtient $(x + 1)^2 + (y - 2)^2 = 9$ : centre $(-1 \\,;\\, 2)$, rayon $\\sqrt{9} = 3$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "Le produit scalaire de deux vecteurs est :",
+        "choices": ["un vecteur", "un nombre réel", "un nombre toujours positif", "un angle"],
+        "answer": 1,
+        "explain": "Le produit scalaire est un nombre réel. Il peut être négatif, par exemple quand l'angle est obtus.",
+        "level": 1
+      },
+      {
+        "q": "On sait que $\\vec{u}\\cdot\\vec{v} = 7$. Alors $\\vec{v}\\cdot\\vec{u}$ vaut :",
+        "choices": ["$7$", "$-7$", "$49$", "$\\frac{1}{7}$"],
+        "answer": 0,
+        "explain": "Le produit scalaire est symétrique : $\\vec{v}\\cdot\\vec{u} = \\vec{u}\\cdot\\vec{v} = 7$.",
+        "level": 1
+      },
+      {
+        "q": "Dans un repère orthonormé, $\\vec{u}(3 \\,;\\, -2)$. Le carré scalaire $\\vec{u}\\cdot\\vec{u}$ vaut :",
+        "choices": ["$5$", "$1$", "$13$", "$\\sqrt{13}$"],
+        "answer": 2,
+        "explain": "$\\vec{u}\\cdot\\vec{u} = 3\\times3 + (-2)\\times(-2) = 9 + 4 = 13$.",
+        "level": 1
+      },
+      {
+        "q": "Pour quelle valeur de $m$ les vecteurs $\\vec{u}(2 \\,;\\, -3)$ et $\\vec{v}(6 \\,;\\, m)$ sont-ils orthogonaux ?",
+        "choices": ["$-4$", "$9$", "$-9$", "$4$"],
+        "answer": 3,
+        "explain": "$2\\times6 + (-3)\\times m = 12 - 3m = 0$, donc $m = 4$. Le choix $-9$ rend les vecteurs colinéaires, pas orthogonaux.",
+        "level": 2
+      },
+      {
+        "q": "Dans un repère orthonormé, $A(1 \\,;\\, 1)$, $B(4 \\,;\\, 5)$ et $C(5 \\,;\\, -2)$. Le triangle $ABC$ est :",
+        "choices": ["rectangle en $A$", "rectangle en $B$", "rectangle en $C$", "équilatéral"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB}(3 \\,;\\, 4)$ et $\\overrightarrow{AC}(4 \\,;\\, -3)$ : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 12 - 12 = 0$. Donc $(AB) \\perp (AC)$.",
+        "level": 2
+      },
+      {
+        "q": "Dans un triangle $ABC$, $AB = 4$, $AC = 6$ et $\\widehat{BAC} = 135°$. Alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ vaut :",
+        "choices": ["$12\\sqrt{2}$", "$-12\\sqrt{2}$", "$-12$", "$-24\\sqrt{2}$"],
+        "answer": 1,
+        "explain": "$\\cos 135° = -\\frac{\\sqrt{2}}{2}$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4 \\times 6 \\times \\left(-\\frac{\\sqrt{2}}{2}\\right) = -12\\sqrt{2}$.",
+        "level": 2
+      },
+      {
+        "q": "Dans un repère orthonormé, $A(0 \\,;\\, 0)$, $B(4 \\,;\\, 0)$ et $M(2 \\,;\\, 2)$. Que vaut $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$, et que peut-on en déduire ?",
+        "choices": ["$8$, donc $M$ n'est pas sur le cercle de diamètre $[AB]$", "$-8$, donc $M$ n'est pas sur le cercle de diamètre $[AB]$", "$0$, donc $M$ est sur le cercle de diamètre $[AB]$", "$0$, donc $M$ est le milieu de $[AB]$"],
+        "answer": 2,
+        "explain": "$\\overrightarrow{MA}(-2 \\,;\\, -2)$ et $\\overrightarrow{MB}(2 \\,;\\, -2)$ : $-4 + 4 = 0$. Donc $M$ est sur le cercle de diamètre $[AB]$. Le milieu de $[AB]$ est $(2 \\,;\\, 0)$, pas $M$.",
+        "level": 2
+      },
+      {
+        "q": "L'équation du cercle de centre $\\Omega(2 \\,;\\, -1)$ qui passe par $A(5 \\,;\\, 3)$ est :",
+        "choices": ["$(x - 2)^2 + (y + 1)^2 = 5$", "$(x + 2)^2 + (y - 1)^2 = 25$", "$(x - 5)^2 + (y - 3)^2 = 25$", "$(x - 2)^2 + (y + 1)^2 = 25$"],
+        "answer": 3,
+        "explain": "Le rayon est $\\Omega A = \\sqrt{3^2 + 4^2} = 5$, donc $r^2 = 25$ et l'équation est $(x - 2)^2 + (y + 1)^2 = 25$.",
+        "level": 2
+      },
+      {
+        "q": "Dans un repère orthonormé, $\\vec{u}(1 \\,;\\, 2)$ et $\\vec{v}(3 \\,;\\, 1)$. L'angle entre $\\vec{u}$ et $\\vec{v}$ mesure :",
+        "choices": ["$45°$", "$60°$", "$30°$", "$135°$"],
+        "answer": 0,
+        "explain": "$\\vec{u}\\cdot\\vec{v} = 3 + 2 = 5$, $\\|\\vec{u}\\| = \\sqrt{5}$ et $\\|\\vec{v}\\| = \\sqrt{10}$. Donc $\\cos\\theta = \\frac{5}{\\sqrt{50}} = \\frac{5}{5\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ et $\\theta = 45°$.",
+        "level": 3
+      },
+      {
+        "q": "$\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\|\\vec{u} + \\vec{v}\\| = 5$. Alors $\\vec{u}\\cdot\\vec{v}$ vaut :",
+        "choices": ["$12$", "$0$", "$6$", "$-12$"],
+        "answer": 1,
+        "explain": "$25 = 9 + 2\\,\\vec{u}\\cdot\\vec{v} + 16$, donc $2\\,\\vec{u}\\cdot\\vec{v} = 0$ et $\\vec{u}\\cdot\\vec{v} = 0$ : les vecteurs sont orthogonaux.",
+        "level": 3
+      },
+      {
+        "q": "Dans un triangle $ABC$, $AB = 3$, $AC = 5$ et $BC = 7$. L'angle $\\widehat{BAC}$ mesure :",
+        "choices": ["$60°$", "$150°$", "$120°$", "$90°$"],
+        "answer": 2,
+        "explain": "$49 = 9 + 25 - 30\\cos\\widehat{BAC}$, donc $\\cos\\widehat{BAC} = \\frac{-15}{30} = -\\frac{1}{2}$ et l'angle mesure $120°$.",
+        "level": 3
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "المسقط العمودي",
+        "reminder": "<p>المسقط العمودي $H$ لنقطة $M$ على مستقيم $(D)$ هو موقع العمودي على $(D)$ المار من $M$. لدينا $(MH) \\perp (D)$.</p><p>إذا كانت $M \\in (D)$، فإن $H = M$.</p><p>مثال: $ABCD$ مستطيل. بما أن $(BC) \\perp (AB)$، فإن المسقط العمودي للنقطة $C$ على $(AB)$ هو $B$.</p>",
+        "from": "ch07",
+        "questions": [
+          {
+            "q": "$ABCD$ مستطيل. المسقط العمودي للنقطة $D$ على المستقيم $(AB)$ هو:",
+            "choices": ["$B$", "$A$", "$C$", "منتصف $[AB]$"],
+            "answer": 1,
+            "explain": "في المستطيل، $(AD) \\perp (AB)$. إذن العمودي على $(AB)$ المار من $D$ يقطع $(AB)$ في $A$."
+          },
+          {
+            "q": "في معلم متعامد ممنظم، المسقط العمودي للنقطة $M(3 \\,;\\, 5)$ على محور الأفاصيل هو:",
+            "choices": ["$(0 \\,;\\, 5)$", "$(5 \\,;\\, 0)$", "$(3 \\,;\\, 0)$", "$(0 \\,;\\, 3)$"],
+            "answer": 2,
+            "explain": "ننزل عموديا إلى محور الأفاصيل: يبقى الأفصول $3$ ويصبح الأرتوب $0$. الاختيار $(0 \\,;\\, 5)$ هو المسقط على محور الأراتيب."
+          },
+          {
+            "q": "$ABC$ مثلث قائم الزاوية في $B$. المسقط العمودي للنقطة $C$ على المستقيم $(AB)$ هو:",
+            "choices": ["$A$", "منتصف $[AC]$", "منتصف $[AB]$", "$B$"],
+            "answer": 3,
+            "explain": "الزاوية في $B$ قائمة، إذن $(BC) \\perp (AB)$ والعمودي على $(AB)$ المار من $C$ يقطع $(AB)$ في $B$."
+          }
+        ]
+      },
+      {
+        "concept": "جيب تمام الزوايا الاعتيادية",
+        "reminder": "<p>يجب معرفة: $\\cos 0° = 1$ و $\\cos 30° = \\frac{\\sqrt{3}}{2}$ و $\\cos 45° = \\frac{\\sqrt{2}}{2}$ و $\\cos 60° = \\frac{1}{2}$ و $\\cos 90° = 0$ و $\\cos 180° = -1$.</p><p>بالنسبة لزاوية منفرجة: $\\cos(180° - x) = -\\cos x$.</p><p>مثال: $\\cos 120° = -\\cos 60° = -\\frac{1}{2}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "$\\cos 60°$ يساوي:",
+            "choices": ["$\\frac{\\sqrt{3}}{2}$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$-\\frac{1}{2}$"],
+            "answer": 1,
+            "explain": "$\\cos 60° = \\frac{1}{2}$. القيمة $\\frac{\\sqrt{3}}{2}$ هي $\\cos 30°$."
+          },
+          {
+            "q": "$\\cos 120°$ يساوي:",
+            "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 0,
+            "explain": "$\\cos 120° = \\cos(180° - 60°) = -\\cos 60° = -\\frac{1}{2}$."
+          },
+          {
+            "q": "$\\cos 150°$ يساوي:",
+            "choices": ["$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos 150° = \\cos(180° - 30°) = -\\cos 30° = -\\frac{\\sqrt{3}}{2}$."
+          }
+        ]
+      },
+      {
+        "concept": "المسافة في معلم متعامد ممنظم",
+        "reminder": "<p>في معلم متعامد ممنظم: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</p><p>مثال: $A(1 \\,;\\, 2)$ و $B(4 \\,;\\, 6)$. إذن $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "في معلم متعامد ممنظم، $A(1 \\,;\\, -2)$ و $B(4 \\,;\\, 2)$. المسافة $AB$ تساوي:",
+            "choices": ["$7$", "$25$", "$5$", "$\\sqrt{5}$"],
+            "answer": 2,
+            "explain": "$AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$. الاختيار $7$ يجمع $3 + 4$ بدون مربعات."
+          },
+          {
+            "q": "في معلم متعامد ممنظم، $O(0 \\,;\\, 0)$ و $B(2 \\,;\\, 2)$. المسافة $OB$ تساوي:",
+            "choices": ["$2\\sqrt{2}$", "$4$", "$2$", "$8$"],
+            "answer": 0,
+            "explain": "$OB = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2}$. الاختيار $8$ ينسى الجذر المربع."
+          }
+        ]
+      },
+      {
+        "concept": "مبرهنة فيثاغورس",
+        "reminder": "<p>إذا كان $ABC$ قائم الزاوية في $A$، فإن $BC^2 = AB^2 + AC^2$ ($[BC]$ هو الوتر).</p><p>المبرهنة العكسية: إذا كان $BC^2 = AB^2 + AC^2$، فإن $ABC$ قائم الزاوية في $A$.</p><p>مثال: $AB = 6$ و $AC = 8$ مع زاوية قائمة في $A$. إذن $BC^2 = 36 + 64 = 100$ و $BC = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "مثلث قائم الزاوية. ضلعا الزاوية القائمة طولاهما $6$ و $8$. طول الوتر هو:",
+            "choices": ["$14$", "$10$", "$100$", "$\\sqrt{14}$"],
+            "answer": 1,
+            "explain": "$6^2 + 8^2 = 36 + 64 = 100$، إذن طول الوتر هو $\\sqrt{100} = 10$."
+          },
+          {
+            "q": "المثلث $ABC$ يحقق $AB = 5$ و $AC = 12$ و $BC = 13$. هو قائم الزاوية في:",
+            "choices": ["$B$", "$C$", "$A$", "ليس قائم الزاوية"],
+            "answer": 2,
+            "explain": "$5^2 + 12^2 = 25 + 144 = 169 = 13^2$. أكبر ضلع $[BC]$ هو الوتر، والزاوية القائمة هي الرأس المقابل: $A$."
+          },
+          {
+            "q": "مثلث قائم الزاوية طول وتره $13$ وطول أحد ضلعي الزاوية القائمة $5$. طول الضلع الآخر هو:",
+            "choices": ["$8$", "$18$", "$\\sqrt{194}$", "$12$"],
+            "answer": 3,
+            "explain": "$13^2 - 5^2 = 169 - 25 = 144$، إذن طول الضلع الآخر هو $12$."
+          }
+        ]
+      },
+      {
+        "concept": "المتطابقات الهامة",
+        "reminder": "<p>$(a + b)^2 = a^2 + 2ab + b^2$ و $(a - b)^2 = a^2 - 2ab + b^2$ و $(a + b)(a - b) = a^2 - b^2$.</p><p>تفيد في إتمام مربع: $x^2 - 6x = (x - 3)^2 - 9$، لأن $(x - 3)^2 = x^2 - 6x + 9$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "نشر $(a + b)^2$ هو:",
+            "choices": ["$a^2 + b^2$", "$a^2 + ab + b^2$", "$a^2 + 2ab + b^2$", "$2a + 2b$"],
+            "answer": 2,
+            "explain": "$(a + b)^2 = (a + b)(a + b) = a^2 + 2ab + b^2$. لا ننسى ضعف الجداء $2ab$."
+          },
+          {
+            "q": "التعبير $x^2 - 6x$ يساوي:",
+            "choices": ["$(x - 3)^2 - 9$", "$(x - 3)^2 + 9$", "$(x - 6)^2 - 36$", "$(x + 3)^2 - 9$"],
+            "answer": 0,
+            "explain": "$(x - 3)^2 = x^2 - 6x + 9$، إذن $x^2 - 6x = (x - 3)^2 - 9$."
+          },
+          {
+            "q": "الجداء $(a + b)(a - b)$ يساوي:",
+            "choices": ["$a^2 + b^2$", "$a^2 - b^2$", "$(a - b)^2$", "$a^2 - 2ab - b^2$"],
+            "answer": 1,
+            "explain": "بالنشر: $a^2 - ab + ab - b^2 = a^2 - b^2$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "$H$ المسقط العمودي للنقطة $C$ على $(AB)$. لدينا $AB = 6$ و $AH = 2$، و $H$ في نفس جهة $B$ بالنسبة لـ $A$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ يساوي:",
+          "choices": ["$-12$", "$8$", "$12$", "$3$"],
+          "answer": 2,
+          "explain": "للمتجهتين $\\overrightarrow{AB}$ و $\\overrightarrow{AH}$ نفس المنحى، إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH = 6 \\times 2 = 12$."
+        },
+        {
+          "q": "$ABCD$ مربع طول ضلعه $4$. الجداء $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ يساوي:",
+          "choices": ["$16$", "$0$", "$16\\sqrt{2}$", "$8$"],
+          "answer": 0,
+          "explain": "المسقط العمودي للنقطة $C$ على $(AB)$ هو $B$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AB = 16$. الاختيار $16\\sqrt{2}$ يضرب $AB$ في $AC$ بدون إسقاط."
+        }
+      ],
+      [
+        {
+          "q": "$\\|\\vec{u}\\| = 4$ و $\\|\\vec{v}\\| = 5$ وقياس الزاوية بين $\\vec{u}$ و $\\vec{v}$ هو $60°$. إذن $\\vec{u}\\cdot\\vec{v}$ يساوي:",
+          "choices": ["$20$", "$10$", "$10\\sqrt{3}$", "$-10$"],
+          "answer": 1,
+          "explain": "$\\vec{u}\\cdot\\vec{v} = 4 \\times 5 \\times \\cos 60° = 20 \\times \\frac{1}{2} = 10$."
+        },
+        {
+          "q": "$\\|\\vec{u}\\| = 3$. المربع السلمي $\\vec{u}\\cdot\\vec{u}$ يساوي:",
+          "choices": ["$3$", "$6$", "$\\sqrt{3}$", "$9$"],
+          "answer": 3,
+          "explain": "$\\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2 = 3^2 = 9$ (زاوية $\\vec{u}$ مع نفسها هي $0°$ و $\\cos 0° = 1$)."
+        }
+      ],
+      [
+        {
+          "q": "$\\|\\vec{u}\\| = 2$ و $\\|\\vec{v}\\| = 3$ و $\\vec{u}\\cdot\\vec{v} = -1$. إذن $\\|\\vec{u} + \\vec{v}\\|^2$ يساوي:",
+          "choices": ["$13$", "$12$", "$11$", "$15$"],
+          "answer": 2,
+          "explain": "$\\|\\vec{u} + \\vec{v}\\|^2 = 4 + 2\\times(-1) + 9 = 11$. الاختيار $12$ ينسى المعامل $2$ أمام $\\vec{u}\\cdot\\vec{v}$."
+        },
+        {
+          "q": "$\\|\\vec{u}\\| = 5$ و $\\|\\vec{v}\\| = 3$. إذن $(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v})$ يساوي:",
+          "choices": ["$16$", "$4$", "$34$", "$2$"],
+          "answer": 0,
+          "explain": "$(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 = 25 - 9 = 16$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ مربع. الجداء $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}$ يساوي:",
+          "choices": ["$AC^2$", "$AC \\times BD$", "$0$", "$-AC \\times BD$"],
+          "answer": 2,
+          "explain": "قطرا المربع متعامدان، إذن $\\overrightarrow{AC}\\cdot\\overrightarrow{BD} = 0$."
+        },
+        {
+          "q": "$\\vec{u}$ و $\\vec{v}$ غير منعدمتين و $\\vec{u}\\cdot\\vec{v} = 0$. قياس الزاوية بين $\\vec{u}$ و $\\vec{v}$ هو:",
+          "choices": ["$0°$", "$180°$", "$45°$", "$90°$"],
+          "answer": 3,
+          "explain": "$\\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos\\theta = 0$ والمنظمان غير منعدمين، إذن $\\cos\\theta = 0$ و $\\theta = 90°$."
+        }
+      ],
+      [
+        {
+          "q": "في معلم متعامد ممنظم، $\\vec{u}(-1 \\,;\\, 4)$ و $\\vec{v}(3 \\,;\\, 2)$. إذن $\\vec{u}\\cdot\\vec{v}$ يساوي:",
+          "choices": ["$11$", "$5$", "$-11$", "$(-3 \\,;\\, 8)$"],
+          "answer": 1,
+          "explain": "$\\vec{u}\\cdot\\vec{v} = (-1)\\times3 + 4\\times2 = -3 + 8 = 5$. الجداء السلمي عدد وليس متجهة."
+        },
+        {
+          "q": "في معلم متعامد ممنظم، منظم $\\vec{u}(5 \\,;\\, -12)$ يساوي:",
+          "choices": ["$13$", "$17$", "$7$", "$169$"],
+          "answer": 0,
+          "explain": "$\\|\\vec{u}\\| = \\sqrt{5^2 + (-12)^2} = \\sqrt{169} = 13$. الاختيار $169$ ينسى الجذر المربع."
+        }
+      ],
+      [
+        {
+          "q": "في مثلث $ABC$، $AB = 3$ و $AC = 5$ و $\\widehat{BAC} = 60°$. إذن $BC$ يساوي:",
+          "choices": ["$\\sqrt{34}$", "$7$", "$19$", "$\\sqrt{19}$"],
+          "answer": 3,
+          "explain": "$BC^2 = 9 + 25 - 2\\times3\\times5\\times\\frac{1}{2} = 34 - 15 = 19$، إذن $BC = \\sqrt{19}$. الاختيار $7$ يوافق زاوية قياسها $120°$."
+        },
+        {
+          "q": "في مثلث $ABC$، $AB = 2$ و $AC = 3$ و $BC = \\sqrt{7}$. قياس الزاوية $\\widehat{BAC}$ هو:",
+          "choices": ["$60°$", "$30°$", "$120°$", "$90°$"],
+          "answer": 0,
+          "explain": "$7 = 4 + 9 - 12\\cos\\widehat{BAC}$، إذن $12\\cos\\widehat{BAC} = 6$ و $\\cos\\widehat{BAC} = \\frac{1}{2}$. قياس الزاوية هو $60°$."
+        }
+      ],
+      [
+        {
+          "q": "في مثلث $ABC$، $AB = 4$ و $AC = 6$ و $BC = 8$ و $I$ منتصف $[BC]$. إذن $AI$ يساوي:",
+          "choices": ["$10$", "$\\sqrt{10}$", "$\\sqrt{20}$", "$\\sqrt{26}$"],
+          "answer": 1,
+          "explain": "$16 + 36 = 2AI^2 + \\frac{64}{2}$، إذن $2AI^2 = 20$ و $AI^2 = 10$ و $AI = \\sqrt{10}$."
+        },
+        {
+          "q": "في مثلث $ABC$، $I$ منتصف $[BC]$ و $AI = 5$ و $BC = 6$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ يساوي:",
+          "choices": ["$7$", "$-11$", "$16$", "$34$"],
+          "answer": 2,
+          "explain": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AI^2 - \\frac{BC^2}{4} = 25 - \\frac{36}{4} = 25 - 9 = 16$."
+        }
+      ],
+      [
+        {
+          "q": "معادلة الدائرة التي مركزها $\\Omega(-1 \\,;\\, 3)$ وشعاعها $2$ هي:",
+          "choices": ["$(x - 1)^2 + (y + 3)^2 = 4$", "$(x + 1)^2 + (y - 3)^2 = 2$", "$(x + 1)^2 + (y + 3)^2 = 4$", "$(x + 1)^2 + (y - 3)^2 = 4$"],
+          "answer": 3,
+          "explain": "$(x - a)^2 + (y - b)^2 = r^2$ مع $a = -1$ و $b = 3$ و $r^2 = 4$: $(x + 1)^2 + (y - 3)^2 = 4$."
+        },
+        {
+          "q": "المعادلة $x^2 + y^2 + 2x - 4y - 4 = 0$ تمثل الدائرة:",
+          "choices": ["التي مركزها $(-1 \\,;\\, 2)$ وشعاعها $3$", "التي مركزها $(1 \\,;\\, -2)$ وشعاعها $3$", "التي مركزها $(-1 \\,;\\, 2)$ وشعاعها $9$", "التي مركزها $(-1 \\,;\\, 2)$ وشعاعها $2$"],
+          "answer": 0,
+          "explain": "$x^2 + 2x = (x + 1)^2 - 1$ و $y^2 - 4y = (y - 2)^2 - 4$. نحصل على $(x + 1)^2 + (y - 2)^2 = 9$: المركز $(-1 \\,;\\, 2)$ والشعاع $\\sqrt{9} = 3$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "الجداء السلمي لمتجهتين هو:",
+        "choices": ["متجهة", "عدد حقيقي", "عدد موجب دائما", "زاوية"],
+        "answer": 1,
+        "explain": "الجداء السلمي عدد حقيقي. يمكن أن يكون سالبا، مثلا عندما تكون الزاوية منفرجة.",
+        "level": 1
+      },
+      {
+        "q": "نعلم أن $\\vec{u}\\cdot\\vec{v} = 7$. إذن $\\vec{v}\\cdot\\vec{u}$ يساوي:",
+        "choices": ["$7$", "$-7$", "$49$", "$\\frac{1}{7}$"],
+        "answer": 0,
+        "explain": "الجداء السلمي تماثلي: $\\vec{v}\\cdot\\vec{u} = \\vec{u}\\cdot\\vec{v} = 7$.",
+        "level": 1
+      },
+      {
+        "q": "في معلم متعامد ممنظم، $\\vec{u}(3 \\,;\\, -2)$. المربع السلمي $\\vec{u}\\cdot\\vec{u}$ يساوي:",
+        "choices": ["$5$", "$1$", "$13$", "$\\sqrt{13}$"],
+        "answer": 2,
+        "explain": "$\\vec{u}\\cdot\\vec{u} = 3\\times3 + (-2)\\times(-2) = 9 + 4 = 13$.",
+        "level": 1
+      },
+      {
+        "q": "من أجل أي قيمة لـ $m$ تكون المتجهتان $\\vec{u}(2 \\,;\\, -3)$ و $\\vec{v}(6 \\,;\\, m)$ متعامدتين؟",
+        "choices": ["$-4$", "$9$", "$-9$", "$4$"],
+        "answer": 3,
+        "explain": "$2\\times6 + (-3)\\times m = 12 - 3m = 0$، إذن $m = 4$. الاختيار $-9$ يجعل المتجهتين مستقيميتين وليس متعامدتين.",
+        "level": 2
+      },
+      {
+        "q": "في معلم متعامد ممنظم، $A(1 \\,;\\, 1)$ و $B(4 \\,;\\, 5)$ و $C(5 \\,;\\, -2)$. المثلث $ABC$:",
+        "choices": ["قائم الزاوية في $A$", "قائم الزاوية في $B$", "قائم الزاوية في $C$", "متساوي الأضلاع"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB}(3 \\,;\\, 4)$ و $\\overrightarrow{AC}(4 \\,;\\, -3)$: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 12 - 12 = 0$. إذن $(AB) \\perp (AC)$.",
+        "level": 2
+      },
+      {
+        "q": "في مثلث $ABC$، $AB = 4$ و $AC = 6$ و $\\widehat{BAC} = 135°$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ يساوي:",
+        "choices": ["$12\\sqrt{2}$", "$-12\\sqrt{2}$", "$-12$", "$-24\\sqrt{2}$"],
+        "answer": 1,
+        "explain": "$\\cos 135° = -\\frac{\\sqrt{2}}{2}$، إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4 \\times 6 \\times \\left(-\\frac{\\sqrt{2}}{2}\\right) = -12\\sqrt{2}$.",
+        "level": 2
+      },
+      {
+        "q": "في معلم متعامد ممنظم، $A(0 \\,;\\, 0)$ و $B(4 \\,;\\, 0)$ و $M(2 \\,;\\, 2)$. كم يساوي $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$، وماذا نستنتج؟",
+        "choices": ["$8$، إذن $M$ لا تنتمي إلى الدائرة التي قطرها $[AB]$", "$-8$، إذن $M$ لا تنتمي إلى الدائرة التي قطرها $[AB]$", "$0$، إذن $M$ تنتمي إلى الدائرة التي قطرها $[AB]$", "$0$، إذن $M$ منتصف $[AB]$"],
+        "answer": 2,
+        "explain": "$\\overrightarrow{MA}(-2 \\,;\\, -2)$ و $\\overrightarrow{MB}(2 \\,;\\, -2)$: $-4 + 4 = 0$. إذن $M$ تنتمي إلى الدائرة التي قطرها $[AB]$. منتصف $[AB]$ هو $(2 \\,;\\, 0)$ وليس $M$.",
+        "level": 2
+      },
+      {
+        "q": "معادلة الدائرة التي مركزها $\\Omega(2 \\,;\\, -1)$ وتمر من $A(5 \\,;\\, 3)$ هي:",
+        "choices": ["$(x - 2)^2 + (y + 1)^2 = 5$", "$(x + 2)^2 + (y - 1)^2 = 25$", "$(x - 5)^2 + (y - 3)^2 = 25$", "$(x - 2)^2 + (y + 1)^2 = 25$"],
+        "answer": 3,
+        "explain": "الشعاع هو $\\Omega A = \\sqrt{3^2 + 4^2} = 5$، إذن $r^2 = 25$ والمعادلة هي $(x - 2)^2 + (y + 1)^2 = 25$.",
+        "level": 2
+      },
+      {
+        "q": "في معلم متعامد ممنظم، $\\vec{u}(1 \\,;\\, 2)$ و $\\vec{v}(3 \\,;\\, 1)$. قياس الزاوية بين $\\vec{u}$ و $\\vec{v}$ هو:",
+        "choices": ["$45°$", "$60°$", "$30°$", "$135°$"],
+        "answer": 0,
+        "explain": "$\\vec{u}\\cdot\\vec{v} = 3 + 2 = 5$ و $\\|\\vec{u}\\| = \\sqrt{5}$ و $\\|\\vec{v}\\| = \\sqrt{10}$. إذن $\\cos\\theta = \\frac{5}{\\sqrt{50}} = \\frac{5}{5\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$ و $\\theta = 45°$.",
+        "level": 3
+      },
+      {
+        "q": "$\\|\\vec{u}\\| = 3$ و $\\|\\vec{v}\\| = 4$ و $\\|\\vec{u} + \\vec{v}\\| = 5$. إذن $\\vec{u}\\cdot\\vec{v}$ يساوي:",
+        "choices": ["$12$", "$0$", "$6$", "$-12$"],
+        "answer": 1,
+        "explain": "$25 = 9 + 2\\,\\vec{u}\\cdot\\vec{v} + 16$، إذن $2\\,\\vec{u}\\cdot\\vec{v} = 0$ و $\\vec{u}\\cdot\\vec{v} = 0$: المتجهتان متعامدتان.",
+        "level": 3
+      },
+      {
+        "q": "في مثلث $ABC$، $AB = 3$ و $AC = 5$ و $BC = 7$. قياس الزاوية $\\widehat{BAC}$ هو:",
+        "choices": ["$60°$", "$150°$", "$120°$", "$90°$"],
+        "answer": 2,
+        "explain": "$49 = 9 + 25 - 30\\cos\\widehat{BAC}$، إذن $\\cos\\widehat{BAC} = \\frac{-15}{30} = -\\frac{1}{2}$ وقياس الزاوية هو $120°$.",
+        "level": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "id": "ch14",
+  "section": 16,
+  "semester": 2,
+  "weeks": 2,
+  "icon": "🧊",
+  "fr": {
+    "title": "Géométrie dans l'espace",
+    "hook": "Un architecte qui dessine un toit doit savoir si deux poutres se coupent, sont parallèles ou se croisent sans se toucher. Un fabricant de boîtes doit calculer la quantité de carton et le volume. Ce chapitre t'apprend à raisonner sur les droites, les plans et les solides de l'espace.",
+    "objectives": [
+      "Connaître les propriétés de base (axiomes) de l'espace et les façons de déterminer un plan.",
+      "Reconnaître les positions relatives de deux droites, d'une droite et d'un plan, de deux plans.",
+      "Démontrer un parallélisme dans l'espace, en particulier avec le théorème du toit.",
+      "Démontrer qu'une droite est orthogonale à un plan.",
+      "Calculer l'aire et le volume des solides usuels : cube, pavé, prisme, pyramide, tétraèdre, cylindre, cône, sphère."
+    ],
+    "prerequisites": [
+      "La géométrie plane : droites parallèles et perpendiculaires, théorème de Thalès et de la droite des milieux.",
+      "Le théorème de Pythagore.",
+      "Les aires du carré, du rectangle, du triangle et du disque."
+    ],
+    "lesson": [
+      {
+        "title": "Les axiomes de l'espace",
+        "body": "<p>Dans l'espace, on travaille avec des <b>points</b>, des <b>droites</b> et des <b>plans</b>. Les règles de base sont :</p><ul><li>Par deux points distincts $A$ et $B$ passe une seule droite : la droite $(AB)$.</li><li>Par trois points <b>non alignés</b> $A$, $B$, $C$ passe un seul plan : le plan $(ABC)$.</li><li>Si deux points distincts d'une droite sont dans un plan, alors toute la droite est dans ce plan.</li><li>Si deux plans distincts ont un point commun, alors leur intersection est une droite qui passe par ce point.</li><li>Dans chaque plan, toutes les règles de la géométrie plane restent vraies (Thalès, Pythagore, …).</li></ul><p>Un plan est donc déterminé par : trois points non alignés ; ou une droite et un point hors de cette droite ; ou deux droites sécantes ; ou deux droites strictement parallèles.</p>",
+        "key": "Trois points non alignés déterminent un seul plan.",
+        "check": { "q": "Pourquoi une table à trois pieds ne boite jamais ?", "a": "Les trois bouts des pieds sont trois points non alignés : ils sont toujours dans un même plan, celui du sol." }
+      },
+      {
+        "title": "Le cube de référence",
+        "body": "<p>Nous utiliserons souvent un cube $ABCDEFGH$. Voici comment l'imaginer :</p><ul><li>La face du bas est le carré $ABCD$ (on tourne dans l'ordre $A$, $B$, $C$, $D$).</li><li>La face du haut est le carré $EFGH$.</li><li>$E$ est juste au-dessus de $A$, $F$ au-dessus de $B$, $G$ au-dessus de $C$ et $H$ au-dessus de $D$.</li><li>Les arêtes verticales sont $[AE]$, $[BF]$, $[CG]$ et $[DH]$.</li></ul><p>Le cube a 6 faces carrées, 12 arêtes et 8 sommets. Les droites $(AG)$, $(BH)$, $(CE)$, $(DF)$ sont ses grandes diagonales ; elles se coupent au centre du cube.</p>",
+        "key": "$ABCD$ en bas, $EFGH$ en haut, $E$ au-dessus de $A$.",
+        "check": { "q": "Quel sommet est juste au-dessus de $C$ ?", "a": "Le sommet $G$." }
+      },
+      {
+        "title": "Positions relatives de deux droites",
+        "body": "<p>Deux droites de l'espace sont :</p><ul><li><b>coplanaires</b> si elles sont dans un même plan. Alors elles sont soit <b>sécantes</b> (un seul point commun), soit <b>parallèles</b> (strictement parallèles ou confondues).</li><li><b>non coplanaires</b> s'il n'existe aucun plan qui les contient. Elles n'ont alors <b>aucun point commun</b> et ne sont <b>pas parallèles</b>.</li></ul><p>Dans le cube $ABCDEFGH$ :</p><ul><li>$(AB)$ et $(EF)$ sont parallèles (face $ABFE$).</li><li>$(AB)$ et $(BF)$ sont sécantes en $B$.</li><li>$(AB)$ et $(CG)$ sont non coplanaires : elles ne se coupent pas et n'ont pas la même direction.</li></ul><p>Propriété : deux droites parallèles à une même troisième droite sont parallèles entre elles.</p>",
+        "key": "Pas de point commun ne veut pas dire parallèles : elles peuvent être non coplanaires.",
+        "check": { "q": "Dans le cube, quelle est la position de $(AD)$ et $(FG)$ ?", "a": "Elles sont parallèles : $(AD) \\parallel (BC)$ et $(BC) \\parallel (FG)$." }
+      },
+      {
+        "title": "Droite et plan, plan et plan",
+        "body": "<p>Une droite $(D)$ et un plan $(P)$ peuvent être dans trois positions :</p><ul><li>$(D)$ est <b>contenue</b> dans $(P)$.</li><li>$(D)$ et $(P)$ sont <b>sécants</b> : un seul point commun.</li><li>$(D)$ est <b>strictement parallèle</b> à $(P)$ : aucun point commun.</li></ul><p>Deux plans $(P)$ et $(Q)$ peuvent être :</p><ul><li><b>sécants</b> : leur intersection est une droite.</li><li><b>parallèles</b> : strictement parallèles (aucun point commun) ou confondus.</li></ul><p>Dans le cube : $(EF)$ est strictement parallèle au plan $(ABC)$ ; $(AE)$ coupe le plan $(ABC)$ en $A$ ; les plans $(ABC)$ et $(EFG)$ sont strictement parallèles ; les plans $(ABC)$ et $(ABF)$ sont sécants suivant la droite $(AB)$.</p>",
+        "key": "Droite/plan : contenue, sécante ou parallèle. Plan/plan : sécants (une droite) ou parallèles.",
+        "check": { "q": "Quelle est l'intersection des plans $(ABF)$ et $(BCG)$ dans le cube ?", "a": "C'est la droite $(BF)$ : $B$ et $F$ sont dans les deux plans." }
+      },
+      {
+        "title": "Parallélisme dans l'espace",
+        "body": "<p><b>Droite parallèle à un plan :</b> une droite $(D)$ est parallèle à un plan $(P)$ si elle est parallèle à <b>une</b> droite de $(P)$.</p><p><b>Deux plans parallèles :</b> si un plan $(P)$ contient <b>deux droites sécantes</b> parallèles à un plan $(Q)$, alors $(P)$ et $(Q)$ sont parallèles.</p><p><b>Plan qui coupe deux plans parallèles :</b> si $(P) \\parallel (Q)$ et si un plan $(R)$ coupe $(P)$, alors $(R)$ coupe aussi $(Q)$, et les deux droites d'intersection sont parallèles.</p><p>Exemple : dans le cube, $(EF) \\parallel (AB)$ et $(AB)$ est dans le plan $(ABC)$, donc $(EF) \\parallel (ABC)$.</p>",
+        "key": "$(D) \\parallel (\\Delta)$ et $(\\Delta) \\subset (P)$ $\\Rightarrow$ $(D) \\parallel (P)$",
+        "check": { "q": "Pourquoi les plans $(ABC)$ et $(EFG)$ du cube sont-ils parallèles ?", "a": "Le plan $(EFG)$ contient $(EF)$ et $(EH)$, sécantes en $E$. $(EF) \\parallel (AB)$ et $(EH) \\parallel (AD)$, donc elles sont parallèles au plan $(ABC)$." }
+      },
+      {
+        "title": "Le théorème du toit",
+        "body": "<p>Imagine un toit à deux pentes. Le bord bas de chaque pente est une poutre horizontale. Les deux poutres sont parallèles. Alors le faîte du toit (la ligne du haut) est parallèle aux deux poutres.</p><p><b>Théorème du toit :</b> soient $(D)$ et $(D')$ deux droites parallèles. Si $(D)$ est dans un plan $(P)$, $(D')$ est dans un plan $(Q)$, et si $(P)$ et $(Q)$ sont sécants suivant une droite $(\\Delta)$, alors $(\\Delta)$ est parallèle à $(D)$ et à $(D')$.</p><p>Usage : pour trouver l'intersection de deux plans, il suffit de connaître <b>un point commun</b> et une <b>direction</b> donnée par deux droites parallèles.</p>",
+        "key": "$(D) \\parallel (D')$, $(D) \\subset (P)$, $(D') \\subset (Q)$, $(P) \\cap (Q) = (\\Delta)$ $\\Rightarrow$ $(\\Delta) \\parallel (D)$",
+        "check": { "q": "Dans le cube, on sait que $(AB) \\parallel (HG)$. Que dit le théorème du toit pour les plans $(ABF)$ et $(HGC)$ ?", "a": "Rien de nouveau ici : ces deux plans sont les faces $ABFE$ et $DCGH$, qui sont parallèles, donc pas sécants. Le théorème demande que les plans soient sécants." }
+      },
+      {
+        "title": "Orthogonalité",
+        "body": "<p><b>Droites orthogonales :</b> deux droites $(D)$ et $(D')$ sont orthogonales si leurs parallèles menées par un même point sont perpendiculaires. Elles peuvent ne pas se couper !</p><p>Exemple : dans le cube, $(AE)$ et $(BC)$ sont orthogonales, car $(BF) \\parallel (AE)$ et $(BF) \\perp (BC)$.</p><p><b>Droite perpendiculaire à un plan :</b> une droite est perpendiculaire (orthogonale) à un plan si elle est orthogonale à <b>deux droites sécantes</b> de ce plan.</p><p>Alors elle est orthogonale à <b>toutes</b> les droites du plan.</p><p>Exemple : $(AE) \\perp (AB)$ et $(AE) \\perp (AD)$, avec $(AB)$ et $(AD)$ sécantes en $A$. Donc $(AE) \\perp (ABC)$. Par conséquent $(AE)$ est orthogonale à $(BD)$, à $(AC)$, etc.</p>",
+        "key": "$(D) \\perp (P)$ dès que $(D)$ est orthogonale à deux droites sécantes de $(P)$.",
+        "check": { "q": "Une droite orthogonale à une seule droite d'un plan est-elle perpendiculaire à ce plan ?", "a": "Non. Il faut deux droites sécantes du plan. Exemple : $(AB) \\perp (AD)$, mais $(AB)$ est contenue dans le plan $(ADC)$." }
+      },
+      {
+        "title": "Aires et volumes des solides usuels",
+        "body": "<table><tr><th>Solide</th><th>Volume</th><th>Aire</th></tr><tr><td>Cube d'arête $a$</td><td>$a^3$</td><td>$6a^2$</td></tr><tr><td>Pavé droit $a \\times b \\times c$</td><td>$abc$</td><td>$2(ab + bc + ac)$</td></tr><tr><td>Prisme droit (base $B$, hauteur $h$)</td><td>$B \\times h$</td><td>latérale : périmètre de la base $\\times h$</td></tr><tr><td>Pyramide (base $B$, hauteur $h$)</td><td>$\\frac{1}{3} B \\times h$</td><td>somme des aires des faces</td></tr><tr><td>Cylindre (rayon $r$, hauteur $h$)</td><td>$\\pi r^2 h$</td><td>latérale : $2\\pi r h$</td></tr><tr><td>Cône (rayon $r$, hauteur $h$)</td><td>$\\frac{1}{3}\\pi r^2 h$</td><td>—</td></tr><tr><td>Sphère (rayon $r$)</td><td>$\\frac{4}{3}\\pi r^3$</td><td>$4\\pi r^2$</td></tr></table><p>Un <b>tétraèdre</b> est une pyramide à base triangulaire : il a 4 faces triangulaires. Son volume est $\\frac{1}{3} B \\times h$.</p><p>La <b>hauteur</b> d'une pyramide est la distance entre le sommet et le plan de la base : on la mesure sur la droite perpendiculaire à la base.</p>",
+        "key": "Prisme et cylindre : $B \\times h$. Pyramide et cône : $\\frac{1}{3} B \\times h$.",
+        "check": { "q": "Calcule le volume d'un cône de rayon 3 cm et de hauteur 4 cm.", "a": "$V = \\frac{1}{3}\\pi\\times3^2\\times4 = 12\\pi \\approx 37{,}7$ cm³." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Position d'une droite et d'un plan",
+        "problem": "Dans le cube $ABCDEFGH$, montre que la droite $(HG)$ est parallèle au plan $(ABC)$, puis précise si elle est contenue dans ce plan.",
+        "steps": [
+          { "do": "$DCGH$ est un carré (une face), donc $(HG) \\parallel (DC)$.", "why": "Les côtés opposés d'un carré sont parallèles." },
+          { "do": "La droite $(DC)$ est contenue dans le plan $(ABC)$.", "why": "$D$ et $C$ sont des sommets de la face du bas $ABCD$." },
+          { "do": "Donc $(HG) \\parallel (ABC)$.", "why": "Une droite parallèle à une droite d'un plan est parallèle à ce plan." },
+          { "do": "$H$ est sur la face du haut, donc $H \\notin (ABC)$.", "why": "Si $(HG)$ était dans le plan, $H$ y serait aussi." }
+        ],
+        "answer": "$(HG)$ est strictement parallèle au plan $(ABC)$."
+      },
+      {
+        "title": "Utiliser le théorème du toit",
+        "problem": "$SABCD$ est une pyramide de sommet $S$ dont la base $ABCD$ est un parallélogramme. Détermine l'intersection des plans $(SAB)$ et $(SCD)$.",
+        "steps": [
+          { "do": "$S$ appartient aux deux plans.", "why": "$S$ est dans $(SAB)$ et dans $(SCD)$ par définition." },
+          { "do": "Les plans sont distincts ($C \\notin (SAB)$), donc ils sont sécants suivant une droite $(\\Delta)$ passant par $S$.", "why": "Deux plans distincts avec un point commun se coupent suivant une droite." },
+          { "do": "$ABCD$ est un parallélogramme, donc $(AB) \\parallel (CD)$.", "why": "Les côtés opposés d'un parallélogramme sont parallèles." },
+          { "do": "$(AB) \\subset (SAB)$ et $(CD) \\subset (SCD)$ : d'après le théorème du toit, $(\\Delta) \\parallel (AB)$.", "why": "Deux droites parallèles sont dans deux plans sécants." }
+        ],
+        "answer": "L'intersection est la droite passant par $S$ et parallèle à $(AB)$ (et à $(CD)$)."
+      },
+      {
+        "title": "Démontrer une orthogonalité",
+        "problem": "Dans le cube $ABCDEFGH$, montre que $(BD)$ est orthogonale au plan $(ACE)$.",
+        "steps": [
+          { "do": "$ABCD$ est un carré, donc ses diagonales sont perpendiculaires : $(BD) \\perp (AC)$.", "why": "Propriété des diagonales d'un carré." },
+          { "do": "$(AE)$ est perpendiculaire au plan $(ABC)$, et $(BD)$ est dans ce plan. Donc $(BD) \\perp (AE)$.", "why": "Une droite perpendiculaire à un plan est orthogonale à toutes les droites de ce plan." },
+          { "do": "$(AC)$ et $(AE)$ sont sécantes en $A$ et sont dans le plan $(ACE)$.", "why": "Il faut deux droites sécantes du plan." },
+          { "do": "Donc $(BD) \\perp (ACE)$.", "why": "$(BD)$ est orthogonale à deux droites sécantes de $(ACE)$." }
+        ],
+        "answer": "$(BD)$ est orthogonale au plan $(ACE)$ (qui est aussi le plan $(ACGE)$)."
+      },
+      {
+        "title": "Volume et aire d'une pyramide",
+        "problem": "Une pyramide régulière $SABCD$ a pour base un carré de côté 6 cm. Son sommet $S$ est au-dessus du centre $O$ du carré, avec $SO = 4$ cm. Calcule son volume et son aire totale.",
+        "steps": [
+          { "do": "Aire de la base : $B = 6^2 = 36$ cm².", "why": "La base est un carré de côté 6." },
+          { "do": "Volume : $V = \\frac{1}{3}\\times36\\times4 = 48$ cm³.", "why": "Formule de la pyramide : $\\frac{1}{3} B \\times h$." },
+          { "do": "Soit $I$ le milieu de $[AB]$. $OI = 3$ cm et le triangle $SOI$ est rectangle en $O$. Donc $SI = \\sqrt{4^2 + 3^2} = 5$ cm.", "why": "On utilise Pythagore pour trouver la hauteur d'une face latérale." },
+          { "do": "Aire d'une face latérale : $\\frac{6\\times5}{2} = 15$ cm². Les 4 faces : $60$ cm².", "why": "Chaque face est un triangle de base 6 et de hauteur $SI = 5$." },
+          { "do": "Aire totale : $60 + 36 = 96$ cm².", "why": "On ajoute la base." }
+        ],
+        "answer": "$V = 48$ cm³ et aire totale $= 96$ cm²."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "Deux droites qui n'ont aucun point commun sont parallèles.", "right": "Elles sont parallèles seulement si elles sont aussi coplanaires. Sinon, elles sont non coplanaires.", "why": "Dans le cube, $(AB)$ et $(CG)$ n'ont aucun point commun, mais elles ne sont pas parallèles." },
+      { "wrong": "Une droite parallèle à un plan est parallèle à toutes les droites de ce plan.", "right": "Elle est parallèle à certaines droites du plan seulement.", "why": "$(EF) \\parallel (ABC)$, mais $(EF)$ et $(AD)$ ne sont pas parallèles (elles sont non coplanaires)." },
+      { "wrong": "Le volume d'une pyramide est $B \\times h$.", "right": "Le volume d'une pyramide est $\\frac{1}{3} B \\times h$.", "why": "$B \\times h$ est le volume du prisme de même base et de même hauteur. La pyramide en occupe le tiers." },
+      { "wrong": "Deux droites orthogonales se coupent forcément.", "right": "Deux droites orthogonales peuvent être non coplanaires.", "why": "Dans le cube, $(AE)$ et $(BC)$ sont orthogonales mais ne se coupent pas." },
+      { "wrong": "Si une droite est orthogonale à une droite d'un plan, elle est perpendiculaire au plan.", "right": "Il faut qu'elle soit orthogonale à deux droites sécantes du plan.", "why": "$(AB)$ est orthogonale à $(AD)$, mais $(AB)$ est contenue dans le plan $(ABD)$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Dans le cube $ABCDEFGH$, donne la position relative de : a) $(AB)$ et $(HG)$ ; b) $(AB)$ et $(FG)$.", "hints": ["Pour a) : $(HG) \\parallel (DC)$ et $(DC) \\parallel (AB)$.", "Pour b) : $(FG) \\parallel (BC)$. Est-ce que $(AB)$ et $(FG)$ sont dans un même plan ?"], "answer": "a) Parallèles. b) Non coplanaires (et orthogonales)." },
+      { "level": 1, "q": "Calcule le volume et l'aire totale d'un cube d'arête 5 cm.", "hints": ["Volume : $a^3$.", "Aire : 6 faces carrées."], "answer": "$V = 125$ cm³ et $A = 150$ cm²." },
+      { "level": 2, "q": "Un prisme droit a pour base un triangle rectangle de côtés 3 cm, 4 cm et 5 cm. Sa hauteur est 10 cm. Calcule son volume, son aire latérale et son aire totale.", "hints": ["Aire de la base : $\\frac{3\\times4}{2}$.", "Aire latérale : périmètre de la base $\\times$ hauteur."], "answer": "$V = 6\\times10 = 60$ cm³ ; aire latérale $= 12\\times10 = 120$ cm² ; aire totale $= 120 + 2\\times6 = 132$ cm²." },
+      { "level": 2, "q": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$ et $J$ le milieu de $[AC]$. Montre que $(IJ)$ est parallèle au plan $(BCD)$.", "hints": ["Regarde le triangle $ABC$ et le théorème de la droite des milieux.", "$(BC)$ est dans le plan $(BCD)$."], "answer": "Dans le triangle $ABC$, $(IJ) \\parallel (BC)$ (droite des milieux). Comme $(BC) \\subset (BCD)$, on a $(IJ) \\parallel (BCD)$." },
+      { "level": 3, "q": "$SABC$ est un tétraèdre. $(SA)$ est perpendiculaire au plan $(ABC)$. Le triangle $ABC$ est rectangle en $B$, avec $AB = 3$ cm, $BC = 4$ cm et $SA = 6$ cm. a) Montre que $(BC) \\perp (SAB)$. b) Calcule le volume du tétraèdre.", "hints": ["$(BC) \\perp (AB)$ (angle droit en $B$) et $(BC) \\perp (SA)$ car $(SA) \\perp (ABC)$.", "Base $ABC$, hauteur $SA$."], "answer": "a) $(BC)$ est orthogonale à $(AB)$ et à $(SA)$, sécantes en $A$ dans le plan $(SAB)$, donc $(BC) \\perp (SAB)$. b) $V = \\frac{1}{3}\\times\\frac{3\\times4}{2}\\times6 = 12$ cm³." },
+      { "level": 3, "q": "Dans le cube $ABCDEFGH$, détermine l'intersection des plans $(ABG)$ et $(DCF)$.", "hints": ["$(AB) \\parallel (HG)$, donc le plan $(ABG)$ est le plan $(ABGH)$. De même, $(DCF)$ est le plan $(DCFE)$.", "$(AB) \\parallel (DC)$ : utilise le théorème du toit. Cherche un point commun : le centre de la face $BCGF$."], "answer": "Les plans sont sécants. Le centre de la face $BCGF$ (point d'intersection de $[BG]$ et $[CF]$) est commun aux deux plans, ainsi que le centre de la face $ADHE$. D'après le théorème du toit, l'intersection est la droite qui passe par ces deux centres ; elle est parallèle à $(AB)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Par trois points non alignés passe :", "choices": ["aucun plan", "un seul plan", "deux plans", "une infinité de plans"], "answer": 1, "explain": "C'est un axiome de l'espace : trois points non alignés déterminent un seul plan." },
+      { "level": 1, "q": "Deux droites non coplanaires :", "choices": ["sont parallèles", "sont sécantes", "n'ont aucun point commun et ne sont pas parallèles", "sont confondues"], "answer": 2, "explain": "Des droites parallèles ou sécantes sont toujours dans un même plan. Donc des droites non coplanaires ne sont ni l'un ni l'autre." },
+      { "level": 1, "q": "Le volume d'une pyramide de base $B$ et de hauteur $h$ est :", "choices": ["$B \\times h$", "$\\frac{1}{2} B \\times h$", "$3 B \\times h$", "$\\frac{1}{3} B \\times h$"], "answer": 3, "explain": "Une pyramide occupe le tiers du prisme de même base et de même hauteur." },
+      { "level": 1, "q": "Le volume d'un cube d'arête 3 cm est :", "choices": ["9 cm³", "27 cm³", "18 cm³", "54 cm³"], "answer": 1, "explain": "$V = 3^3 = 27$ cm³. (54 cm² est son aire.)" },
+      { "level": 2, "q": "Une droite est parallèle à un plan si :", "choices": ["elle est parallèle à une droite de ce plan", "elle est orthogonale à une droite de ce plan", "elle coupe ce plan en un point", "elle n'est parallèle à aucune droite de ce plan"], "answer": 0, "explain": "C'est le critère du cours : il suffit d'une seule droite du plan qui lui soit parallèle." },
+      { "level": 2, "q": "Une droite est perpendiculaire à un plan si elle est orthogonale à :", "choices": ["une droite du plan", "deux droites parallèles du plan", "deux droites sécantes du plan", "aucune droite du plan"], "answer": 2, "explain": "Il faut deux droites sécantes du plan. Deux droites parallèles ne suffisent pas." },
+      { "level": 2, "q": "Dans le cube $ABCDEFGH$, les droites $(AE)$ et $(CG)$ sont :", "choices": ["parallèles", "sécantes", "non coplanaires", "confondues"], "answer": 0, "explain": "Ce sont deux arêtes verticales du cube : elles sont parallèles (dans le plan $(ACGE)$)." },
+      { "level": 2, "q": "Dans le cube $ABCDEFGH$, les droites $(AB)$ et $(CG)$ sont :", "choices": ["parallèles", "sécantes", "non coplanaires et orthogonales", "confondues"], "answer": 2, "explain": "Elles ne se coupent pas et n'ont pas la même direction : non coplanaires. De plus, $(CG) \\parallel (BF)$ et $(BF) \\perp (AB)$, donc elles sont orthogonales." },
+      { "level": 2, "q": "Deux plans distincts qui ont un point commun $A$ :", "choices": ["se coupent seulement en $A$", "se coupent suivant une droite passant par $A$", "sont parallèles", "se coupent suivant deux droites"], "answer": 1, "explain": "C'est un axiome : l'intersection de deux plans distincts sécants est une droite." },
+      { "level": 3, "q": "$(D) \\subset (P)$, $(D') \\subset (Q)$, $(D) \\parallel (D')$ et $(P) \\cap (Q) = (\\Delta)$. Alors $(\\Delta)$ :", "choices": ["coupe $(D)$", "est parallèle à $(D)$ et à $(D')$", "est orthogonale à $(D)$", "n'existe pas"], "answer": 1, "explain": "C'est le théorème du toit." },
+      { "level": 3, "q": "Le volume d'un cylindre de rayon 2 cm et de hauteur 5 cm est :", "choices": ["$10\\pi$ cm³", "$40\\pi$ cm³", "$20\\pi$ cm³", "$4\\pi$ cm³"], "answer": 2, "explain": "$V = \\pi r^2 h = \\pi\\times4\\times5 = 20\\pi$ cm³." },
+      { "level": 3, "q": "Une pyramide a pour base un carré de côté 3 cm et pour hauteur 4 cm. Son volume est :", "choices": ["36 cm³", "12 cm³", "48 cm³", "16 cm³"], "answer": 1, "explain": "$V = \\frac{1}{3}\\times3^2\\times4 = \\frac{36}{3} = 12$ cm³." }
+    ],
+    "cards": [
+      { "front": "Combien de plans passent par trois points non alignés ?", "back": "Un seul plan." },
+      { "front": "Quatre façons de déterminer un plan", "back": "3 points non alignés ; une droite et un point hors d'elle ; 2 droites sécantes ; 2 droites strictement parallèles." },
+      { "front": "Positions relatives de deux droites de l'espace", "back": "Coplanaires (sécantes ou parallèles) ou non coplanaires." },
+      { "front": "Critère : droite parallèle à un plan", "back": "La droite est parallèle à une droite du plan." },
+      { "front": "Critère : deux plans parallèles", "back": "L'un contient deux droites sécantes parallèles à l'autre." },
+      { "front": "Théorème du toit", "back": "Si $(D) \\parallel (D')$, $(D) \\subset (P)$, $(D') \\subset (Q)$ et $(P) \\cap (Q) = (\\Delta)$, alors $(\\Delta) \\parallel (D)$ et $(\\Delta) \\parallel (D')$." },
+      { "front": "Critère : droite perpendiculaire à un plan", "back": "Elle est orthogonale à deux droites sécantes du plan." },
+      { "front": "Volume du prisme et du cylindre", "back": "$V = B \\times h$ (cylindre : $\\pi r^2 h$)" },
+      { "front": "Volume de la pyramide et du cône", "back": "$V = \\frac{1}{3} B \\times h$ (cône : $\\frac{1}{3}\\pi r^2 h$)" },
+      { "front": "Volume et aire de la sphère", "back": "$V = \\frac{4}{3}\\pi r^3$ et $A = 4\\pi r^2$" }
+    ],
+    "summary": [
+      "Trois points non alignés déterminent un seul plan ; deux plans distincts sécants se coupent suivant une droite.",
+      "Deux droites de l'espace sont coplanaires (sécantes ou parallèles) ou non coplanaires.",
+      "Une droite parallèle à une droite d'un plan est parallèle à ce plan.",
+      "Théorème du toit : l'intersection de deux plans sécants contenant deux droites parallèles est parallèle à ces droites.",
+      "Une droite orthogonale à deux droites sécantes d'un plan est perpendiculaire à ce plan, donc orthogonale à toutes ses droites.",
+      "Prisme et cylindre : $V = B \\times h$. Pyramide et cône : $V = \\frac{1}{3} B \\times h$. Sphère : $V = \\frac{4}{3}\\pi r^3$."
+    ]
+  },
+  "ar": {
+    "title": "الهندسة الفضائية",
+    "hook": "المهندس المعماري الذي يرسم سقفا يجب أن يعرف هل عارضتان تتقاطعان، أم هما متوازيتان، أم تتصالبان دون أن تتلامسا. وصانع العلب يجب أن يحسب كمية الورق المقوى والحجم. في هذا الدرس ستتعلم الاستدلال على المستقيمات والمستويات والمجسمات في الفضاء.",
+    "objectives": [
+      "معرفة الخاصيات الأساسية (الموضوعات) للفضاء وطرق تحديد مستوى.",
+      "التعرف على الأوضاع النسبية لمستقيمين، ولمستقيم ومستوى، ولمستويين.",
+      "البرهنة على التوازي في الفضاء، وخاصة باستعمال مبرهنة السقف.",
+      "البرهنة على أن مستقيما عمودي على مستوى.",
+      "حساب مساحة وحجم المجسمات الاعتيادية: المكعب، متوازي المستطيلات، الموشور، الهرم، رباعي الأوجه، الأسطوانة، المخروط، الفلكة."
+    ],
+    "prerequisites": [
+      "الهندسة المستوية: المستقيمات المتوازية والمتعامدة، مبرهنة طاليس ومبرهنة المستقيم المار من منتصفي ضلعين.",
+      "مبرهنة فيثاغورس.",
+      "مساحات المربع والمستطيل والمثلث والقرص."
+    ],
+    "lesson": [
+      {
+        "title": "موضوعات الفضاء",
+        "body": "<p>في الفضاء نشتغل بـ <b>النقط</b> و<b>المستقيمات</b> و<b>المستويات</b>. القواعد الأساسية هي:</p><ul><li>من نقطتين مختلفتين $A$ و $B$ يمر مستقيم واحد فقط: المستقيم $(AB)$.</li><li>من ثلاث نقط <b>غير مستقيمية</b> $A$ و $B$ و $C$ يمر مستوى واحد فقط: المستوى $(ABC)$.</li><li>إذا كانت نقطتان مختلفتان من مستقيم تنتميان إلى مستوى، فإن المستقيم كله ضمن هذا المستوى.</li><li>إذا كان لمستويين مختلفين نقطة مشتركة، فإن تقاطعهما مستقيم يمر من هذه النقطة.</li><li>في كل مستوى، تبقى جميع قواعد الهندسة المستوية صحيحة (طاليس، فيثاغورس، …).</li></ul><p>إذن يتحدد المستوى بـ: ثلاث نقط غير مستقيمية؛ أو مستقيم ونقطة خارجه؛ أو مستقيمين متقاطعين؛ أو مستقيمين متوازيين قطعا.</p>",
+        "key": "ثلاث نقط غير مستقيمية تحدد مستوى واحدا فقط.",
+        "check": { "q": "لماذا لا تتأرجح أبدا طاولة بثلاثة أرجل؟", "a": "أطراف الأرجل الثلاثة هي ثلاث نقط غير مستقيمية: توجد دائما في مستوى واحد، هو مستوى الأرض." }
+      },
+      {
+        "title": "المكعب المرجعي",
+        "body": "<p>سنستعمل كثيرا مكعبا $ABCDEFGH$. إليك كيف تتخيله:</p><ul><li>الوجه السفلي هو المربع $ABCD$ (ندور بالترتيب $A$ ثم $B$ ثم $C$ ثم $D$).</li><li>الوجه العلوي هو المربع $EFGH$.</li><li>$E$ توجد مباشرة فوق $A$، و $F$ فوق $B$، و $G$ فوق $C$، و $H$ فوق $D$.</li><li>الأحرف الرأسية هي $[AE]$ و $[BF]$ و $[CG]$ و $[DH]$.</li></ul><p>للمكعب 6 أوجه مربعة و 12 حرفا و 8 رؤوس. المستقيمات $(AG)$ و $(BH)$ و $(CE)$ و $(DF)$ هي أقطاره الكبرى؛ وتتقاطع في مركز المكعب.</p>",
+        "key": "$ABCD$ في الأسفل، $EFGH$ في الأعلى، $E$ فوق $A$.",
+        "check": { "q": "ما الرأس الذي يوجد مباشرة فوق $C$؟", "a": "الرأس $G$." }
+      },
+      {
+        "title": "الأوضاع النسبية لمستقيمين",
+        "body": "<p>مستقيمان في الفضاء يكونان:</p><ul><li><b>مستوائيين</b> إذا كانا ضمن نفس المستوى. حينئذ يكونان إما <b>متقاطعين</b> (نقطة مشتركة واحدة)، وإما <b>متوازيين</b> (متوازيين قطعا أو منطبقين).</li><li><b>غير مستوائيين</b> إذا لم يوجد أي مستوى يتضمنهما. حينئذ ليس لهما <b>أي نقطة مشتركة</b> وهما <b>غير متوازيين</b>.</li></ul><p>في المكعب $ABCDEFGH$:</p><ul><li>$(AB)$ و $(EF)$ متوازيان (الوجه $ABFE$).</li><li>$(AB)$ و $(BF)$ متقاطعان في $B$.</li><li>$(AB)$ و $(CG)$ غير مستوائيين: لا يتقاطعان وليس لهما نفس الاتجاه.</li></ul><p>خاصية: مستقيمان موازيان لمستقيم ثالث متوازيان فيما بينهما.</p>",
+        "key": "انعدام النقط المشتركة لا يعني التوازي: قد يكون المستقيمان غير مستوائيين.",
+        "check": { "q": "في المكعب، ما الوضع النسبي للمستقيمين $(AD)$ و $(FG)$؟", "a": "متوازيان: $(AD) \\parallel (BC)$ و $(BC) \\parallel (FG)$." }
+      },
+      {
+        "title": "مستقيم ومستوى، مستوى ومستوى",
+        "body": "<p>يمكن لمستقيم $(D)$ ومستوى $(P)$ أن يكونا في أحد ثلاثة أوضاع:</p><ul><li>$(D)$ <b>ضمن</b> $(P)$.</li><li>$(D)$ و $(P)$ <b>متقاطعان</b>: نقطة مشتركة واحدة.</li><li>$(D)$ <b>يوازي قطعا</b> $(P)$: لا توجد نقطة مشتركة.</li></ul><p>يمكن لمستويين $(P)$ و $(Q)$ أن يكونا:</p><ul><li><b>متقاطعين</b>: تقاطعهما مستقيم.</li><li><b>متوازيين</b>: متوازيين قطعا (لا نقطة مشتركة) أو منطبقين.</li></ul><p>في المكعب: $(EF)$ يوازي قطعا المستوى $(ABC)$؛ $(AE)$ يقطع المستوى $(ABC)$ في $A$؛ المستويان $(ABC)$ و $(EFG)$ متوازيان قطعا؛ المستويان $(ABC)$ و $(ABF)$ متقاطعان وفق المستقيم $(AB)$.</p>",
+        "key": "مستقيم/مستوى: ضمنه أو يقطعه أو يوازيه. مستوى/مستوى: متقاطعان (وفق مستقيم) أو متوازيان.",
+        "check": { "q": "ما هو تقاطع المستويين $(ABF)$ و $(BCG)$ في المكعب؟", "a": "إنه المستقيم $(BF)$: النقطتان $B$ و $F$ تنتميان إلى المستويين." }
+      },
+      {
+        "title": "التوازي في الفضاء",
+        "body": "<p><b>مستقيم يوازي مستوى:</b> يكون مستقيم $(D)$ موازيا لمستوى $(P)$ إذا كان موازيا لمستقيم <b>واحد</b> من $(P)$.</p><p><b>مستويان متوازيان:</b> إذا تضمن مستوى $(P)$ <b>مستقيمين متقاطعين</b> موازيين لمستوى $(Q)$، فإن $(P)$ و $(Q)$ متوازيان.</p><p><b>مستوى يقطع مستويين متوازيين:</b> إذا كان $(P) \\parallel (Q)$ وكان مستوى $(R)$ يقطع $(P)$، فإن $(R)$ يقطع أيضا $(Q)$، ومستقيما التقاطع متوازيان.</p><p>مثال: في المكعب، $(EF) \\parallel (AB)$ و $(AB)$ ضمن المستوى $(ABC)$، إذن $(EF) \\parallel (ABC)$.</p>",
+        "key": "$(D) \\parallel (\\Delta)$ و $(\\Delta) \\subset (P)$ $\\Rightarrow$ $(D) \\parallel (P)$",
+        "check": { "q": "لماذا المستويان $(ABC)$ و $(EFG)$ في المكعب متوازيان؟", "a": "المستوى $(EFG)$ يتضمن $(EF)$ و $(EH)$ المتقاطعين في $E$. لدينا $(EF) \\parallel (AB)$ و $(EH) \\parallel (AD)$، إذن هما موازيان للمستوى $(ABC)$." }
+      },
+      {
+        "title": "مبرهنة السقف",
+        "body": "<p>تخيل سقفا بمنحدرين. الحافة السفلى لكل منحدر عارضة أفقية. العارضتان متوازيتان. إذن خط قمة السقف (الخط العلوي) يوازي العارضتين.</p><p><b>مبرهنة السقف:</b> ليكن $(D)$ و $(D')$ مستقيمين متوازيين. إذا كان $(D)$ ضمن مستوى $(P)$ و $(D')$ ضمن مستوى $(Q)$، وكان $(P)$ و $(Q)$ متقاطعين وفق مستقيم $(\\Delta)$، فإن $(\\Delta)$ يوازي $(D)$ و $(D')$.</p><p>الاستعمال: لإيجاد تقاطع مستويين، يكفي معرفة <b>نقطة مشتركة</b> و<b>اتجاه</b> يعطيه مستقيمان متوازيان.</p>",
+        "key": "$(D) \\parallel (D')$، $(D) \\subset (P)$، $(D') \\subset (Q)$، $(P) \\cap (Q) = (\\Delta)$ $\\Rightarrow$ $(\\Delta) \\parallel (D)$",
+        "check": { "q": "في المكعب نعلم أن $(AB) \\parallel (HG)$. ماذا تقول مبرهنة السقف بالنسبة للمستويين $(ABF)$ و $(HGC)$؟", "a": "لا شيء جديد هنا: هذان المستويان هما الوجهان $ABFE$ و $DCGH$، وهما متوازيان، إذن غير متقاطعين. المبرهنة تشترط أن يكون المستويان متقاطعين." }
+      },
+      {
+        "title": "التعامد",
+        "body": "<p><b>مستقيمان متعامدان:</b> يكون مستقيمان $(D)$ و $(D')$ متعامدين إذا كان الموازيان لهما المارّان من نفس النقطة متعامدين. قد لا يتقاطعان!</p><p>مثال: في المكعب، $(AE)$ و $(BC)$ متعامدان، لأن $(BF) \\parallel (AE)$ و $(BF) \\perp (BC)$.</p><p><b>مستقيم عمودي على مستوى:</b> يكون مستقيم عموديا على مستوى إذا كان عموديا على <b>مستقيمين متقاطعين</b> من هذا المستوى.</p><p>حينئذ يكون عموديا على <b>جميع</b> مستقيمات المستوى.</p><p>مثال: $(AE) \\perp (AB)$ و $(AE) \\perp (AD)$، مع $(AB)$ و $(AD)$ متقاطعين في $A$. إذن $(AE) \\perp (ABC)$. وبالتالي $(AE)$ عمودي على $(BD)$ وعلى $(AC)$، إلخ.</p>",
+        "key": "$(D) \\perp (P)$ إذا كان $(D)$ عموديا على مستقيمين متقاطعين من $(P)$.",
+        "check": { "q": "هل مستقيم عمودي على مستقيم واحد من مستوى يكون عموديا على هذا المستوى؟", "a": "لا. يجب مستقيمان متقاطعان من المستوى. مثال: $(AB) \\perp (AD)$، لكن $(AB)$ ضمن المستوى $(ADC)$." }
+      },
+      {
+        "title": "مساحات وحجوم المجسمات الاعتيادية",
+        "body": "<table><tr><th>المجسم</th><th>الحجم</th><th>المساحة</th></tr><tr><td>مكعب حرفه $a$</td><td>$a^3$</td><td>$6a^2$</td></tr><tr><td>متوازي المستطيلات $a \\times b \\times c$</td><td>$abc$</td><td>$2(ab + bc + ac)$</td></tr><tr><td>موشور قائم (القاعدة $B$، الارتفاع $h$)</td><td>$B \\times h$</td><td>الجانبية: محيط القاعدة $\\times h$</td></tr><tr><td>هرم (القاعدة $B$، الارتفاع $h$)</td><td>$\\frac{1}{3} B \\times h$</td><td>مجموع مساحات الأوجه</td></tr><tr><td>أسطوانة (الشعاع $r$، الارتفاع $h$)</td><td>$\\pi r^2 h$</td><td>الجانبية: $2\\pi r h$</td></tr><tr><td>مخروط (الشعاع $r$، الارتفاع $h$)</td><td>$\\frac{1}{3}\\pi r^2 h$</td><td>—</td></tr><tr><td>فلكة (الشعاع $r$)</td><td>$\\frac{4}{3}\\pi r^3$</td><td>$4\\pi r^2$</td></tr></table><p><b>رباعي الأوجه</b> هرم قاعدته مثلث: له 4 أوجه مثلثية. حجمه $\\frac{1}{3} B \\times h$.</p><p><b>ارتفاع</b> الهرم هو المسافة بين الرأس ومستوى القاعدة: نقيسه على المستقيم العمودي على القاعدة.</p>",
+        "key": "الموشور والأسطوانة: $B \\times h$. الهرم والمخروط: $\\frac{1}{3} B \\times h$.",
+        "check": { "q": "احسب حجم مخروط شعاعه 3 cm وارتفاعه 4 cm.", "a": "$V = \\frac{1}{3}\\pi\\times3^2\\times4 = 12\\pi \\approx 37{,}7$ cm³." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "وضع مستقيم ومستوى",
+        "problem": "في المكعب $ABCDEFGH$، بيّن أن المستقيم $(HG)$ يوازي المستوى $(ABC)$، ثم حدد هل هو ضمن هذا المستوى.",
+        "steps": [
+          { "do": "$DCGH$ مربع (وجه)، إذن $(HG) \\parallel (DC)$.", "why": "الضلعان المتقابلان في مربع متوازيان." },
+          { "do": "المستقيم $(DC)$ ضمن المستوى $(ABC)$.", "why": "$D$ و $C$ رأسان من الوجه السفلي $ABCD$." },
+          { "do": "إذن $(HG) \\parallel (ABC)$.", "why": "مستقيم يوازي مستقيما من مستوى يوازي هذا المستوى." },
+          { "do": "$H$ توجد في الوجه العلوي، إذن $H \\notin (ABC)$.", "why": "لو كان $(HG)$ ضمن المستوى، لكانت $H$ فيه أيضا." }
+        ],
+        "answer": "$(HG)$ يوازي قطعا المستوى $(ABC)$."
+      },
+      {
+        "title": "استعمال مبرهنة السقف",
+        "problem": "$SABCD$ هرم رأسه $S$ وقاعدته $ABCD$ متوازي أضلاع. حدد تقاطع المستويين $(SAB)$ و $(SCD)$.",
+        "steps": [
+          { "do": "$S$ تنتمي إلى المستويين.", "why": "$S$ توجد في $(SAB)$ وفي $(SCD)$ حسب التعريف." },
+          { "do": "المستويان مختلفان ($C \\notin (SAB)$)، إذن هما متقاطعان وفق مستقيم $(\\Delta)$ يمر من $S$.", "why": "مستويان مختلفان لهما نقطة مشتركة يتقاطعان وفق مستقيم." },
+          { "do": "$ABCD$ متوازي أضلاع، إذن $(AB) \\parallel (CD)$.", "why": "الضلعان المتقابلان في متوازي الأضلاع متوازيان." },
+          { "do": "$(AB) \\subset (SAB)$ و $(CD) \\subset (SCD)$: حسب مبرهنة السقف، $(\\Delta) \\parallel (AB)$.", "why": "مستقيمان متوازيان يوجدان في مستويين متقاطعين." }
+        ],
+        "answer": "التقاطع هو المستقيم المار من $S$ والموازي لـ $(AB)$ (ولـ $(CD)$)."
+      },
+      {
+        "title": "البرهنة على التعامد",
+        "problem": "في المكعب $ABCDEFGH$، بيّن أن $(BD)$ عمودي على المستوى $(ACE)$.",
+        "steps": [
+          { "do": "$ABCD$ مربع، إذن قطراه متعامدان: $(BD) \\perp (AC)$.", "why": "خاصية قطري المربع." },
+          { "do": "$(AE)$ عمودي على المستوى $(ABC)$، و $(BD)$ ضمن هذا المستوى. إذن $(BD) \\perp (AE)$.", "why": "مستقيم عمودي على مستوى يكون عموديا على جميع مستقيمات هذا المستوى." },
+          { "do": "$(AC)$ و $(AE)$ متقاطعان في $A$ ويوجدان في المستوى $(ACE)$.", "why": "يلزم مستقيمان متقاطعان من المستوى." },
+          { "do": "إذن $(BD) \\perp (ACE)$.", "why": "$(BD)$ عمودي على مستقيمين متقاطعين من $(ACE)$." }
+        ],
+        "answer": "$(BD)$ عمودي على المستوى $(ACE)$ (وهو أيضا المستوى $(ACGE)$)."
+      },
+      {
+        "title": "حجم ومساحة هرم",
+        "problem": "هرم منتظم $SABCD$ قاعدته مربع طول ضلعه 6 cm. رأسه $S$ يوجد فوق مركز المربع $O$، مع $SO = 4$ cm. احسب حجمه ومساحته الكلية.",
+        "steps": [
+          { "do": "مساحة القاعدة: $B = 6^2 = 36$ cm².", "why": "القاعدة مربع طول ضلعه 6." },
+          { "do": "الحجم: $V = \\frac{1}{3}\\times36\\times4 = 48$ cm³.", "why": "صيغة الهرم: $\\frac{1}{3} B \\times h$." },
+          { "do": "لتكن $I$ منتصف $[AB]$. $OI = 3$ cm والمثلث $SOI$ قائم الزاوية في $O$. إذن $SI = \\sqrt{4^2 + 3^2} = 5$ cm.", "why": "نستعمل فيثاغورس لإيجاد ارتفاع وجه جانبي." },
+          { "do": "مساحة وجه جانبي: $\\frac{6\\times5}{2} = 15$ cm². الأوجه الأربعة: $60$ cm².", "why": "كل وجه مثلث قاعدته 6 وارتفاعه $SI = 5$." },
+          { "do": "المساحة الكلية: $60 + 36 = 96$ cm².", "why": "نضيف القاعدة." }
+        ],
+        "answer": "$V = 48$ cm³ والمساحة الكلية $= 96$ cm²."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "مستقيمان ليس لهما أي نقطة مشتركة متوازيان.", "right": "يكونان متوازيين فقط إذا كانا أيضا مستوائيين. وإلا فهما غير مستوائيين.", "why": "في المكعب، $(AB)$ و $(CG)$ ليس لهما أي نقطة مشتركة، لكنهما غير متوازيين." },
+      { "wrong": "مستقيم يوازي مستوى يوازي جميع مستقيمات هذا المستوى.", "right": "يوازي بعض مستقيمات المستوى فقط.", "why": "$(EF) \\parallel (ABC)$، لكن $(EF)$ و $(AD)$ غير متوازيين (غير مستوائيين)." },
+      { "wrong": "حجم الهرم هو $B \\times h$.", "right": "حجم الهرم هو $\\frac{1}{3} B \\times h$.", "why": "$B \\times h$ هو حجم الموشور الذي له نفس القاعدة ونفس الارتفاع. الهرم يشغل ثلثه." },
+      { "wrong": "مستقيمان متعامدان يتقاطعان بالضرورة.", "right": "يمكن لمستقيمين متعامدين أن يكونا غير مستوائيين.", "why": "في المكعب، $(AE)$ و $(BC)$ متعامدان لكنهما لا يتقاطعان." },
+      { "wrong": "إذا كان مستقيم عموديا على مستقيم من مستوى، فهو عمودي على المستوى.", "right": "يجب أن يكون عموديا على مستقيمين متقاطعين من المستوى.", "why": "$(AB)$ عمودي على $(AD)$، لكن $(AB)$ ضمن المستوى $(ABD)$." }
+    ],
+    "practice": [
+      { "level": 1, "q": "في المكعب $ABCDEFGH$، أعط الوضع النسبي لـ: أ) $(AB)$ و $(HG)$ ؛ ب) $(AB)$ و $(FG)$.", "hints": ["بالنسبة لـ أ): $(HG) \\parallel (DC)$ و $(DC) \\parallel (AB)$.", "بالنسبة لـ ب): $(FG) \\parallel (BC)$. هل $(AB)$ و $(FG)$ في نفس المستوى؟"], "answer": "أ) متوازيان. ب) غير مستوائيين (ومتعامدان)." },
+      { "level": 1, "q": "احسب حجم ومساحة مكعب طول حرفه 5 cm.", "hints": ["الحجم: $a^3$.", "المساحة: 6 أوجه مربعة."], "answer": "$V = 125$ cm³ و $A = 150$ cm²." },
+      { "level": 2, "q": "موشور قائم قاعدته مثلث قائم الزاوية أطوال أضلاعه 3 cm و 4 cm و 5 cm. ارتفاعه 10 cm. احسب حجمه ومساحته الجانبية ومساحته الكلية.", "hints": ["مساحة القاعدة: $\\frac{3\\times4}{2}$.", "المساحة الجانبية: محيط القاعدة $\\times$ الارتفاع."], "answer": "$V = 6\\times10 = 60$ cm³ ؛ المساحة الجانبية $= 12\\times10 = 120$ cm² ؛ المساحة الكلية $= 120 + 2\\times6 = 132$ cm²." },
+      { "level": 2, "q": "$ABCD$ رباعي الأوجه. $I$ منتصف $[AB]$ و $J$ منتصف $[AC]$. بيّن أن $(IJ)$ يوازي المستوى $(BCD)$.", "hints": ["انظر إلى المثلث $ABC$ ومبرهنة المستقيم المار من منتصفي ضلعين.", "$(BC)$ ضمن المستوى $(BCD)$."], "answer": "في المثلث $ABC$، $(IJ) \\parallel (BC)$ (المستقيم المار من منتصفي ضلعين). بما أن $(BC) \\subset (BCD)$، فإن $(IJ) \\parallel (BCD)$." },
+      { "level": 3, "q": "$SABC$ رباعي الأوجه. $(SA)$ عمودي على المستوى $(ABC)$. المثلث $ABC$ قائم الزاوية في $B$، مع $AB = 3$ cm و $BC = 4$ cm و $SA = 6$ cm. أ) بيّن أن $(BC) \\perp (SAB)$. ب) احسب حجم رباعي الأوجه.", "hints": ["$(BC) \\perp (AB)$ (زاوية قائمة في $B$) و $(BC) \\perp (SA)$ لأن $(SA) \\perp (ABC)$.", "القاعدة $ABC$، والارتفاع $SA$."], "answer": "أ) $(BC)$ عمودي على $(AB)$ وعلى $(SA)$، المتقاطعين في $A$ ضمن المستوى $(SAB)$، إذن $(BC) \\perp (SAB)$. ب) $V = \\frac{1}{3}\\times\\frac{3\\times4}{2}\\times6 = 12$ cm³." },
+      { "level": 3, "q": "في المكعب $ABCDEFGH$، حدد تقاطع المستويين $(ABG)$ و $(DCF)$.", "hints": ["$(AB) \\parallel (HG)$، إذن المستوى $(ABG)$ هو المستوى $(ABGH)$. وكذلك $(DCF)$ هو المستوى $(DCFE)$.", "$(AB) \\parallel (DC)$: استعمل مبرهنة السقف. ابحث عن نقطة مشتركة: مركز الوجه $BCGF$."], "answer": "المستويان متقاطعان. مركز الوجه $BCGF$ (نقطة تقاطع $[BG]$ و $[CF]$) مشترك بين المستويين، وكذلك مركز الوجه $ADHE$. حسب مبرهنة السقف، التقاطع هو المستقيم المار من هذين المركزين؛ وهو يوازي $(AB)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "من ثلاث نقط غير مستقيمية يمر:", "choices": ["لا مستوى", "مستوى واحد فقط", "مستويان", "ما لا نهاية من المستويات"], "answer": 1, "explain": "هذه موضوعة من موضوعات الفضاء: ثلاث نقط غير مستقيمية تحدد مستوى واحدا فقط." },
+      { "level": 1, "q": "مستقيمان غير مستوائيين:", "choices": ["متوازيان", "متقاطعان", "ليس لهما أي نقطة مشتركة وغير متوازيين", "منطبقان"], "answer": 2, "explain": "المستقيمان المتوازيان أو المتقاطعان يوجدان دائما في نفس المستوى. إذن المستقيمان غير المستوائيين ليسا هذا ولا ذاك." },
+      { "level": 1, "q": "حجم هرم قاعدته $B$ وارتفاعه $h$ هو:", "choices": ["$B \\times h$", "$\\frac{1}{2} B \\times h$", "$3 B \\times h$", "$\\frac{1}{3} B \\times h$"], "answer": 3, "explain": "الهرم يشغل ثلث الموشور الذي له نفس القاعدة ونفس الارتفاع." },
+      { "level": 1, "q": "حجم مكعب طول حرفه 3 cm هو:", "choices": ["9 cm³", "27 cm³", "18 cm³", "54 cm³"], "answer": 1, "explain": "$V = 3^3 = 27$ cm³. (54 cm² هي مساحته.)" },
+      { "level": 2, "q": "يكون مستقيم موازيا لمستوى إذا:", "choices": ["كان موازيا لمستقيم من هذا المستوى", "كان عموديا على مستقيم من هذا المستوى", "كان يقطع هذا المستوى في نقطة", "لم يكن موازيا لأي مستقيم من هذا المستوى"], "answer": 0, "explain": "هذا هو معيار الدرس: يكفي مستقيم واحد من المستوى يوازيه." },
+      { "level": 2, "q": "يكون مستقيم عموديا على مستوى إذا كان عموديا على:", "choices": ["مستقيم من المستوى", "مستقيمين متوازيين من المستوى", "مستقيمين متقاطعين من المستوى", "لا مستقيم من المستوى"], "answer": 2, "explain": "يلزم مستقيمان متقاطعان من المستوى. مستقيمان متوازيان لا يكفيان." },
+      { "level": 2, "q": "في المكعب $ABCDEFGH$، المستقيمان $(AE)$ و $(CG)$:", "choices": ["متوازيان", "متقاطعان", "غير مستوائيين", "منطبقان"], "answer": 0, "explain": "إنهما حرفان رأسيان من المكعب: متوازيان (في المستوى $(ACGE)$)." },
+      { "level": 2, "q": "في المكعب $ABCDEFGH$، المستقيمان $(AB)$ و $(CG)$:", "choices": ["متوازيان", "متقاطعان", "غير مستوائيين ومتعامدان", "منطبقان"], "answer": 2, "explain": "لا يتقاطعان وليس لهما نفس الاتجاه: غير مستوائيين. ثم $(CG) \\parallel (BF)$ و $(BF) \\perp (AB)$، إذن هما متعامدان." },
+      { "level": 2, "q": "مستويان مختلفان لهما نقطة مشتركة $A$:", "choices": ["يتقاطعان في $A$ فقط", "يتقاطعان وفق مستقيم يمر من $A$", "متوازيان", "يتقاطعان وفق مستقيمين"], "answer": 1, "explain": "هذه موضوعة: تقاطع مستويين مختلفين متقاطعين هو مستقيم." },
+      { "level": 3, "q": "$(D) \\subset (P)$، $(D') \\subset (Q)$، $(D) \\parallel (D')$ و $(P) \\cap (Q) = (\\Delta)$. إذن $(\\Delta)$:", "choices": ["يقطع $(D)$", "يوازي $(D)$ و $(D')$", "عمودي على $(D)$", "غير موجود"], "answer": 1, "explain": "هذه هي مبرهنة السقف." },
+      { "level": 3, "q": "حجم أسطوانة شعاعها 2 cm وارتفاعها 5 cm هو:", "choices": ["$10\\pi$ cm³", "$40\\pi$ cm³", "$20\\pi$ cm³", "$4\\pi$ cm³"], "answer": 2, "explain": "$V = \\pi r^2 h = \\pi\\times4\\times5 = 20\\pi$ cm³." },
+      { "level": 3, "q": "هرم قاعدته مربع طول ضلعه 3 cm وارتفاعه 4 cm. حجمه هو:", "choices": ["36 cm³", "12 cm³", "48 cm³", "16 cm³"], "answer": 1, "explain": "$V = \\frac{1}{3}\\times3^2\\times4 = \\frac{36}{3} = 12$ cm³." }
+    ],
+    "cards": [
+      { "front": "كم مستوى يمر من ثلاث نقط غير مستقيمية؟", "back": "مستوى واحد فقط." },
+      { "front": "أربع طرق لتحديد مستوى", "back": "3 نقط غير مستقيمية؛ مستقيم ونقطة خارجه؛ مستقيمان متقاطعان؛ مستقيمان متوازيان قطعا." },
+      { "front": "الأوضاع النسبية لمستقيمين في الفضاء", "back": "مستوائيان (متقاطعان أو متوازيان) أو غير مستوائيين." },
+      { "front": "معيار: مستقيم يوازي مستوى", "back": "المستقيم يوازي مستقيما من المستوى." },
+      { "front": "معيار: مستويان متوازيان", "back": "أحدهما يتضمن مستقيمين متقاطعين موازيين للآخر." },
+      { "front": "مبرهنة السقف", "back": "إذا كان $(D) \\parallel (D')$ و $(D) \\subset (P)$ و $(D') \\subset (Q)$ و $(P) \\cap (Q) = (\\Delta)$، فإن $(\\Delta) \\parallel (D)$ و $(\\Delta) \\parallel (D')$." },
+      { "front": "معيار: مستقيم عمودي على مستوى", "back": "يكون عموديا على مستقيمين متقاطعين من المستوى." },
+      { "front": "حجم الموشور والأسطوانة", "back": "$V = B \\times h$ (الأسطوانة: $\\pi r^2 h$)" },
+      { "front": "حجم الهرم والمخروط", "back": "$V = \\frac{1}{3} B \\times h$ (المخروط: $\\frac{1}{3}\\pi r^2 h$)" },
+      { "front": "حجم ومساحة الفلكة", "back": "$V = \\frac{4}{3}\\pi r^3$ و $A = 4\\pi r^2$" }
+    ],
+    "summary": [
+      "ثلاث نقط غير مستقيمية تحدد مستوى واحدا فقط؛ ومستويان مختلفان متقاطعان يتقاطعان وفق مستقيم.",
+      "مستقيمان في الفضاء إما مستوائيان (متقاطعان أو متوازيان) وإما غير مستوائيين.",
+      "مستقيم يوازي مستقيما من مستوى يوازي هذا المستوى.",
+      "مبرهنة السقف: تقاطع مستويين متقاطعين يتضمنان مستقيمين متوازيين يوازي هذين المستقيمين.",
+      "مستقيم عمودي على مستقيمين متقاطعين من مستوى يكون عموديا على هذا المستوى، إذن على جميع مستقيماته.",
+      "الموشور والأسطوانة: $V = B \\times h$. الهرم والمخروط: $V = \\frac{1}{3} B \\times h$. الفلكة: $V = \\frac{4}{3}\\pi r^3$."
+    ]
+  }
+}

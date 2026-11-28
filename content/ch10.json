@@ -1,0 +1,315 @@
+{
+  "id": "ch10",
+  "section": 12,
+  "semester": 2,
+  "weeks": 2,
+  "icon": "🪞",
+  "fr": {
+    "title": "Transformations dans le plan",
+    "hook": "Quand tu te regardes dans un miroir, tu vois une symétrie axiale. Quand tu agrandis une photo à 200 % sur ton téléphone, tu fais une homothétie de rapport 2. Ce chapitre t'apprend à décrire ces mouvements avec des vecteurs.",
+    "objectives": [
+      "Construire l'image d'un point par une translation, une symétrie centrale, une symétrie axiale et une homothétie.",
+      "Utiliser la relation vectorielle qui caractérise chaque transformation.",
+      "Connaître les propriétés conservées : distances, alignement, milieu, angles, parallélisme.",
+      "Trouver l'image d'un segment, d'une droite et d'un cercle.",
+      "Utiliser une homothétie pour démontrer une propriété géométrique."
+    ],
+    "prerequisites": [
+      "Les vecteurs : égalité, somme, produit par un réel.",
+      "La médiatrice d'un segment.",
+      "Les coordonnées d'un point, d'un vecteur et du milieu dans un repère."
+    ],
+    "lesson": [
+      {
+        "title": "La translation",
+        "body": "<p>Soit $\\vec{u}$ un vecteur. La <b>translation</b> de vecteur $\\vec{u}$, notée $t_{\\vec{u}}$, transforme un point $M$ en un point $M'$ tel que :</p><p>$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$.</p><p>On fait « glisser » chaque point dans la direction, le sens et la longueur de $\\vec{u}$.</p><p>En coordonnées : si $\\vec{u}(a;b)$ et $M(x;y)$, alors $M'(x+a \\,;\\, y+b)$.</p><p>Exemple : $\\vec{u}(3;-1)$ et $A(2;5)$ donnent $A'(5;4)$.</p><p>Si $\\vec{u} = \\vec{0}$, chaque point reste à sa place. Sinon, aucun point n'est fixe.</p>",
+        "key": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$",
+        "check": { "q": "Donne l'image de $A(1;-2)$ par la translation de vecteur $\\vec{u}(4;3)$.", "a": "$A'(1+4 \\,;\\, -2+3) = (5;1)$." }
+      },
+      {
+        "title": "La symétrie centrale",
+        "body": "<p>Soit $\\Omega$ un point. La <b>symétrie centrale</b> de centre $\\Omega$, notée $S_{\\Omega}$, transforme $M$ en $M'$ tel que $\\Omega$ est le <b>milieu</b> de $[MM']$.</p><p>Relation vectorielle : $S_{\\Omega}(M) = M' \\iff \\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$.</p><p>Le centre est le seul point fixe : $S_{\\Omega}(\\Omega) = \\Omega$.</p><p>En coordonnées : $x' = 2x_{\\Omega} - x$ et $y' = 2y_{\\Omega} - y$.</p><p>Exemple : $\\Omega(1;2)$ et $A(4;-1)$. Alors $A'(2-4 \\,;\\, 4+1) = (-2;5)$. On vérifie que le milieu de $[AA']$ est $\\left(\\frac{4-2}{2};\\frac{-1+5}{2}\\right) = (1;2)$.</p>",
+        "key": "$S_{\\Omega}(M) = M' \\iff \\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$",
+        "check": { "q": "Donne l'image de $A(5;3)$ par la symétrie de centre $\\Omega(2;0)$.", "a": "$A'(4-5 \\,;\\, 0-3) = (-1;-3)$." }
+      },
+      {
+        "title": "La symétrie axiale",
+        "body": "<p>Soit $(D)$ une droite. La <b>symétrie axiale</b> d'axe $(D)$, notée $S_{(D)}$, transforme $M$ en $M'$ ainsi :</p><ul><li>si $M \\in (D)$, alors $M' = M$ ;</li><li>si $M \\notin (D)$, alors $(D)$ est la <b>médiatrice</b> de $[MM']$.</li></ul><p>Autrement dit, $(MM')$ est perpendiculaire à $(D)$, et $(D)$ coupe $[MM']$ en son milieu.</p><p>Les points fixes sont exactement les points de l'axe $(D)$.</p><p>Exemple dans un repère orthonormé : la symétrie d'axe des abscisses transforme $M(x;y)$ en $M'(x;-y)$. Ainsi $A(3;2)$ a pour image $A'(3;-2)$.</p>",
+        "key": "$S_{(D)}(M) = M'$ : $(D)$ est la médiatrice de $[MM']$",
+        "check": { "q": "Dans un repère orthonormé, quelle est l'image de $B(-1;4)$ par la symétrie d'axe des ordonnées ?", "a": "$B'(1;4)$ : l'abscisse change de signe, l'ordonnée reste la même." }
+      },
+      {
+        "title": "L'homothétie",
+        "body": "<p>Soit $\\Omega$ un point et $k$ un réel non nul. L'<b>homothétie</b> de centre $\\Omega$ et de rapport $k$, notée $h(\\Omega, k)$, transforme $M$ en $M'$ tel que :</p><p>$h(M) = M' \\iff \\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$.</p><ul><li>Les points $\\Omega$, $M$ et $M'$ sont alignés.</li><li>Si $k > 0$, $M$ et $M'$ sont du même côté de $\\Omega$. Si $k < 0$, $\\Omega$ est entre $M$ et $M'$.</li><li>Si $|k| > 1$, c'est un agrandissement. Si $|k| < 1$, c'est une réduction.</li><li>$h(\\Omega, 1)$ laisse tous les points fixes. $h(\\Omega, -1)$ est la symétrie centrale $S_{\\Omega}$.</li></ul><p>Exemple : $\\Omega(1;1)$, $k = 3$ et $A(2;3)$. On a $\\overrightarrow{\\Omega A}(1;2)$, donc $\\overrightarrow{\\Omega A'}(3;6)$ et $A'(4;7)$.</p>",
+        "key": "$h(\\Omega, k)(M) = M' \\iff \\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$",
+        "check": { "q": "Donne l'image de $A(4;-6)$ par l'homothétie de centre $O(0;0)$ et de rapport $-\\frac{1}{2}$.", "a": "$\\overrightarrow{OA'} = -\\frac{1}{2}\\overrightarrow{OA}$, donc $A'(-2;3)$." }
+      },
+      {
+        "title": "Relations vectorielles et distances",
+        "body": "<p>Soit $M$ et $N$ deux points, d'images $M'$ et $N'$.</p><ul><li>Translation : $\\overrightarrow{M'N'} = \\overrightarrow{MN}$.</li><li>Symétrie centrale : $\\overrightarrow{M'N'} = -\\overrightarrow{MN}$.</li><li>Homothétie de rapport $k$ : $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$.</li></ul><p>Conséquences sur les distances :</p><ul><li>La translation, la symétrie centrale et la symétrie axiale <b>conservent les distances</b> : $M'N' = MN$. On les appelle des <b>isométries</b>.</li><li>L'homothétie de rapport $k$ multiplie les distances par $|k|$ : $M'N' = |k| \\times MN$. Elle multiplie les aires par $k^2$.</li></ul><p>Exemple : une homothétie de rapport $-3$ transforme un segment de 2 cm en un segment de 6 cm.</p>",
+        "key": "Homothétie : $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$ et $M'N' = |k|\\,MN$",
+        "check": { "q": "Une homothétie de rapport $\\frac{1}{2}$ transforme un carré d'aire $36$ cm² en un carré d'aire combien ?", "a": "L'aire est multipliée par $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ : on obtient $9$ cm²." }
+      },
+      {
+        "title": "Propriétés conservées",
+        "body": "<p>Les quatre transformations (translation, symétrie centrale, symétrie axiale, homothétie) conservent :</p><ul><li>l'<b>alignement</b> : les images de points alignés sont alignées ;</li><li>le <b>milieu</b> : l'image du milieu de $[AB]$ est le milieu de $[A'B']$ ;</li><li>le <b>coefficient de colinéarité</b> : si $\\overrightarrow{AC} = \\alpha\\overrightarrow{AB}$, alors $\\overrightarrow{A'C'} = \\alpha\\overrightarrow{A'B'}$ ;</li><li>les <b>mesures des angles</b> géométriques ;</li><li>le <b>parallélisme</b> et l'<b>orthogonalité</b> de deux droites.</li></ul><p>Seules les isométries conservent aussi les distances et les aires.</p><p>Exemple : si $ABC$ est rectangle en $A$, son image $A'B'C'$ par n'importe laquelle de ces transformations est rectangle en $A'$.</p>",
+        "key": "Alignement, milieu, angles, parallélisme : toujours conservés",
+        "check": { "q": "$I$ est le milieu de $[AB]$. Par une homothétie, $A$ et $B$ ont pour images $A'$ et $B'$. Que peut-on dire de l'image $I'$ de $I$ ?", "a": "$I'$ est le milieu de $[A'B']$, car l'homothétie conserve le milieu." }
+      },
+      {
+        "title": "Images de figures usuelles",
+        "body": "<ul><li>L'image d'un <b>segment</b> $[AB]$ est le segment $[A'B']$.</li><li>L'image d'une <b>droite</b> $(AB)$ est la droite $(A'B')$.</li><li>Par une translation, une symétrie centrale ou une homothétie, l'image d'une droite est une droite <b>parallèle</b> à elle. Par une symétrie axiale, ce n'est pas vrai en général.</li><li>L'image d'un <b>cercle</b> de centre $A$ et de rayon $r$ est le cercle de centre $A'$ (image de $A$) et de rayon $r$ pour une isométrie, ou de rayon $|k|\\,r$ pour une homothétie de rapport $k$.</li></ul><p>Méthode pour une droite : on prend deux points de la droite et on construit leurs images. Pour une translation, une symétrie centrale ou une homothétie, un seul point suffit, car on connaît déjà la direction.</p>",
+        "key": "Cercle $(A, r)$ $\\to$ cercle $(A', r)$, ou $(A', |k|\\,r)$ par une homothétie",
+        "check": { "q": "Quelle est l'image du cercle de centre $A(1;3)$ et de rayon 2 par l'homothétie de centre $O(0;0)$ et de rapport $-2$ ?", "a": "Le cercle de centre $A'(-2;-6)$ et de rayon $|-2| \\times 2 = 4$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Image d'un point par une homothétie",
+        "problem": "Dans un repère, on donne $\\Omega(1;2)$ et $A(3;1)$. Trouve l'image $A'$ de $A$ par l'homothétie de centre $\\Omega$ et de rapport $-2$.",
+        "steps": [
+          { "do": "$\\overrightarrow{\\Omega A}(3-1 \\,;\\, 1-2) = (2;-1)$.", "why": "On calcule le vecteur qui part du centre." },
+          { "do": "$\\overrightarrow{\\Omega A'} = -2\\,\\overrightarrow{\\Omega A} = (-4;2)$.", "why": "C'est la définition de l'homothétie." },
+          { "do": "$A'(1 + (-4) \\,;\\, 2 + 2) = (-3;4)$.", "why": "On ajoute les coordonnées de $\\overrightarrow{\\Omega A'}$ à celles de $\\Omega$." },
+          { "do": "Contrôle : $\\Omega$ est entre $A$ et $A'$, et $\\Omega A' = 2\\,\\Omega A$.", "why": "Le rapport est négatif et sa valeur absolue est 2." }
+        ],
+        "answer": "$A'(-3;4)$."
+      },
+      {
+        "title": "Démontrer avec une homothétie (droite des milieux)",
+        "problem": "$ABC$ est un triangle. $I$ est le milieu de $[AB]$ et $J$ le milieu de $[AC]$. Montre que $(IJ) \\parallel (BC)$ et que $IJ = \\frac{1}{2}BC$.",
+        "steps": [
+          { "do": "On considère l'homothétie $h$ de centre $A$ et de rapport $\\frac{1}{2}$.", "why": "Les milieux sont liés au rapport $\\frac{1}{2}$ à partir de $A$." },
+          { "do": "$\\overrightarrow{AI} = \\frac{1}{2}\\overrightarrow{AB}$, donc $h(B) = I$. De même $\\overrightarrow{AJ} = \\frac{1}{2}\\overrightarrow{AC}$, donc $h(C) = J$.", "why": "$I$ et $J$ sont des milieux." },
+          { "do": "Donc $\\overrightarrow{IJ} = \\frac{1}{2}\\overrightarrow{BC}$.", "why": "Pour une homothétie de rapport $k$ : $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$." },
+          { "do": "Les vecteurs $\\overrightarrow{IJ}$ et $\\overrightarrow{BC}$ sont colinéaires, donc $(IJ) \\parallel (BC)$. Et $IJ = \\frac{1}{2}BC$.", "why": "On lit la direction et la longueur dans l'égalité vectorielle." }
+        ],
+        "answer": "$(IJ) \\parallel (BC)$ et $IJ = \\frac{1}{2}BC$."
+      },
+      {
+        "title": "Image d'une droite par une homothétie",
+        "problem": "Trouve l'image de la droite $(D) : y = 2x + 1$ par l'homothétie $h$ de centre $O(0;0)$ et de rapport 3.",
+        "steps": [
+          { "do": "L'image $(D')$ est parallèle à $(D)$, donc $(D') : y = 2x + p$.", "why": "Une homothétie transforme une droite en une droite parallèle." },
+          { "do": "$A(0;1) \\in (D)$. Son image est $A'(0;3)$, car $\\overrightarrow{OA'} = 3\\,\\overrightarrow{OA}$.", "why": "Un seul point suffit, car on connaît déjà la pente." },
+          { "do": "$A' \\in (D')$ : $3 = 2\\times0 + p$, donc $p = 3$.", "why": "Les coordonnées de $A'$ vérifient l'équation de $(D')$." },
+          { "do": "Contrôle : $B(1;3) \\in (D)$ a pour image $B'(3;9)$, et $2\\times3 + 3 = 9$.", "why": "Un deuxième point confirme le résultat." }
+        ],
+        "answer": "$(D') : y = 2x + 3$."
+      },
+      {
+        "title": "Image d'un cercle par une translation",
+        "problem": "Trouve l'image du cercle $(C)$ de centre $A(2;-1)$ et de rayon 3 par la translation de vecteur $\\vec{u}(-4;2)$.",
+        "steps": [
+          { "do": "L'image du centre est $A'(2-4 \\,;\\, -1+2) = (-2;1)$.", "why": "Le centre de l'image est l'image du centre." },
+          { "do": "Le rayon reste 3.", "why": "La translation conserve les distances." }
+        ],
+        "answer": "Le cercle de centre $A'(-2;1)$ et de rayon 3."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "Une homothétie de rapport $-2$ multiplie les longueurs par $-2$.", "right": "Elle multiplie les longueurs par $|-2| = 2$.", "why": "Une longueur est toujours positive. Le signe de $k$ indique seulement le sens." },
+      { "wrong": "$h(\\Omega, k)(M) = M' \\iff \\overrightarrow{\\Omega M} = k\\,\\overrightarrow{\\Omega M'}$.", "right": "$\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$.", "why": "Le rapport $k$ multiplie le vecteur de départ $\\overrightarrow{\\Omega M}$ pour donner le vecteur d'arrivée." },
+      { "wrong": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{M'M} = \\vec{u}$.", "right": "$\\overrightarrow{MM'} = \\vec{u}$.", "why": "Le vecteur va du point de départ $M$ vers son image $M'$." },
+      { "wrong": "Par une symétrie axiale, l'image d'une droite est toujours parallèle à cette droite.", "right": "Ce n'est vrai que si la droite est parallèle à l'axe (ou perpendiculaire, et alors elle est sa propre image).", "why": "Exemple : la symétrie d'axe des abscisses transforme $y = x$ en $y = -x$, qui n'est pas parallèle." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Donne l'image de $A(1;-2)$ par la translation de vecteur $\\vec{u}(4;3)$.", "hints": ["Ajoute les coordonnées de $\\vec{u}$ à celles de $A$."], "answer": "$A'(5;1)$." },
+      { "level": 1, "q": "Donne l'image de $A(5;3)$ par la symétrie centrale de centre $\\Omega(2;0)$.", "hints": ["$\\Omega$ est le milieu de $[AA']$.", "$x' = 2x_{\\Omega} - x$ et $y' = 2y_{\\Omega} - y$."], "answer": "$A'(-1;-3)$." },
+      { "level": 2, "q": "Trouve l'image de $B(-1;5)$ par l'homothétie de centre $\\Omega(1;1)$ et de rapport $\\frac{1}{2}$.", "hints": ["Calcule $\\overrightarrow{\\Omega B}$.", "$\\overrightarrow{\\Omega B'} = \\frac{1}{2}\\overrightarrow{\\Omega B}$."], "answer": "$\\overrightarrow{\\Omega B}(-2;4)$, donc $\\overrightarrow{\\Omega B'}(-1;2)$ et $B'(0;3)$." },
+      { "level": 2, "q": "Une homothétie de rapport $-3$ transforme le segment $[AB]$, avec $AB = 4$ cm, en $[A'B']$. Calcule $A'B'$. Les droites $(AB)$ et $(A'B')$ sont-elles parallèles ?", "hints": ["Les longueurs sont multipliées par $|k|$.", "$\\overrightarrow{A'B'} = k\\,\\overrightarrow{AB}$."], "answer": "$A'B' = 3 \\times 4 = 12$ cm. Oui, car $\\overrightarrow{A'B'} = -3\\,\\overrightarrow{AB}$ : les vecteurs sont colinéaires." },
+      { "level": 3, "q": "Une homothétie $h$ de centre $\\Omega$ transforme $A(1;1)$ en $A'(2;5)$ et $B(3;2)$ en $B'(-2;3)$. Trouve son rapport $k$, puis les coordonnées de $\\Omega$.", "hints": ["Compare $\\overrightarrow{A'B'}$ et $\\overrightarrow{AB}$.", "Écris $\\overrightarrow{\\Omega A'} = k\\,\\overrightarrow{\\Omega A}$ avec $\\Omega(x;y)$."], "answer": "$\\overrightarrow{AB}(2;1)$ et $\\overrightarrow{A'B'}(-4;-2) = -2\\,\\overrightarrow{AB}$, donc $k = -2$. Puis $2 - x = -2(1 - x)$ donne $x = \\frac{4}{3}$, et $5 - y = -2(1 - y)$ donne $y = \\frac{7}{3}$. Donc $\\Omega\\left(\\frac{4}{3};\\frac{7}{3}\\right)$." },
+      { "level": 3, "q": "Trouve une équation de l'image de la droite $(D) : x - 2y + 4 = 0$ par la translation de vecteur $\\vec{u}(2;3)$.", "hints": ["L'image est parallèle : elle a une équation $x - 2y + c = 0$.", "Le point $A(0;2)$ est sur $(D)$. Calcule son image."], "answer": "$A'(2;5)$ et $2 - 10 + c = 0$, donc $c = 8$. L'image est $x - 2y + 8 = 0$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "La translation de vecteur $\\vec{u}$ transforme $M$ en $M'$ si et seulement si :", "choices": ["$\\overrightarrow{MM'} = \\vec{u}$", "$\\overrightarrow{M'M} = \\vec{u}$", "$\\overrightarrow{OM'} = \\vec{u}$", "$\\overrightarrow{MM'} = -\\vec{u}$"], "answer": 0, "explain": "Par définition, $t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$." },
+      { "level": 1, "q": "$M'$ est l'image de $M$ par la symétrie centrale de centre $\\Omega$ si et seulement si :", "choices": ["$M$ est le milieu de $[\\Omega M']$", "$\\Omega$ est le milieu de $[MM']$", "$\\overrightarrow{\\Omega M'} = \\overrightarrow{\\Omega M}$", "$\\overrightarrow{\\Omega M'} = 2\\overrightarrow{\\Omega M}$"], "answer": 1, "explain": "Le centre $\\Omega$ est le milieu du segment qui joint un point et son image." },
+      { "level": 1, "q": "$M \\notin (D)$ et $M'$ est l'image de $M$ par la symétrie d'axe $(D)$. Alors :", "choices": ["$(D)$ est parallèle à $(MM')$", "$(D)$ passe par $M$", "$(D)$ est la médiatrice de $[MM']$", "$(D)$ est perpendiculaire à $(MM')$ en $M$"], "answer": 2, "explain": "C'est la définition de la symétrie axiale : l'axe est la médiatrice de $[MM']$." },
+      { "level": 1, "q": "L'image de $A(1;1)$ par la translation de vecteur $\\vec{u}(2;-3)$ est :", "choices": ["$(3;-2)$", "$(-1;4)$", "$(2;-3)$", "$(3;4)$"], "answer": 0, "explain": "$A'(1+2 \\,;\\, 1-3) = (3;-2)$." },
+      { "level": 2, "q": "Une homothétie de rapport $-3$ transforme un segment de longueur 2 en un segment de longueur :", "choices": ["$-6$", "$6$", "$\\frac{2}{3}$", "$5$"], "answer": 1, "explain": "$M'N' = |k| \\times MN = 3 \\times 2 = 6$. Une longueur n'est jamais négative." },
+      { "level": 2, "q": "L'image de $A(4;6)$ par l'homothétie de centre $O(0;0)$ et de rapport $\\frac{1}{2}$ est :", "choices": ["$(8;12)$", "$(-2;-3)$", "$(4;3)$", "$(2;3)$"], "answer": 3, "explain": "$\\overrightarrow{OA'} = \\frac{1}{2}\\overrightarrow{OA}$, donc $A'(2;3)$." },
+      { "level": 2, "q": "Quelle transformation ne conserve pas les distances ?", "choices": ["Une translation", "Une symétrie centrale", "Une homothétie de rapport 2", "Une symétrie axiale"], "answer": 2, "explain": "L'homothétie de rapport 2 multiplie les distances par 2. Les trois autres sont des isométries." },
+      { "level": 2, "q": "La symétrie centrale de centre $\\Omega$ est l'homothétie de centre $\\Omega$ et de rapport :", "choices": ["$1$", "$-1$", "$2$", "$\\frac{1}{2}$"], "answer": 1, "explain": "$\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$ correspond à $k = -1$." },
+      { "level": 2, "q": "L'image d'un cercle de centre $A$ et de rayon 5 par une translation est :", "choices": ["le cercle de centre $A'$ et de rayon 5", "le même cercle", "le cercle de centre $A'$ et de rayon 10", "une droite"], "answer": 0, "explain": "Le centre devient $A'$, image de $A$. Le rayon ne change pas, car la translation conserve les distances." },
+      { "level": 3, "q": "L'image de $A(3;-1)$ par la symétrie centrale de centre $\\Omega(1;2)$ est :", "choices": ["$(-1;5)$", "$(5;-4)$", "$(2;1)$", "$(-3;1)$"], "answer": 0, "explain": "$x' = 2\\times1 - 3 = -1$ et $y' = 2\\times2 - (-1) = 5$." },
+      { "level": 3, "q": "$h$ est une homothétie de centre $\\Omega$ qui transforme $A$ en $A'$. On a $\\Omega A = 2$, $\\Omega A' = 6$, et $\\Omega$ est entre $A$ et $A'$. Le rapport de $h$ est :", "choices": ["$3$", "$-3$", "$\\frac{1}{3}$", "$-\\frac{1}{3}$"], "answer": 1, "explain": "$|k| = \\frac{6}{2} = 3$. $\\Omega$ est entre $A$ et $A'$, donc $k < 0$ et $k = -3$." },
+      { "level": 3, "q": "Une homothétie de rapport 3 transforme un triangle d'aire 4 cm² en un triangle d'aire :", "choices": ["12 cm²", "36 cm²", "4 cm²", "7 cm²"], "answer": 1, "explain": "Les aires sont multipliées par $k^2 = 9$ : $4 \\times 9 = 36$ cm²." },
+      { "level": 3, "q": "L'image de la droite $y = 2x + 1$ par l'homothétie de centre $O(0;0)$ et de rapport 3 est :", "choices": ["$y = 6x + 3$", "$y = 2x + 3$", "$y = 6x + 1$", "$y = 2x + 1$"], "answer": 1, "explain": "L'image est parallèle (pente 2) et passe par $A'(0;3)$, image de $A(0;1)$." }
+    ],
+    "cards": [
+      { "front": "Définition de la translation $t_{\\vec{u}}$", "back": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$" },
+      { "front": "Définition de la symétrie centrale $S_{\\Omega}$", "back": "$\\Omega$ milieu de $[MM']$, soit $\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$" },
+      { "front": "Définition de la symétrie axiale $S_{(D)}$", "back": "$(D)$ est la médiatrice de $[MM']$ (et $M' = M$ si $M \\in (D)$)" },
+      { "front": "Définition de l'homothétie $h(\\Omega, k)$", "back": "$\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$, avec $k \\ne 0$" },
+      { "front": "Relation vectorielle d'une translation", "back": "$\\overrightarrow{M'N'} = \\overrightarrow{MN}$" },
+      { "front": "Relation vectorielle d'une homothétie de rapport $k$", "back": "$\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$" },
+      { "front": "Effet d'une homothétie sur les distances et les aires", "back": "Distances $\\times |k|$, aires $\\times k^2$" },
+      { "front": "Que conservent les quatre transformations ?", "back": "Alignement, milieu, coefficient de colinéarité, angles, parallélisme, orthogonalité" },
+      { "front": "Image d'un cercle $(A, r)$ par une homothétie de rapport $k$", "back": "Le cercle $(A', |k|\\,r)$" },
+      { "front": "Quelles transformations sont des isométries ?", "back": "Translation, symétrie centrale, symétrie axiale" }
+    ],
+    "summary": [
+      "Translation : $\\overrightarrow{MM'} = \\vec{u}$.",
+      "Symétrie centrale : $\\Omega$ milieu de $[MM']$, soit $\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$.",
+      "Symétrie axiale : l'axe est la médiatrice de $[MM']$.",
+      "Homothétie : $\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$ ; distances $\\times |k|$, aires $\\times k^2$.",
+      "Les isométries (translation, symétries) conservent les distances.",
+      "Toutes conservent l'alignement, le milieu, les angles et le parallélisme.",
+      "Image d'un cercle : centre $\\to$ image du centre ; rayon $r$ ou $|k|\\,r$."
+    ]
+  },
+  "ar": {
+    "title": "التحويلات في المستوى",
+    "hook": "عندما تنظر إلى نفسك في المرآة، ترى تماثلا محوريا. وعندما تكبّر صورة بنسبة 200 % على هاتفك، فأنت تطبق تحاكيا نسبته 2. في هذا الدرس ستتعلم وصف هذه الحركات باستعمال المتجهات.",
+    "objectives": [
+      "إنشاء صورة نقطة بإزاحة وبتماثل مركزي وبتماثل محوري وبتحاك.",
+      "استعمال العلاقة المتجهية التي تميز كل تحويل.",
+      "معرفة الخاصيات المحفوظة: المسافات، الاستقامية، المنتصف، الزوايا، التوازي.",
+      "إيجاد صورة قطعة وصورة مستقيم وصورة دائرة.",
+      "استعمال تحاك للبرهنة على خاصية هندسية."
+    ],
+    "prerequisites": [
+      "المتجهات: التساوي، المجموع، جداء متجهة في عدد حقيقي.",
+      "واسط قطعة.",
+      "إحداثيات نقطة ومتجهة ومنتصف في معلم."
+    ],
+    "lesson": [
+      {
+        "title": "الإزاحة",
+        "body": "<p>لتكن $\\vec{u}$ متجهة. <b>الإزاحة</b> ذات المتجهة $\\vec{u}$، التي نرمز لها بـ $t_{\\vec{u}}$، تحول نقطة $M$ إلى نقطة $M'$ بحيث:</p><p>$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$.</p><p>«نزلق» كل نقطة وفق اتجاه ومنحى وطول المتجهة $\\vec{u}$.</p><p>بالإحداثيات: إذا كان $\\vec{u}(a;b)$ و $M(x;y)$، فإن $M'(x+a \\,;\\, y+b)$.</p><p>مثال: $\\vec{u}(3;-1)$ و $A(2;5)$ تعطيان $A'(5;4)$.</p><p>إذا كانت $\\vec{u} = \\vec{0}$، تبقى كل نقطة في مكانها. وإلا فلا توجد أي نقطة صامدة.</p>",
+        "key": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$",
+        "check": { "q": "أعط صورة $A(1;-2)$ بالإزاحة ذات المتجهة $\\vec{u}(4;3)$.", "a": "$A'(1+4 \\,;\\, -2+3) = (5;1)$." }
+      },
+      {
+        "title": "التماثل المركزي",
+        "body": "<p>لتكن $\\Omega$ نقطة. <b>التماثل المركزي</b> الذي مركزه $\\Omega$، ونرمز له بـ $S_{\\Omega}$، يحول $M$ إلى $M'$ بحيث تكون $\\Omega$ <b>منتصف</b> $[MM']$.</p><p>العلاقة المتجهية: $S_{\\Omega}(M) = M' \\iff \\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$.</p><p>المركز هو النقطة الصامدة الوحيدة: $S_{\\Omega}(\\Omega) = \\Omega$.</p><p>بالإحداثيات: $x' = 2x_{\\Omega} - x$ و $y' = 2y_{\\Omega} - y$.</p><p>مثال: $\\Omega(1;2)$ و $A(4;-1)$. إذن $A'(2-4 \\,;\\, 4+1) = (-2;5)$. نتحقق أن منتصف $[AA']$ هو $\\left(\\frac{4-2}{2};\\frac{-1+5}{2}\\right) = (1;2)$.</p>",
+        "key": "$S_{\\Omega}(M) = M' \\iff \\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$",
+        "check": { "q": "أعط صورة $A(5;3)$ بالتماثل الذي مركزه $\\Omega(2;0)$.", "a": "$A'(4-5 \\,;\\, 0-3) = (-1;-3)$." }
+      },
+      {
+        "title": "التماثل المحوري",
+        "body": "<p>ليكن $(D)$ مستقيما. <b>التماثل المحوري</b> الذي محوره $(D)$، ونرمز له بـ $S_{(D)}$، يحول $M$ إلى $M'$ كما يلي:</p><ul><li>إذا كانت $M \\in (D)$، فإن $M' = M$؛</li><li>إذا كانت $M \\notin (D)$، فإن $(D)$ هو <b>واسط</b> القطعة $[MM']$.</li></ul><p>بعبارة أخرى، $(MM')$ عمودي على $(D)$، و $(D)$ يقطع $[MM']$ في منتصفها.</p><p>النقط الصامدة هي بالضبط نقط المحور $(D)$.</p><p>مثال في معلم متعامد ممنظم: التماثل الذي محوره محور الأفاصيل يحول $M(x;y)$ إلى $M'(x;-y)$. وهكذا صورة $A(3;2)$ هي $A'(3;-2)$.</p>",
+        "key": "$S_{(D)}(M) = M'$: $(D)$ هو واسط $[MM']$",
+        "check": { "q": "في معلم متعامد ممنظم، ما هي صورة $B(-1;4)$ بالتماثل الذي محوره محور الأراتيب؟", "a": "$B'(1;4)$: تتغير إشارة الأفصول، ويبقى الأرتوب نفسه." }
+      },
+      {
+        "title": "التحاكي",
+        "body": "<p>لتكن $\\Omega$ نقطة و $k$ عددا حقيقيا غير منعدم. <b>التحاكي</b> الذي مركزه $\\Omega$ ونسبته $k$، ونرمز له بـ $h(\\Omega, k)$، يحول $M$ إلى $M'$ بحيث:</p><p>$h(M) = M' \\iff \\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$.</p><ul><li>النقط $\\Omega$ و $M$ و $M'$ مستقيمية.</li><li>إذا كان $k > 0$، فإن $M$ و $M'$ في نفس الجهة بالنسبة لـ $\\Omega$. وإذا كان $k < 0$، فإن $\\Omega$ توجد بين $M$ و $M'$.</li><li>إذا كان $|k| > 1$، فهو تكبير. وإذا كان $|k| < 1$، فهو تصغير.</li><li>$h(\\Omega, 1)$ يترك جميع النقط صامدة. و $h(\\Omega, -1)$ هو التماثل المركزي $S_{\\Omega}$.</li></ul><p>مثال: $\\Omega(1;1)$ و $k = 3$ و $A(2;3)$. لدينا $\\overrightarrow{\\Omega A}(1;2)$، إذن $\\overrightarrow{\\Omega A'}(3;6)$ و $A'(4;7)$.</p>",
+        "key": "$h(\\Omega, k)(M) = M' \\iff \\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$",
+        "check": { "q": "أعط صورة $A(4;-6)$ بالتحاكي الذي مركزه $O(0;0)$ ونسبته $-\\frac{1}{2}$.", "a": "$\\overrightarrow{OA'} = -\\frac{1}{2}\\overrightarrow{OA}$، إذن $A'(-2;3)$." }
+      },
+      {
+        "title": "العلاقات المتجهية والمسافات",
+        "body": "<p>لتكن $M$ و $N$ نقطتين، وصورتاهما $M'$ و $N'$.</p><ul><li>الإزاحة: $\\overrightarrow{M'N'} = \\overrightarrow{MN}$.</li><li>التماثل المركزي: $\\overrightarrow{M'N'} = -\\overrightarrow{MN}$.</li><li>التحاكي الذي نسبته $k$: $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$.</li></ul><p>النتائج بالنسبة للمسافات:</p><ul><li>الإزاحة والتماثل المركزي والتماثل المحوري <b>تحافظ على المسافات</b>: $M'N' = MN$. نسميها <b>تقايسات</b>.</li><li>التحاكي الذي نسبته $k$ يضرب المسافات في $|k|$: $M'N' = |k| \\times MN$. ويضرب المساحات في $k^2$.</li></ul><p>مثال: تحاك نسبته $-3$ يحول قطعة طولها 2 cm إلى قطعة طولها 6 cm.</p>",
+        "key": "التحاكي: $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$ و $M'N' = |k|\\,MN$",
+        "check": { "q": "تحاك نسبته $\\frac{1}{2}$ يحول مربعا مساحته $36$ cm² إلى مربع، فكم مساحته؟", "a": "تُضرب المساحة في $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$: نحصل على $9$ cm²." }
+      },
+      {
+        "title": "الخاصيات المحفوظة",
+        "body": "<p>التحويلات الأربعة (الإزاحة، التماثل المركزي، التماثل المحوري، التحاكي) تحافظ على:</p><ul><li><b>الاستقامية</b>: صور نقط مستقيمية هي نقط مستقيمية؛</li><li><b>المنتصف</b>: صورة منتصف $[AB]$ هي منتصف $[A'B']$؛</li><li><b>معامل الاستقامية</b>: إذا كان $\\overrightarrow{AC} = \\alpha\\overrightarrow{AB}$، فإن $\\overrightarrow{A'C'} = \\alpha\\overrightarrow{A'B'}$؛</li><li><b>قياسات الزوايا</b> الهندسية؛</li><li><b>التوازي</b> و<b>التعامد</b> بين مستقيمين.</li></ul><p>التقايسات وحدها تحافظ أيضا على المسافات والمساحات.</p><p>مثال: إذا كان $ABC$ قائم الزاوية في $A$، فإن صورته $A'B'C'$ بأي تحويل من هذه التحويلات قائمة الزاوية في $A'$.</p>",
+        "key": "الاستقامية، المنتصف، الزوايا، التوازي: محفوظة دائما",
+        "check": { "q": "$I$ منتصف $[AB]$. بتحاك، صورتا $A$ و $B$ هما $A'$ و $B'$. ماذا يمكن القول عن صورة $I$ التي نرمز لها بـ $I'$؟", "a": "$I'$ هي منتصف $[A'B']$، لأن التحاكي يحافظ على المنتصف." }
+      },
+      {
+        "title": "صور أشكال اعتيادية",
+        "body": "<ul><li>صورة <b>قطعة</b> $[AB]$ هي القطعة $[A'B']$.</li><li>صورة <b>مستقيم</b> $(AB)$ هي المستقيم $(A'B')$.</li><li>بإزاحة أو بتماثل مركزي أو بتحاك، صورة مستقيم هي مستقيم <b>مواز</b> له. أما بتماثل محوري، فهذا غير صحيح عموما.</li><li>صورة <b>دائرة</b> مركزها $A$ وشعاعها $r$ هي الدائرة التي مركزها $A'$ (صورة $A$) وشعاعها $r$ بالنسبة لتقايس، أو شعاعها $|k|\\,r$ بالنسبة لتحاك نسبته $k$.</li></ul><p>طريقة بالنسبة لمستقيم: نأخذ نقطتين من المستقيم وننشئ صورتيهما. بالنسبة لإزاحة أو تماثل مركزي أو تحاك، تكفي نقطة واحدة، لأننا نعرف الاتجاه مسبقا.</p>",
+        "key": "الدائرة $(A, r)$ $\\to$ الدائرة $(A', r)$، أو $(A', |k|\\,r)$ بتحاك",
+        "check": { "q": "ما هي صورة الدائرة التي مركزها $A(1;3)$ وشعاعها 2 بالتحاكي الذي مركزه $O(0;0)$ ونسبته $-2$؟", "a": "الدائرة التي مركزها $A'(-2;-6)$ وشعاعها $|-2| \\times 2 = 4$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "صورة نقطة بتحاك",
+        "problem": "في معلم، نعتبر $\\Omega(1;2)$ و $A(3;1)$. حدد صورة $A$ التي نرمز لها بـ $A'$ بالتحاكي الذي مركزه $\\Omega$ ونسبته $-2$.",
+        "steps": [
+          { "do": "$\\overrightarrow{\\Omega A}(3-1 \\,;\\, 1-2) = (2;-1)$.", "why": "نحسب المتجهة التي تنطلق من المركز." },
+          { "do": "$\\overrightarrow{\\Omega A'} = -2\\,\\overrightarrow{\\Omega A} = (-4;2)$.", "why": "هذا هو تعريف التحاكي." },
+          { "do": "$A'(1 + (-4) \\,;\\, 2 + 2) = (-3;4)$.", "why": "نضيف إحداثيتي $\\overrightarrow{\\Omega A'}$ إلى إحداثيتي $\\Omega$." },
+          { "do": "مراقبة: $\\Omega$ توجد بين $A$ و $A'$، و $\\Omega A' = 2\\,\\Omega A$.", "why": "النسبة سالبة وقيمتها المطلقة 2." }
+        ],
+        "answer": "$A'(-3;4)$."
+      },
+      {
+        "title": "البرهنة بالتحاكي (مستقيم المنتصفين)",
+        "problem": "$ABC$ مثلث. $I$ منتصف $[AB]$ و $J$ منتصف $[AC]$. بيّن أن $(IJ) \\parallel (BC)$ وأن $IJ = \\frac{1}{2}BC$.",
+        "steps": [
+          { "do": "نعتبر التحاكي $h$ الذي مركزه $A$ ونسبته $\\frac{1}{2}$.", "why": "المنتصفات مرتبطة بالنسبة $\\frac{1}{2}$ انطلاقا من $A$." },
+          { "do": "$\\overrightarrow{AI} = \\frac{1}{2}\\overrightarrow{AB}$، إذن $h(B) = I$. وكذلك $\\overrightarrow{AJ} = \\frac{1}{2}\\overrightarrow{AC}$، إذن $h(C) = J$.", "why": "$I$ و $J$ منتصفان." },
+          { "do": "إذن $\\overrightarrow{IJ} = \\frac{1}{2}\\overrightarrow{BC}$.", "why": "بالنسبة لتحاك نسبته $k$: $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$." },
+          { "do": "المتجهتان $\\overrightarrow{IJ}$ و $\\overrightarrow{BC}$ مستقيميتان، إذن $(IJ) \\parallel (BC)$. و $IJ = \\frac{1}{2}BC$.", "why": "نقرأ الاتجاه والطول في المتساوية المتجهية." }
+        ],
+        "answer": "$(IJ) \\parallel (BC)$ و $IJ = \\frac{1}{2}BC$."
+      },
+      {
+        "title": "صورة مستقيم بتحاك",
+        "problem": "حدد صورة المستقيم $(D) : y = 2x + 1$ بالتحاكي $h$ الذي مركزه $O(0;0)$ ونسبته 3.",
+        "steps": [
+          { "do": "الصورة $(D')$ موازية لـ $(D)$، إذن $(D') : y = 2x + p$.", "why": "التحاكي يحول مستقيما إلى مستقيم مواز له." },
+          { "do": "$A(0;1) \\in (D)$. صورتها $A'(0;3)$، لأن $\\overrightarrow{OA'} = 3\\,\\overrightarrow{OA}$.", "why": "تكفي نقطة واحدة، لأننا نعرف الميل مسبقا." },
+          { "do": "$A' \\in (D')$: $3 = 2\\times0 + p$، إذن $p = 3$.", "why": "إحداثيتا $A'$ تحققان معادلة $(D')$." },
+          { "do": "مراقبة: $B(1;3) \\in (D)$ صورتها $B'(3;9)$، و $2\\times3 + 3 = 9$.", "why": "نقطة ثانية تؤكد النتيجة." }
+        ],
+        "answer": "$(D') : y = 2x + 3$."
+      },
+      {
+        "title": "صورة دائرة بإزاحة",
+        "problem": "حدد صورة الدائرة $(C)$ التي مركزها $A(2;-1)$ وشعاعها 3 بالإزاحة ذات المتجهة $\\vec{u}(-4;2)$.",
+        "steps": [
+          { "do": "صورة المركز هي $A'(2-4 \\,;\\, -1+2) = (-2;1)$.", "why": "مركز الصورة هو صورة المركز." },
+          { "do": "يبقى الشعاع 3.", "why": "الإزاحة تحافظ على المسافات." }
+        ],
+        "answer": "الدائرة التي مركزها $A'(-2;1)$ وشعاعها 3."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "تحاك نسبته $-2$ يضرب الأطوال في $-2$.", "right": "إنه يضرب الأطوال في $|-2| = 2$.", "why": "الطول دائما موجب. إشارة $k$ تدل فقط على المنحى." },
+      { "wrong": "$h(\\Omega, k)(M) = M' \\iff \\overrightarrow{\\Omega M} = k\\,\\overrightarrow{\\Omega M'}$.", "right": "$\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$.", "why": "النسبة $k$ تضرب متجهة الانطلاق $\\overrightarrow{\\Omega M}$ لتعطي متجهة الوصول." },
+      { "wrong": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{M'M} = \\vec{u}$.", "right": "$\\overrightarrow{MM'} = \\vec{u}$.", "why": "المتجهة تنطلق من النقطة $M$ نحو صورتها $M'$." },
+      { "wrong": "بتماثل محوري، صورة مستقيم موازية دائما لهذا المستقيم.", "right": "هذا صحيح فقط إذا كان المستقيم موازيا للمحور (أو عموديا عليه، وعندئذ يكون صورة نفسه).", "why": "مثال: التماثل الذي محوره محور الأفاصيل يحول $y = x$ إلى $y = -x$، وهو غير مواز له." }
+    ],
+    "practice": [
+      { "level": 1, "q": "أعط صورة $A(1;-2)$ بالإزاحة ذات المتجهة $\\vec{u}(4;3)$.", "hints": ["أضف إحداثيتي $\\vec{u}$ إلى إحداثيتي $A$."], "answer": "$A'(5;1)$." },
+      { "level": 1, "q": "أعط صورة $A(5;3)$ بالتماثل المركزي الذي مركزه $\\Omega(2;0)$.", "hints": ["$\\Omega$ منتصف $[AA']$.", "$x' = 2x_{\\Omega} - x$ و $y' = 2y_{\\Omega} - y$."], "answer": "$A'(-1;-3)$." },
+      { "level": 2, "q": "حدد صورة $B(-1;5)$ بالتحاكي الذي مركزه $\\Omega(1;1)$ ونسبته $\\frac{1}{2}$.", "hints": ["احسب $\\overrightarrow{\\Omega B}$.", "$\\overrightarrow{\\Omega B'} = \\frac{1}{2}\\overrightarrow{\\Omega B}$."], "answer": "$\\overrightarrow{\\Omega B}(-2;4)$، إذن $\\overrightarrow{\\Omega B'}(-1;2)$ و $B'(0;3)$." },
+      { "level": 2, "q": "تحاك نسبته $-3$ يحول القطعة $[AB]$، حيث $AB = 4$ cm، إلى $[A'B']$. احسب $A'B'$. هل المستقيمان $(AB)$ و $(A'B')$ متوازيان؟", "hints": ["تُضرب الأطوال في $|k|$.", "$\\overrightarrow{A'B'} = k\\,\\overrightarrow{AB}$."], "answer": "$A'B' = 3 \\times 4 = 12$ cm. نعم، لأن $\\overrightarrow{A'B'} = -3\\,\\overrightarrow{AB}$: المتجهتان مستقيميتان." },
+      { "level": 3, "q": "تحاك $h$ مركزه $\\Omega$ يحول $A(1;1)$ إلى $A'(2;5)$ و $B(3;2)$ إلى $B'(-2;3)$. حدد نسبته $k$، ثم إحداثيتي $\\Omega$.", "hints": ["قارن $\\overrightarrow{A'B'}$ و $\\overrightarrow{AB}$.", "اكتب $\\overrightarrow{\\Omega A'} = k\\,\\overrightarrow{\\Omega A}$ مع $\\Omega(x;y)$."], "answer": "$\\overrightarrow{AB}(2;1)$ و $\\overrightarrow{A'B'}(-4;-2) = -2\\,\\overrightarrow{AB}$، إذن $k = -2$. ثم $2 - x = -2(1 - x)$ تعطي $x = \\frac{4}{3}$، و $5 - y = -2(1 - y)$ تعطي $y = \\frac{7}{3}$. إذن $\\Omega\\left(\\frac{4}{3};\\frac{7}{3}\\right)$." },
+      { "level": 3, "q": "حدد معادلة لصورة المستقيم $(D) : x - 2y + 4 = 0$ بالإزاحة ذات المتجهة $\\vec{u}(2;3)$.", "hints": ["الصورة موازية: لها معادلة على شكل $x - 2y + c = 0$.", "النقطة $A(0;2)$ تنتمي إلى $(D)$. احسب صورتها."], "answer": "$A'(2;5)$ و $2 - 10 + c = 0$، إذن $c = 8$. الصورة هي $x - 2y + 8 = 0$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "الإزاحة ذات المتجهة $\\vec{u}$ تحول $M$ إلى $M'$ إذا وفقط إذا كان:", "choices": ["$\\overrightarrow{MM'} = \\vec{u}$", "$\\overrightarrow{M'M} = \\vec{u}$", "$\\overrightarrow{OM'} = \\vec{u}$", "$\\overrightarrow{MM'} = -\\vec{u}$"], "answer": 0, "explain": "حسب التعريف، $t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$." },
+      { "level": 1, "q": "تكون $M'$ صورة $M$ بالتماثل المركزي الذي مركزه $\\Omega$ إذا وفقط إذا كانت:", "choices": ["$M$ منتصف $[\\Omega M']$", "$\\Omega$ منتصف $[MM']$", "$\\overrightarrow{\\Omega M'} = \\overrightarrow{\\Omega M}$", "$\\overrightarrow{\\Omega M'} = 2\\overrightarrow{\\Omega M}$"], "answer": 1, "explain": "المركز $\\Omega$ هو منتصف القطعة التي تربط نقطة بصورتها." },
+      { "level": 1, "q": "$M \\notin (D)$ و $M'$ صورة $M$ بالتماثل الذي محوره $(D)$. إذن:", "choices": ["$(D)$ مواز لـ $(MM')$", "$(D)$ يمر من $M$", "$(D)$ هو واسط $[MM']$", "$(D)$ عمودي على $(MM')$ في $M$"], "answer": 2, "explain": "هذا هو تعريف التماثل المحوري: المحور هو واسط $[MM']$." },
+      { "level": 1, "q": "صورة $A(1;1)$ بالإزاحة ذات المتجهة $\\vec{u}(2;-3)$ هي:", "choices": ["$(3;-2)$", "$(-1;4)$", "$(2;-3)$", "$(3;4)$"], "answer": 0, "explain": "$A'(1+2 \\,;\\, 1-3) = (3;-2)$." },
+      { "level": 2, "q": "تحاك نسبته $-3$ يحول قطعة طولها 2 إلى قطعة طولها:", "choices": ["$-6$", "$6$", "$\\frac{2}{3}$", "$5$"], "answer": 1, "explain": "$M'N' = |k| \\times MN = 3 \\times 2 = 6$. الطول لا يكون سالبا أبدا." },
+      { "level": 2, "q": "صورة $A(4;6)$ بالتحاكي الذي مركزه $O(0;0)$ ونسبته $\\frac{1}{2}$ هي:", "choices": ["$(8;12)$", "$(-2;-3)$", "$(4;3)$", "$(2;3)$"], "answer": 3, "explain": "$\\overrightarrow{OA'} = \\frac{1}{2}\\overrightarrow{OA}$، إذن $A'(2;3)$." },
+      { "level": 2, "q": "أي تحويل لا يحافظ على المسافات؟", "choices": ["إزاحة", "تماثل مركزي", "تحاك نسبته 2", "تماثل محوري"], "answer": 2, "explain": "التحاكي الذي نسبته 2 يضرب المسافات في 2. التحويلات الثلاثة الأخرى تقايسات." },
+      { "level": 2, "q": "التماثل المركزي الذي مركزه $\\Omega$ هو التحاكي الذي مركزه $\\Omega$ ونسبته:", "choices": ["$1$", "$-1$", "$2$", "$\\frac{1}{2}$"], "answer": 1, "explain": "$\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$ توافق $k = -1$." },
+      { "level": 2, "q": "صورة دائرة مركزها $A$ وشعاعها 5 بإزاحة هي:", "choices": ["الدائرة التي مركزها $A'$ وشعاعها 5", "نفس الدائرة", "الدائرة التي مركزها $A'$ وشعاعها 10", "مستقيم"], "answer": 0, "explain": "يصبح المركز $A'$، صورة $A$. والشعاع لا يتغير، لأن الإزاحة تحافظ على المسافات." },
+      { "level": 3, "q": "صورة $A(3;-1)$ بالتماثل المركزي الذي مركزه $\\Omega(1;2)$ هي:", "choices": ["$(-1;5)$", "$(5;-4)$", "$(2;1)$", "$(-3;1)$"], "answer": 0, "explain": "$x' = 2\\times1 - 3 = -1$ و $y' = 2\\times2 - (-1) = 5$." },
+      { "level": 3, "q": "$h$ تحاك مركزه $\\Omega$ يحول $A$ إلى $A'$. لدينا $\\Omega A = 2$ و $\\Omega A' = 6$، و $\\Omega$ توجد بين $A$ و $A'$. نسبة $h$ هي:", "choices": ["$3$", "$-3$", "$\\frac{1}{3}$", "$-\\frac{1}{3}$"], "answer": 1, "explain": "$|k| = \\frac{6}{2} = 3$. و $\\Omega$ توجد بين $A$ و $A'$، إذن $k < 0$ و $k = -3$." },
+      { "level": 3, "q": "تحاك نسبته 3 يحول مثلثا مساحته 4 cm² إلى مثلث مساحته:", "choices": ["12 cm²", "36 cm²", "4 cm²", "7 cm²"], "answer": 1, "explain": "تُضرب المساحات في $k^2 = 9$: $4 \\times 9 = 36$ cm²." },
+      { "level": 3, "q": "صورة المستقيم $y = 2x + 1$ بالتحاكي الذي مركزه $O(0;0)$ ونسبته 3 هي:", "choices": ["$y = 6x + 3$", "$y = 2x + 3$", "$y = 6x + 1$", "$y = 2x + 1$"], "answer": 1, "explain": "الصورة موازية (الميل 2) وتمر من $A'(0;3)$، صورة $A(0;1)$." }
+    ],
+    "cards": [
+      { "front": "تعريف الإزاحة $t_{\\vec{u}}$", "back": "$t_{\\vec{u}}(M) = M' \\iff \\overrightarrow{MM'} = \\vec{u}$" },
+      { "front": "تعريف التماثل المركزي $S_{\\Omega}$", "back": "$\\Omega$ منتصف $[MM']$، أي $\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$" },
+      { "front": "تعريف التماثل المحوري $S_{(D)}$", "back": "$(D)$ هو واسط $[MM']$ (و $M' = M$ إذا كانت $M \\in (D)$)" },
+      { "front": "تعريف التحاكي $h(\\Omega, k)$", "back": "$\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$، مع $k \\ne 0$" },
+      { "front": "العلاقة المتجهية للإزاحة", "back": "$\\overrightarrow{M'N'} = \\overrightarrow{MN}$" },
+      { "front": "العلاقة المتجهية لتحاك نسبته $k$", "back": "$\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$" },
+      { "front": "تأثير التحاكي على المسافات والمساحات", "back": "المسافات $\\times |k|$، المساحات $\\times k^2$" },
+      { "front": "ماذا تحفظ التحويلات الأربعة؟", "back": "الاستقامية، المنتصف، معامل الاستقامية، الزوايا، التوازي، التعامد" },
+      { "front": "صورة الدائرة $(A, r)$ بتحاك نسبته $k$", "back": "الدائرة $(A', |k|\\,r)$" },
+      { "front": "ما هي التحويلات التي تعتبر تقايسات؟", "back": "الإزاحة، التماثل المركزي، التماثل المحوري" }
+    ],
+    "summary": [
+      "الإزاحة: $\\overrightarrow{MM'} = \\vec{u}$.",
+      "التماثل المركزي: $\\Omega$ منتصف $[MM']$، أي $\\overrightarrow{\\Omega M'} = -\\overrightarrow{\\Omega M}$.",
+      "التماثل المحوري: المحور هو واسط $[MM']$.",
+      "التحاكي: $\\overrightarrow{\\Omega M'} = k\\,\\overrightarrow{\\Omega M}$ ؛ المسافات $\\times |k|$، المساحات $\\times k^2$.",
+      "التقايسات (الإزاحة، التماثلان) تحافظ على المسافات.",
+      "جميعها تحافظ على الاستقامية والمنتصف والزوايا والتوازي.",
+      "صورة دائرة: المركز $\\to$ صورة المركز ؛ الشعاع $r$ أو $|k|\\,r$."
+    ]
+  }
+}

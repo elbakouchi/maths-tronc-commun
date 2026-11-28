@@ -1,0 +1,325 @@
+{
+  "id": "ch02",
+  "section": 3,
+  "semester": 1,
+  "weeks": 1,
+  "icon": "🧮",
+  "fr": {
+    "title": "Ensembles de nombres ℕ, ℤ, 𝔻, ℚ, ℝ",
+    "hook": "Tape $\\sqrt{2}$ sur ta calculatrice : elle affiche 1,414213562… Mais les chiffres ne s'arrêtent jamais et ne se répètent pas. Pourquoi ? Parce que $\\sqrt{2}$ n'est pas une fraction. Ce chapitre range tous les nombres dans des « familles » et t'apprend à calculer vite avec les puissances et les racines.",
+    "objectives": [
+      "Reconnaître les ensembles $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{D}$, $\\mathbb{Q}$, $\\mathbb{R}$ et leurs inclusions.",
+      "Savoir si un nombre est décimal, rationnel ou irrationnel.",
+      "Utiliser les règles de calcul sur les puissances.",
+      "Simplifier des expressions avec des racines carrées.",
+      "Développer et factoriser avec les identités remarquables.",
+      "Écrire un nombre en notation scientifique."
+    ],
+    "prerequisites": [
+      "Les opérations sur les fractions : $\\frac{1}{2}+\\frac{1}{3} = \\frac{5}{6}$.",
+      "Les nombres relatifs : $(-3)\\times(-2) = 6$.",
+      "La distributivité : $k(a+b) = ka+kb$."
+    ],
+    "lesson": [
+      {
+        "title": "Les ensembles ℕ et ℤ",
+        "body": "<p>$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$ est l'ensemble des <b>entiers naturels</b>.</p><p>$\\mathbb{Z} = \\{\\dots, -3, -2, -1, 0, 1, 2, 3, \\dots\\}$ est l'ensemble des <b>entiers relatifs</b>. On ajoute les entiers négatifs.</p><p>Exemple : $-4 \\in \\mathbb{Z}$ mais $-4 \\notin \\mathbb{N}$.</p><p>Tout entier naturel est un entier relatif : on écrit $\\mathbb{N} \\subset \\mathbb{Z}$.</p>",
+        "key": "$\\mathbb{N} \\subset \\mathbb{Z}$",
+        "check": { "q": "Est-ce que $5 - 8$ appartient à $\\mathbb{Z}$ ?", "a": "Oui, car $5 - 8 = -3$ est un entier relatif." }
+      },
+      {
+        "title": "Les nombres décimaux 𝔻",
+        "body": "<p>Un nombre <b>décimal</b> s'écrit $\\frac{a}{10^n}$ avec $a \\in \\mathbb{Z}$ et $n \\in \\mathbb{N}$. Il a un nombre <b>fini</b> de chiffres après la virgule.</p><p>Exemples : $3{,}14 = \\frac{314}{10^2}$ et $\\frac{1}{4} = 0{,}25 = \\frac{25}{10^2}$. Donc $3{,}14 \\in \\mathbb{D}$ et $\\frac{1}{4} \\in \\mathbb{D}$.</p><p>Contre-exemple : $\\frac{1}{3} = 0{,}333\\dots$ a une infinité de chiffres. Donc $\\frac{1}{3} \\notin \\mathbb{D}$.</p><p>Tout entier est décimal ($7 = \\frac{7}{10^0}$) : $\\mathbb{Z} \\subset \\mathbb{D}$.</p>",
+        "key": "$x \\in \\mathbb{D} \\iff x = \\frac{a}{10^n}$ avec $a \\in \\mathbb{Z}$, $n \\in \\mathbb{N}$",
+        "check": { "q": "Est-ce que $\\frac{7}{5}$ est un nombre décimal ?", "a": "Oui : $\\frac{7}{5} = \\frac{14}{10} = 1{,}4$." }
+      },
+      {
+        "title": "Les nombres rationnels ℚ",
+        "body": "<p>Un nombre <b>rationnel</b> s'écrit $\\frac{a}{b}$ avec $a \\in \\mathbb{Z}$ et $b \\in \\mathbb{Z}^*$ (donc $b \\ne 0$).</p><p>Exemples : $\\frac{1}{3}$, $-\\frac{2}{7}$, $5 = \\frac{5}{1}$, $0{,}2 = \\frac{1}{5}$.</p><p>Tout décimal est rationnel : $\\mathbb{D} \\subset \\mathbb{Q}$. Mais $\\frac{1}{3}$ est rationnel sans être décimal.</p>",
+        "key": "$x \\in \\mathbb{Q} \\iff x = \\frac{a}{b}$ avec $a \\in \\mathbb{Z}$, $b \\in \\mathbb{Z}^*$",
+        "check": { "q": "Est-ce que $-6$ appartient à $\\mathbb{Q}$ ?", "a": "Oui, car $-6 = \\frac{-6}{1}$." }
+      },
+      {
+        "title": "Les irrationnels et l'ensemble ℝ",
+        "body": "<p>Certains nombres ne sont <b>pas</b> des fractions. On les appelle <b>irrationnels</b>. Exemples : $\\sqrt{2}$, $\\sqrt{3}$, $\\pi$.</p><p>L'ensemble des <b>nombres réels</b> $\\mathbb{R}$ contient les rationnels et les irrationnels. Chaque réel correspond à un point de la droite graduée.</p><p>On a la chaîne d'inclusions : $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.</p><p>Attention : $\\sqrt{9} = 3$ est un entier. Une racine n'est pas toujours irrationnelle.</p>",
+        "key": "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$",
+        "check": { "q": "À quel plus petit ensemble appartient $\\sqrt{16}$ ?", "a": "$\\sqrt{16} = 4$, donc il appartient à $\\mathbb{N}$." }
+      },
+      {
+        "title": "Les puissances",
+        "body": "<p>Pour $a \\ne 0$ et $n \\in \\mathbb{N}^*$ : $a^n = a\\times a\\times\\dots\\times a$ ($n$ facteurs), $a^0 = 1$ et $a^{-n} = \\frac{1}{a^n}$.</p><p>Règles (avec $m, n \\in \\mathbb{Z}$) :</p><ul><li>$a^n \\times a^m = a^{n+m}$</li><li>$\\frac{a^n}{a^m} = a^{n-m}$</li><li>$(a^n)^m = a^{n\\times m}$</li><li>$(ab)^n = a^n b^n$ et $\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$</li></ul><p>Exemple : $2^3 \\times 2^4 = 2^7 = 128$ et $10^{-3} = 0{,}001$.</p><p>Signe : $(-2)^4 = 16$ (exposant pair) et $(-2)^3 = -8$ (exposant impair).</p>",
+        "key": "$a^n \\times a^m = a^{n+m}$ ; $(a^n)^m = a^{nm}$ ; $a^{-n} = \\frac{1}{a^n}$",
+        "check": { "q": "Calcule $\\frac{3^5}{3^7}$.", "a": "$3^{5-7} = 3^{-2} = \\frac{1}{9}$." }
+      },
+      {
+        "title": "Les racines carrées",
+        "body": "<p>Pour $a \\ge 0$, $\\sqrt{a}$ est le nombre <b>positif</b> dont le carré est $a$. Exemple : $\\sqrt{25} = 5$.</p><p>Règles (avec $a \\ge 0$ et $b > 0$) :</p><ul><li>$(\\sqrt{a})^2 = a$ et $\\sqrt{a^2} = |a|$ pour tout réel $a$</li><li>$\\sqrt{ab} = \\sqrt{a}\\times\\sqrt{b}$</li><li>$\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$</li></ul><p>Attention : $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$ en général.</p><p>Exemple : $\\sqrt{12} = \\sqrt{4\\times3} = 2\\sqrt{3}$.</p><p>Pour enlever une racine du dénominateur, on multiplie par le <b>conjugué</b> : $\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$.</p>",
+        "key": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ ; $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$",
+        "check": { "q": "Simplifie $\\sqrt{50}$.", "a": "$\\sqrt{50} = \\sqrt{25\\times2} = 5\\sqrt{2}$." }
+      },
+      {
+        "title": "Les identités remarquables",
+        "body": "<p>Pour tous réels $a$ et $b$ :</p><ul><li>$(a+b)^2 = a^2 + 2ab + b^2$</li><li>$(a-b)^2 = a^2 - 2ab + b^2$</li><li>$(a-b)(a+b) = a^2 - b^2$</li><li>$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$</li><li>$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$</li><li>$a^3 - b^3 = (a-b)(a^2+ab+b^2)$</li><li>$a^3 + b^3 = (a+b)(a^2-ab+b^2)$</li></ul><p>De gauche à droite, on <b>développe</b>. De droite à gauche, on <b>factorise</b>.</p><p>Exemple de calcul mental : $101^2 = (100+1)^2 = 10000 + 200 + 1 = 10201$.</p>",
+        "key": "$(a+b)^2 = a^2+2ab+b^2$ ; $a^2 - b^2 = (a-b)(a+b)$",
+        "check": { "q": "Factorise $x^2 - 9$.", "a": "$x^2 - 9 = x^2 - 3^2 = (x-3)(x+3)$." }
+      },
+      {
+        "title": "La notation scientifique",
+        "body": "<p>Tout nombre décimal non nul s'écrit $a \\times 10^p$ avec $1 \\le a < 10$ (en valeur absolue) et $p \\in \\mathbb{Z}$.</p><p>Exemples :</p><ul><li>$34\\,500 = 3{,}45\\times10^4$</li><li>$0{,}0072 = 7{,}2\\times10^{-3}$</li></ul><p>Astuce : on compte de combien de rangs la virgule se déplace. Vers la gauche, $p$ est positif. Vers la droite, $p$ est négatif.</p>",
+        "key": "$x = a\\times10^p$ avec $1 \\le a < 10$, $p \\in \\mathbb{Z}$",
+        "check": { "q": "Écris $0{,}00056$ en notation scientifique.", "a": "$0{,}00056 = 5{,}6\\times10^{-4}$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Simplifier avec les puissances",
+        "problem": "Simplifie $A = \\frac{2^3 \\times 2^{-5}}{2^{-4}}$.",
+        "steps": [
+          { "do": "Au numérateur : $2^3 \\times 2^{-5} = 2^{3+(-5)} = 2^{-2}$.", "why": "Pour un produit de même base, on additionne les exposants." },
+          { "do": "$A = \\frac{2^{-2}}{2^{-4}} = 2^{-2-(-4)} = 2^{2}$.", "why": "Pour un quotient, on soustrait les exposants." },
+          { "do": "$2^2 = 4$.", "why": "On calcule la puissance finale." }
+        ],
+        "answer": "$A = 4$."
+      },
+      {
+        "title": "Simplifier une somme de racines",
+        "problem": "Simplifie $B = \\sqrt{18} + \\sqrt{50} - \\sqrt{8}$.",
+        "steps": [
+          { "do": "$\\sqrt{18} = \\sqrt{9\\times2} = 3\\sqrt{2}$.", "why": "On cherche le plus grand carré qui divise 18." },
+          { "do": "$\\sqrt{50} = \\sqrt{25\\times2} = 5\\sqrt{2}$ et $\\sqrt{8} = \\sqrt{4\\times2} = 2\\sqrt{2}$.", "why": "Même méthode : on fait apparaître $\\sqrt{2}$." },
+          { "do": "$B = 3\\sqrt{2} + 5\\sqrt{2} - 2\\sqrt{2} = (3+5-2)\\sqrt{2}$.", "why": "On regroupe les termes en $\\sqrt{2}$, comme $3x+5x-2x$." }
+        ],
+        "answer": "$B = 6\\sqrt{2}$."
+      },
+      {
+        "title": "Enlever la racine du dénominateur",
+        "problem": "Écris $C = \\frac{2}{\\sqrt{5} - 1}$ sans racine au dénominateur.",
+        "steps": [
+          { "do": "On multiplie en haut et en bas par le conjugué $\\sqrt{5}+1$ : $C = \\frac{2(\\sqrt{5}+1)}{(\\sqrt{5}-1)(\\sqrt{5}+1)}$.", "why": "Multiplier le haut et le bas par le même nombre ne change pas la fraction." },
+          { "do": "Au dénominateur : $(\\sqrt{5}-1)(\\sqrt{5}+1) = (\\sqrt{5})^2 - 1^2 = 5 - 1 = 4$.", "why": "On utilise $(a-b)(a+b) = a^2 - b^2$." },
+          { "do": "$C = \\frac{2(\\sqrt{5}+1)}{4} = \\frac{\\sqrt{5}+1}{2}$.", "why": "On simplifie par 2." }
+        ],
+        "answer": "$C = \\frac{\\sqrt{5}+1}{2}$."
+      },
+      {
+        "title": "Développer et factoriser",
+        "problem": "Développe $(2x-3)^2$, puis factorise $4x^2 - 25$.",
+        "steps": [
+          { "do": "$(2x-3)^2 = (2x)^2 - 2\\times2x\\times3 + 3^2$.", "why": "On utilise $(a-b)^2 = a^2 - 2ab + b^2$ avec $a = 2x$ et $b = 3$." },
+          { "do": "$(2x-3)^2 = 4x^2 - 12x + 9$.", "why": "On calcule chaque terme." },
+          { "do": "$4x^2 - 25 = (2x)^2 - 5^2 = (2x-5)(2x+5)$.", "why": "On reconnaît $a^2 - b^2$ avec $a = 2x$ et $b = 5$." }
+        ],
+        "answer": "$(2x-3)^2 = 4x^2 - 12x + 9$ et $4x^2 - 25 = (2x-5)(2x+5)$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\sqrt{9+16} = \\sqrt{9}+\\sqrt{16} = 7$.", "right": "$\\sqrt{9+16} = \\sqrt{25} = 5$.", "why": "La racine d'une somme n'est pas la somme des racines. La règle marche seulement pour le produit." },
+      { "wrong": "$(a+b)^2 = a^2 + b^2$.", "right": "$(a+b)^2 = a^2 + 2ab + b^2$.", "why": "On oublie le double produit. Test : $(3+2)^2 = 25$, mais $3^2+2^2 = 13$." },
+      { "wrong": "$2^3 \\times 2^4 = 2^{12}$.", "right": "$2^3 \\times 2^4 = 2^{7}$.", "why": "Pour un produit de même base, on additionne les exposants. On ne les multiplie pas." },
+      { "wrong": "$-3^2 = 9$.", "right": "$-3^2 = -9$ et $(-3)^2 = 9$.", "why": "Sans parenthèses, le carré porte seulement sur 3, pas sur le signe moins." },
+      { "wrong": "$\\frac{1}{3}$ est décimal car $\\frac{1}{3} = 0{,}33$.", "right": "$\\frac{1}{3} = 0{,}333\\dots$ n'est pas décimal.", "why": "0,33 est seulement une valeur approchée. Les chiffres 3 ne s'arrêtent jamais." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Complète par $\\in$ ou $\\notin$ : $-4 \\dots \\mathbb{N}$ ; $\\frac{3}{4} \\dots \\mathbb{D}$ ; $\\frac{2}{3} \\dots \\mathbb{D}$ ; $\\sqrt{16} \\dots \\mathbb{Z}$ ; $\\pi \\dots \\mathbb{Q}$.", "hints": ["Calcule $\\frac{3}{4}$ et $\\sqrt{16}$.", "$\\frac{2}{3} = 0{,}666\\dots$"], "answer": "$-4 \\notin \\mathbb{N}$ ; $\\frac{3}{4} = 0{,}75 \\in \\mathbb{D}$ ; $\\frac{2}{3} \\notin \\mathbb{D}$ ; $\\sqrt{16} = 4 \\in \\mathbb{Z}$ ; $\\pi \\notin \\mathbb{Q}$." },
+      { "level": 1, "q": "Écris en notation scientifique : $52\\,000$ ; $0{,}00031$ ; $427\\times10^3$.", "hints": ["Le premier nombre doit être entre 1 et 10.", "$427 = 4{,}27\\times10^2$."], "answer": "$5{,}2\\times10^4$ ; $3{,}1\\times10^{-4}$ ; $4{,}27\\times10^5$." },
+      { "level": 2, "q": "Simplifie $A = \\frac{3^4 \\times 3^{-2}}{3^5}$ et $B = (2^3)^2 \\times 2^{-4}$.", "hints": ["$3^4 \\times 3^{-2} = 3^2$.", "$(2^3)^2 = 2^6$."], "answer": "$A = 3^{-3} = \\frac{1}{27}$ et $B = 2^2 = 4$." },
+      { "level": 2, "q": "Développe : $(x+5)^2$ ; $(3x-2)^2$ ; $(2x+1)(2x-1)$.", "hints": ["Utilise les trois identités remarquables du carré.", "$(3x)^2 = 9x^2$."], "answer": "$x^2 + 10x + 25$ ; $9x^2 - 12x + 4$ ; $4x^2 - 1$." },
+      { "level": 3, "q": "Simplifie $\\sqrt{75} - 2\\sqrt{12} + \\sqrt{27}$.", "hints": ["Fais apparaître $\\sqrt{3}$ dans chaque terme.", "$75 = 25\\times3$, $12 = 4\\times3$, $27 = 9\\times3$."], "answer": "$5\\sqrt{3} - 4\\sqrt{3} + 3\\sqrt{3} = 4\\sqrt{3}$." },
+      { "level": 3, "q": "Écris $\\frac{3}{2+\\sqrt{3}}$ sans racine au dénominateur.", "hints": ["Multiplie par le conjugué $2 - \\sqrt{3}$.", "$(2+\\sqrt{3})(2-\\sqrt{3}) = 4 - 3 = 1$."], "answer": "$\\frac{3(2-\\sqrt{3})}{1} = 6 - 3\\sqrt{3}$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Quel nombre appartient à $\\mathbb{Z}$ mais pas à $\\mathbb{N}$ ?", "choices": ["$-5$", "$3$", "$\\frac{1}{2}$", "$\\sqrt{2}$"], "answer": 0, "explain": "$-5$ est un entier négatif : il est dans $\\mathbb{Z}$, pas dans $\\mathbb{N}$." },
+      { "level": 1, "q": "Lequel de ces nombres est décimal ?", "choices": ["$\\frac{1}{3}$", "$\\frac{3}{4}$", "$\\sqrt{2}$", "$\\pi$"], "answer": 1, "explain": "$\\frac{3}{4} = 0{,}75$ a un nombre fini de chiffres après la virgule." },
+      { "level": 1, "q": "$2^3 \\times 2^5 = $", "choices": ["$2^{15}$", "$4^{8}$", "$2^{8}$", "$2^{2}$"], "answer": 2, "explain": "On additionne les exposants : $2^{3+5} = 2^8$." },
+      { "level": 1, "q": "L'écriture scientifique de $0{,}0045$ est :", "choices": ["$45\\times10^{-4}$", "$4{,}5\\times10^{-3}$", "$4{,}5\\times10^{3}$", "$0{,}45\\times10^{-2}$"], "answer": 1, "explain": "Il faut $1 \\le a < 10$ : $a = 4{,}5$. La virgule se déplace de 3 rangs vers la droite, donc $p = -3$." },
+      { "level": 2, "q": "$(x-3)^2 = $", "choices": ["$x^2 - 9$", "$x^2 + 9$", "$x^2 - 6x + 9$", "$x^2 - 3x + 9$"], "answer": 2, "explain": "$(a-b)^2 = a^2 - 2ab + b^2$, donc $x^2 - 2\\times3x + 9 = x^2 - 6x + 9$." },
+      { "level": 2, "q": "$\\sqrt{12} = $", "choices": ["$2\\sqrt{3}$", "$3\\sqrt{2}$", "$4\\sqrt{3}$", "$6$"], "answer": 0, "explain": "$\\sqrt{12} = \\sqrt{4\\times3} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$." },
+      { "level": 2, "q": "$\\frac{5^{-2}\\times5^{6}}{5^{3}} = $", "choices": ["$5^{7}$", "$5^{-1}$", "$1$", "$5$"], "answer": 3, "explain": "Numérateur : $5^{-2+6} = 5^4$. Puis $\\frac{5^4}{5^3} = 5^{1} = 5$." },
+      { "level": 2, "q": "Quelle inclusion est vraie ?", "choices": ["$\\mathbb{Q} \\subset \\mathbb{D}$", "$\\mathbb{Z} \\subset \\mathbb{N}$", "$\\mathbb{D} \\subset \\mathbb{Q}$", "$\\mathbb{R} \\subset \\mathbb{Q}$"], "answer": 2, "explain": "Tout décimal $\\frac{a}{10^n}$ est une fraction, donc $\\mathbb{D} \\subset \\mathbb{Q}$. Les autres sont fausses : par exemple $\\frac{1}{3} \\in \\mathbb{Q}$ mais $\\frac{1}{3} \\notin \\mathbb{D}$." },
+      { "level": 2, "q": "Lequel de ces nombres est irrationnel ?", "choices": ["$\\sqrt{25}$", "$\\frac{22}{7}$", "$\\sqrt{8}$", "$0{,}125$"], "answer": 2, "explain": "$\\sqrt{8} = 2\\sqrt{2}$ est irrationnel. $\\sqrt{25} = 5$, $\\frac{22}{7}$ et $0{,}125$ sont rationnels." },
+      { "level": 3, "q": "$\\frac{1}{\\sqrt{3}-\\sqrt{2}} = $", "choices": ["$\\sqrt{3}-\\sqrt{2}$", "$\\sqrt{3}+\\sqrt{2}$", "$1$", "$\\sqrt{5}$"], "answer": 1, "explain": "On multiplie par le conjugué : $\\frac{\\sqrt{3}+\\sqrt{2}}{(\\sqrt{3})^2-(\\sqrt{2})^2} = \\frac{\\sqrt{3}+\\sqrt{2}}{3-2} = \\sqrt{3}+\\sqrt{2}$." },
+      { "level": 3, "q": "La factorisation de $x^3 - 8$ est :", "choices": ["$(x-2)(x^2+2x+4)$", "$(x-2)^3$", "$(x-2)(x^2-2x+4)$", "$(x-2)(x+2)^2$"], "answer": 0, "explain": "$a^3 - b^3 = (a-b)(a^2+ab+b^2)$ avec $a = x$ et $b = 2$ : $(x-2)(x^2+2x+4)$." }
+    ],
+    "cards": [
+      { "front": "Définition de $\\mathbb{D}$", "back": "Les nombres $\\frac{a}{10^n}$ avec $a \\in \\mathbb{Z}$ et $n \\in \\mathbb{N}$." },
+      { "front": "Définition de $\\mathbb{Q}$", "back": "Les nombres $\\frac{a}{b}$ avec $a \\in \\mathbb{Z}$ et $b \\in \\mathbb{Z}^*$." },
+      { "front": "Chaîne d'inclusions des ensembles de nombres", "back": "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$" },
+      { "front": "Un exemple de nombre irrationnel", "back": "$\\sqrt{2}$ (ou $\\sqrt{3}$, ou $\\pi$)." },
+      { "front": "$a^n \\times a^m = ?$ et $\\frac{a^n}{a^m} = ?$", "back": "$a^{n+m}$ et $a^{n-m}$" },
+      { "front": "$a^{-n} = ?$ et $(a^n)^m = ?$", "back": "$\\frac{1}{a^n}$ et $a^{nm}$" },
+      { "front": "Règles des racines carrées", "back": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ et $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$, mais $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$." },
+      { "front": "$(a+b)^2$ et $(a-b)^2$", "back": "$a^2 + 2ab + b^2$ et $a^2 - 2ab + b^2$" },
+      { "front": "$a^2 - b^2 = ?$", "back": "$(a-b)(a+b)$" },
+      { "front": "$a^3 - b^3 = ?$", "back": "$(a-b)(a^2+ab+b^2)$" },
+      { "front": "Forme de la notation scientifique", "back": "$a \\times 10^p$ avec $1 \\le a < 10$ et $p \\in \\mathbb{Z}$." }
+    ],
+    "summary": [
+      "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.",
+      "Décimal : $\\frac{a}{10^n}$. Rationnel : $\\frac{a}{b}$ avec $b \\ne 0$. $\\sqrt{2}$ et $\\pi$ sont irrationnels.",
+      "Puissances : $a^n a^m = a^{n+m}$, $\\frac{a^n}{a^m} = a^{n-m}$, $(a^n)^m = a^{nm}$, $a^{-n} = \\frac{1}{a^n}$.",
+      "Racines : $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$, mais $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$.",
+      "Identités : $(a\\pm b)^2 = a^2 \\pm 2ab + b^2$ et $a^2 - b^2 = (a-b)(a+b)$.",
+      "Conjugué : on multiplie par $\\sqrt{a}+b$ pour enlever $\\sqrt{a}-b$ du dénominateur.",
+      "Notation scientifique : $a\\times10^p$ avec $1 \\le a < 10$."
+    ]
+  },
+  "ar": {
+    "title": "المجموعات IN و Z و ID و Q و IR",
+    "hook": "اكتب $\\sqrt{2}$ في الآلة الحاسبة: تعرض 1,414213562… لكن الأرقام لا تتوقف أبدا ولا تتكرر. لماذا؟ لأن $\\sqrt{2}$ ليس كسرا. في هذا الدرس سنرتب الأعداد في «عائلات»، وستتعلم الحساب بسرعة على القوى والجذور.",
+    "objectives": [
+      "التعرف على المجموعات $\\mathbb{N}$ و $\\mathbb{Z}$ و $\\mathbb{D}$ و $\\mathbb{Q}$ و $\\mathbb{R}$ وعلاقات الاحتواء بينها.",
+      "معرفة هل عدد عشري أو جذري أو لاجذري.",
+      "استعمال قواعد الحساب على القوى.",
+      "تبسيط تعابير تتضمن جذورا مربعة.",
+      "النشر والتعميل باستعمال المتطابقات الهامة.",
+      "كتابة عدد كتابة علمية."
+    ],
+    "prerequisites": [
+      "العمليات على الكسور: $\\frac{1}{2}+\\frac{1}{3} = \\frac{5}{6}$.",
+      "الأعداد النسبية: $(-3)\\times(-2) = 6$.",
+      "التوزيعية: $k(a+b) = ka+kb$."
+    ],
+    "lesson": [
+      {
+        "title": "المجموعتان ℕ و ℤ",
+        "body": "<p>$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$ هي مجموعة <b>الأعداد الصحيحة الطبيعية</b>.</p><p>$\\mathbb{Z} = \\{\\dots, -3, -2, -1, 0, 1, 2, 3, \\dots\\}$ هي مجموعة <b>الأعداد الصحيحة النسبية</b>. نضيف الأعداد الصحيحة السالبة.</p><p>مثال: $-4 \\in \\mathbb{Z}$ لكن $-4 \\notin \\mathbb{N}$.</p><p>كل عدد صحيح طبيعي هو عدد صحيح نسبي: نكتب $\\mathbb{N} \\subset \\mathbb{Z}$.</p>",
+        "key": "$\\mathbb{N} \\subset \\mathbb{Z}$",
+        "check": { "q": "هل العدد $5 - 8$ ينتمي إلى $\\mathbb{Z}$؟", "a": "نعم، لأن $5 - 8 = -3$ عدد صحيح نسبي." }
+      },
+      {
+        "title": "الأعداد العشرية 𝔻",
+        "body": "<p>العدد <b>العشري</b> يُكتب على شكل $\\frac{a}{10^n}$ مع $a \\in \\mathbb{Z}$ و $n \\in \\mathbb{N}$. له عدد <b>منته</b> من الأرقام بعد الفاصلة.</p><p>أمثلة: $3{,}14 = \\frac{314}{10^2}$ و $\\frac{1}{4} = 0{,}25 = \\frac{25}{10^2}$. إذن $3{,}14 \\in \\mathbb{D}$ و $\\frac{1}{4} \\in \\mathbb{D}$.</p><p>مثال مضاد: $\\frac{1}{3} = 0{,}333\\dots$ له عدد لا منته من الأرقام. إذن $\\frac{1}{3} \\notin \\mathbb{D}$.</p><p>كل عدد صحيح نسبي هو عدد عشري ($7 = \\frac{7}{10^0}$): $\\mathbb{Z} \\subset \\mathbb{D}$.</p>",
+        "key": "$x \\in \\mathbb{D} \\iff x = \\frac{a}{10^n}$ مع $a \\in \\mathbb{Z}$ و $n \\in \\mathbb{N}$",
+        "check": { "q": "هل العدد $\\frac{7}{5}$ عشري؟", "a": "نعم: $\\frac{7}{5} = \\frac{14}{10} = 1{,}4$." }
+      },
+      {
+        "title": "الأعداد الجذرية ℚ",
+        "body": "<p>العدد <b>الجذري</b> يُكتب على شكل $\\frac{a}{b}$ مع $a \\in \\mathbb{Z}$ و $b \\in \\mathbb{Z}^*$ (أي $b \\ne 0$).</p><p>أمثلة: $\\frac{1}{3}$ و $-\\frac{2}{7}$ و $5 = \\frac{5}{1}$ و $0{,}2 = \\frac{1}{5}$.</p><p>كل عدد عشري هو عدد جذري: $\\mathbb{D} \\subset \\mathbb{Q}$. لكن $\\frac{1}{3}$ عدد جذري وليس عشريا.</p>",
+        "key": "$x \\in \\mathbb{Q} \\iff x = \\frac{a}{b}$ مع $a \\in \\mathbb{Z}$ و $b \\in \\mathbb{Z}^*$",
+        "check": { "q": "هل العدد $-6$ ينتمي إلى $\\mathbb{Q}$؟", "a": "نعم، لأن $-6 = \\frac{-6}{1}$." }
+      },
+      {
+        "title": "الأعداد اللاجذرية والمجموعة ℝ",
+        "body": "<p>بعض الأعداد <b>ليست</b> كسورا. نسميها أعدادا <b>لاجذرية</b>. أمثلة: $\\sqrt{2}$ و $\\sqrt{3}$ و $\\pi$.</p><p>مجموعة <b>الأعداد الحقيقية</b> $\\mathbb{R}$ تضم الأعداد الجذرية والأعداد اللاجذرية. كل عدد حقيقي تمثله نقطة على المستقيم المدرج.</p><p>لدينا سلسلة الاحتواءات: $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.</p><p>انتبه: $\\sqrt{9} = 3$ عدد صحيح. الجذر المربع ليس دائما لاجذريا.</p>",
+        "key": "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$",
+        "check": { "q": "ما أصغر مجموعة ينتمي إليها $\\sqrt{16}$؟", "a": "$\\sqrt{16} = 4$، إذن ينتمي إلى $\\mathbb{N}$." }
+      },
+      {
+        "title": "القوى",
+        "body": "<p>من أجل $a \\ne 0$ و $n \\in \\mathbb{N}^*$: $a^n = a\\times a\\times\\dots\\times a$ ($n$ عاملا)، و $a^0 = 1$، و $a^{-n} = \\frac{1}{a^n}$.</p><p>القواعد (مع $m, n \\in \\mathbb{Z}$):</p><ul><li>$a^n \\times a^m = a^{n+m}$</li><li>$\\frac{a^n}{a^m} = a^{n-m}$</li><li>$(a^n)^m = a^{n\\times m}$</li><li>$(ab)^n = a^n b^n$ و $\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$</li></ul><p>مثال: $2^3 \\times 2^4 = 2^7 = 128$ و $10^{-3} = 0{,}001$.</p><p>الإشارة: $(-2)^4 = 16$ (أس زوجي) و $(-2)^3 = -8$ (أس فردي).</p>",
+        "key": "$a^n \\times a^m = a^{n+m}$ ؛ $(a^n)^m = a^{nm}$ ؛ $a^{-n} = \\frac{1}{a^n}$",
+        "check": { "q": "احسب $\\frac{3^5}{3^7}$.", "a": "$3^{5-7} = 3^{-2} = \\frac{1}{9}$." }
+      },
+      {
+        "title": "الجذور المربعة",
+        "body": "<p>من أجل $a \\ge 0$، $\\sqrt{a}$ هو العدد <b>الموجب</b> الذي مربعه $a$. مثال: $\\sqrt{25} = 5$.</p><p>القواعد (مع $a \\ge 0$ و $b > 0$):</p><ul><li>$(\\sqrt{a})^2 = a$ و $\\sqrt{a^2} = |a|$ لكل عدد حقيقي $a$</li><li>$\\sqrt{ab} = \\sqrt{a}\\times\\sqrt{b}$</li><li>$\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$</li></ul><p>انتبه: $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$ بصفة عامة.</p><p>مثال: $\\sqrt{12} = \\sqrt{4\\times3} = 2\\sqrt{3}$.</p><p>لحذف الجذر من المقام، نضرب في <b>المرافق</b>: $\\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$.</p>",
+        "key": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ ؛ $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$",
+        "check": { "q": "بسّط $\\sqrt{50}$.", "a": "$\\sqrt{50} = \\sqrt{25\\times2} = 5\\sqrt{2}$." }
+      },
+      {
+        "title": "المتطابقات الهامة",
+        "body": "<p>لكل عددين حقيقيين $a$ و $b$:</p><ul><li>$(a+b)^2 = a^2 + 2ab + b^2$</li><li>$(a-b)^2 = a^2 - 2ab + b^2$</li><li>$(a-b)(a+b) = a^2 - b^2$</li><li>$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$</li><li>$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$</li><li>$a^3 - b^3 = (a-b)(a^2+ab+b^2)$</li><li>$a^3 + b^3 = (a+b)(a^2-ab+b^2)$</li></ul><p>من اليسار إلى اليمين <b>ننشر</b>. ومن اليمين إلى اليسار <b>نعمّل</b>.</p><p>مثال للحساب الذهني: $101^2 = (100+1)^2 = 10000 + 200 + 1 = 10201$.</p>",
+        "key": "$(a+b)^2 = a^2+2ab+b^2$ ؛ $a^2 - b^2 = (a-b)(a+b)$",
+        "check": { "q": "عمّل $x^2 - 9$.", "a": "$x^2 - 9 = x^2 - 3^2 = (x-3)(x+3)$." }
+      },
+      {
+        "title": "الكتابة العلمية",
+        "body": "<p>كل عدد عشري غير منعدم يُكتب على شكل $a \\times 10^p$ مع $1 \\le a < 10$ (بالقيمة المطلقة) و $p \\in \\mathbb{Z}$.</p><p>أمثلة:</p><ul><li>$34\\,500 = 3{,}45\\times10^4$</li><li>$0{,}0072 = 7{,}2\\times10^{-3}$</li></ul><p>حيلة: نعد عدد المراتب التي تنتقل بها الفاصلة. إذا انتقلت نحو اليسار، يكون $p$ موجبا. وإذا انتقلت نحو اليمين، يكون $p$ سالبا.</p>",
+        "key": "$x = a\\times10^p$ مع $1 \\le a < 10$ و $p \\in \\mathbb{Z}$",
+        "check": { "q": "اكتب $0{,}00056$ كتابة علمية.", "a": "$0{,}00056 = 5{,}6\\times10^{-4}$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "التبسيط باستعمال القوى",
+        "problem": "بسّط $A = \\frac{2^3 \\times 2^{-5}}{2^{-4}}$.",
+        "steps": [
+          { "do": "في البسط: $2^3 \\times 2^{-5} = 2^{3+(-5)} = 2^{-2}$.", "why": "في جداء قوى لها نفس الأساس، نجمع الأسس." },
+          { "do": "$A = \\frac{2^{-2}}{2^{-4}} = 2^{-2-(-4)} = 2^{2}$.", "why": "في الخارج، نطرح الأسس." },
+          { "do": "$2^2 = 4$.", "why": "نحسب القوة النهائية." }
+        ],
+        "answer": "$A = 4$."
+      },
+      {
+        "title": "تبسيط مجموع جذور",
+        "problem": "بسّط $B = \\sqrt{18} + \\sqrt{50} - \\sqrt{8}$.",
+        "steps": [
+          { "do": "$\\sqrt{18} = \\sqrt{9\\times2} = 3\\sqrt{2}$.", "why": "نبحث عن أكبر مربع يقسم 18." },
+          { "do": "$\\sqrt{50} = \\sqrt{25\\times2} = 5\\sqrt{2}$ و $\\sqrt{8} = \\sqrt{4\\times2} = 2\\sqrt{2}$.", "why": "نفس الطريقة: نُظهر $\\sqrt{2}$." },
+          { "do": "$B = 3\\sqrt{2} + 5\\sqrt{2} - 2\\sqrt{2} = (3+5-2)\\sqrt{2}$.", "why": "نجمع الحدود التي فيها $\\sqrt{2}$، مثل $3x+5x-2x$." }
+        ],
+        "answer": "$B = 6\\sqrt{2}$."
+      },
+      {
+        "title": "حذف الجذر من المقام",
+        "problem": "اكتب $C = \\frac{2}{\\sqrt{5} - 1}$ بدون جذر في المقام.",
+        "steps": [
+          { "do": "نضرب البسط والمقام في المرافق $\\sqrt{5}+1$: $C = \\frac{2(\\sqrt{5}+1)}{(\\sqrt{5}-1)(\\sqrt{5}+1)}$.", "why": "ضرب البسط والمقام في نفس العدد لا يغير الكسر." },
+          { "do": "في المقام: $(\\sqrt{5}-1)(\\sqrt{5}+1) = (\\sqrt{5})^2 - 1^2 = 5 - 1 = 4$.", "why": "نستعمل $(a-b)(a+b) = a^2 - b^2$." },
+          { "do": "$C = \\frac{2(\\sqrt{5}+1)}{4} = \\frac{\\sqrt{5}+1}{2}$.", "why": "نختزل على 2." }
+        ],
+        "answer": "$C = \\frac{\\sqrt{5}+1}{2}$."
+      },
+      {
+        "title": "النشر والتعميل",
+        "problem": "انشر $(2x-3)^2$، ثم عمّل $4x^2 - 25$.",
+        "steps": [
+          { "do": "$(2x-3)^2 = (2x)^2 - 2\\times2x\\times3 + 3^2$.", "why": "نستعمل $(a-b)^2 = a^2 - 2ab + b^2$ مع $a = 2x$ و $b = 3$." },
+          { "do": "$(2x-3)^2 = 4x^2 - 12x + 9$.", "why": "نحسب كل حد." },
+          { "do": "$4x^2 - 25 = (2x)^2 - 5^2 = (2x-5)(2x+5)$.", "why": "نتعرف على $a^2 - b^2$ مع $a = 2x$ و $b = 5$." }
+        ],
+        "answer": "$(2x-3)^2 = 4x^2 - 12x + 9$ و $4x^2 - 25 = (2x-5)(2x+5)$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\sqrt{9+16} = \\sqrt{9}+\\sqrt{16} = 7$.", "right": "$\\sqrt{9+16} = \\sqrt{25} = 5$.", "why": "جذر مجموع ليس هو مجموع الجذور. القاعدة صحيحة فقط بالنسبة للجداء." },
+      { "wrong": "$(a+b)^2 = a^2 + b^2$.", "right": "$(a+b)^2 = a^2 + 2ab + b^2$.", "why": "ننسى ضعف الجداء. تحقق: $(3+2)^2 = 25$، لكن $3^2+2^2 = 13$." },
+      { "wrong": "$2^3 \\times 2^4 = 2^{12}$.", "right": "$2^3 \\times 2^4 = 2^{7}$.", "why": "في جداء قوى لها نفس الأساس، نجمع الأسس ولا نضربها." },
+      { "wrong": "$-3^2 = 9$.", "right": "$-3^2 = -9$ و $(-3)^2 = 9$.", "why": "بدون أقواس، المربع يخص العدد 3 فقط، وليس إشارة الناقص." },
+      { "wrong": "$\\frac{1}{3}$ عدد عشري لأن $\\frac{1}{3} = 0{,}33$.", "right": "$\\frac{1}{3} = 0{,}333\\dots$ ليس عددا عشريا.", "why": "0,33 مجرد قيمة مقربة. الأرقام 3 لا تتوقف أبدا." }
+    ],
+    "practice": [
+      { "level": 1, "q": "أتمم بـ $\\in$ أو $\\notin$: $-4 \\dots \\mathbb{N}$ ؛ $\\frac{3}{4} \\dots \\mathbb{D}$ ؛ $\\frac{2}{3} \\dots \\mathbb{D}$ ؛ $\\sqrt{16} \\dots \\mathbb{Z}$ ؛ $\\pi \\dots \\mathbb{Q}$.", "hints": ["احسب $\\frac{3}{4}$ و $\\sqrt{16}$.", "$\\frac{2}{3} = 0{,}666\\dots$"], "answer": "$-4 \\notin \\mathbb{N}$ ؛ $\\frac{3}{4} = 0{,}75 \\in \\mathbb{D}$ ؛ $\\frac{2}{3} \\notin \\mathbb{D}$ ؛ $\\sqrt{16} = 4 \\in \\mathbb{Z}$ ؛ $\\pi \\notin \\mathbb{Q}$." },
+      { "level": 1, "q": "اكتب كتابة علمية: $52\\,000$ ؛ $0{,}00031$ ؛ $427\\times10^3$.", "hints": ["العدد الأول يجب أن يكون بين 1 و 10.", "$427 = 4{,}27\\times10^2$."], "answer": "$5{,}2\\times10^4$ ؛ $3{,}1\\times10^{-4}$ ؛ $4{,}27\\times10^5$." },
+      { "level": 2, "q": "بسّط $A = \\frac{3^4 \\times 3^{-2}}{3^5}$ و $B = (2^3)^2 \\times 2^{-4}$.", "hints": ["$3^4 \\times 3^{-2} = 3^2$.", "$(2^3)^2 = 2^6$."], "answer": "$A = 3^{-3} = \\frac{1}{27}$ و $B = 2^2 = 4$." },
+      { "level": 2, "q": "انشر: $(x+5)^2$ ؛ $(3x-2)^2$ ؛ $(2x+1)(2x-1)$.", "hints": ["استعمل المتطابقات الهامة الثلاث للمربع.", "$(3x)^2 = 9x^2$."], "answer": "$x^2 + 10x + 25$ ؛ $9x^2 - 12x + 4$ ؛ $4x^2 - 1$." },
+      { "level": 3, "q": "بسّط $\\sqrt{75} - 2\\sqrt{12} + \\sqrt{27}$.", "hints": ["أظهر $\\sqrt{3}$ في كل حد.", "$75 = 25\\times3$ و $12 = 4\\times3$ و $27 = 9\\times3$."], "answer": "$5\\sqrt{3} - 4\\sqrt{3} + 3\\sqrt{3} = 4\\sqrt{3}$." },
+      { "level": 3, "q": "اكتب $\\frac{3}{2+\\sqrt{3}}$ بدون جذر في المقام.", "hints": ["اضرب في المرافق $2 - \\sqrt{3}$.", "$(2+\\sqrt{3})(2-\\sqrt{3}) = 4 - 3 = 1$."], "answer": "$\\frac{3(2-\\sqrt{3})}{1} = 6 - 3\\sqrt{3}$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "أي عدد ينتمي إلى $\\mathbb{Z}$ ولا ينتمي إلى $\\mathbb{N}$؟", "choices": ["$-5$", "$3$", "$\\frac{1}{2}$", "$\\sqrt{2}$"], "answer": 0, "explain": "$-5$ عدد صحيح سالب: ينتمي إلى $\\mathbb{Z}$ ولا ينتمي إلى $\\mathbb{N}$." },
+      { "level": 1, "q": "أي من هذه الأعداد عشري؟", "choices": ["$\\frac{1}{3}$", "$\\frac{3}{4}$", "$\\sqrt{2}$", "$\\pi$"], "answer": 1, "explain": "$\\frac{3}{4} = 0{,}75$ له عدد منته من الأرقام بعد الفاصلة." },
+      { "level": 1, "q": "$2^3 \\times 2^5 = $", "choices": ["$2^{15}$", "$4^{8}$", "$2^{8}$", "$2^{2}$"], "answer": 2, "explain": "نجمع الأسس: $2^{3+5} = 2^8$." },
+      { "level": 1, "q": "الكتابة العلمية للعدد $0{,}0045$ هي:", "choices": ["$45\\times10^{-4}$", "$4{,}5\\times10^{-3}$", "$4{,}5\\times10^{3}$", "$0{,}45\\times10^{-2}$"], "answer": 1, "explain": "يجب أن يكون $1 \\le a < 10$: إذن $a = 4{,}5$. الفاصلة تنتقل 3 مراتب نحو اليمين، إذن $p = -3$." },
+      { "level": 2, "q": "$(x-3)^2 = $", "choices": ["$x^2 - 9$", "$x^2 + 9$", "$x^2 - 6x + 9$", "$x^2 - 3x + 9$"], "answer": 2, "explain": "$(a-b)^2 = a^2 - 2ab + b^2$، إذن $x^2 - 2\\times3x + 9 = x^2 - 6x + 9$." },
+      { "level": 2, "q": "$\\sqrt{12} = $", "choices": ["$2\\sqrt{3}$", "$3\\sqrt{2}$", "$4\\sqrt{3}$", "$6$"], "answer": 0, "explain": "$\\sqrt{12} = \\sqrt{4\\times3} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$." },
+      { "level": 2, "q": "$\\frac{5^{-2}\\times5^{6}}{5^{3}} = $", "choices": ["$5^{7}$", "$5^{-1}$", "$1$", "$5$"], "answer": 3, "explain": "البسط: $5^{-2+6} = 5^4$. ثم $\\frac{5^4}{5^3} = 5^{1} = 5$." },
+      { "level": 2, "q": "أي احتواء صحيح؟", "choices": ["$\\mathbb{Q} \\subset \\mathbb{D}$", "$\\mathbb{Z} \\subset \\mathbb{N}$", "$\\mathbb{D} \\subset \\mathbb{Q}$", "$\\mathbb{R} \\subset \\mathbb{Q}$"], "answer": 2, "explain": "كل عدد عشري $\\frac{a}{10^n}$ هو كسر، إذن $\\mathbb{D} \\subset \\mathbb{Q}$. الباقي خاطئ: مثلا $\\frac{1}{3} \\in \\mathbb{Q}$ لكن $\\frac{1}{3} \\notin \\mathbb{D}$." },
+      { "level": 2, "q": "أي من هذه الأعداد لاجذري؟", "choices": ["$\\sqrt{25}$", "$\\frac{22}{7}$", "$\\sqrt{8}$", "$0{,}125$"], "answer": 2, "explain": "$\\sqrt{8} = 2\\sqrt{2}$ عدد لاجذري. أما $\\sqrt{25} = 5$ و $\\frac{22}{7}$ و $0{,}125$ فهي أعداد جذرية." },
+      { "level": 3, "q": "$\\frac{1}{\\sqrt{3}-\\sqrt{2}} = $", "choices": ["$\\sqrt{3}-\\sqrt{2}$", "$\\sqrt{3}+\\sqrt{2}$", "$1$", "$\\sqrt{5}$"], "answer": 1, "explain": "نضرب في المرافق: $\\frac{\\sqrt{3}+\\sqrt{2}}{(\\sqrt{3})^2-(\\sqrt{2})^2} = \\frac{\\sqrt{3}+\\sqrt{2}}{3-2} = \\sqrt{3}+\\sqrt{2}$." },
+      { "level": 3, "q": "تعميل $x^3 - 8$ هو:", "choices": ["$(x-2)(x^2+2x+4)$", "$(x-2)^3$", "$(x-2)(x^2-2x+4)$", "$(x-2)(x+2)^2$"], "answer": 0, "explain": "$a^3 - b^3 = (a-b)(a^2+ab+b^2)$ مع $a = x$ و $b = 2$: $(x-2)(x^2+2x+4)$." }
+    ],
+    "cards": [
+      { "front": "تعريف $\\mathbb{D}$", "back": "الأعداد $\\frac{a}{10^n}$ مع $a \\in \\mathbb{Z}$ و $n \\in \\mathbb{N}$." },
+      { "front": "تعريف $\\mathbb{Q}$", "back": "الأعداد $\\frac{a}{b}$ مع $a \\in \\mathbb{Z}$ و $b \\in \\mathbb{Z}^*$." },
+      { "front": "سلسلة احتواءات مجموعات الأعداد", "back": "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$" },
+      { "front": "مثال لعدد لاجذري", "back": "$\\sqrt{2}$ (أو $\\sqrt{3}$ أو $\\pi$)." },
+      { "front": "$a^n \\times a^m = ?$ و $\\frac{a^n}{a^m} = ?$", "back": "$a^{n+m}$ و $a^{n-m}$" },
+      { "front": "$a^{-n} = ?$ و $(a^n)^m = ?$", "back": "$\\frac{1}{a^n}$ و $a^{nm}$" },
+      { "front": "قواعد الجذور المربعة", "back": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ و $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$، لكن $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$." },
+      { "front": "$(a+b)^2$ و $(a-b)^2$", "back": "$a^2 + 2ab + b^2$ و $a^2 - 2ab + b^2$" },
+      { "front": "$a^2 - b^2 = ?$", "back": "$(a-b)(a+b)$" },
+      { "front": "$a^3 - b^3 = ?$", "back": "$(a-b)(a^2+ab+b^2)$" },
+      { "front": "شكل الكتابة العلمية", "back": "$a \\times 10^p$ مع $1 \\le a < 10$ و $p \\in \\mathbb{Z}$." }
+    ],
+    "summary": [
+      "$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R}$.",
+      "عشري: $\\frac{a}{10^n}$. جذري: $\\frac{a}{b}$ مع $b \\ne 0$. العددان $\\sqrt{2}$ و $\\pi$ لاجذريان.",
+      "القوى: $a^n a^m = a^{n+m}$ و $\\frac{a^n}{a^m} = a^{n-m}$ و $(a^n)^m = a^{nm}$ و $a^{-n} = \\frac{1}{a^n}$.",
+      "الجذور: $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$، لكن $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$.",
+      "المتطابقات: $(a\\pm b)^2 = a^2 \\pm 2ab + b^2$ و $a^2 - b^2 = (a-b)(a+b)$.",
+      "المرافق: نضرب في $\\sqrt{a}+b$ لحذف $\\sqrt{a}-b$ من المقام.",
+      "الكتابة العلمية: $a\\times10^p$ مع $1 \\le a < 10$."
+    ]
+  }
+}

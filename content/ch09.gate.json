@@ -1,0 +1,583 @@
+{
+  "id": "ch09",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Trigonométrie du triangle rectangle",
+        "reminder": "<p>Dans un triangle $ABC$ rectangle en $A$, pour l'angle aigu $\\widehat{B}$ : $\\cos\\widehat{B} = \\dfrac{AB}{BC}$ (adjacent sur hypoténuse), $\\sin\\widehat{B} = \\dfrac{AC}{BC}$ (opposé sur hypoténuse) et $\\tan\\widehat{B} = \\dfrac{AC}{AB}$ (opposé sur adjacent).</p><p>Exemple : si $AB = 4$, $AC = 3$ et $BC = 5$, alors $\\cos\\widehat{B} = \\dfrac{4}{5}$ et $\\tan\\widehat{B} = \\dfrac{3}{4}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABC$ est un triangle rectangle en $A$, avec $AB = 8$, $AC = 6$ et $BC = 10$. Alors $\\sin\\widehat{B} =$",
+            "choices": ["$\\dfrac{3}{5}$", "$\\dfrac{4}{5}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{3}$"],
+            "answer": 0,
+            "explain": "Le côté opposé à $\\widehat{B}$ est $AC = 6$ et l'hypoténuse est $BC = 10$ : $\\sin\\widehat{B} = \\dfrac{6}{10} = \\dfrac{3}{5}$. Le nombre $\\dfrac{4}{5}$ est le cosinus."
+          },
+          {
+            "q": "$ABC$ est un triangle rectangle en $A$, avec $AB = 8$, $AC = 6$ et $BC = 10$. Alors $\\tan\\widehat{C} =$",
+            "choices": ["$\\dfrac{4}{3}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{5}$", "$\\dfrac{3}{5}$"],
+            "answer": 0,
+            "explain": "Pour l'angle $\\widehat{C}$, le côté opposé est $AB = 8$ et le côté adjacent est $AC = 6$ : $\\tan\\widehat{C} = \\dfrac{8}{6} = \\dfrac{4}{3}$."
+          },
+          {
+            "q": "Un triangle rectangle a une hypoténuse de longueur $10$ et un angle aigu de $30°$. Le côté opposé à cet angle mesure :",
+            "choices": ["$5$", "$5\\sqrt{3}$", "$20$", "$\\dfrac{10\\sqrt{3}}{3}$"],
+            "answer": 0,
+            "explain": "Côté opposé $= 10 \\times \\sin 30° = 10 \\times \\dfrac{1}{2} = 5$. Le nombre $5\\sqrt{3}$ est le côté adjacent."
+          }
+        ]
+      },
+      {
+        "concept": "Théorème de Pythagore",
+        "reminder": "<p>Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.</p><p>Exemple : si l'hypoténuse mesure $1$ et un côté mesure $\\dfrac{3}{5}$, l'autre côté mesure $\\sqrt{1 - \\dfrac{9}{25}} = \\sqrt{\\dfrac{16}{25}} = \\dfrac{4}{5}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Les côtés de l'angle droit d'un triangle rectangle mesurent $1$ et $1$. L'hypoténuse mesure :",
+            "choices": ["$\\sqrt{2}$", "$2$", "$1$", "$\\dfrac{\\sqrt{2}}{2}$"],
+            "answer": 0,
+            "explain": "$\\sqrt{1^2 + 1^2} = \\sqrt{2}$. On n'additionne pas les longueurs : $\\sqrt{2} \\neq 2$."
+          },
+          {
+            "q": "Un triangle rectangle a une hypoténuse de longueur $1$ et un côté de longueur $\\dfrac{1}{2}$. L'autre côté mesure :",
+            "choices": ["$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{1}{2}$", "$\\dfrac{3}{4}$", "$\\dfrac{\\sqrt{5}}{2}$"],
+            "answer": 0,
+            "explain": "$x^2 = 1 - \\dfrac{1}{4} = \\dfrac{3}{4}$, donc $x = \\dfrac{\\sqrt{3}}{2}$. Le nombre $\\dfrac{3}{4}$ est $x^2$, pas $x$."
+          },
+          {
+            "q": "Les côtés de l'angle droit d'un triangle rectangle mesurent $9$ et $12$. L'hypoténuse mesure :",
+            "choices": ["$15$", "$21$", "$\\sqrt{21}$", "$225$"],
+            "answer": 0,
+            "explain": "$\\sqrt{81 + 144} = \\sqrt{225} = 15$."
+          }
+        ]
+      },
+      {
+        "concept": "Symétriques d'un point dans un repère",
+        "reminder": "<p>Dans un repère orthonormé, soit $M(a;b)$. Son symétrique par rapport à l'axe des abscisses est $(a;-b)$. Par rapport à l'axe des ordonnées, c'est $(-a;b)$. Par rapport à l'origine $O$, c'est $(-a;-b)$.</p><p>Exemple : le symétrique de $M(3;2)$ par rapport à $O$ est $(-3;-2)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Le symétrique de $M(2;5)$ par rapport à l'axe des abscisses est :",
+            "choices": ["$(2;-5)$", "$(-2;5)$", "$(-2;-5)$", "$(5;2)$"],
+            "answer": 0,
+            "explain": "La symétrie par rapport à l'axe des abscisses garde l'abscisse et change le signe de l'ordonnée."
+          },
+          {
+            "q": "Le symétrique de $M(-1;4)$ par rapport à l'axe des ordonnées est :",
+            "choices": ["$(1;4)$", "$(-1;-4)$", "$(1;-4)$", "$(4;-1)$"],
+            "answer": 0,
+            "explain": "La symétrie par rapport à l'axe des ordonnées garde l'ordonnée et change le signe de l'abscisse."
+          },
+          {
+            "q": "Le symétrique de $M(3;-2)$ par rapport à l'origine $O$ est :",
+            "choices": ["$(-3;2)$", "$(3;2)$", "$(-3;-2)$", "$(-2;3)$"],
+            "answer": 0,
+            "explain": "La symétrie par rapport à $O$ change le signe des deux coordonnées."
+          }
+        ]
+      },
+      {
+        "concept": "Fractions et racines carrées",
+        "reminder": "<p>Pour $a \\ge 0$ et $b \\gt 0$ : $\\sqrt{\\dfrac{a}{b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}}$. Pour enlever une racine du dénominateur, on multiplie en haut et en bas par cette racine : $\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.</p><p>Exemple : $1 - \\dfrac{9}{25} = \\dfrac{16}{25}$ et $\\sqrt{\\dfrac{16}{25}} = \\dfrac{4}{5}$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{1 - \\dfrac{1}{4}} =$",
+            "choices": ["$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{3}{4}$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{3}}{4}$"],
+            "answer": 0,
+            "explain": "$1 - \\dfrac{1}{4} = \\dfrac{3}{4}$ et $\\sqrt{\\dfrac{3}{4}} = \\dfrac{\\sqrt{3}}{\\sqrt{4}} = \\dfrac{\\sqrt{3}}{2}$."
+          },
+          {
+            "q": "$\\dfrac{2}{\\sqrt{2}} =$",
+            "choices": ["$\\sqrt{2}$", "$1$", "$2\\sqrt{2}$", "$\\dfrac{\\sqrt{2}}{2}$"],
+            "answer": 0,
+            "explain": "$\\dfrac{2}{\\sqrt{2}} = \\dfrac{2\\sqrt{2}}{2} = \\sqrt{2}$."
+          },
+          {
+            "q": "$\\dfrac{1}{2} \\div \\dfrac{\\sqrt{3}}{2} =$",
+            "choices": ["$\\dfrac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$\\dfrac{\\sqrt{3}}{4}$", "$\\dfrac{2\\sqrt{3}}{3}$"],
+            "answer": 0,
+            "explain": "$\\dfrac{1}{2} \\times \\dfrac{2}{\\sqrt{3}} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "$135°$ en radians vaut :",
+          "choices": ["$\\dfrac{3\\pi}{4}$", "$\\dfrac{2\\pi}{3}$", "$\\dfrac{4\\pi}{3}$", "$\\dfrac{5\\pi}{6}$"],
+          "answer": 0,
+          "explain": "$135 \\times \\dfrac{\\pi}{180} = \\dfrac{135\\pi}{180} = \\dfrac{3\\pi}{4}$."
+        },
+        {
+          "q": "$\\dfrac{7\\pi}{4}$ rad en degrés vaut :",
+          "choices": ["$315°$", "$225°$", "$135°$", "$300°$"],
+          "answer": 0,
+          "explain": "On remplace $\\pi$ par $180°$ : $\\dfrac{7 \\times 180°}{4} = 315°$."
+        }
+      ],
+      [
+        {
+          "q": "On part de $I$ et on parcourt $\\dfrac{3\\pi}{2}$ dans le sens direct sur le cercle trigonométrique. On arrive au point :",
+          "choices": ["$(0;-1)$", "$(0;1)$", "$(-1;0)$", "$(1;0)$"],
+          "answer": 0,
+          "explain": "$\\dfrac{3\\pi}{2}$ correspond à trois quarts de tour : $J(0;1)$ après un quart, $(-1;0)$ après un demi, puis $(0;-1)$."
+        },
+        {
+          "q": "Le sens direct sur le cercle trigonométrique est :",
+          "choices": ["le sens contraire des aiguilles d'une montre", "le sens des aiguilles d'une montre", "le chemin le plus court de $I$ vers le point $(0;-1)$", "un sens que chacun choisit librement"],
+          "answer": 0,
+          "explain": "Le sens direct (positif) est le sens contraire des aiguilles d'une montre. Le chemin le plus court de $I$ à $(0;-1)$ suit le sens des aiguilles."
+        }
+      ],
+      [
+        {
+          "q": "L'abscisse curviligne principale du point d'abscisse $\\dfrac{11\\pi}{6}$ est :",
+          "choices": ["$-\\dfrac{\\pi}{6}$", "$\\dfrac{\\pi}{6}$", "$\\dfrac{5\\pi}{6}$", "$\\dfrac{11\\pi}{6}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{11\\pi}{6} - 2\\pi = \\dfrac{11\\pi}{6} - \\dfrac{12\\pi}{6} = -\\dfrac{\\pi}{6}$, qui est dans $]-\\pi;\\pi]$. $\\dfrac{11\\pi}{6}$ est plus grand que $\\pi$."
+        },
+        {
+          "q": "Quel réel est aussi une abscisse curviligne du point d'abscisse $\\dfrac{\\pi}{3}$ ?",
+          "choices": ["$-\\dfrac{5\\pi}{3}$", "$\\dfrac{4\\pi}{3}$", "$-\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{\\pi}{3} - 2\\pi = -\\dfrac{5\\pi}{3}$. On ajoute ou on retire seulement des multiples de $2\\pi$. $\\dfrac{4\\pi}{3} = \\dfrac{\\pi}{3} + \\pi$ donne le point opposé."
+        }
+      ],
+      [
+        {
+          "q": "On sait que $\\cos x = \\dfrac{5}{13}$ et $x \\in \\left[0;\\dfrac{\\pi}{2}\\right]$. Alors $\\sin x =$",
+          "choices": ["$\\dfrac{12}{13}$", "$-\\dfrac{12}{13}$", "$\\dfrac{8}{13}$", "$\\dfrac{144}{169}$"],
+          "answer": 0,
+          "explain": "$\\sin^2 x = 1 - \\dfrac{25}{169} = \\dfrac{144}{169}$. Sur $\\left[0;\\dfrac{\\pi}{2}\\right]$, $\\sin x \\ge 0$, donc $\\sin x = \\dfrac{12}{13}$. Le nombre $\\dfrac{8}{13}$ vient de l'erreur $\\sin x = 1 - \\cos x$."
+        },
+        {
+          "q": "Quel nombre peut être le cosinus d'un réel ?",
+          "choices": ["$-\\dfrac{2}{3}$", "$\\dfrac{3}{2}$", "$-\\sqrt{2}$", "$\\pi$"],
+          "answer": 0,
+          "explain": "Pour tout réel $x$, $-1 \\le \\cos x \\le 1$. Seul $-\\dfrac{2}{3}$ est entre $-1$ et $1$. On a $-\\sqrt{2} \\lt -1$."
+        }
+      ],
+      [
+        {
+          "q": "Pour quelle valeur de $x$ la tangente n'est-elle pas définie ?",
+          "choices": ["$\\dfrac{3\\pi}{2}$", "$\\pi$", "$\\dfrac{\\pi}{4}$", "$0$"],
+          "answer": 0,
+          "explain": "$\\tan x$ n'existe pas quand $\\cos x = 0$, donc pour $x = \\dfrac{\\pi}{2} + k\\pi$. $\\dfrac{3\\pi}{2} = \\dfrac{\\pi}{2} + \\pi$. Pour $x = \\pi$, $\\tan \\pi = 0$."
+        },
+        {
+          "q": "On sait que $\\sin x = \\dfrac{\\sqrt{2}}{2}$ et $\\cos x = -\\dfrac{\\sqrt{2}}{2}$. Alors $\\tan x =$",
+          "choices": ["$-1$", "$1$", "$0$", "$-\\sqrt{2}$"],
+          "answer": 0,
+          "explain": "$\\tan x = \\dfrac{\\sin x}{\\cos x} = \\dfrac{\\sqrt{2}/2}{-\\sqrt{2}/2} = -1$."
+        }
+      ],
+      [
+        {
+          "q": "$\\cos\\dfrac{\\pi}{4} =$",
+          "choices": ["$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$1$"],
+          "answer": 0,
+          "explain": "Pour $\\dfrac{\\pi}{4}$, le cosinus et le sinus sont égaux : les deux valent $\\dfrac{\\sqrt{2}}{2}$."
+        },
+        {
+          "q": "$\\tan\\dfrac{\\pi}{6} =$",
+          "choices": ["$\\dfrac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$\\dfrac{1}{2}$", "$1$"],
+          "answer": 0,
+          "explain": "$\\tan\\dfrac{\\pi}{6} = \\dfrac{1/2}{\\sqrt{3}/2} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$. $\\sqrt{3}$ est $\\tan\\dfrac{\\pi}{3}$."
+        }
+      ],
+      [
+        {
+          "q": "$\\cos\\dfrac{5\\pi}{6} =$",
+          "choices": ["$-\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$"],
+          "answer": 0,
+          "explain": "$\\cos\\dfrac{5\\pi}{6} = \\cos\\left(\\pi - \\dfrac{\\pi}{6}\\right) = -\\cos\\dfrac{\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$."
+        },
+        {
+          "q": "$\\sin\\left(-\\dfrac{\\pi}{4}\\right) =$",
+          "choices": ["$-\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$-1$", "$0$"],
+          "answer": 0,
+          "explain": "$\\sin(-x) = -\\sin x$, donc $\\sin\\left(-\\dfrac{\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "$\\sin\\left(\\dfrac{\\pi}{2} + x\\right) =$",
+          "choices": ["$\\cos x$", "$-\\cos x$", "$\\sin x$", "$-\\sin x$"],
+          "answer": 0,
+          "explain": "D'après la leçon, $\\sin\\left(\\dfrac{\\pi}{2} + x\\right) = \\cos x$. C'est $\\cos\\left(\\dfrac{\\pi}{2} + x\\right)$ qui vaut $-\\sin x$."
+        },
+        {
+          "q": "On pose $a = \\sin\\dfrac{\\pi}{5}$. Alors $\\cos\\dfrac{3\\pi}{10} =$",
+          "choices": ["$a$", "$-a$", "$1 - a$", "$\\sqrt{1 - a^2}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{3\\pi}{10} = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{5}$, donc $\\cos\\dfrac{3\\pi}{10} = \\sin\\dfrac{\\pi}{5} = a$. Le nombre $\\sqrt{1 - a^2}$ est $\\cos\\dfrac{\\pi}{5}$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "$\\dfrac{\\pi}{4}$ rad en degrés vaut :",
+        "choices": ["$45°$", "$90°$", "$60°$", "$30°$"],
+        "answer": 0,
+        "explain": "$\\dfrac{180°}{4} = 45°$."
+      },
+      {
+        "level": 1,
+        "q": "$\\cos \\pi =$",
+        "choices": ["$-1$", "$0$", "$1$", "$\\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "Le point d'abscisse curviligne $\\pi$ est $(-1;0)$. Son abscisse est $-1$. C'est $\\sin \\pi$ qui vaut $0$."
+      },
+      {
+        "level": 1,
+        "q": "Le point $M$ du cercle trigonométrique d'abscisse curviligne $x$ a pour coordonnées :",
+        "choices": ["$(\\cos x \\,;\\, \\sin x)$", "$(\\sin x \\,;\\, \\cos x)$", "$(\\cos x \\,;\\, \\tan x)$", "$(x \\,;\\, \\sin x)$"],
+        "answer": 0,
+        "explain": "Par définition, $\\cos x$ est l'abscisse de $M$ et $\\sin x$ est son ordonnée."
+      },
+      {
+        "level": 2,
+        "q": "Sur un cercle de rayon $4$, un arc d'angle $\\dfrac{\\pi}{2}$ rad a pour longueur :",
+        "choices": ["$2\\pi$", "$8\\pi$", "$\\dfrac{\\pi}{8}$", "$4\\pi$"],
+        "answer": 0,
+        "explain": "$\\ell = r\\theta = 4 \\times \\dfrac{\\pi}{2} = 2\\pi$."
+      },
+      {
+        "level": 2,
+        "q": "L'abscisse curviligne principale du point d'abscisse $-\\dfrac{5\\pi}{4}$ est :",
+        "choices": ["$\\dfrac{3\\pi}{4}$", "$-\\dfrac{3\\pi}{4}$", "$\\dfrac{5\\pi}{4}$", "$-\\dfrac{\\pi}{4}$"],
+        "answer": 0,
+        "explain": "$-\\dfrac{5\\pi}{4} + 2\\pi = -\\dfrac{5\\pi}{4} + \\dfrac{8\\pi}{4} = \\dfrac{3\\pi}{4}$, qui est dans $]-\\pi;\\pi]$."
+      },
+      {
+        "level": 2,
+        "q": "$\\sin\\dfrac{4\\pi}{3} =$",
+        "choices": ["$-\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "$\\sin\\dfrac{4\\pi}{3} = \\sin\\left(\\pi + \\dfrac{\\pi}{3}\\right) = -\\sin\\dfrac{\\pi}{3} = -\\dfrac{\\sqrt{3}}{2}$."
+      },
+      {
+        "level": 2,
+        "q": "$\\tan\\dfrac{3\\pi}{4} =$",
+        "choices": ["$-1$", "$1$", "$-\\dfrac{\\sqrt{2}}{2}$", "$\\sqrt{3}$"],
+        "answer": 0,
+        "explain": "$\\tan\\dfrac{3\\pi}{4} = \\tan\\left(\\pi - \\dfrac{\\pi}{4}\\right) = -\\tan\\dfrac{\\pi}{4} = -1$."
+      },
+      {
+        "level": 3,
+        "q": "On sait que $\\sin x = -\\dfrac{1}{3}$ et $x \\in \\left[-\\dfrac{\\pi}{2};0\\right]$. Alors $\\cos x =$",
+        "choices": ["$\\dfrac{2\\sqrt{2}}{3}$", "$-\\dfrac{2\\sqrt{2}}{3}$", "$\\dfrac{2}{3}$", "$\\dfrac{8}{9}$"],
+        "answer": 0,
+        "explain": "$\\cos^2 x = 1 - \\dfrac{1}{9} = \\dfrac{8}{9}$. Pour $x \\in \\left[-\\dfrac{\\pi}{2};0\\right]$, le point est en bas à droite du cercle, donc $\\cos x \\ge 0$. Alors $\\cos x = \\dfrac{\\sqrt{8}}{3} = \\dfrac{2\\sqrt{2}}{3}$."
+      },
+      {
+        "level": 3,
+        "q": "Pour tout réel $x$, $\\cos(\\pi - x) + \\cos(-x) + \\sin\\left(\\dfrac{\\pi}{2} - x\\right) =$",
+        "choices": ["$\\cos x$", "$3\\cos x$", "$-\\cos x$", "$0$"],
+        "answer": 0,
+        "explain": "$\\cos(\\pi - x) = -\\cos x$, $\\cos(-x) = \\cos x$ et $\\sin\\left(\\dfrac{\\pi}{2} - x\\right) = \\cos x$. La somme vaut $-\\cos x + \\cos x + \\cos x = \\cos x$."
+      },
+      {
+        "level": 3,
+        "q": "$\\cos\\dfrac{\\pi}{6} + \\cos\\dfrac{5\\pi}{6} + \\sin\\dfrac{7\\pi}{6} =$",
+        "choices": ["$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$", "$\\sqrt{3} - \\dfrac{1}{2}$", "$\\sqrt{3} + \\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "$\\cos\\dfrac{5\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$ et $\\sin\\dfrac{7\\pi}{6} = -\\dfrac{1}{2}$. La somme vaut $\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2} = -\\dfrac{1}{2}$."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "حساب المثلثات في المثلث القائم الزاوية",
+        "reminder": "<p>في مثلث $ABC$ قائم الزاوية في $A$، بالنسبة للزاوية الحادة $\\widehat{B}$: $\\cos\\widehat{B} = \\dfrac{AB}{BC}$ (المجاور على الوتر)، و $\\sin\\widehat{B} = \\dfrac{AC}{BC}$ (المقابل على الوتر)، و $\\tan\\widehat{B} = \\dfrac{AC}{AB}$ (المقابل على المجاور).</p><p>مثال: إذا كان $AB = 4$ و $AC = 3$ و $BC = 5$، فإن $\\cos\\widehat{B} = \\dfrac{4}{5}$ و $\\tan\\widehat{B} = \\dfrac{3}{4}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABC$ مثلث قائم الزاوية في $A$، مع $AB = 8$ و $AC = 6$ و $BC = 10$. إذن $\\sin\\widehat{B} =$",
+            "choices": ["$\\dfrac{3}{5}$", "$\\dfrac{4}{5}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{3}$"],
+            "answer": 0,
+            "explain": "الضلع المقابل للزاوية $\\widehat{B}$ هو $AC = 6$ والوتر هو $BC = 10$: $\\sin\\widehat{B} = \\dfrac{6}{10} = \\dfrac{3}{5}$. العدد $\\dfrac{4}{5}$ هو جيب التمام."
+          },
+          {
+            "q": "$ABC$ مثلث قائم الزاوية في $A$، مع $AB = 8$ و $AC = 6$ و $BC = 10$. إذن $\\tan\\widehat{C} =$",
+            "choices": ["$\\dfrac{4}{3}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{5}$", "$\\dfrac{3}{5}$"],
+            "answer": 0,
+            "explain": "بالنسبة للزاوية $\\widehat{C}$، الضلع المقابل هو $AB = 8$ والضلع المجاور هو $AC = 6$: $\\tan\\widehat{C} = \\dfrac{8}{6} = \\dfrac{4}{3}$."
+          },
+          {
+            "q": "مثلث قائم الزاوية طول وتره $10$ وإحدى زاويتيه الحادتين قياسها $30°$. طول الضلع المقابل لهذه الزاوية هو:",
+            "choices": ["$5$", "$5\\sqrt{3}$", "$20$", "$\\dfrac{10\\sqrt{3}}{3}$"],
+            "answer": 0,
+            "explain": "الضلع المقابل $= 10 \\times \\sin 30° = 10 \\times \\dfrac{1}{2} = 5$. العدد $5\\sqrt{3}$ هو طول الضلع المجاور."
+          }
+        ]
+      },
+      {
+        "concept": "مبرهنة فيثاغورس",
+        "reminder": "<p>في مثلث قائم الزاوية، مربع الوتر يساوي مجموع مربعي الضلعين الآخرين.</p><p>مثال: إذا كان طول الوتر $1$ وطول أحد الضلعين $\\dfrac{3}{5}$، فإن طول الضلع الآخر هو $\\sqrt{1 - \\dfrac{9}{25}} = \\sqrt{\\dfrac{16}{25}} = \\dfrac{4}{5}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "طولا ضلعي الزاوية القائمة في مثلث قائم الزاوية هما $1$ و $1$. طول الوتر هو:",
+            "choices": ["$\\sqrt{2}$", "$2$", "$1$", "$\\dfrac{\\sqrt{2}}{2}$"],
+            "answer": 0,
+            "explain": "$\\sqrt{1^2 + 1^2} = \\sqrt{2}$. لا نجمع الطولين: $\\sqrt{2} \\neq 2$."
+          },
+          {
+            "q": "مثلث قائم الزاوية طول وتره $1$ وطول أحد ضلعيه $\\dfrac{1}{2}$. طول الضلع الآخر هو:",
+            "choices": ["$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{1}{2}$", "$\\dfrac{3}{4}$", "$\\dfrac{\\sqrt{5}}{2}$"],
+            "answer": 0,
+            "explain": "$x^2 = 1 - \\dfrac{1}{4} = \\dfrac{3}{4}$، إذن $x = \\dfrac{\\sqrt{3}}{2}$. العدد $\\dfrac{3}{4}$ هو $x^2$، وليس $x$."
+          },
+          {
+            "q": "طولا ضلعي الزاوية القائمة في مثلث قائم الزاوية هما $9$ و $12$. طول الوتر هو:",
+            "choices": ["$15$", "$21$", "$\\sqrt{21}$", "$225$"],
+            "answer": 0,
+            "explain": "$\\sqrt{81 + 144} = \\sqrt{225} = 15$."
+          }
+        ]
+      },
+      {
+        "concept": "مماثلات نقطة في معلم",
+        "reminder": "<p>في معلم متعامد ممنظم، لتكن $M(a;b)$. مماثلتها بالنسبة لمحور الأفاصيل هي $(a;-b)$. وبالنسبة لمحور الأراتيب هي $(-a;b)$. وبالنسبة للأصل $O$ هي $(-a;-b)$.</p><p>مثال: مماثلة $M(3;2)$ بالنسبة لـ $O$ هي $(-3;-2)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "مماثلة $M(2;5)$ بالنسبة لمحور الأفاصيل هي:",
+            "choices": ["$(2;-5)$", "$(-2;5)$", "$(-2;-5)$", "$(5;2)$"],
+            "answer": 0,
+            "explain": "التماثل بالنسبة لمحور الأفاصيل يحافظ على الأفصول ويغير إشارة الأرتوب."
+          },
+          {
+            "q": "مماثلة $M(-1;4)$ بالنسبة لمحور الأراتيب هي:",
+            "choices": ["$(1;4)$", "$(-1;-4)$", "$(1;-4)$", "$(4;-1)$"],
+            "answer": 0,
+            "explain": "التماثل بالنسبة لمحور الأراتيب يحافظ على الأرتوب ويغير إشارة الأفصول."
+          },
+          {
+            "q": "مماثلة $M(3;-2)$ بالنسبة للأصل $O$ هي:",
+            "choices": ["$(-3;2)$", "$(3;2)$", "$(-3;-2)$", "$(-2;3)$"],
+            "answer": 0,
+            "explain": "التماثل بالنسبة لـ $O$ يغير إشارة الإحداثيتين معا."
+          }
+        ]
+      },
+      {
+        "concept": "الكسور والجذور المربعة",
+        "reminder": "<p>من أجل $a \\ge 0$ و $b \\gt 0$: $\\sqrt{\\dfrac{a}{b}} = \\dfrac{\\sqrt{a}}{\\sqrt{b}}$. لحذف جذر من المقام، نضرب البسط والمقام في هذا الجذر: $\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.</p><p>مثال: $1 - \\dfrac{9}{25} = \\dfrac{16}{25}$ و $\\sqrt{\\dfrac{16}{25}} = \\dfrac{4}{5}$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{1 - \\dfrac{1}{4}} =$",
+            "choices": ["$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{3}{4}$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{3}}{4}$"],
+            "answer": 0,
+            "explain": "$1 - \\dfrac{1}{4} = \\dfrac{3}{4}$ و $\\sqrt{\\dfrac{3}{4}} = \\dfrac{\\sqrt{3}}{\\sqrt{4}} = \\dfrac{\\sqrt{3}}{2}$."
+          },
+          {
+            "q": "$\\dfrac{2}{\\sqrt{2}} =$",
+            "choices": ["$\\sqrt{2}$", "$1$", "$2\\sqrt{2}$", "$\\dfrac{\\sqrt{2}}{2}$"],
+            "answer": 0,
+            "explain": "$\\dfrac{2}{\\sqrt{2}} = \\dfrac{2\\sqrt{2}}{2} = \\sqrt{2}$."
+          },
+          {
+            "q": "$\\dfrac{1}{2} \\div \\dfrac{\\sqrt{3}}{2} =$",
+            "choices": ["$\\dfrac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$\\dfrac{\\sqrt{3}}{4}$", "$\\dfrac{2\\sqrt{3}}{3}$"],
+            "answer": 0,
+            "explain": "$\\dfrac{1}{2} \\times \\dfrac{2}{\\sqrt{3}} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "قياس $135°$ بالراديان هو:",
+          "choices": ["$\\dfrac{3\\pi}{4}$", "$\\dfrac{2\\pi}{3}$", "$\\dfrac{4\\pi}{3}$", "$\\dfrac{5\\pi}{6}$"],
+          "answer": 0,
+          "explain": "$135 \\times \\dfrac{\\pi}{180} = \\dfrac{135\\pi}{180} = \\dfrac{3\\pi}{4}$."
+        },
+        {
+          "q": "قياس $\\dfrac{7\\pi}{4}$ rad بالدرجات هو:",
+          "choices": ["$315°$", "$225°$", "$135°$", "$300°$"],
+          "answer": 0,
+          "explain": "نعوض $\\pi$ بـ $180°$: $\\dfrac{7 \\times 180°}{4} = 315°$."
+        }
+      ],
+      [
+        {
+          "q": "ننطلق من $I$ ونقطع $\\dfrac{3\\pi}{2}$ في المنحى المباشر على الدائرة المثلثية. نصل إلى النقطة:",
+          "choices": ["$(0;-1)$", "$(0;1)$", "$(-1;0)$", "$(1;0)$"],
+          "answer": 0,
+          "explain": "$\\dfrac{3\\pi}{2}$ يوافق ثلاثة أرباع دورة: $J(0;1)$ بعد الربع، ثم $(-1;0)$ بعد النصف، ثم $(0;-1)$."
+        },
+        {
+          "q": "المنحى المباشر على الدائرة المثلثية هو:",
+          "choices": ["عكس منحى دوران عقارب الساعة", "منحى دوران عقارب الساعة", "أقصر طريق من $I$ إلى النقطة $(0;-1)$", "منحى يختاره كل شخص بحرية"],
+          "answer": 0,
+          "explain": "المنحى المباشر (الموجب) هو عكس منحى دوران عقارب الساعة. أقصر طريق من $I$ إلى $(0;-1)$ يتبع منحى عقارب الساعة."
+        }
+      ],
+      [
+        {
+          "q": "الأفصول المنحني الرئيسي للنقطة التي أفصولها $\\dfrac{11\\pi}{6}$ هو:",
+          "choices": ["$-\\dfrac{\\pi}{6}$", "$\\dfrac{\\pi}{6}$", "$\\dfrac{5\\pi}{6}$", "$\\dfrac{11\\pi}{6}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{11\\pi}{6} - 2\\pi = \\dfrac{11\\pi}{6} - \\dfrac{12\\pi}{6} = -\\dfrac{\\pi}{6}$، وهو ينتمي إلى $]-\\pi;\\pi]$. العدد $\\dfrac{11\\pi}{6}$ أكبر من $\\pi$."
+        },
+        {
+          "q": "أي عدد حقيقي هو أيضا أفصول منحني للنقطة التي أفصولها $\\dfrac{\\pi}{3}$؟",
+          "choices": ["$-\\dfrac{5\\pi}{3}$", "$\\dfrac{4\\pi}{3}$", "$-\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{\\pi}{3} - 2\\pi = -\\dfrac{5\\pi}{3}$. نضيف أو نطرح فقط مضاعفات $2\\pi$. العدد $\\dfrac{4\\pi}{3} = \\dfrac{\\pi}{3} + \\pi$ يعطي النقطة المقابلة."
+        }
+      ],
+      [
+        {
+          "q": "نعلم أن $\\cos x = \\dfrac{5}{13}$ و $x \\in \\left[0;\\dfrac{\\pi}{2}\\right]$. إذن $\\sin x =$",
+          "choices": ["$\\dfrac{12}{13}$", "$-\\dfrac{12}{13}$", "$\\dfrac{8}{13}$", "$\\dfrac{144}{169}$"],
+          "answer": 0,
+          "explain": "$\\sin^2 x = 1 - \\dfrac{25}{169} = \\dfrac{144}{169}$. على $\\left[0;\\dfrac{\\pi}{2}\\right]$ لدينا $\\sin x \\ge 0$، إذن $\\sin x = \\dfrac{12}{13}$. العدد $\\dfrac{8}{13}$ يأتي من الخطأ $\\sin x = 1 - \\cos x$."
+        },
+        {
+          "q": "أي عدد يمكن أن يكون جيب تمام عدد حقيقي؟",
+          "choices": ["$-\\dfrac{2}{3}$", "$\\dfrac{3}{2}$", "$-\\sqrt{2}$", "$\\pi$"],
+          "answer": 0,
+          "explain": "لكل عدد حقيقي $x$، $-1 \\le \\cos x \\le 1$. العدد $-\\dfrac{2}{3}$ وحده محصور بين $-1$ و $1$. لدينا $-\\sqrt{2} \\lt -1$."
+        }
+      ],
+      [
+        {
+          "q": "من أجل أي قيمة لـ $x$ لا يكون الظل معرفا؟",
+          "choices": ["$\\dfrac{3\\pi}{2}$", "$\\pi$", "$\\dfrac{\\pi}{4}$", "$0$"],
+          "answer": 0,
+          "explain": "$\\tan x$ غير معرف عندما $\\cos x = 0$، أي من أجل $x = \\dfrac{\\pi}{2} + k\\pi$. لدينا $\\dfrac{3\\pi}{2} = \\dfrac{\\pi}{2} + \\pi$. أما $\\tan \\pi = 0$."
+        },
+        {
+          "q": "نعلم أن $\\sin x = \\dfrac{\\sqrt{2}}{2}$ و $\\cos x = -\\dfrac{\\sqrt{2}}{2}$. إذن $\\tan x =$",
+          "choices": ["$-1$", "$1$", "$0$", "$-\\sqrt{2}$"],
+          "answer": 0,
+          "explain": "$\\tan x = \\dfrac{\\sin x}{\\cos x} = \\dfrac{\\sqrt{2}/2}{-\\sqrt{2}/2} = -1$."
+        }
+      ],
+      [
+        {
+          "q": "$\\cos\\dfrac{\\pi}{4} =$",
+          "choices": ["$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$1$"],
+          "answer": 0,
+          "explain": "من أجل $\\dfrac{\\pi}{4}$، جيب التمام والجيب متساويان: كلاهما يساوي $\\dfrac{\\sqrt{2}}{2}$."
+        },
+        {
+          "q": "$\\tan\\dfrac{\\pi}{6} =$",
+          "choices": ["$\\dfrac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$\\dfrac{1}{2}$", "$1$"],
+          "answer": 0,
+          "explain": "$\\tan\\dfrac{\\pi}{6} = \\dfrac{1/2}{\\sqrt{3}/2} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$. العدد $\\sqrt{3}$ هو $\\tan\\dfrac{\\pi}{3}$."
+        }
+      ],
+      [
+        {
+          "q": "$\\cos\\dfrac{5\\pi}{6} =$",
+          "choices": ["$-\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$"],
+          "answer": 0,
+          "explain": "$\\cos\\dfrac{5\\pi}{6} = \\cos\\left(\\pi - \\dfrac{\\pi}{6}\\right) = -\\cos\\dfrac{\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$."
+        },
+        {
+          "q": "$\\sin\\left(-\\dfrac{\\pi}{4}\\right) =$",
+          "choices": ["$-\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$-1$", "$0$"],
+          "answer": 0,
+          "explain": "$\\sin(-x) = -\\sin x$، إذن $\\sin\\left(-\\dfrac{\\pi}{4}\\right) = -\\dfrac{\\sqrt{2}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "$\\sin\\left(\\dfrac{\\pi}{2} + x\\right) =$",
+          "choices": ["$\\cos x$", "$-\\cos x$", "$\\sin x$", "$-\\sin x$"],
+          "answer": 0,
+          "explain": "حسب الدرس، $\\sin\\left(\\dfrac{\\pi}{2} + x\\right) = \\cos x$. أما $\\cos\\left(\\dfrac{\\pi}{2} + x\\right)$ فيساوي $-\\sin x$."
+        },
+        {
+          "q": "نضع $a = \\sin\\dfrac{\\pi}{5}$. إذن $\\cos\\dfrac{3\\pi}{10} =$",
+          "choices": ["$a$", "$-a$", "$1 - a$", "$\\sqrt{1 - a^2}$"],
+          "answer": 0,
+          "explain": "$\\dfrac{3\\pi}{10} = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{5}$، إذن $\\cos\\dfrac{3\\pi}{10} = \\sin\\dfrac{\\pi}{5} = a$. العدد $\\sqrt{1 - a^2}$ هو $\\cos\\dfrac{\\pi}{5}$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "قياس $\\dfrac{\\pi}{4}$ rad بالدرجات هو:",
+        "choices": ["$45°$", "$90°$", "$60°$", "$30°$"],
+        "answer": 0,
+        "explain": "$\\dfrac{180°}{4} = 45°$."
+      },
+      {
+        "level": 1,
+        "q": "$\\cos \\pi =$",
+        "choices": ["$-1$", "$0$", "$1$", "$\\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "النقطة التي أفصولها المنحني $\\pi$ هي $(-1;0)$. أفصولها $-1$. أما $\\sin \\pi$ فيساوي $0$."
+      },
+      {
+        "level": 1,
+        "q": "النقطة $M$ من الدائرة المثلثية التي أفصولها المنحني $x$ إحداثيتاها:",
+        "choices": ["$(\\cos x \\,;\\, \\sin x)$", "$(\\sin x \\,;\\, \\cos x)$", "$(\\cos x \\,;\\, \\tan x)$", "$(x \\,;\\, \\sin x)$"],
+        "answer": 0,
+        "explain": "حسب التعريف، $\\cos x$ هو أفصول $M$ و $\\sin x$ هو أرتوبها."
+      },
+      {
+        "level": 2,
+        "q": "على دائرة شعاعها $4$، طول قوس زاويته $\\dfrac{\\pi}{2}$ rad هو:",
+        "choices": ["$2\\pi$", "$8\\pi$", "$\\dfrac{\\pi}{8}$", "$4\\pi$"],
+        "answer": 0,
+        "explain": "$\\ell = r\\theta = 4 \\times \\dfrac{\\pi}{2} = 2\\pi$."
+      },
+      {
+        "level": 2,
+        "q": "الأفصول المنحني الرئيسي للنقطة التي أفصولها $-\\dfrac{5\\pi}{4}$ هو:",
+        "choices": ["$\\dfrac{3\\pi}{4}$", "$-\\dfrac{3\\pi}{4}$", "$\\dfrac{5\\pi}{4}$", "$-\\dfrac{\\pi}{4}$"],
+        "answer": 0,
+        "explain": "$-\\dfrac{5\\pi}{4} + 2\\pi = -\\dfrac{5\\pi}{4} + \\dfrac{8\\pi}{4} = \\dfrac{3\\pi}{4}$، وهو ينتمي إلى $]-\\pi;\\pi]$."
+      },
+      {
+        "level": 2,
+        "q": "$\\sin\\dfrac{4\\pi}{3} =$",
+        "choices": ["$-\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "$\\sin\\dfrac{4\\pi}{3} = \\sin\\left(\\pi + \\dfrac{\\pi}{3}\\right) = -\\sin\\dfrac{\\pi}{3} = -\\dfrac{\\sqrt{3}}{2}$."
+      },
+      {
+        "level": 2,
+        "q": "$\\tan\\dfrac{3\\pi}{4} =$",
+        "choices": ["$-1$", "$1$", "$-\\dfrac{\\sqrt{2}}{2}$", "$\\sqrt{3}$"],
+        "answer": 0,
+        "explain": "$\\tan\\dfrac{3\\pi}{4} = \\tan\\left(\\pi - \\dfrac{\\pi}{4}\\right) = -\\tan\\dfrac{\\pi}{4} = -1$."
+      },
+      {
+        "level": 3,
+        "q": "نعلم أن $\\sin x = -\\dfrac{1}{3}$ و $x \\in \\left[-\\dfrac{\\pi}{2};0\\right]$. إذن $\\cos x =$",
+        "choices": ["$\\dfrac{2\\sqrt{2}}{3}$", "$-\\dfrac{2\\sqrt{2}}{3}$", "$\\dfrac{2}{3}$", "$\\dfrac{8}{9}$"],
+        "answer": 0,
+        "explain": "$\\cos^2 x = 1 - \\dfrac{1}{9} = \\dfrac{8}{9}$. من أجل $x \\in \\left[-\\dfrac{\\pi}{2};0\\right]$، النقطة توجد في الجزء السفلي الأيمن من الدائرة، إذن $\\cos x \\ge 0$. ومنه $\\cos x = \\dfrac{\\sqrt{8}}{3} = \\dfrac{2\\sqrt{2}}{3}$."
+      },
+      {
+        "level": 3,
+        "q": "لكل عدد حقيقي $x$، $\\cos(\\pi - x) + \\cos(-x) + \\sin\\left(\\dfrac{\\pi}{2} - x\\right) =$",
+        "choices": ["$\\cos x$", "$3\\cos x$", "$-\\cos x$", "$0$"],
+        "answer": 0,
+        "explain": "$\\cos(\\pi - x) = -\\cos x$ و $\\cos(-x) = \\cos x$ و $\\sin\\left(\\dfrac{\\pi}{2} - x\\right) = \\cos x$. المجموع يساوي $-\\cos x + \\cos x + \\cos x = \\cos x$."
+      },
+      {
+        "level": 3,
+        "q": "$\\cos\\dfrac{\\pi}{6} + \\cos\\dfrac{5\\pi}{6} + \\sin\\dfrac{7\\pi}{6} =$",
+        "choices": ["$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$", "$\\sqrt{3} - \\dfrac{1}{2}$", "$\\sqrt{3} + \\dfrac{1}{2}$"],
+        "answer": 0,
+        "explain": "$\\cos\\dfrac{5\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$ و $\\sin\\dfrac{7\\pi}{6} = -\\dfrac{1}{2}$. المجموع يساوي $\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{3}}{2} - \\dfrac{1}{2} = -\\dfrac{1}{2}$."
+      }
+    ]
+  }
+}

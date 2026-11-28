@@ -1,0 +1,527 @@
+{
+  "id": "ch07",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Droites parallèles et perpendiculaires",
+        "reminder": "<p>Par un point donné passe <b>une seule</b> parallèle à une droite donnée. Si $(D_1) \\perp (D)$ et $(D_2) \\perp (D)$, alors $(D_1) \\parallel (D_2)$. Si $(D_1) \\parallel (D_2)$ et $(D) \\perp (D_1)$, alors $(D) \\perp (D_2)$.</p><p>Exemple : dans le rectangle $ABCD$, $(AD) \\perp (AB)$ et $(BC) \\perp (AB)$, donc $(AD) \\parallel (BC)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$M$ est un point qui n'est pas sur la droite $(D)$. Combien de droites parallèles à $(D)$ passent par $M$ ?",
+            "choices": ["une seule", "deux", "aucune", "une infinité"],
+            "answer": 0,
+            "explain": "Par un point passe une seule parallèle à une droite donnée. Une infinité de droites passent par $M$, mais une seule est parallèle à $(D)$."
+          },
+          {
+            "q": "$(D_1)$ et $(D_2)$ sont deux droites distinctes. On sait que $(D_1) \\perp (D)$ et $(D_2) \\perp (D)$. Alors :",
+            "choices": ["$(D_1) \\parallel (D_2)$", "$(D_1) \\perp (D_2)$", "$(D_1)$ et $(D_2)$ sont sécantes", "$(D_1)$ et $(D)$ sont parallèles"],
+            "answer": 0,
+            "explain": "Deux droites perpendiculaires à une même droite sont parallèles entre elles."
+          },
+          {
+            "q": "On sait que $(D_1) \\parallel (D_2)$ et $(D) \\perp (D_1)$. Alors :",
+            "choices": ["$(D) \\perp (D_2)$", "$(D) \\parallel (D_2)$", "$(D)$ et $(D_2)$ sont confondues", "$(D)$ et $(D_2)$ ne se coupent pas"],
+            "answer": 0,
+            "explain": "Si une droite est perpendiculaire à l'une de deux droites parallèles, elle est perpendiculaire à l'autre."
+          }
+        ]
+      },
+      {
+        "concept": "Milieu et relation de Chasles",
+        "reminder": "<p>$I$ est le milieu de $[AB]$ quand $\\overrightarrow{AI} = \\overrightarrow{IB}$. Sur une droite graduée, l'abscisse du milieu est la moyenne des abscisses : pour $2$ et $8$, on trouve $\\dfrac{2 + 8}{2} = 5$.</p><p>Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "Sur une droite graduée, $A$ a pour abscisse $-4$ et $B$ a pour abscisse $6$. Quelle est l'abscisse du milieu de $[AB]$ ?",
+            "choices": ["$1$", "$5$", "$-5$", "$2$"],
+            "answer": 0,
+            "explain": "$\\dfrac{-4 + 6}{2} = \\dfrac{2}{2} = 1$. Le nombre $5$ est la moitié de la distance $AB$, pas l'abscisse du milieu."
+          },
+          {
+            "q": "$\\overrightarrow{MN} + \\overrightarrow{NP} =$",
+            "choices": ["$\\overrightarrow{MP}$", "$\\overrightarrow{PM}$", "$\\overrightarrow{NP}$", "$\\overrightarrow{0}$"],
+            "answer": 0,
+            "explain": "Relation de Chasles : la fin du premier vecteur ($N$) est le début du second, donc la somme va de $M$ à $P$."
+          },
+          {
+            "q": "$I$ est le milieu de $[AB]$. Quelle égalité est vraie ?",
+            "choices": ["$\\overrightarrow{AI} = \\overrightarrow{IB}$", "$\\overrightarrow{AI} = \\overrightarrow{BI}$", "$\\overrightarrow{AB} = \\overrightarrow{AI}$", "$\\overrightarrow{IA} = \\overrightarrow{IB}$"],
+            "answer": 0,
+            "explain": "De $A$ à $I$ et de $I$ à $B$, on avance dans le même sens de la même longueur. $\\overrightarrow{IA}$ et $\\overrightarrow{IB}$ sont opposés."
+          }
+        ]
+      },
+      {
+        "concept": "Vecteurs colinéaires",
+        "reminder": "<p>$\\vec{u}$ et $\\vec{v}$ sont colinéaires s'il existe un réel $k$ tel que $\\vec{v} = k\\vec{u}$. Si $\\overrightarrow{AC} = k\\overrightarrow{AB}$, alors $A$, $B$, $C$ sont alignés et $AC = |k| \\times AB$.</p><p>Exemple : si $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ et $AB = 3$, alors $AC = 6$ et le point $A$ est entre $B$ et $C$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "On sait que $\\overrightarrow{AC} = 3\\overrightarrow{AB}$. Que peut-on dire des points $A$, $B$, $C$ ?",
+            "choices": ["Ils sont alignés.", "Ils forment un triangle rectangle.", "$B$ est le milieu de $[AC]$.", "$C$ est le milieu de $[AB]$."],
+            "answer": 0,
+            "explain": "$\\overrightarrow{AC}$ et $\\overrightarrow{AB}$ sont colinéaires et ont le point $A$ en commun, donc $A$, $B$, $C$ sont alignés. $B$ serait le milieu si $\\overrightarrow{AC} = 2\\overrightarrow{AB}$."
+          },
+          {
+            "q": "On sait que $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ et $AB = 4$. Alors $AC =$",
+            "choices": ["$8$", "$-8$", "$2$", "$6$"],
+            "answer": 0,
+            "explain": "$AC = |-2| \\times 4 = 8$. Une longueur n'est jamais négative : le signe $-$ indique seulement le sens."
+          },
+          {
+            "q": "On sait que $\\overrightarrow{EF} = \\dfrac{1}{2}\\overrightarrow{AB}$. Alors :",
+            "choices": ["$\\overrightarrow{EF}$ et $\\overrightarrow{AB}$ sont colinéaires et de même sens.", "$\\overrightarrow{EF}$ et $\\overrightarrow{AB}$ sont de sens contraires.", "$EF = 2AB$", "$E$, $F$, $A$, $B$ sont forcément alignés."],
+            "answer": 0,
+            "explain": "Le coefficient $\\dfrac{1}{2}$ est positif : même direction, même sens, et $EF = \\dfrac{1}{2}AB$. Les quatre points peuvent être sur deux droites parallèles."
+          }
+        ]
+      },
+      {
+        "concept": "Proportionnalité et produit en croix",
+        "reminder": "<p>Si $\\dfrac{a}{b} = \\dfrac{c}{d}$, alors $a \\times d = b \\times c$. On s'en sert pour trouver une valeur inconnue.</p><p>Exemple : $\\dfrac{x}{6} = \\dfrac{2}{3}$ donne $3x = 12$, donc $x = 4$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$\\dfrac{x}{10} = \\dfrac{3}{5}$. Alors $x =$",
+            "choices": ["$6$", "$2$", "$15$", "$\\dfrac{50}{3}$"],
+            "answer": 0,
+            "explain": "$5x = 30$, donc $x = 6$."
+          },
+          {
+            "q": "$\\dfrac{4}{x} = \\dfrac{2}{7}$. Alors $x =$",
+            "choices": ["$14$", "$\\dfrac{8}{7}$", "$3{,}5$", "$7$"],
+            "answer": 0,
+            "explain": "$2x = 4 \\times 7 = 28$, donc $x = 14$."
+          },
+          {
+            "q": "$\\dfrac{AN}{12} = \\dfrac{3}{4}$. Alors $AN =$",
+            "choices": ["$9$", "$16$", "$4$", "$36$"],
+            "answer": 0,
+            "explain": "$AN = \\dfrac{3}{4} \\times 12 = 9$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "Pour construire le projeté $M'$ de $M$ sur $(D)$ parallèlement à $(\\Delta)$, on trace :",
+          "choices": ["la parallèle à $(\\Delta)$ passant par $M$, puis on prend son point d'intersection avec $(D)$", "la parallèle à $(D)$ passant par $M$, puis on prend son point d'intersection avec $(\\Delta)$", "la perpendiculaire à $(D)$ passant par $M$", "la perpendiculaire à $(\\Delta)$ passant par $M$"],
+          "answer": 0,
+          "explain": "On suit la direction $(\\Delta)$ depuis $M$ jusqu'à la droite $(D)$. La perpendiculaire donne le projeté seulement si la projection est orthogonale."
+        },
+        {
+          "q": "$(D)$ et $(\\Delta)$ sont sécantes en $O$. Le point $M$ est sur $(\\Delta)$, et $M \\neq O$. Quel est le projeté de $M$ sur $(D)$ parallèlement à $(\\Delta)$ ?",
+          "choices": ["$O$", "$M$", "Il n'existe pas.", "le pied de la perpendiculaire à $(D)$ passant par $M$"],
+          "answer": 0,
+          "explain": "La parallèle à $(\\Delta)$ passant par $M$ est $(\\Delta)$ elle-même. Elle coupe $(D)$ en $O$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ est un carré. Quel est le projeté orthogonal de $B$ sur la droite $(CD)$ ?",
+          "choices": ["$C$", "$D$", "$A$", "$B$"],
+          "answer": 0,
+          "explain": "Dans un carré, $(BC) \\perp (CD)$. Le pied de la perpendiculaire à $(CD)$ passant par $B$ est donc $C$."
+        },
+        {
+          "q": "$H$ est le projeté orthogonal de $M$ sur $(D)$, avec $MH = 5$. $P$ est un point de $(D)$ différent de $H$. Alors :",
+          "choices": ["$MP \\gt 5$", "$MP = 5$", "$MP \\lt 5$", "$MP = \\dfrac{5}{2}$"],
+          "answer": 0,
+          "explain": "$MH$ est la plus petite distance entre $M$ et un point de $(D)$. Dans le triangle $MHP$ rectangle en $H$, l'hypoténuse $MP$ est plus longue que $MH$."
+        }
+      ],
+      [
+        {
+          "q": "Sur $(D)$, $A'$ et $B'$ ont pour abscisses $-6$ et $2$. $I$ est le milieu de $[AB]$. L'abscisse de $I'$ est :",
+          "choices": ["$-2$", "$-4$", "$4$", "$2$"],
+          "answer": 0,
+          "explain": "$I'$ est le milieu de $[A'B']$ : $\\dfrac{-6 + 2}{2} = -2$. Le nombre $-4$ est la somme sans la division par $2$."
+        },
+        {
+          "q": "$I$ est le milieu de $[AB]$. Sur $(D)$, $A'$ a pour abscisse $3$ et $I'$ a pour abscisse $5$. L'abscisse de $B'$ est :",
+          "choices": ["$7$", "$4$", "$8$", "$2$"],
+          "answer": 0,
+          "explain": "$I'$ est le milieu de $[A'B']$. De $A'$ à $I'$, on avance de $2$. On avance encore de $2$ : $B'$ a pour abscisse $7$."
+        }
+      ],
+      [
+        {
+          "q": "$A$, $B$, $C$ sont alignés et $\\overrightarrow{AC} = 4\\overrightarrow{AB}$. On sait que $A'B' = 1{,}5$. Alors $A'C' =$",
+          "choices": ["$6$", "$1{,}5$", "$5{,}5$", "$0{,}375$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{A'C'} = 4\\overrightarrow{A'B'}$, donc $A'C' = 4 \\times 1{,}5 = 6$."
+        },
+        {
+          "q": "Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) \\parallel (BC)$. On a $AM = 3$, $AB = 5$ et $BC = 10$. Alors $MN =$",
+          "choices": ["$6$", "$\\dfrac{50}{3}$", "$4$", "$1{,}5$"],
+          "answer": 0,
+          "explain": "Thalès : $\\dfrac{MN}{BC} = \\dfrac{AM}{AB} = \\dfrac{3}{5}$, donc $MN = \\dfrac{3}{5} \\times 10 = 6$. Le nombre $4$ vient du rapport faux $\\dfrac{MB}{AB}$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ est un parallélogramme. On projette ses sommets sur une droite $(D)$. Quelle égalité est vraie ?",
+          "choices": ["$\\overrightarrow{A'D'} = \\overrightarrow{B'C'}$", "$\\overrightarrow{A'D'} = \\overrightarrow{C'B'}$", "$\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$", "$A'B' = AB$"],
+          "answer": 0,
+          "explain": "Dans le parallélogramme $ABCD$, $\\overrightarrow{AD} = \\overrightarrow{BC}$. La projection conserve l'égalité des vecteurs, dans le même ordre des lettres."
+        },
+        {
+          "q": "On sait que $\\overrightarrow{CD} = 3\\overrightarrow{AB}$, et les points $A$, $B$, $C$, $D$ ne sont pas alignés. On les projette sur $(D)$. Alors :",
+          "choices": ["$\\overrightarrow{C'D'} = 3\\overrightarrow{A'B'}$", "$\\overrightarrow{C'D'} = \\overrightarrow{A'B'}$", "$\\overrightarrow{C'D'} = -3\\overrightarrow{A'B'}$", "On ne peut rien dire, car les points ne sont pas alignés."],
+          "answer": 0,
+          "explain": "La propriété $\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ est vraie même si les quatre points ne sont pas alignés."
+        }
+      ],
+      [
+        {
+          "q": "La droite $(AB)$ est parallèle à la direction $(\\Delta)$, et $AB = 4$. Que vaut $A'B'$ ?",
+          "choices": ["$0$", "$4$", "$2$", "$8$"],
+          "answer": 0,
+          "explain": "$A$ et $B$ sont sur la même parallèle à $(\\Delta)$, donc $A' = B'$ et $A'B' = 0$."
+        },
+        {
+          "q": "On fait une projection orthogonale sur $(D)$. On sait que $AB = 5$. Quelle valeur est possible pour $A'B'$ ?",
+          "choices": ["$3$", "$6$", "$7{,}5$", "$10$"],
+          "answer": 0,
+          "explain": "Pour une projection orthogonale, $A'B' \\le AB = 5$. Seul $3$ convient."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "On projette sur $(D)$ parallèlement à $(\\Delta)$. Quel est le rôle de la droite $(\\Delta)$ ?",
+        "choices": ["Elle donne la direction de projection.", "C'est la droite sur laquelle on projette.", "Elle contient tous les projetés.", "Elle donne la longueur des projetés."],
+        "answer": 0,
+        "explain": "$(\\Delta)$ joue le rôle des rayons du soleil. Les projetés sont sur $(D)$, comme les ombres sur le sol."
+      },
+      {
+        "level": 1,
+        "q": "$ABCD$ est un rectangle. Le projeté orthogonal de $A$ sur la droite $(BC)$ est :",
+        "choices": ["$B$", "$C$", "$D$", "$A$"],
+        "answer": 0,
+        "explain": "Dans un rectangle, $(AB) \\perp (BC)$. Le pied de la perpendiculaire à $(BC)$ passant par $A$ est $B$."
+      },
+      {
+        "level": 1,
+        "q": "La distance d'un point $M$ à une droite $(D)$ est la longueur $MH$. Qu'est-ce que le point $H$ ?",
+        "choices": ["le projeté orthogonal de $M$ sur $(D)$", "n'importe quel point de $(D)$", "le projeté de $M$ sur $(D)$ selon une direction quelconque", "le point de $(D)$ le plus éloigné de $M$"],
+        "answer": 0,
+        "explain": "La plus petite distance entre $M$ et un point de $(D)$ est obtenue au pied de la perpendiculaire, donc au projeté orthogonal."
+      },
+      {
+        "level": 2,
+        "q": "$A$, $B$, $C$ sont alignés et $\\overrightarrow{AC} = -\\dfrac{1}{2}\\overrightarrow{AB}$. Sur $(D)$, $A'$ a pour abscisse $4$ et $B'$ a pour abscisse $10$. L'abscisse de $C'$ est :",
+        "choices": ["$1$", "$7$", "$-3$", "$-2$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{A'B'}$ correspond à $10 - 4 = 6$, donc $\\overrightarrow{A'C'}$ correspond à $-\\dfrac{1}{2} \\times 6 = -3$. L'abscisse de $C'$ est $4 - 3 = 1$. Le nombre $-3$ est le vecteur, pas l'abscisse."
+      },
+      {
+        "level": 2,
+        "q": "Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) \\parallel (BC)$. On a $AM = 2$, $MB = 4$ et $AC = 9$. Alors $AN =$",
+        "choices": ["$3$", "$4{,}5$", "$6$", "$18$"],
+        "answer": 0,
+        "explain": "$AB = 2 + 4 = 6$. Thalès : $\\dfrac{AN}{9} = \\dfrac{2}{6}$, donc $AN = 3$. Le nombre $4{,}5$ vient du mélange faux $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$."
+      },
+      {
+        "level": 2,
+        "q": "Dans le triangle $ABC$, $E \\in [AB]$ et $F \\in [AC]$. On a $AE = 4$, $AB = 10$, $AF = 6$ et $AC = 14$. Les droites $(EF)$ et $(BC)$ :",
+        "choices": ["ne sont pas parallèles", "sont parallèles", "sont perpendiculaires", "sont confondues"],
+        "answer": 0,
+        "explain": "$\\dfrac{AE}{AB} = \\dfrac{4}{10} = \\dfrac{2}{5}$ et $\\dfrac{AF}{AC} = \\dfrac{6}{14} = \\dfrac{3}{7}$. Les rapports sont différents. Si les droites étaient parallèles, Thalès donnerait des rapports égaux."
+      },
+      {
+        "level": 2,
+        "q": "$I$ est le milieu de $[AB]$. Sur $(D)$, $I'$ a pour abscisse $0$ et $B'$ a pour abscisse $5$. L'abscisse de $A'$ est :",
+        "choices": ["$-5$", "$5$", "$2{,}5$", "$10$"],
+        "answer": 0,
+        "explain": "$I'$ est le milieu de $[A'B']$, donc $A'$ et $B'$ sont symétriques par rapport à $I'$ : l'abscisse de $A'$ est $-5$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ est un parallélogramme de centre $O$. On projette sur $(D)$ parallèlement à $(\\Delta)$. Sur $(D)$, $A'$ a pour abscisse $1$ et $C'$ a pour abscisse $9$. L'abscisse de $O'$ est :",
+        "choices": ["$5$", "$4$", "$8$", "$10$"],
+        "answer": 0,
+        "explain": "Le centre $O$ est le milieu de la diagonale $[AC]$. Donc $O'$ est le milieu de $[A'C']$ : $\\dfrac{1 + 9}{2} = 5$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ est un parallélogramme. Sur $(D)$, les projetés $A'$, $B'$, $D'$ ont pour abscisses $0$, $3$ et $5$. L'abscisse de $C'$ est :",
+        "choices": ["$8$", "$2$", "$-2$", "$4$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ donne $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$. $\\overrightarrow{A'B'}$ correspond à $3$, donc $C'$ a pour abscisse $5 + 3 = 8$."
+      },
+      {
+        "level": 3,
+        "q": "Le triangle $ABC$ a pour côtés $AB = 12$, $AC = 8$ et $BC = 15$. $M \\in [AB]$ avec $AM = 9$. La parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$. Alors :",
+        "choices": ["$NC = 2$ et $MN = 11{,}25$", "$NC = 6$ et $MN = 11{,}25$", "$NC = 2$ et $MN = 3{,}75$", "$NC = 6$ et $MN = 20$"],
+        "answer": 0,
+        "explain": "Le rapport est $\\dfrac{AM}{AB} = \\dfrac{9}{12} = \\dfrac{3}{4}$. $AN = \\dfrac{3}{4} \\times 8 = 6$, donc $NC = 8 - 6 = 2$. $MN = \\dfrac{3}{4} \\times 15 = 11{,}25$."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "المستقيمات المتوازية والمتعامدة",
+        "reminder": "<p>من نقطة معلومة يمر <b>مستقيم وحيد</b> مواز لمستقيم معلوم. إذا كان $(D_1) \\perp (D)$ و $(D_2) \\perp (D)$، فإن $(D_1) \\parallel (D_2)$. إذا كان $(D_1) \\parallel (D_2)$ و $(D) \\perp (D_1)$، فإن $(D) \\perp (D_2)$.</p><p>مثال: في المستطيل $ABCD$، لدينا $(AD) \\perp (AB)$ و $(BC) \\perp (AB)$، إذن $(AD) \\parallel (BC)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$M$ نقطة لا تنتمي إلى المستقيم $(D)$. كم مستقيما موازيا لـ $(D)$ يمر من $M$؟",
+            "choices": ["مستقيم وحيد", "مستقيمان", "لا يوجد أي مستقيم", "عدد لا نهائي"],
+            "answer": 0,
+            "explain": "من نقطة يمر مستقيم وحيد مواز لمستقيم معلوم. تمر من $M$ مستقيمات لا نهائية، لكن واحد فقط منها يوازي $(D)$."
+          },
+          {
+            "q": "$(D_1)$ و $(D_2)$ مستقيمان مختلفان. نعلم أن $(D_1) \\perp (D)$ و $(D_2) \\perp (D)$. إذن:",
+            "choices": ["$(D_1) \\parallel (D_2)$", "$(D_1) \\perp (D_2)$", "$(D_1)$ و $(D_2)$ متقاطعان", "$(D_1)$ و $(D)$ متوازيان"],
+            "answer": 0,
+            "explain": "المستقيمان العموديان على نفس المستقيم متوازيان."
+          },
+          {
+            "q": "نعلم أن $(D_1) \\parallel (D_2)$ و $(D) \\perp (D_1)$. إذن:",
+            "choices": ["$(D) \\perp (D_2)$", "$(D) \\parallel (D_2)$", "$(D)$ و $(D_2)$ منطبقان", "$(D)$ و $(D_2)$ لا يتقاطعان"],
+            "answer": 0,
+            "explain": "إذا كان مستقيم عموديا على أحد مستقيمين متوازيين، فإنه عمودي على الآخر."
+          }
+        ]
+      },
+      {
+        "concept": "المنتصف وعلاقة شال",
+        "reminder": "<p>$I$ منتصف $[AB]$ عندما يكون $\\overrightarrow{AI} = \\overrightarrow{IB}$. على مستقيم مدرج، أفصول المنتصف هو معدل الأفصولين: بالنسبة لـ $2$ و $8$، نجد $\\dfrac{2 + 8}{2} = 5$.</p><p>علاقة شال: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "على مستقيم مدرج، أفصول $A$ هو $-4$ وأفصول $B$ هو $6$. ما هو أفصول منتصف $[AB]$؟",
+            "choices": ["$1$", "$5$", "$-5$", "$2$"],
+            "answer": 0,
+            "explain": "$\\dfrac{-4 + 6}{2} = \\dfrac{2}{2} = 1$. العدد $5$ هو نصف المسافة $AB$، وليس أفصول المنتصف."
+          },
+          {
+            "q": "$\\overrightarrow{MN} + \\overrightarrow{NP} =$",
+            "choices": ["$\\overrightarrow{MP}$", "$\\overrightarrow{PM}$", "$\\overrightarrow{NP}$", "$\\overrightarrow{0}$"],
+            "answer": 0,
+            "explain": "علاقة شال: نهاية المتجهة الأولى ($N$) هي بداية الثانية، إذن المجموع يذهب من $M$ إلى $P$."
+          },
+          {
+            "q": "$I$ منتصف $[AB]$. أي متساوية صحيحة؟",
+            "choices": ["$\\overrightarrow{AI} = \\overrightarrow{IB}$", "$\\overrightarrow{AI} = \\overrightarrow{BI}$", "$\\overrightarrow{AB} = \\overrightarrow{AI}$", "$\\overrightarrow{IA} = \\overrightarrow{IB}$"],
+            "answer": 0,
+            "explain": "من $A$ إلى $I$ ومن $I$ إلى $B$ نتقدم في نفس المنحى بنفس الطول. المتجهتان $\\overrightarrow{IA}$ و $\\overrightarrow{IB}$ متقابلتان."
+          }
+        ]
+      },
+      {
+        "concept": "المتجهتان المستقيميتان",
+        "reminder": "<p>$\\vec{u}$ و $\\vec{v}$ مستقيميتان إذا وجد عدد حقيقي $k$ بحيث $\\vec{v} = k\\vec{u}$. إذا كان $\\overrightarrow{AC} = k\\overrightarrow{AB}$، فإن $A$ و $B$ و $C$ مستقيمية و $AC = |k| \\times AB$.</p><p>مثال: إذا كان $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ و $AB = 3$، فإن $AC = 6$ والنقطة $A$ توجد بين $B$ و $C$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "نعلم أن $\\overrightarrow{AC} = 3\\overrightarrow{AB}$. ماذا يمكن القول عن النقط $A$ و $B$ و $C$؟",
+            "choices": ["إنها مستقيمية.", "إنها تكون مثلثا قائم الزاوية.", "$B$ منتصف $[AC]$.", "$C$ منتصف $[AB]$."],
+            "answer": 0,
+            "explain": "$\\overrightarrow{AC}$ و $\\overrightarrow{AB}$ مستقيميتان ولهما النقطة $A$ مشتركة، إذن $A$ و $B$ و $C$ مستقيمية. تكون $B$ منتصفا لو كان $\\overrightarrow{AC} = 2\\overrightarrow{AB}$."
+          },
+          {
+            "q": "نعلم أن $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ و $AB = 4$. إذن $AC =$",
+            "choices": ["$8$", "$-8$", "$2$", "$6$"],
+            "answer": 0,
+            "explain": "$AC = |-2| \\times 4 = 8$. الطول لا يكون سالبا أبدا: الإشارة $-$ تدل فقط على المنحى."
+          },
+          {
+            "q": "نعلم أن $\\overrightarrow{EF} = \\dfrac{1}{2}\\overrightarrow{AB}$. إذن:",
+            "choices": ["$\\overrightarrow{EF}$ و $\\overrightarrow{AB}$ مستقيميتان ولهما نفس المنحى.", "$\\overrightarrow{EF}$ و $\\overrightarrow{AB}$ منحياهما متعاكسان.", "$EF = 2AB$", "النقط $E$ و $F$ و $A$ و $B$ مستقيمية بالضرورة."],
+            "answer": 0,
+            "explain": "المعامل $\\dfrac{1}{2}$ موجب: نفس الاتجاه ونفس المنحى، و $EF = \\dfrac{1}{2}AB$. يمكن أن تكون النقط الأربع على مستقيمين متوازيين."
+          }
+        ]
+      },
+      {
+        "concept": "التناسب والجداء المتقاطع",
+        "reminder": "<p>إذا كان $\\dfrac{a}{b} = \\dfrac{c}{d}$، فإن $a \\times d = b \\times c$. نستعمل ذلك لإيجاد قيمة مجهولة.</p><p>مثال: $\\dfrac{x}{6} = \\dfrac{2}{3}$ يعطي $3x = 12$، إذن $x = 4$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$\\dfrac{x}{10} = \\dfrac{3}{5}$. إذن $x =$",
+            "choices": ["$6$", "$2$", "$15$", "$\\dfrac{50}{3}$"],
+            "answer": 0,
+            "explain": "$5x = 30$، إذن $x = 6$."
+          },
+          {
+            "q": "$\\dfrac{4}{x} = \\dfrac{2}{7}$. إذن $x =$",
+            "choices": ["$14$", "$\\dfrac{8}{7}$", "$3{,}5$", "$7$"],
+            "answer": 0,
+            "explain": "$2x = 4 \\times 7 = 28$، إذن $x = 14$."
+          },
+          {
+            "q": "$\\dfrac{AN}{12} = \\dfrac{3}{4}$. إذن $AN =$",
+            "choices": ["$9$", "$16$", "$4$", "$36$"],
+            "answer": 0,
+            "explain": "$AN = \\dfrac{3}{4} \\times 12 = 9$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "لإنشاء مسقط $M'$ للنقطة $M$ على $(D)$ بتواز مع $(\\Delta)$، نرسم:",
+          "choices": ["الموازي لـ $(\\Delta)$ المار من $M$، ثم نأخذ نقطة تقاطعه مع $(D)$", "الموازي لـ $(D)$ المار من $M$، ثم نأخذ نقطة تقاطعه مع $(\\Delta)$", "العمودي على $(D)$ المار من $M$", "العمودي على $(\\Delta)$ المار من $M$"],
+          "answer": 0,
+          "explain": "نتبع الاتجاه $(\\Delta)$ انطلاقا من $M$ حتى المستقيم $(D)$. العمودي يعطي المسقط فقط إذا كان الإسقاط عموديا."
+        },
+        {
+          "q": "$(D)$ و $(\\Delta)$ متقاطعان في $O$. النقطة $M$ تنتمي إلى $(\\Delta)$ و $M \\neq O$. ما هو مسقط $M$ على $(D)$ بتواز مع $(\\Delta)$؟",
+          "choices": ["$O$", "$M$", "غير موجود.", "موقع العمود على $(D)$ المار من $M$"],
+          "answer": 0,
+          "explain": "الموازي لـ $(\\Delta)$ المار من $M$ هو $(\\Delta)$ نفسه. إنه يقطع $(D)$ في $O$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ مربع. ما هو المسقط العمودي لـ $B$ على المستقيم $(CD)$؟",
+          "choices": ["$C$", "$D$", "$A$", "$B$"],
+          "answer": 0,
+          "explain": "في المربع، $(BC) \\perp (CD)$. إذن موقع العمود على $(CD)$ المار من $B$ هو $C$."
+        },
+        {
+          "q": "$H$ هو المسقط العمودي لـ $M$ على $(D)$، و $MH = 5$. $P$ نقطة من $(D)$ تخالف $H$. إذن:",
+          "choices": ["$MP \\gt 5$", "$MP = 5$", "$MP \\lt 5$", "$MP = \\dfrac{5}{2}$"],
+          "answer": 0,
+          "explain": "$MH$ هي أصغر مسافة بين $M$ ونقطة من $(D)$. في المثلث $MHP$ القائم الزاوية في $H$، الوتر $MP$ أطول من $MH$."
+        }
+      ],
+      [
+        {
+          "q": "على $(D)$، أفصولا $A'$ و $B'$ هما $-6$ و $2$. $I$ منتصف $[AB]$. أفصول $I'$ هو:",
+          "choices": ["$-2$", "$-4$", "$4$", "$2$"],
+          "answer": 0,
+          "explain": "$I'$ منتصف $[A'B']$: $\\dfrac{-6 + 2}{2} = -2$. العدد $-4$ هو المجموع دون القسمة على $2$."
+        },
+        {
+          "q": "$I$ منتصف $[AB]$. على $(D)$، أفصول $A'$ هو $3$ وأفصول $I'$ هو $5$. أفصول $B'$ هو:",
+          "choices": ["$7$", "$4$", "$8$", "$2$"],
+          "answer": 0,
+          "explain": "$I'$ منتصف $[A'B']$. من $A'$ إلى $I'$ نتقدم بـ $2$. نتقدم مرة أخرى بـ $2$: أفصول $B'$ هو $7$."
+        }
+      ],
+      [
+        {
+          "q": "$A$ و $B$ و $C$ مستقيمية و $\\overrightarrow{AC} = 4\\overrightarrow{AB}$. نعلم أن $A'B' = 1{,}5$. إذن $A'C' =$",
+          "choices": ["$6$", "$1{,}5$", "$5{,}5$", "$0{,}375$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{A'C'} = 4\\overrightarrow{A'B'}$، إذن $A'C' = 4 \\times 1{,}5 = 6$."
+        },
+        {
+          "q": "في المثلث $ABC$، $M \\in [AB]$ و $N \\in [AC]$ و $(MN) \\parallel (BC)$. لدينا $AM = 3$ و $AB = 5$ و $BC = 10$. إذن $MN =$",
+          "choices": ["$6$", "$\\dfrac{50}{3}$", "$4$", "$1{,}5$"],
+          "answer": 0,
+          "explain": "طاليس: $\\dfrac{MN}{BC} = \\dfrac{AM}{AB} = \\dfrac{3}{5}$، إذن $MN = \\dfrac{3}{5} \\times 10 = 6$. العدد $4$ يأتي من النسبة الخاطئة $\\dfrac{MB}{AB}$."
+        }
+      ],
+      [
+        {
+          "q": "$ABCD$ متوازي أضلاع. نسقط رؤوسه على مستقيم $(D)$. أي متساوية صحيحة؟",
+          "choices": ["$\\overrightarrow{A'D'} = \\overrightarrow{B'C'}$", "$\\overrightarrow{A'D'} = \\overrightarrow{C'B'}$", "$\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$", "$A'B' = AB$"],
+          "answer": 0,
+          "explain": "في متوازي الأضلاع $ABCD$، $\\overrightarrow{AD} = \\overrightarrow{BC}$. الإسقاط يحافظ على تساوي المتجهات، بنفس ترتيب الحروف."
+        },
+        {
+          "q": "نعلم أن $\\overrightarrow{CD} = 3\\overrightarrow{AB}$، والنقط $A$ و $B$ و $C$ و $D$ غير مستقيمية. نسقطها على $(D)$. إذن:",
+          "choices": ["$\\overrightarrow{C'D'} = 3\\overrightarrow{A'B'}$", "$\\overrightarrow{C'D'} = \\overrightarrow{A'B'}$", "$\\overrightarrow{C'D'} = -3\\overrightarrow{A'B'}$", "لا يمكن قول أي شيء، لأن النقط غير مستقيمية."],
+          "answer": 0,
+          "explain": "الخاصية $\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ صحيحة حتى لو لم تكن النقط الأربع مستقيمية."
+        }
+      ],
+      [
+        {
+          "q": "المستقيم $(AB)$ مواز لاتجاه الإسقاط $(\\Delta)$، و $AB = 4$. كم يساوي $A'B'$؟",
+          "choices": ["$0$", "$4$", "$2$", "$8$"],
+          "answer": 0,
+          "explain": "$A$ و $B$ على نفس الموازي لـ $(\\Delta)$، إذن $A' = B'$ و $A'B' = 0$."
+        },
+        {
+          "q": "نقوم بإسقاط عمودي على $(D)$. نعلم أن $AB = 5$. أي قيمة ممكنة لـ $A'B'$؟",
+          "choices": ["$3$", "$6$", "$7{,}5$", "$10$"],
+          "answer": 0,
+          "explain": "في الإسقاط العمودي، $A'B' \\le AB = 5$. القيمة $3$ وحدها مناسبة."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "نسقط على $(D)$ بتواز مع $(\\Delta)$. ما هو دور المستقيم $(\\Delta)$؟",
+        "choices": ["يعطي اتجاه الإسقاط.", "إنه المستقيم الذي نسقط عليه.", "يحتوي على جميع المساقط.", "يعطي طول المساقط."],
+        "answer": 0,
+        "explain": "$(\\Delta)$ يلعب دور أشعة الشمس. المساقط توجد على $(D)$، مثل الظلال على الأرض."
+      },
+      {
+        "level": 1,
+        "q": "$ABCD$ مستطيل. المسقط العمودي لـ $A$ على المستقيم $(BC)$ هو:",
+        "choices": ["$B$", "$C$", "$D$", "$A$"],
+        "answer": 0,
+        "explain": "في المستطيل، $(AB) \\perp (BC)$. موقع العمود على $(BC)$ المار من $A$ هو $B$."
+      },
+      {
+        "level": 1,
+        "q": "المسافة بين نقطة $M$ ومستقيم $(D)$ هي الطول $MH$. ما هي النقطة $H$؟",
+        "choices": ["المسقط العمودي لـ $M$ على $(D)$", "أي نقطة من $(D)$", "مسقط $M$ على $(D)$ حسب اتجاه كيفما كان", "نقطة $(D)$ الأبعد عن $M$"],
+        "answer": 0,
+        "explain": "أصغر مسافة بين $M$ ونقطة من $(D)$ نحصل عليها عند موقع العمود، أي عند المسقط العمودي."
+      },
+      {
+        "level": 2,
+        "q": "$A$ و $B$ و $C$ مستقيمية و $\\overrightarrow{AC} = -\\dfrac{1}{2}\\overrightarrow{AB}$. على $(D)$، أفصول $A'$ هو $4$ وأفصول $B'$ هو $10$. أفصول $C'$ هو:",
+        "choices": ["$1$", "$7$", "$-3$", "$-2$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{A'B'}$ يوافق $10 - 4 = 6$، إذن $\\overrightarrow{A'C'}$ يوافق $-\\dfrac{1}{2} \\times 6 = -3$. أفصول $C'$ هو $4 - 3 = 1$. العدد $-3$ يمثل المتجهة، وليس الأفصول."
+      },
+      {
+        "level": 2,
+        "q": "في المثلث $ABC$، $M \\in [AB]$ و $N \\in [AC]$ و $(MN) \\parallel (BC)$. لدينا $AM = 2$ و $MB = 4$ و $AC = 9$. إذن $AN =$",
+        "choices": ["$3$", "$4{,}5$", "$6$", "$18$"],
+        "answer": 0,
+        "explain": "$AB = 2 + 4 = 6$. طاليس: $\\dfrac{AN}{9} = \\dfrac{2}{6}$، إذن $AN = 3$. العدد $4{,}5$ يأتي من الخلط الخاطئ $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$."
+      },
+      {
+        "level": 2,
+        "q": "في المثلث $ABC$، $E \\in [AB]$ و $F \\in [AC]$. لدينا $AE = 4$ و $AB = 10$ و $AF = 6$ و $AC = 14$. المستقيمان $(EF)$ و $(BC)$:",
+        "choices": ["غير متوازيين", "متوازيان", "متعامدان", "منطبقان"],
+        "answer": 0,
+        "explain": "$\\dfrac{AE}{AB} = \\dfrac{4}{10} = \\dfrac{2}{5}$ و $\\dfrac{AF}{AC} = \\dfrac{6}{14} = \\dfrac{3}{7}$. النسبتان مختلفتان. لو كان المستقيمان متوازيين، لأعطت مبرهنة طاليس نسبتين متساويتين."
+      },
+      {
+        "level": 2,
+        "q": "$I$ منتصف $[AB]$. على $(D)$، أفصول $I'$ هو $0$ وأفصول $B'$ هو $5$. أفصول $A'$ هو:",
+        "choices": ["$-5$", "$5$", "$2{,}5$", "$10$"],
+        "answer": 0,
+        "explain": "$I'$ منتصف $[A'B']$، إذن $A'$ و $B'$ متماثلتان بالنسبة لـ $I'$: أفصول $A'$ هو $-5$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ متوازي أضلاع مركزه $O$. نسقط على $(D)$ بتواز مع $(\\Delta)$. على $(D)$، أفصول $A'$ هو $1$ وأفصول $C'$ هو $9$. أفصول $O'$ هو:",
+        "choices": ["$5$", "$4$", "$8$", "$10$"],
+        "answer": 0,
+        "explain": "المركز $O$ هو منتصف القطر $[AC]$. إذن $O'$ منتصف $[A'C']$: $\\dfrac{1 + 9}{2} = 5$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ متوازي أضلاع. على $(D)$، أفاصيل المساقط $A'$ و $B'$ و $D'$ هي $0$ و $3$ و $5$. أفصول $C'$ هو:",
+        "choices": ["$8$", "$2$", "$-2$", "$4$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ يعطي $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$. $\\overrightarrow{A'B'}$ يوافق $3$، إذن أفصول $C'$ هو $5 + 3 = 8$."
+      },
+      {
+        "level": 3,
+        "q": "المثلث $ABC$ أضلاعه $AB = 12$ و $AC = 8$ و $BC = 15$. $M \\in [AB]$ بحيث $AM = 9$. الموازي لـ $(BC)$ المار من $M$ يقطع $[AC]$ في $N$. إذن:",
+        "choices": ["$NC = 2$ و $MN = 11{,}25$", "$NC = 6$ و $MN = 11{,}25$", "$NC = 2$ و $MN = 3{,}75$", "$NC = 6$ و $MN = 20$"],
+        "answer": 0,
+        "explain": "النسبة هي $\\dfrac{AM}{AB} = \\dfrac{9}{12} = \\dfrac{3}{4}$. $AN = \\dfrac{3}{4} \\times 8 = 6$، إذن $NC = 8 - 6 = 2$. $MN = \\dfrac{3}{4} \\times 15 = 11{,}25$."
+      }
+    ]
+  }
+}

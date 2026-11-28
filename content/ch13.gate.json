@@ -1,0 +1,621 @@
+{
+  "id": "ch13",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Cercle trigonométrique et point image",
+        "reminder": "<p>Sur le cercle trigonométrique (centre $O$, rayon $1$), chaque réel $x$ a un point image $M(x)$ de coordonnées $(\\cos x, \\sin x)$. Deux réels qui diffèrent de $2\\pi$ ont le même point image. Donc $-1 \\le \\cos x \\le 1$ et $-1 \\le \\sin x \\le 1$. Exemple : $M(\\pi)$ a pour coordonnées $(-1, 0)$, et $\\frac{\\pi}{3}$ et $\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$ ont le même point image.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "Le point image du réel $\\pi$ sur le cercle trigonométrique a pour coordonnées :",
+            "choices": ["$(-1, 0)$", "$(1, 0)$", "$(0, 1)$", "$(0, -1)$"],
+            "answer": 0,
+            "explain": "$\\cos\\pi = -1$ et $\\sin\\pi = 0$. Le point $(0, 1)$ est l'image de $\\frac{\\pi}{2}$."
+          },
+          {
+            "q": "Les réels $\\frac{\\pi}{3}$ et $\\frac{7\\pi}{3}$ ont sur le cercle trigonométrique :",
+            "choices": ["des points images diamétralement opposés", "des points images symétriques par rapport à l'axe des abscisses", "le même point image", "des points images symétriques par rapport à l'axe des ordonnées"],
+            "answer": 2,
+            "explain": "$\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$ : on fait un tour complet en plus, donc on revient au même point."
+          },
+          {
+            "q": "Lequel de ces nombres peut être égal à $\\cos x$ pour un réel $x$ ?",
+            "choices": ["$\\frac{6}{5}$", "$-\\frac{4}{5}$", "$-\\frac{3}{2}$", "$\\sqrt{2}$"],
+            "answer": 1,
+            "explain": "On a toujours $-1 \\le \\cos x \\le 1$. Seul $-\\frac{4}{5} = -0{,}8$ est entre $-1$ et $1$ ; $\\sqrt{2} \\approx 1{,}41$ est trop grand."
+          }
+        ]
+      },
+      {
+        "concept": "Valeurs remarquables",
+        "reminder": "<p>Il faut connaître par cœur : $\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$, $\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$, et pour le sinus c'est l'ordre inverse : $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$, $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, $\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$. La tangente est $\\tan x = \\frac{\\sin x}{\\cos x}$. Exemple : $\\tan\\frac{\\pi}{3} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "$\\cos\\frac{\\pi}{6}$ est égal à :",
+            "choices": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{3}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$. La valeur $\\frac{1}{2}$ est $\\sin\\frac{\\pi}{6}$ (ou $\\cos\\frac{\\pi}{3}$)."
+          },
+          {
+            "q": "$\\sin\\frac{\\pi}{4}$ est égal à :",
+            "choices": ["$\\frac{\\sqrt{2}}{2}$", "$1$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 0,
+            "explain": "Pour $\\frac{\\pi}{4}$, le cosinus et le sinus sont égaux : $\\frac{\\sqrt{2}}{2}$. C'est la tangente qui vaut $1$."
+          },
+          {
+            "q": "$\\tan\\frac{\\pi}{3}$ est égal à :",
+            "choices": ["$\\frac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$1$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 1,
+            "explain": "$\\tan\\frac{\\pi}{3} = \\frac{\\sin(\\pi/3)}{\\cos(\\pi/3)} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$. La valeur $\\frac{\\sqrt{3}}{3}$ est $\\tan\\frac{\\pi}{6}$."
+          }
+        ]
+      },
+      {
+        "concept": "Angles associés",
+        "reminder": "<p>Les symétries du cercle donnent : $\\cos(-x) = \\cos x$, $\\sin(-x) = -\\sin x$, $\\sin(\\pi - x) = \\sin x$ et $\\cos(\\pi - x) = -\\cos x$. Elles ramènent un angle à un angle connu de $\\left[0, \\frac{\\pi}{2}\\right]$. Exemple : $\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "Pour tout réel $x$, $\\cos(\\pi - x)$ est égal à :",
+            "choices": ["$\\cos x$", "$\\sin x$", "$-\\cos x$", "$-\\sin x$"],
+            "answer": 2,
+            "explain": "Les points $M(x)$ et $M(\\pi - x)$ sont symétriques par rapport à l'axe des ordonnées : même ordonnée, abscisses opposées. Donc $\\cos(\\pi - x) = -\\cos x$."
+          },
+          {
+            "q": "$\\sin\\frac{5\\pi}{6}$ est égal à :",
+            "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{\\sqrt{3}}{2}$"],
+            "answer": 1,
+            "explain": "$\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$. Le sinus ne change pas de signe : le point est en haut du cercle."
+          },
+          {
+            "q": "$\\cos\\left(-\\frac{\\pi}{4}\\right)$ est égal à :",
+            "choices": ["$-\\frac{\\sqrt{2}}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos(-x) = \\cos x$, donc $\\cos\\left(-\\frac{\\pi}{4}\\right) = \\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$. C'est le sinus qui change de signe."
+          }
+        ]
+      },
+      {
+        "concept": "Intervalles et réunion",
+        "reminder": "<p>Un crochet tourné vers le nombre l'inclut, un crochet tourné vers l'extérieur l'exclut. Le symbole $\\cup$ (réunion) regroupe deux intervalles. Exemple : $-\\frac{\\pi}{3} \\le x \\lt \\frac{\\pi}{3}$ s'écrit $x \\in \\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$, et $]-\\pi, \\pi]$ contient $\\pi$ mais pas $-\\pi$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "Lequel de ces réels appartient à l'intervalle $]-\\pi, \\pi]$ ?",
+            "choices": ["$-\\pi$", "$\\frac{3\\pi}{2}$", "$\\pi$", "$-\\frac{4\\pi}{3}$"],
+            "answer": 2,
+            "explain": "Le crochet de droite est fermé, donc $\\pi$ est inclus. Le crochet de gauche est ouvert, donc $-\\pi$ est exclu. $\\frac{3\\pi}{2}$ et $-\\frac{4\\pi}{3}$ sont en dehors."
+          },
+          {
+            "q": "Les réels $x$ tels que $-\\frac{\\pi}{3} \\le x \\lt \\frac{\\pi}{3}$ forment l'intervalle :",
+            "choices": ["$\\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$", "$\\left]-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$", "$\\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$", "$\\left]-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$"],
+            "answer": 0,
+            "explain": "$-\\frac{\\pi}{3}$ est inclus (signe $\\le$) : crochet fermé. $\\frac{\\pi}{3}$ est exclu (signe $\\lt$) : crochet ouvert."
+          },
+          {
+            "q": "Quel ensemble contient $0$ et $2\\pi$, mais ne contient pas $\\pi$ ?",
+            "choices": ["$[0, 2\\pi]$", "$\\left]0, \\frac{\\pi}{2}\\right] \\cup \\left[\\frac{3\\pi}{2}, 2\\pi\\right[$", "$\\left[\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right]$", "$\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$"],
+            "answer": 3,
+            "explain": "Dans $\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$, $0$ et $2\\pi$ sont inclus (crochets fermés) et $\\pi$ est entre les deux morceaux. L'ensemble $\\left]0, \\frac{\\pi}{2}\\right] \\cup \\left[\\frac{3\\pi}{2}, 2\\pi\\right[$ exclut $0$ et $2\\pi$."
+          }
+        ]
+      },
+      {
+        "concept": "Distance à l'origine",
+        "reminder": "<p>Dans un repère orthonormé, la distance de l'origine $O$ au point $M(x, y)$ est $OM = \\sqrt{x^2 + y^2}$ (théorème de Pythagore). Une distance est toujours positive. Exemple : pour $M(-3, 4)$, $OM = \\sqrt{9 + 16} = \\sqrt{25} = 5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Dans un repère orthonormé, la distance $OM$ pour $M(-3, 4)$ est :",
+            "choices": ["$7$", "$5$", "$1$", "$\\sqrt{7}$"],
+            "answer": 1,
+            "explain": "$OM = \\sqrt{(-3)^2 + 4^2} = \\sqrt{9 + 16} = 5$. On n'ajoute pas les coordonnées : $-3 + 4 = 1$ est faux."
+          },
+          {
+            "q": "Dans un repère orthonormé, la distance $OM$ pour $M(1, -1)$ est :",
+            "choices": ["$0$", "$2$", "$\\sqrt{2}$", "$1$"],
+            "answer": 2,
+            "explain": "$OM = \\sqrt{1^2 + (-1)^2} = \\sqrt{2}$. Le carré de $-1$ est $1$, pas $-1$ : la somme ne vaut pas $0$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "$\\cos\\frac{2\\pi}{3}$ est égal à :",
+          "choices": ["$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+          "answer": 2,
+          "explain": "$\\cos\\frac{2\\pi}{3} = \\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = -\\cos\\frac{\\pi}{3} = -\\frac{1}{2}$."
+        },
+        {
+          "q": "$\\sin\\left(-\\frac{\\pi}{3}\\right)$ est égal à :",
+          "choices": ["$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$"],
+          "answer": 0,
+          "explain": "$\\sin(-x) = -\\sin x$, donc $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\sin\\frac{\\pi}{3} = -\\frac{\\sqrt{3}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "Les solutions dans $\\mathbb{R}$ de $\\cos x = \\frac{\\sqrt{2}}{2}$ sont ($k \\in \\mathbb{Z}$) :",
+          "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = \\frac{3\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ seulement"],
+          "answer": 1,
+          "explain": "$\\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4}$ et $\\cos x = \\cos\\alpha \\iff x = \\pm\\alpha + 2k\\pi$. La forme $\\pi - \\alpha$ est celle du sinus : $\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$."
+        },
+        {
+          "q": "Les solutions dans $\\mathbb{R}$ de $\\cos x = 0$ sont ($k \\in \\mathbb{Z}$) :",
+          "choices": ["$x = k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$", "$x = 2k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$"],
+          "answer": 3,
+          "explain": "Les points d'abscisse $0$ sont $M\\left(\\frac{\\pi}{2}\\right)$ et $M\\left(-\\frac{\\pi}{2}\\right)$, diamétralement opposés : $x = \\frac{\\pi}{2} + k\\pi$. Avec $2k\\pi$, on oublie le point du bas."
+        }
+      ],
+      [
+        {
+          "q": "Les solutions dans $\\mathbb{R}$ de $\\sin x = \\frac{\\sqrt{3}}{2}$ sont ($k \\in \\mathbb{Z}$) :",
+          "choices": ["$x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = \\frac{2\\pi}{3} + 2k\\pi$", "$x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = -\\frac{\\pi}{3} + 2k\\pi$", "$x = \\frac{\\pi}{6} + 2k\\pi$ ou $x = \\frac{5\\pi}{6} + 2k\\pi$", "$x = \\frac{\\pi}{3} + k\\pi$"],
+          "answer": 0,
+          "explain": "$\\frac{\\sqrt{3}}{2} = \\sin\\frac{\\pi}{3}$, donc $x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = \\pi - \\frac{\\pi}{3} + 2k\\pi = \\frac{2\\pi}{3} + 2k\\pi$. La forme $\\pm\\alpha$ est celle du cosinus."
+        },
+        {
+          "q": "Les solutions dans $\\mathbb{R}$ de $\\sin x = -1$ sont ($k \\in \\mathbb{Z}$) :",
+          "choices": ["$x = \\pi + 2k\\pi$", "$x = -\\frac{\\pi}{2} + 2k\\pi$", "$x = -\\frac{\\pi}{2} + k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$"],
+          "answer": 1,
+          "explain": "Le seul point d'ordonnée $-1$ est le bas du cercle, $M\\left(-\\frac{\\pi}{2}\\right)$. Un seul point, donc $2k\\pi$. Avec $k\\pi$, on ajoute à tort le haut du cercle."
+        }
+      ],
+      [
+        {
+          "q": "Les solutions dans $\\mathbb{R}$ de $\\tan x = \\frac{\\sqrt{3}}{3}$ sont ($k \\in \\mathbb{Z}$) :",
+          "choices": ["$x = \\frac{\\pi}{6} + 2k\\pi$", "$x = \\frac{\\pi}{3} + k\\pi$", "$x = \\frac{\\pi}{6} + k\\pi$", "$x = \\frac{\\pi}{6} + 2k\\pi$ ou $x = \\frac{5\\pi}{6} + 2k\\pi$"],
+          "answer": 2,
+          "explain": "$\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$ et la tangente se répète tous les $\\pi$ : $x = \\frac{\\pi}{6} + k\\pi$. Avec $2k\\pi$ seul, on perd la moitié des solutions."
+        },
+        {
+          "q": "Pour quels réels $x$ la tangente $\\tan x$ n'existe-t-elle pas ($k \\in \\mathbb{Z}$) ?",
+          "choices": ["$x = k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$"],
+          "answer": 3,
+          "explain": "$\\tan x = \\frac{\\sin x}{\\cos x}$ n'existe pas quand $\\cos x = 0$, c'est-à-dire $x = \\frac{\\pi}{2} + k\\pi$. Pour $x = k\\pi$, $\\tan x = 0$ existe."
+        }
+      ],
+      [
+        {
+          "q": "Les solutions de $\\sin x = \\frac{1}{2}$ dans $[0, 2\\pi]$ sont :",
+          "choices": ["$\\left\\{\\frac{\\pi}{6}, \\frac{11\\pi}{6}\\right\\}$", "$\\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$", "$\\left\\{\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right\\}$", "$\\left\\{\\frac{\\pi}{6}\\right\\}$"],
+          "answer": 1,
+          "explain": "$x = \\frac{\\pi}{6} + 2k\\pi$ ou $x = \\frac{5\\pi}{6} + 2k\\pi$ ; avec $k = 0$, les deux sont dans $[0, 2\\pi]$. $\\frac{11\\pi}{6}$ vient de la forme du cosinus : $\\sin\\frac{11\\pi}{6} = -\\frac{1}{2}$."
+        },
+        {
+          "q": "Combien de solutions a l'équation $\\cos x = 1$ dans $[0, 4\\pi]$ ?",
+          "choices": ["$1$", "$2$", "$3$", "$4$"],
+          "answer": 2,
+          "explain": "$x = 2k\\pi$. Pour $k = 0$, $1$, $2$ : $x = 0$, $2\\pi$, $4\\pi$, tous dans $[0, 4\\pi]$ (crochets fermés). Donc $3$ solutions."
+        }
+      ],
+      [
+        {
+          "q": "Combien de points images sur le cercle ont les réels $x = \\frac{\\pi}{3} + \\frac{2k\\pi}{3}$, $k \\in \\mathbb{Z}$ ?",
+          "choices": ["$1$", "$2$", "$6$", "$3$"],
+          "answer": 3,
+          "explain": "$x = \\alpha + \\frac{2k\\pi}{n}$ donne $n$ points. Ici $n = 3$ : $3$ points, sommets d'un triangle équilatéral."
+        },
+        {
+          "q": "Sur le cercle trigonométrique, les solutions de $\\sin x = 0$ sont représentées par :",
+          "choices": ["deux points : $M(0)$ et $M(\\pi)$", "un seul point : $M(0)$", "quatre points, sommets d'un carré", "deux points : $M\\left(\\frac{\\pi}{2}\\right)$ et $M\\left(-\\frac{\\pi}{2}\\right)$"],
+          "answer": 0,
+          "explain": "$\\sin x = 0 \\iff x = k\\pi$ : deux points diamétralement opposés sur l'axe des abscisses, $M(0)$ et $M(\\pi)$. Les points $M\\left(\\pm\\frac{\\pi}{2}\\right)$ sont ceux de $\\cos x = 0$."
+        }
+      ],
+      [
+        {
+          "q": "Les solutions de $\\sin x \\ge 0$ dans $[0, 2\\pi]$ sont :",
+          "choices": ["$[\\pi, 2\\pi]$", "$\\left[0, \\frac{\\pi}{2}\\right]$", "$[0, \\pi]$", "$\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$"],
+          "answer": 2,
+          "explain": "On garde les points au-dessus de l'axe des abscisses (ordonnée $\\ge 0$) : c'est le demi-cercle du haut, de $0$ à $\\pi$."
+        },
+        {
+          "q": "Les solutions de $\\cos x \\le \\frac{\\sqrt{2}}{2}$ dans $]-\\pi, \\pi]$ sont :",
+          "choices": ["$\\left[-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right]$", "$\\left]-\\pi, -\\frac{\\pi}{4}\\right] \\cup \\left[\\frac{\\pi}{4}, \\pi\\right]$", "$\\left[\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right]$", "$\\left]-\\pi, -\\frac{3\\pi}{4}\\right] \\cup \\left[\\frac{3\\pi}{4}, \\pi\\right]$"],
+          "answer": 1,
+          "explain": "La droite verticale $x = \\frac{\\sqrt{2}}{2}$ coupe le cercle en $M\\left(\\pm\\frac{\\pi}{4}\\right)$. On garde l'arc à gauche de la droite. L'intervalle $\\left[-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right]$ est la réponse de $\\cos x \\ge \\frac{\\sqrt{2}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "Des coordonnées polaires du point $M(0, -2)$ sont :",
+          "choices": ["$\\left[-2, \\frac{\\pi}{2}\\right]$", "$\\left[2, \\frac{\\pi}{2}\\right]$", "$[2, \\pi]$", "$\\left[2, -\\frac{\\pi}{2}\\right]$"],
+          "answer": 3,
+          "explain": "$r = \\sqrt{0 + 4} = 2$, $\\cos\\theta = 0$ et $\\sin\\theta = -1$, donc $\\theta = -\\frac{\\pi}{2}$. Le rayon $r$ doit être strictement positif : $[-2, \\ldots]$ est interdit."
+        },
+        {
+          "q": "Le point de coordonnées polaires $\\left[4, \\frac{\\pi}{3}\\right]$ a pour coordonnées cartésiennes :",
+          "choices": ["$(2, 2\\sqrt{3})$", "$(2\\sqrt{3}, 2)$", "$\\left(\\frac{1}{2}, \\frac{\\sqrt{3}}{2}\\right)$", "$(2, \\sqrt{3})$"],
+          "answer": 0,
+          "explain": "$x = 4\\cos\\frac{\\pi}{3} = 4 \\times \\frac{1}{2} = 2$ et $y = 4\\sin\\frac{\\pi}{3} = 4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$. Il ne faut pas oublier de multiplier par $r$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "Les solutions dans $\\mathbb{R}$ de $\\sin x = 1$ sont ($k \\in \\mathbb{Z}$) :",
+        "choices": ["$\\frac{\\pi}{2} + k\\pi$", "$\\frac{\\pi}{2} + 2k\\pi$", "$2k\\pi$", "$k\\pi$"],
+        "answer": 1,
+        "explain": "Le seul point d'ordonnée $1$ est le haut du cercle, $M\\left(\\frac{\\pi}{2}\\right)$. Un seul point, donc $2k\\pi$."
+      },
+      {
+        "level": 1,
+        "q": "Dans $\\mathbb{R}$, l'équation $\\sin x = -\\frac{\\sqrt{5}}{2}$ a :",
+        "choices": ["exactement deux solutions", "une seule solution", "aucune solution", "une infinité de solutions"],
+        "answer": 2,
+        "explain": "$\\frac{\\sqrt{5}}{2} \\approx 1{,}12$, donc $-\\frac{\\sqrt{5}}{2} \\lt -1$. Or $\\sin x \\ge -1$ pour tout $x$ : $S = \\emptyset$."
+      },
+      {
+        "level": 1,
+        "q": "Lequel de ces réels est une solution de $\\tan x = -1$ ?",
+        "choices": ["$-\\frac{\\pi}{4}$", "$\\frac{\\pi}{4}$", "$\\frac{5\\pi}{4}$", "$-\\frac{3\\pi}{4}$"],
+        "answer": 0,
+        "explain": "$\\tan\\left(-\\frac{\\pi}{4}\\right) = -\\tan\\frac{\\pi}{4} = -1$. Les réels $\\frac{\\pi}{4}$, $\\frac{5\\pi}{4}$ et $-\\frac{3\\pi}{4}$ diffèrent de $\\frac{\\pi}{4}$ d'un multiple de $\\pi$ : leur tangente vaut $1$."
+      },
+      {
+        "level": 2,
+        "q": "Les solutions dans $\\mathbb{R}$ de $\\cos x = -\\frac{\\sqrt{2}}{2}$ sont ($k \\in \\mathbb{Z}$) :",
+        "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{3\\pi}{4} + 2k\\pi$ ou $x = \\frac{\\pi}{4} + 2k\\pi$", "$x = -\\frac{\\pi}{4} + 2k\\pi$ ou $x = \\frac{5\\pi}{4} + 2k\\pi$", "$x = \\frac{3\\pi}{4} + 2k\\pi$ ou $x = -\\frac{3\\pi}{4} + 2k\\pi$"],
+        "answer": 3,
+        "explain": "$\\cos\\frac{3\\pi}{4} = -\\cos\\frac{\\pi}{4} = -\\frac{\\sqrt{2}}{2}$, donc $x = \\pm\\frac{3\\pi}{4} + 2k\\pi$. Les réels $\\pm\\frac{\\pi}{4}$ ont un cosinus positif."
+      },
+      {
+        "level": 2,
+        "q": "Les solutions de $\\sin x = -\\frac{1}{2}$ dans $[0, 2\\pi]$ sont :",
+        "choices": ["$\\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$", "$\\left\\{\\frac{7\\pi}{6}, \\frac{11\\pi}{6}\\right\\}$", "$\\left\\{\\frac{5\\pi}{6}, \\frac{7\\pi}{6}\\right\\}$", "$\\left\\{-\\frac{\\pi}{6}, \\frac{7\\pi}{6}\\right\\}$"],
+        "answer": 1,
+        "explain": "$-\\frac{1}{2} = \\sin\\left(-\\frac{\\pi}{6}\\right)$, donc $x = -\\frac{\\pi}{6} + 2k\\pi$ ou $x = \\frac{7\\pi}{6} + 2k\\pi$. Dans $[0, 2\\pi]$ : $\\frac{7\\pi}{6}$ et $-\\frac{\\pi}{6} + 2\\pi = \\frac{11\\pi}{6}$. Le réel $-\\frac{\\pi}{6}$ n'est pas dans l'intervalle."
+      },
+      {
+        "level": 2,
+        "q": "Les solutions dans $\\mathbb{R}$ de $2\\sin x - \\sqrt{2} = 0$ sont ($k \\in \\mathbb{Z}$) :",
+        "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = \\frac{3\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{3} + 2k\\pi$ ou $x = \\frac{2\\pi}{3} + 2k\\pi$"],
+        "answer": 0,
+        "explain": "$\\sin x = \\frac{\\sqrt{2}}{2} = \\sin\\frac{\\pi}{4}$, donc $x = \\frac{\\pi}{4} + 2k\\pi$ ou $x = \\pi - \\frac{\\pi}{4} + 2k\\pi = \\frac{3\\pi}{4} + 2k\\pi$."
+      },
+      {
+        "level": 2,
+        "q": "Les solutions de $\\cos x \\gt 0$ dans $[0, 2\\pi]$ sont :",
+        "choices": ["$\\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$", "$]0, \\pi[$", "$\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$", "$\\left]\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right[$"],
+        "answer": 2,
+        "explain": "On garde les points à droite de l'axe des ordonnées. Dans $[0, 2\\pi]$, cet arc donne deux morceaux : de $0$ à $\\frac{\\pi}{2}$ et de $\\frac{3\\pi}{2}$ à $2\\pi$. L'intervalle $\\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$ sort de $[0, 2\\pi]$."
+      },
+      {
+        "level": 3,
+        "q": "Combien de solutions a l'équation $\\cos x = \\frac{1}{2}$ dans $[0, 4\\pi]$ ?",
+        "choices": ["$2$", "$3$", "$5$", "$4$"],
+        "answer": 3,
+        "explain": "$x = \\frac{\\pi}{3} + 2k\\pi$ donne $\\frac{\\pi}{3}$ et $\\frac{7\\pi}{3}$ ; $x = -\\frac{\\pi}{3} + 2k\\pi$ donne $\\frac{5\\pi}{3}$ et $\\frac{11\\pi}{3}$. Deux tours, deux solutions par tour : $4$ solutions."
+      },
+      {
+        "level": 3,
+        "q": "Les solutions de $\\sin x \\lt -\\frac{\\sqrt{3}}{2}$ dans $]-\\pi, \\pi]$ sont :",
+        "choices": ["$\\left]-\\frac{2\\pi}{3}, -\\frac{\\pi}{3}\\right[$", "$\\left[-\\frac{2\\pi}{3}, -\\frac{\\pi}{3}\\right]$", "$\\left]-\\pi, -\\frac{2\\pi}{3}\\right[ \\cup \\left]-\\frac{\\pi}{3}, \\pi\\right]$", "$\\left]-\\frac{5\\pi}{6}, -\\frac{\\pi}{6}\\right[$"],
+        "answer": 0,
+        "explain": "La droite horizontale $y = -\\frac{\\sqrt{3}}{2}$ coupe le cercle en $M\\left(-\\frac{\\pi}{3}\\right)$ et $M\\left(-\\frac{2\\pi}{3}\\right)$. On garde le petit arc sous la droite. L'inégalité est stricte : crochets ouverts."
+      },
+      {
+        "level": 3,
+        "q": "Des coordonnées polaires du point $M(-\\sqrt{3}, -1)$ sont :",
+        "choices": ["$\\left[2, \\frac{5\\pi}{6}\\right]$", "$\\left[2, -\\frac{\\pi}{6}\\right]$", "$\\left[2, -\\frac{5\\pi}{6}\\right]$", "$\\left[4, -\\frac{5\\pi}{6}\\right]$"],
+        "answer": 2,
+        "explain": "$r = \\sqrt{3 + 1} = 2$. $\\cos\\theta = -\\frac{\\sqrt{3}}{2}$ et $\\sin\\theta = -\\frac{1}{2}$ : le point est en bas à gauche, donc $\\theta = -\\frac{5\\pi}{6}$. Avec $\\frac{5\\pi}{6}$, le sinus serait positif."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "الدائرة المثلثية وصورة عدد حقيقي",
+        "reminder": "<p>على الدائرة المثلثية (مركزها $O$ وشعاعها $1$)، لكل عدد حقيقي $x$ صورة $M(x)$ إحداثياتها $(\\cos x, \\sin x)$. عددان يختلفان بـ $2\\pi$ لهما نفس الصورة. إذن $-1 \\le \\cos x \\le 1$ و $-1 \\le \\sin x \\le 1$. مثال: $M(\\pi)$ إحداثياتها $(-1, 0)$، و $\\frac{\\pi}{3}$ و $\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$ لهما نفس الصورة.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "صورة العدد الحقيقي $\\pi$ على الدائرة المثلثية إحداثياتها:",
+            "choices": ["$(-1, 0)$", "$(1, 0)$", "$(0, 1)$", "$(0, -1)$"],
+            "answer": 0,
+            "explain": "$\\cos\\pi = -1$ و $\\sin\\pi = 0$. النقطة $(0, 1)$ هي صورة $\\frac{\\pi}{2}$."
+          },
+          {
+            "q": "العددان $\\frac{\\pi}{3}$ و $\\frac{7\\pi}{3}$ لهما على الدائرة المثلثية:",
+            "choices": ["صورتان متقابلتان قطريا", "صورتان متماثلتان بالنسبة لمحور الأفاصيل", "نفس الصورة", "صورتان متماثلتان بالنسبة لمحور الأراتيب"],
+            "answer": 2,
+            "explain": "$\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$: نقوم بدورة كاملة إضافية، فنعود إلى نفس النقطة."
+          },
+          {
+            "q": "أي عدد من هذه الأعداد يمكن أن يساوي $\\cos x$ من أجل عدد حقيقي $x$؟",
+            "choices": ["$\\frac{6}{5}$", "$-\\frac{4}{5}$", "$-\\frac{3}{2}$", "$\\sqrt{2}$"],
+            "answer": 1,
+            "explain": "لدينا دائما $-1 \\le \\cos x \\le 1$. وحده $-\\frac{4}{5} = -0{,}8$ محصور بين $-1$ و $1$؛ أما $\\sqrt{2} \\approx 1{,}41$ فهو كبير جدا."
+          }
+        ]
+      },
+      {
+        "concept": "القيم الاعتيادية",
+        "reminder": "<p>يجب حفظ: $\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$، $\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$، $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$، وبالنسبة للجيب الترتيب معكوس: $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$، $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$، $\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$. الظل هو $\\tan x = \\frac{\\sin x}{\\cos x}$. مثال: $\\tan\\frac{\\pi}{3} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "$\\cos\\frac{\\pi}{6}$ يساوي:",
+            "choices": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{3}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$. القيمة $\\frac{1}{2}$ هي $\\sin\\frac{\\pi}{6}$ (أو $\\cos\\frac{\\pi}{3}$)."
+          },
+          {
+            "q": "$\\sin\\frac{\\pi}{4}$ يساوي:",
+            "choices": ["$\\frac{\\sqrt{2}}{2}$", "$1$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 0,
+            "explain": "بالنسبة لـ $\\frac{\\pi}{4}$، جيب التمام والجيب متساويان: $\\frac{\\sqrt{2}}{2}$. الظل هو الذي يساوي $1$."
+          },
+          {
+            "q": "$\\tan\\frac{\\pi}{3}$ يساوي:",
+            "choices": ["$\\frac{\\sqrt{3}}{3}$", "$\\sqrt{3}$", "$1$", "$\\frac{\\sqrt{3}}{2}$"],
+            "answer": 1,
+            "explain": "$\\tan\\frac{\\pi}{3} = \\frac{\\sin(\\pi/3)}{\\cos(\\pi/3)} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$. القيمة $\\frac{\\sqrt{3}}{3}$ هي $\\tan\\frac{\\pi}{6}$."
+          }
+        ]
+      },
+      {
+        "concept": "الزوايا المرتبطة",
+        "reminder": "<p>تماثلات الدائرة تعطي: $\\cos(-x) = \\cos x$، $\\sin(-x) = -\\sin x$، $\\sin(\\pi - x) = \\sin x$ و $\\cos(\\pi - x) = -\\cos x$. هذه العلاقات ترجعنا إلى زاوية معروفة من $\\left[0, \\frac{\\pi}{2}\\right]$. مثال: $\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$.</p>",
+        "from": "ch09",
+        "questions": [
+          {
+            "q": "لكل عدد حقيقي $x$، $\\cos(\\pi - x)$ يساوي:",
+            "choices": ["$\\cos x$", "$\\sin x$", "$-\\cos x$", "$-\\sin x$"],
+            "answer": 2,
+            "explain": "النقطتان $M(x)$ و $M(\\pi - x)$ متماثلتان بالنسبة لمحور الأراتيب: نفس الأرتوب وأفصولان متقابلان. إذن $\\cos(\\pi - x) = -\\cos x$."
+          },
+          {
+            "q": "$\\sin\\frac{5\\pi}{6}$ يساوي:",
+            "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{\\sqrt{3}}{2}$"],
+            "answer": 1,
+            "explain": "$\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$. الجيب لا يغير إشارته: النقطة في أعلى الدائرة."
+          },
+          {
+            "q": "$\\cos\\left(-\\frac{\\pi}{4}\\right)$ يساوي:",
+            "choices": ["$-\\frac{\\sqrt{2}}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{2}$", "$\\frac{\\sqrt{2}}{2}$"],
+            "answer": 3,
+            "explain": "$\\cos(-x) = \\cos x$، إذن $\\cos\\left(-\\frac{\\pi}{4}\\right) = \\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$. الجيب هو الذي يغير إشارته."
+          }
+        ]
+      },
+      {
+        "concept": "المجالات والاتحاد",
+        "reminder": "<p>المعقوف المتجه نحو العدد يضمه، والمعقوف المتجه نحو الخارج يستثنيه. الرمز $\\cup$ (الاتحاد) يجمع مجالين. مثال: $-\\frac{\\pi}{3} \\le x \\lt \\frac{\\pi}{3}$ تكتب $x \\in \\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$، والمجال $]-\\pi, \\pi]$ يضم $\\pi$ ولا يضم $-\\pi$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "أي عدد من هذه الأعداد ينتمي إلى المجال $]-\\pi, \\pi]$؟",
+            "choices": ["$-\\pi$", "$\\frac{3\\pi}{2}$", "$\\pi$", "$-\\frac{4\\pi}{3}$"],
+            "answer": 2,
+            "explain": "المعقوف الأيمن مغلق، إذن $\\pi$ ينتمي إلى المجال. المعقوف الأيسر مفتوح، إذن $-\\pi$ مستثنى. العددان $\\frac{3\\pi}{2}$ و $-\\frac{4\\pi}{3}$ خارج المجال."
+          },
+          {
+            "q": "الأعداد الحقيقية $x$ بحيث $-\\frac{\\pi}{3} \\le x \\lt \\frac{\\pi}{3}$ تكون المجال:",
+            "choices": ["$\\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$", "$\\left]-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$", "$\\left[-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right]$", "$\\left]-\\frac{\\pi}{3}, \\frac{\\pi}{3}\\right[$"],
+            "answer": 0,
+            "explain": "$-\\frac{\\pi}{3}$ ينتمي (الرمز $\\le$): معقوف مغلق. $\\frac{\\pi}{3}$ مستثنى (الرمز $\\lt$): معقوف مفتوح."
+          },
+          {
+            "q": "أي مجموعة تضم $0$ و $2\\pi$ ولا تضم $\\pi$؟",
+            "choices": ["$[0, 2\\pi]$", "$\\left]0, \\frac{\\pi}{2}\\right] \\cup \\left[\\frac{3\\pi}{2}, 2\\pi\\right[$", "$\\left[\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right]$", "$\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$"],
+            "answer": 3,
+            "explain": "في $\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$، العددان $0$ و $2\\pi$ ينتميان (معقوفان مغلقان) و $\\pi$ يوجد بين الجزأين. المجموعة $\\left]0, \\frac{\\pi}{2}\\right] \\cup \\left[\\frac{3\\pi}{2}, 2\\pi\\right[$ تستثني $0$ و $2\\pi$."
+          }
+        ]
+      },
+      {
+        "concept": "المسافة إلى الأصل",
+        "reminder": "<p>في معلم متعامد ممنظم، المسافة بين الأصل $O$ والنقطة $M(x, y)$ هي $OM = \\sqrt{x^2 + y^2}$ (مبرهنة فيثاغورس). المسافة دائما موجبة. مثال: من أجل $M(-3, 4)$، $OM = \\sqrt{9 + 16} = \\sqrt{25} = 5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "في معلم متعامد ممنظم، المسافة $OM$ من أجل $M(-3, 4)$ هي:",
+            "choices": ["$7$", "$5$", "$1$", "$\\sqrt{7}$"],
+            "answer": 1,
+            "explain": "$OM = \\sqrt{(-3)^2 + 4^2} = \\sqrt{9 + 16} = 5$. لا نجمع الإحداثيات: $-3 + 4 = 1$ خطأ."
+          },
+          {
+            "q": "في معلم متعامد ممنظم، المسافة $OM$ من أجل $M(1, -1)$ هي:",
+            "choices": ["$0$", "$2$", "$\\sqrt{2}$", "$1$"],
+            "answer": 2,
+            "explain": "$OM = \\sqrt{1^2 + (-1)^2} = \\sqrt{2}$. مربع $-1$ هو $1$ وليس $-1$: المجموع لا يساوي $0$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "$\\cos\\frac{2\\pi}{3}$ يساوي:",
+          "choices": ["$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$"],
+          "answer": 2,
+          "explain": "$\\cos\\frac{2\\pi}{3} = \\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = -\\cos\\frac{\\pi}{3} = -\\frac{1}{2}$."
+        },
+        {
+          "q": "$\\sin\\left(-\\frac{\\pi}{3}\\right)$ يساوي:",
+          "choices": ["$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$"],
+          "answer": 0,
+          "explain": "$\\sin(-x) = -\\sin x$، إذن $\\sin\\left(-\\frac{\\pi}{3}\\right) = -\\sin\\frac{\\pi}{3} = -\\frac{\\sqrt{3}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "حلول المعادلة $\\cos x = \\frac{\\sqrt{2}}{2}$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+          "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = \\frac{3\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ فقط"],
+          "answer": 1,
+          "explain": "$\\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4}$ و $\\cos x = \\cos\\alpha \\iff x = \\pm\\alpha + 2k\\pi$. الشكل $\\pi - \\alpha$ خاص بالجيب: $\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$."
+        },
+        {
+          "q": "حلول المعادلة $\\cos x = 0$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+          "choices": ["$x = k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$", "$x = 2k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$"],
+          "answer": 3,
+          "explain": "النقطتان اللتان أفصولهما $0$ هما $M\\left(\\frac{\\pi}{2}\\right)$ و $M\\left(-\\frac{\\pi}{2}\\right)$، وهما متقابلتان قطريا: $x = \\frac{\\pi}{2} + k\\pi$. مع $2k\\pi$ ننسى النقطة السفلى."
+        }
+      ],
+      [
+        {
+          "q": "حلول المعادلة $\\sin x = \\frac{\\sqrt{3}}{2}$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+          "choices": ["$x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = \\frac{2\\pi}{3} + 2k\\pi$", "$x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = -\\frac{\\pi}{3} + 2k\\pi$", "$x = \\frac{\\pi}{6} + 2k\\pi$ أو $x = \\frac{5\\pi}{6} + 2k\\pi$", "$x = \\frac{\\pi}{3} + k\\pi$"],
+          "answer": 0,
+          "explain": "$\\frac{\\sqrt{3}}{2} = \\sin\\frac{\\pi}{3}$، إذن $x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = \\pi - \\frac{\\pi}{3} + 2k\\pi = \\frac{2\\pi}{3} + 2k\\pi$. الشكل $\\pm\\alpha$ خاص بجيب التمام."
+        },
+        {
+          "q": "حلول المعادلة $\\sin x = -1$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+          "choices": ["$x = \\pi + 2k\\pi$", "$x = -\\frac{\\pi}{2} + 2k\\pi$", "$x = -\\frac{\\pi}{2} + k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$"],
+          "answer": 1,
+          "explain": "النقطة الوحيدة التي أرتوبها $-1$ هي أسفل الدائرة، $M\\left(-\\frac{\\pi}{2}\\right)$. نقطة واحدة، إذن $2k\\pi$. مع $k\\pi$ نضيف خطأ أعلى الدائرة."
+        }
+      ],
+      [
+        {
+          "q": "حلول المعادلة $\\tan x = \\frac{\\sqrt{3}}{3}$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+          "choices": ["$x = \\frac{\\pi}{6} + 2k\\pi$", "$x = \\frac{\\pi}{3} + k\\pi$", "$x = \\frac{\\pi}{6} + k\\pi$", "$x = \\frac{\\pi}{6} + 2k\\pi$ أو $x = \\frac{5\\pi}{6} + 2k\\pi$"],
+          "answer": 2,
+          "explain": "$\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$ والظل يتكرر كل $\\pi$: $x = \\frac{\\pi}{6} + k\\pi$. مع $2k\\pi$ وحده نفقد نصف الحلول."
+        },
+        {
+          "q": "من أجل أي أعداد حقيقية $x$ يكون $\\tan x$ غير معرف ($k \\in \\mathbb{Z}$)؟",
+          "choices": ["$x = k\\pi$", "$x = \\frac{\\pi}{2} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{2} + k\\pi$"],
+          "answer": 3,
+          "explain": "$\\tan x = \\frac{\\sin x}{\\cos x}$ غير معرف عندما $\\cos x = 0$، أي $x = \\frac{\\pi}{2} + k\\pi$. من أجل $x = k\\pi$ لدينا $\\tan x = 0$ وهو معرف."
+        }
+      ],
+      [
+        {
+          "q": "حلول المعادلة $\\sin x = \\frac{1}{2}$ في $[0, 2\\pi]$ هي:",
+          "choices": ["$\\left\\{\\frac{\\pi}{6}, \\frac{11\\pi}{6}\\right\\}$", "$\\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$", "$\\left\\{\\frac{\\pi}{3}, \\frac{2\\pi}{3}\\right\\}$", "$\\left\\{\\frac{\\pi}{6}\\right\\}$"],
+          "answer": 1,
+          "explain": "$x = \\frac{\\pi}{6} + 2k\\pi$ أو $x = \\frac{5\\pi}{6} + 2k\\pi$؛ من أجل $k = 0$ كلاهما في $[0, 2\\pi]$. العدد $\\frac{11\\pi}{6}$ يأتي من شكل جيب التمام: $\\sin\\frac{11\\pi}{6} = -\\frac{1}{2}$."
+        },
+        {
+          "q": "كم عدد حلول المعادلة $\\cos x = 1$ في $[0, 4\\pi]$؟",
+          "choices": ["$1$", "$2$", "$3$", "$4$"],
+          "answer": 2,
+          "explain": "$x = 2k\\pi$. من أجل $k = 0$ و $1$ و $2$: $x = 0$ و $2\\pi$ و $4\\pi$، وكلها في $[0, 4\\pi]$ (معقوفان مغلقان). إذن $3$ حلول."
+        }
+      ],
+      [
+        {
+          "q": "كم عدد صور الأعداد $x = \\frac{\\pi}{3} + \\frac{2k\\pi}{3}$، $k \\in \\mathbb{Z}$، على الدائرة؟",
+          "choices": ["$1$", "$2$", "$6$", "$3$"],
+          "answer": 3,
+          "explain": "$x = \\alpha + \\frac{2k\\pi}{n}$ يعطي $n$ نقطة. هنا $n = 3$: $3$ نقط، هي رؤوس مثلث متساوي الأضلاع."
+        },
+        {
+          "q": "على الدائرة المثلثية، حلول المعادلة $\\sin x = 0$ تمثلها:",
+          "choices": ["نقطتان: $M(0)$ و $M(\\pi)$", "نقطة واحدة: $M(0)$", "أربع نقط، رؤوس مربع", "نقطتان: $M\\left(\\frac{\\pi}{2}\\right)$ و $M\\left(-\\frac{\\pi}{2}\\right)$"],
+          "answer": 0,
+          "explain": "$\\sin x = 0 \\iff x = k\\pi$: نقطتان متقابلتان قطريا على محور الأفاصيل، $M(0)$ و $M(\\pi)$. النقطتان $M\\left(\\pm\\frac{\\pi}{2}\\right)$ تمثلان حلول $\\cos x = 0$."
+        }
+      ],
+      [
+        {
+          "q": "حلول المتراجحة $\\sin x \\ge 0$ في $[0, 2\\pi]$ هي:",
+          "choices": ["$[\\pi, 2\\pi]$", "$\\left[0, \\frac{\\pi}{2}\\right]$", "$[0, \\pi]$", "$\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$"],
+          "answer": 2,
+          "explain": "نحتفظ بالنقط التي توجد فوق محور الأفاصيل (أرتوبها $\\ge 0$): إنه نصف الدائرة العلوي، من $0$ إلى $\\pi$."
+        },
+        {
+          "q": "حلول المتراجحة $\\cos x \\le \\frac{\\sqrt{2}}{2}$ في $]-\\pi, \\pi]$ هي:",
+          "choices": ["$\\left[-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right]$", "$\\left]-\\pi, -\\frac{\\pi}{4}\\right] \\cup \\left[\\frac{\\pi}{4}, \\pi\\right]$", "$\\left[\\frac{\\pi}{4}, \\frac{3\\pi}{4}\\right]$", "$\\left]-\\pi, -\\frac{3\\pi}{4}\\right] \\cup \\left[\\frac{3\\pi}{4}, \\pi\\right]$"],
+          "answer": 1,
+          "explain": "المستقيم الرأسي $x = \\frac{\\sqrt{2}}{2}$ يقطع الدائرة في $M\\left(\\pm\\frac{\\pi}{4}\\right)$. نحتفظ بالقوس الموجود على يسار المستقيم. المجال $\\left[-\\frac{\\pi}{4}, \\frac{\\pi}{4}\\right]$ هو حل $\\cos x \\ge \\frac{\\sqrt{2}}{2}$."
+        }
+      ],
+      [
+        {
+          "q": "زوج إحداثيات قطبية للنقطة $M(0, -2)$ هو:",
+          "choices": ["$\\left[-2, \\frac{\\pi}{2}\\right]$", "$\\left[2, \\frac{\\pi}{2}\\right]$", "$[2, \\pi]$", "$\\left[2, -\\frac{\\pi}{2}\\right]$"],
+          "answer": 3,
+          "explain": "$r = \\sqrt{0 + 4} = 2$، $\\cos\\theta = 0$ و $\\sin\\theta = -1$، إذن $\\theta = -\\frac{\\pi}{2}$. يجب أن يكون $r$ موجبا قطعا: $[-2, \\ldots]$ غير مقبول."
+        },
+        {
+          "q": "النقطة التي زوج إحداثياتها القطبية $\\left[4, \\frac{\\pi}{3}\\right]$ إحداثياتها الديكارتية هي:",
+          "choices": ["$(2, 2\\sqrt{3})$", "$(2\\sqrt{3}, 2)$", "$\\left(\\frac{1}{2}, \\frac{\\sqrt{3}}{2}\\right)$", "$(2, \\sqrt{3})$"],
+          "answer": 0,
+          "explain": "$x = 4\\cos\\frac{\\pi}{3} = 4 \\times \\frac{1}{2} = 2$ و $y = 4\\sin\\frac{\\pi}{3} = 4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$. لا ننسى الضرب في $r$."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "حلول المعادلة $\\sin x = 1$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+        "choices": ["$\\frac{\\pi}{2} + k\\pi$", "$\\frac{\\pi}{2} + 2k\\pi$", "$2k\\pi$", "$k\\pi$"],
+        "answer": 1,
+        "explain": "النقطة الوحيدة التي أرتوبها $1$ هي أعلى الدائرة، $M\\left(\\frac{\\pi}{2}\\right)$. نقطة واحدة، إذن $2k\\pi$."
+      },
+      {
+        "level": 1,
+        "q": "في $\\mathbb{R}$، المعادلة $\\sin x = -\\frac{\\sqrt{5}}{2}$ لها:",
+        "choices": ["حلان بالضبط", "حل واحد فقط", "لا حل", "ما لا نهاية من الحلول"],
+        "answer": 2,
+        "explain": "$\\frac{\\sqrt{5}}{2} \\approx 1{,}12$، إذن $-\\frac{\\sqrt{5}}{2} \\lt -1$. لكن $\\sin x \\ge -1$ لكل $x$: $S = \\emptyset$."
+      },
+      {
+        "level": 1,
+        "q": "أي عدد من هذه الأعداد حل للمعادلة $\\tan x = -1$؟",
+        "choices": ["$-\\frac{\\pi}{4}$", "$\\frac{\\pi}{4}$", "$\\frac{5\\pi}{4}$", "$-\\frac{3\\pi}{4}$"],
+        "answer": 0,
+        "explain": "$\\tan\\left(-\\frac{\\pi}{4}\\right) = -\\tan\\frac{\\pi}{4} = -1$. الأعداد $\\frac{\\pi}{4}$ و $\\frac{5\\pi}{4}$ و $-\\frac{3\\pi}{4}$ تختلف عن $\\frac{\\pi}{4}$ بمضاعف لـ $\\pi$: ظلها يساوي $1$."
+      },
+      {
+        "level": 2,
+        "q": "حلول المعادلة $\\cos x = -\\frac{\\sqrt{2}}{2}$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+        "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{3\\pi}{4} + 2k\\pi$ أو $x = \\frac{\\pi}{4} + 2k\\pi$", "$x = -\\frac{\\pi}{4} + 2k\\pi$ أو $x = \\frac{5\\pi}{4} + 2k\\pi$", "$x = \\frac{3\\pi}{4} + 2k\\pi$ أو $x = -\\frac{3\\pi}{4} + 2k\\pi$"],
+        "answer": 3,
+        "explain": "$\\cos\\frac{3\\pi}{4} = -\\cos\\frac{\\pi}{4} = -\\frac{\\sqrt{2}}{2}$، إذن $x = \\pm\\frac{3\\pi}{4} + 2k\\pi$. العددان $\\pm\\frac{\\pi}{4}$ جيب تمامهما موجب."
+      },
+      {
+        "level": 2,
+        "q": "حلول المعادلة $\\sin x = -\\frac{1}{2}$ في $[0, 2\\pi]$ هي:",
+        "choices": ["$\\left\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right\\}$", "$\\left\\{\\frac{7\\pi}{6}, \\frac{11\\pi}{6}\\right\\}$", "$\\left\\{\\frac{5\\pi}{6}, \\frac{7\\pi}{6}\\right\\}$", "$\\left\\{-\\frac{\\pi}{6}, \\frac{7\\pi}{6}\\right\\}$"],
+        "answer": 1,
+        "explain": "$-\\frac{1}{2} = \\sin\\left(-\\frac{\\pi}{6}\\right)$، إذن $x = -\\frac{\\pi}{6} + 2k\\pi$ أو $x = \\frac{7\\pi}{6} + 2k\\pi$. في $[0, 2\\pi]$: $\\frac{7\\pi}{6}$ و $-\\frac{\\pi}{6} + 2\\pi = \\frac{11\\pi}{6}$. العدد $-\\frac{\\pi}{6}$ لا ينتمي إلى المجال."
+      },
+      {
+        "level": 2,
+        "q": "حلول المعادلة $2\\sin x - \\sqrt{2} = 0$ في $\\mathbb{R}$ هي ($k \\in \\mathbb{Z}$):",
+        "choices": ["$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = \\frac{3\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = -\\frac{\\pi}{4} + 2k\\pi$", "$x = \\frac{\\pi}{4} + k\\pi$", "$x = \\frac{\\pi}{3} + 2k\\pi$ أو $x = \\frac{2\\pi}{3} + 2k\\pi$"],
+        "answer": 0,
+        "explain": "$\\sin x = \\frac{\\sqrt{2}}{2} = \\sin\\frac{\\pi}{4}$، إذن $x = \\frac{\\pi}{4} + 2k\\pi$ أو $x = \\pi - \\frac{\\pi}{4} + 2k\\pi = \\frac{3\\pi}{4} + 2k\\pi$."
+      },
+      {
+        "level": 2,
+        "q": "حلول المتراجحة $\\cos x \\gt 0$ في $[0, 2\\pi]$ هي:",
+        "choices": ["$\\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$", "$]0, \\pi[$", "$\\left[0, \\frac{\\pi}{2}\\right[ \\cup \\left]\\frac{3\\pi}{2}, 2\\pi\\right]$", "$\\left]\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right[$"],
+        "answer": 2,
+        "explain": "نحتفظ بالنقط الموجودة على يمين محور الأراتيب. في $[0, 2\\pi]$ يعطي هذا القوس جزأين: من $0$ إلى $\\frac{\\pi}{2}$ ومن $\\frac{3\\pi}{2}$ إلى $2\\pi$. المجال $\\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$ يخرج من $[0, 2\\pi]$."
+      },
+      {
+        "level": 3,
+        "q": "كم عدد حلول المعادلة $\\cos x = \\frac{1}{2}$ في $[0, 4\\pi]$؟",
+        "choices": ["$2$", "$3$", "$5$", "$4$"],
+        "answer": 3,
+        "explain": "$x = \\frac{\\pi}{3} + 2k\\pi$ يعطي $\\frac{\\pi}{3}$ و $\\frac{7\\pi}{3}$؛ و $x = -\\frac{\\pi}{3} + 2k\\pi$ يعطي $\\frac{5\\pi}{3}$ و $\\frac{11\\pi}{3}$. دورتان، وحلان في كل دورة: $4$ حلول."
+      },
+      {
+        "level": 3,
+        "q": "حلول المتراجحة $\\sin x \\lt -\\frac{\\sqrt{3}}{2}$ في $]-\\pi, \\pi]$ هي:",
+        "choices": ["$\\left]-\\frac{2\\pi}{3}, -\\frac{\\pi}{3}\\right[$", "$\\left[-\\frac{2\\pi}{3}, -\\frac{\\pi}{3}\\right]$", "$\\left]-\\pi, -\\frac{2\\pi}{3}\\right[ \\cup \\left]-\\frac{\\pi}{3}, \\pi\\right]$", "$\\left]-\\frac{5\\pi}{6}, -\\frac{\\pi}{6}\\right[$"],
+        "answer": 0,
+        "explain": "المستقيم الأفقي $y = -\\frac{\\sqrt{3}}{2}$ يقطع الدائرة في $M\\left(-\\frac{\\pi}{3}\\right)$ و $M\\left(-\\frac{2\\pi}{3}\\right)$. نحتفظ بالقوس الصغير الموجود تحت المستقيم. المتفاوتة قطعية: معقوفان مفتوحان."
+      },
+      {
+        "level": 3,
+        "q": "زوج إحداثيات قطبية للنقطة $M(-\\sqrt{3}, -1)$ هو:",
+        "choices": ["$\\left[2, \\frac{5\\pi}{6}\\right]$", "$\\left[2, -\\frac{\\pi}{6}\\right]$", "$\\left[2, -\\frac{5\\pi}{6}\\right]$", "$\\left[4, -\\frac{5\\pi}{6}\\right]$"],
+        "answer": 2,
+        "explain": "$r = \\sqrt{3 + 1} = 2$. $\\cos\\theta = -\\frac{\\sqrt{3}}{2}$ و $\\sin\\theta = -\\frac{1}{2}$: النقطة في الأسفل على اليسار، إذن $\\theta = -\\frac{5\\pi}{6}$. مع $\\frac{5\\pi}{6}$ يكون الجيب موجبا."
+      }
+    ]
+  }
+}

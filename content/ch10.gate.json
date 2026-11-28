@@ -1,0 +1,607 @@
+{
+  "id": "ch10",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Coordonnées d'un vecteur",
+        "reminder": "<p>Dans un repère, $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$ : on fait « arrivée moins départ ».</p><p>Si $\\vec{u}(a;b)$ et $k$ est un réel, alors $k\\vec{u}(ka;kb)$.</p><p>Exemple : $A(1;3)$ et $B(4;-1)$ donnent $\\overrightarrow{AB}(3;-4)$, puis $2\\overrightarrow{AB}(6;-8)$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "On donne $A(2;-1)$ et $B(5;3)$. Les coordonnées de $\\overrightarrow{AB}$ sont :",
+            "choices": ["$(3;4)$", "$(-3;-4)$", "$(7;2)$", "$(3;2)$"],
+            "answer": 0,
+            "explain": "Arrivée moins départ : $(5-2 \\,;\\, 3-(-1)) = (3;4)$. Le choix $(-3;-4)$ correspond à départ moins arrivée."
+          },
+          {
+            "q": "On donne $\\vec{u}(2;-3)$. Les coordonnées de $-2\\vec{u}$ sont :",
+            "choices": ["$(-4;-6)$", "$(4;-6)$", "$(-4;6)$", "$(0;-5)$"],
+            "answer": 2,
+            "explain": "On multiplie chaque coordonnée par $-2$ : $(-2\\times2 \\,;\\, -2\\times(-3)) = (-4;6)$."
+          },
+          {
+            "q": "On donne $A(1;-1)$ et $\\vec{u}(2;5)$. Le point $B$ tel que $\\overrightarrow{AB} = \\vec{u}$ est :",
+            "choices": ["$(-1;-6)$", "$(3;4)$", "$(2;5)$", "$(3;-6)$"],
+            "answer": 1,
+            "explain": "$x_B - 1 = 2$ et $y_B - (-1) = 5$, donc $B(3;4)$. Le choix $(-1;-6)$ vient d'une soustraction au lieu d'une addition."
+          }
+        ]
+      },
+      {
+        "concept": "Milieu d'un segment",
+        "reminder": "<p>Le milieu $I$ de $[AB]$ a pour coordonnées $I\\left(\\frac{x_A + x_B}{2} \\,;\\, \\frac{y_A + y_B}{2}\\right)$ : on fait la moyenne des abscisses et la moyenne des ordonnées.</p><p>Exemple : $A(1;2)$ et $B(5;-4)$ donnent $I\\left(\\frac{6}{2};\\frac{-2}{2}\\right) = (3;-1)$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "On donne $A(-2;3)$ et $B(4;1)$. Le milieu de $[AB]$ est :",
+            "choices": ["$(3;-1)$", "$(2;4)$", "$(1;2)$", "$(6;-2)$"],
+            "answer": 2,
+            "explain": "$\\left(\\frac{-2+4}{2} \\,;\\, \\frac{3+1}{2}\\right) = (1;2)$. Le choix $(2;4)$ oublie de diviser par 2."
+          },
+          {
+            "q": "$I(2;1)$ est le milieu de $[AB]$ et $A(0;-3)$. Le point $B$ est :",
+            "choices": ["$(4;5)$", "$(1;-1)$", "$(2;4)$", "$(4;-1)$"],
+            "answer": 0,
+            "explain": "$\\frac{0 + x_B}{2} = 2$ donne $x_B = 4$, et $\\frac{-3 + y_B}{2} = 1$ donne $y_B = 5$. Donc $B(4;5)$."
+          }
+        ]
+      },
+      {
+        "concept": "Médiatrice d'un segment",
+        "reminder": "<p>La médiatrice de $[AB]$ est la droite perpendiculaire à $(AB)$ qui passe par le milieu de $[AB]$.</p><p>Un point $M$ est sur la médiatrice de $[AB]$ si et seulement si $MA = MB$.</p><p>Exemple : $A(1;0)$ et $B(5;0)$. Le milieu est $(3;0)$ et $(AB)$ est l'axe des abscisses, donc la médiatrice est la droite verticale $x = 3$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "La médiatrice du segment $[AB]$ est la droite :",
+            "choices": ["perpendiculaire à $(AB)$ qui passe par $A$", "parallèle à $(AB)$ qui passe par le milieu de $[AB]$", "qui passe par $A$ et par le milieu de $[AB]$", "perpendiculaire à $(AB)$ qui passe par le milieu de $[AB]$"],
+            "answer": 3,
+            "explain": "La médiatrice coupe $[AB]$ en son milieu et elle est perpendiculaire à $(AB)$."
+          },
+          {
+            "q": "Le point $M$ est sur la médiatrice de $[AB]$ et $MA = 7$. Alors $MB$ vaut :",
+            "choices": ["$7$", "$14$", "$\\frac{7}{2}$", "on ne peut pas savoir"],
+            "answer": 0,
+            "explain": "Tout point de la médiatrice est à égale distance de $A$ et de $B$ : $MB = MA = 7$."
+          },
+          {
+            "q": "Dans un repère orthonormé, $A(-1;2)$ et $B(3;2)$. La médiatrice de $[AB]$ a pour équation :",
+            "choices": ["$y = 2$", "$x = 1$", "$x = 2$", "$x = 4$"],
+            "answer": 1,
+            "explain": "Le milieu est $(1;2)$. La droite $(AB)$ est horizontale ($y = 2$), donc la médiatrice est verticale : $x = 1$."
+          }
+        ]
+      },
+      {
+        "concept": "Colinéarité et alignement",
+        "reminder": "<p>Si $\\overrightarrow{AC} = k\\overrightarrow{AB}$, les vecteurs sont colinéaires et les points $A$, $B$, $C$ sont alignés. On a alors $AC = |k| \\times AB$.</p><p>Si $k \\gt 0$, $B$ et $C$ sont du même côté de $A$. Si $k \\lt 0$, $A$ est entre $B$ et $C$.</p><p>Exemple : $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ et $AB = 3$. Alors $A$ est entre $B$ et $C$, et $AC = 6$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "$\\overrightarrow{AC} = 3\\overrightarrow{AB}$ et $AB = 2$. Alors $AC$ vaut :",
+            "choices": ["$-6$", "$5$", "$6$", "$\\frac{2}{3}$"],
+            "answer": 2,
+            "explain": "$AC = |3| \\times AB = 3 \\times 2 = 6$. Une longueur n'est jamais négative."
+          },
+          {
+            "q": "$\\overrightarrow{AC} = -2\\overrightarrow{AB}$. Que peut-on dire des points ?",
+            "choices": ["$A$ est entre $B$ et $C$", "$B$ est entre $A$ et $C$", "$C$ est entre $A$ et $B$", "$A$, $B$ et $C$ ne sont pas alignés"],
+            "answer": 0,
+            "explain": "Le coefficient $-2$ est négatif : $\\overrightarrow{AC}$ et $\\overrightarrow{AB}$ sont de sens contraires, donc $A$ est entre $B$ et $C$."
+          },
+          {
+            "q": "On donne $\\vec{u}(2;-1)$ et $\\vec{v}(-6;3)$. Quel réel $k$ vérifie $\\vec{v} = k\\vec{u}$ ?",
+            "choices": ["$3$", "$-3$", "$-\\frac{1}{3}$", "$\\frac{1}{3}$"],
+            "answer": 1,
+            "explain": "$-3 \\times 2 = -6$ et $-3 \\times (-1) = 3$, donc $\\vec{v} = -3\\vec{u}$."
+          }
+        ]
+      },
+      {
+        "concept": "Agrandissement et réduction",
+        "reminder": "<p>Dans un agrandissement ou une réduction de rapport $k$ (avec $k \\gt 0$), les longueurs sont multipliées par $k$ et les aires par $k^2$.</p><p>Exemple : avec le rapport $3$, un segment de 2 cm devient un segment de 6 cm, et un carré d'aire 5 cm² devient un carré d'aire $5 \\times 9 = 45$ cm².</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Un rectangle d'aire 5 cm² est agrandi avec le rapport $2$. Sa nouvelle aire est :",
+            "choices": ["10 cm²", "25 cm²", "7 cm²", "20 cm²"],
+            "answer": 3,
+            "explain": "L'aire est multipliée par $2^2 = 4$ : $5 \\times 4 = 20$ cm². Le choix 10 cm² multiplie l'aire par 2 seulement."
+          },
+          {
+            "q": "Un segment de 9 cm est réduit avec le rapport $\\frac{1}{3}$. Sa nouvelle longueur est :",
+            "choices": ["27 cm", "3 cm", "1 cm", "6 cm"],
+            "answer": 1,
+            "explain": "$9 \\times \\frac{1}{3} = 3$ cm. Le choix 1 cm utilise le rapport des aires $\\frac{1}{9}$."
+          },
+          {
+            "q": "Un agrandissement multiplie les aires par $16$. Son rapport est :",
+            "choices": ["$16$", "$8$", "$4$", "$256$"],
+            "answer": 2,
+            "explain": "Les aires sont multipliées par $k^2$. Donc $k^2 = 16$ et $k = 4$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "L'image de $A(3;-1)$ par la translation de vecteur $\\vec{u}(-2;5)$ est :",
+          "choices": ["$(5;-6)$", "$(1;4)$", "$(-5;6)$", "$(-6;-5)$"],
+          "answer": 1,
+          "explain": "On ajoute les coordonnées de $\\vec{u}$ : $(3-2 \\,;\\, -1+5) = (1;4)$. Le choix $(5;-6)$ vient d'une soustraction."
+        },
+        {
+          "q": "Une translation transforme $A(1;2)$ en $A'(4;0)$. Son vecteur $\\vec{u}$ est :",
+          "choices": ["$(-3;2)$", "$(5;2)$", "$(4;0)$", "$(3;-2)$"],
+          "answer": 3,
+          "explain": "$\\vec{u} = \\overrightarrow{AA'}(4-1 \\,;\\, 0-2) = (3;-2)$. Le choix $(-3;2)$ est $\\overrightarrow{A'A}$."
+        }
+      ],
+      [
+        {
+          "q": "L'image de $A(3;-2)$ par la symétrie centrale de centre $O(0;0)$ est :",
+          "choices": ["$(-3;2)$", "$(3;2)$", "$(-3;-2)$", "$(2;-3)$"],
+          "answer": 0,
+          "explain": "$x' = 2\\times0 - 3 = -3$ et $y' = 2\\times0 - (-2) = 2$. Les deux coordonnées changent de signe."
+        },
+        {
+          "q": "La symétrie centrale de centre $\\Omega$ transforme $A(1;4)$ en $A'(5;-2)$. Le centre $\\Omega$ est :",
+          "choices": ["$(4;-6)$", "$(6;2)$", "$(3;1)$", "$(2;-3)$"],
+          "answer": 2,
+          "explain": "$\\Omega$ est le milieu de $[AA']$ : $\\left(\\frac{1+5}{2} \\,;\\, \\frac{4-2}{2}\\right) = (3;1)$."
+        }
+      ],
+      [
+        {
+          "q": "Dans un repère orthonormé, l'image de $B(-2;-5)$ par la symétrie d'axe des abscisses est :",
+          "choices": ["$(2;-5)$", "$(-2;5)$", "$(2;5)$", "$(-5;-2)$"],
+          "answer": 1,
+          "explain": "Par la symétrie d'axe des abscisses, l'abscisse reste la même et l'ordonnée change de signe : $(-2;5)$."
+        },
+        {
+          "q": "Quels sont les points fixes de la symétrie axiale d'axe $(D)$ ?",
+          "choices": ["aucun point", "un seul point", "tous les points de $(D)$", "tous les points du plan"],
+          "answer": 2,
+          "explain": "Si $M \\in (D)$, alors $M' = M$. Si $M \\notin (D)$, $M'$ est de l'autre côté de $(D)$, donc $M' \\neq M$."
+        }
+      ],
+      [
+        {
+          "q": "L'image de $A(-1;3)$ par l'homothétie de centre $O(0;0)$ et de rapport $2$ est :",
+          "choices": ["$(1;5)$", "$(2;-6)$", "$\\left(-\\frac{1}{2};\\frac{3}{2}\\right)$", "$(-2;6)$"],
+          "answer": 3,
+          "explain": "$\\overrightarrow{OA'} = 2\\overrightarrow{OA}$, donc $A'(2\\times(-1) \\,;\\, 2\\times3) = (-2;6)$. Le choix $(1;5)$ ajoute 2 au lieu de multiplier."
+        },
+        {
+          "q": "On donne $\\Omega(1;0)$ et $A(3;1)$. L'image de $A$ par l'homothétie de centre $\\Omega$ et de rapport $-2$ est :",
+          "choices": ["$(-3;-2)$", "$(-4;-2)$", "$(-6;-2)$", "$(5;2)$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{\\Omega A}(2;1)$, donc $\\overrightarrow{\\Omega A'}(-4;-2)$ et $A'(1-4 \\,;\\, 0-2) = (-3;-2)$. Le choix $(-4;-2)$ oublie d'ajouter les coordonnées de $\\Omega$."
+        }
+      ],
+      [
+        {
+          "q": "Une homothétie de rapport $-2$ transforme $M$ et $N$ en $M'$ et $N'$. Alors :",
+          "choices": ["$\\overrightarrow{M'N'} = 2\\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = -2\\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = \\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = -\\frac{1}{2}\\overrightarrow{MN}$"],
+          "answer": 1,
+          "explain": "Pour une homothétie de rapport $k$, $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$, ici avec $k = -2$."
+        },
+        {
+          "q": "Une homothétie de rapport $-2$ transforme un triangle d'aire 3 cm² en un triangle d'aire :",
+          "choices": ["6 cm²", "-12 cm²", "12 cm²", "9 cm²"],
+          "answer": 2,
+          "explain": "Les aires sont multipliées par $k^2 = (-2)^2 = 4$ : $3 \\times 4 = 12$ cm². Une aire n'est jamais négative."
+        }
+      ],
+      [
+        {
+          "q": "Les points $A$, $B$, $C$ vérifient $\\overrightarrow{AC} = 4\\overrightarrow{AB}$. Une symétrie centrale les transforme en $A'$, $B'$, $C'$. Alors :",
+          "choices": ["$\\overrightarrow{A'C'} = -4\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\frac{1}{4}\\overrightarrow{A'B'}$", "$A'$, $B'$ et $C'$ ne sont pas alignés", "$\\overrightarrow{A'C'} = 4\\overrightarrow{A'B'}$"],
+          "answer": 3,
+          "explain": "Le coefficient de colinéarité est conservé. La symétrie change le sens des deux vecteurs à la fois, donc le coefficient reste $4$."
+        },
+        {
+          "q": "Dans un triangle $ABC$, $\\widehat{BAC} = 50°$. Une homothétie de rapport $3$ le transforme en $A'B'C'$. Alors $\\widehat{B'A'C'}$ mesure :",
+          "choices": ["$50°$", "$150°$", "$130°$", "$100°$"],
+          "answer": 0,
+          "explain": "Une homothétie conserve les mesures des angles. Elle multiplie les longueurs, pas les angles."
+        }
+      ],
+      [
+        {
+          "q": "Par une translation, l'image d'une droite $(D)$ est :",
+          "choices": ["une droite perpendiculaire à $(D)$", "une droite parallèle à $(D)$", "une droite qui coupe $(D)$ en un seul point", "un point"],
+          "answer": 1,
+          "explain": "La translation, la symétrie centrale et l'homothétie transforment une droite en une droite parallèle à elle."
+        },
+        {
+          "q": "L'image du cercle de centre $A(2;0)$ et de rayon 3 par la symétrie centrale de centre $O(0;0)$ est le cercle :",
+          "choices": ["de centre $(2;0)$ et de rayon 3", "de centre $(-2;0)$ et de rayon 6", "de centre $(-2;0)$ et de rayon 3", "de centre $(0;2)$ et de rayon 3"],
+          "answer": 2,
+          "explain": "Le centre devient $A'(-2;0)$. La symétrie centrale conserve les distances, donc le rayon reste 3."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "Quel est le seul point fixe de la symétrie centrale de centre $\\Omega$ ?",
+        "choices": ["l'origine $O$ du repère", "$\\Omega$", "aucun point", "tous les points du plan"],
+        "answer": 1,
+        "explain": "$S_{\\Omega}(\\Omega) = \\Omega$, et tout autre point a une image différente de lui.",
+        "level": 1
+      },
+      {
+        "q": "Une translation de vecteur non nul a combien de points fixes ?",
+        "choices": ["un seul", "deux", "une infinité", "aucun"],
+        "answer": 3,
+        "explain": "Si $\\vec{u} \\neq \\vec{0}$, alors $\\overrightarrow{MM'} = \\vec{u} \\neq \\vec{0}$, donc $M' \\neq M$ pour tout point $M$.",
+        "level": 1
+      },
+      {
+        "q": "L'homothétie de centre $\\Omega$ et de rapport $\\frac{1}{3}$ est :",
+        "choices": ["une réduction", "un agrandissement", "une translation", "une symétrie centrale"],
+        "answer": 0,
+        "explain": "$|k| = \\frac{1}{3} \\lt 1$, donc c'est une réduction.",
+        "level": 1
+      },
+      {
+        "q": "Dans un repère orthonormé, l'image de $A(-3;2)$ par la symétrie d'axe des ordonnées est :",
+        "choices": ["$(-3;-2)$", "$(3;-2)$", "$(3;2)$", "$(2;-3)$"],
+        "answer": 2,
+        "explain": "Par la symétrie d'axe des ordonnées, l'abscisse change de signe et l'ordonnée reste la même : $(3;2)$.",
+        "level": 2
+      },
+      {
+        "q": "Une translation transforme $A(2;-1)$ en $A'(-1;3)$. L'image de $B(0;4)$ par cette translation est :",
+        "choices": ["$(3;0)$", "$(-3;8)$", "$(-3;4)$", "$(-1;7)$"],
+        "answer": 1,
+        "explain": "$\\vec{u} = \\overrightarrow{AA'}(-3;4)$, donc $B'(0-3 \\,;\\, 4+4) = (-3;8)$.",
+        "level": 2
+      },
+      {
+        "q": "L'homothétie de centre $O(0;0)$ transforme $A(2;1)$ en $A'(-6;-3)$. Son rapport est :",
+        "choices": ["$3$", "$-\\frac{1}{3}$", "$\\frac{1}{3}$", "$-3$"],
+        "answer": 3,
+        "explain": "$\\overrightarrow{OA'}(-6;-3) = -3\\,\\overrightarrow{OA}$, donc $k = -3$.",
+        "level": 2
+      },
+      {
+        "q": "Une symétrie axiale transforme un segment $[AB]$ de longueur 7 en $[A'B']$. Alors $A'B'$ vaut :",
+        "choices": ["$7$", "$-7$", "$14$", "$\\frac{7}{2}$"],
+        "answer": 0,
+        "explain": "La symétrie axiale est une isométrie : elle conserve les distances.",
+        "level": 2
+      },
+      {
+        "q": "On donne $\\Omega(2;1)$. L'homothétie de centre $\\Omega$ et de rapport $3$ transforme un point $A$ en $A'(8;7)$. Le point $A$ est :",
+        "choices": ["$(2;2)$", "$(20;19)$", "$(4;3)$", "$\\left(\\frac{8}{3};\\frac{7}{3}\\right)$"],
+        "answer": 2,
+        "explain": "$\\overrightarrow{\\Omega A'}(6;6) = 3\\,\\overrightarrow{\\Omega A}$, donc $\\overrightarrow{\\Omega A}(2;2)$ et $A(2+2 \\,;\\, 1+2) = (4;3)$.",
+        "level": 3
+      },
+      {
+        "q": "Une homothétie transforme un carré de côté 3 en un carré d'aire 81. La valeur absolue de son rapport est :",
+        "choices": ["$9$", "$3$", "$27$", "$\\sqrt{3}$"],
+        "answer": 1,
+        "explain": "Le nouveau carré a pour côté $\\sqrt{81} = 9$. Donc $|k| = \\frac{9}{3} = 3$. Le choix 9 est le rapport des aires.",
+        "level": 3
+      },
+      {
+        "q": "L'image de la droite $(D) : y = x + 2$ par la translation de vecteur $\\vec{u}(3;0)$ est la droite :",
+        "choices": ["$y = x + 5$", "$y = x + 2$", "$y = 3x + 2$", "$y = x - 1$"],
+        "answer": 3,
+        "explain": "$A(0;2) \\in (D)$ a pour image $A'(3;2)$. L'image est parallèle à $(D)$, donc $y = x + p$ avec $2 = 3 + p$, soit $p = -1$.",
+        "level": 3
+      },
+      {
+        "q": "Dans un repère orthonormé, l'image de la droite $y = 2x$ par la symétrie d'axe des abscisses est la droite :",
+        "choices": ["$y = -2x$", "$y = 2x$", "$y = \\frac{1}{2}x$", "$y = -\\frac{1}{2}x$"],
+        "answer": 0,
+        "explain": "Le point $(x;2x)$ a pour image $(x;-2x)$. Les images vérifient $y = -2x$. Une symétrie axiale ne conserve pas toujours la direction d'une droite.",
+        "level": 3
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "إحداثيات متجهة",
+        "reminder": "<p>في معلم، $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$: نحسب «الوصول ناقص الانطلاق».</p><p>إذا كانت $\\vec{u}(a;b)$ و $k$ عددا حقيقيا، فإن $k\\vec{u}(ka;kb)$.</p><p>مثال: $A(1;3)$ و $B(4;-1)$ تعطيان $\\overrightarrow{AB}(3;-4)$، ثم $2\\overrightarrow{AB}(6;-8)$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "لدينا $A(2;-1)$ و $B(5;3)$. إحداثيات $\\overrightarrow{AB}$ هي:",
+            "choices": ["$(3;4)$", "$(-3;-4)$", "$(7;2)$", "$(3;2)$"],
+            "answer": 0,
+            "explain": "الوصول ناقص الانطلاق: $(5-2 \\,;\\, 3-(-1)) = (3;4)$. الاختيار $(-3;-4)$ يوافق الانطلاق ناقص الوصول."
+          },
+          {
+            "q": "لدينا $\\vec{u}(2;-3)$. إحداثيات $-2\\vec{u}$ هي:",
+            "choices": ["$(-4;-6)$", "$(4;-6)$", "$(-4;6)$", "$(0;-5)$"],
+            "answer": 2,
+            "explain": "نضرب كل إحداثية في $-2$: $(-2\\times2 \\,;\\, -2\\times(-3)) = (-4;6)$."
+          },
+          {
+            "q": "لدينا $A(1;-1)$ و $\\vec{u}(2;5)$. النقطة $B$ التي تحقق $\\overrightarrow{AB} = \\vec{u}$ هي:",
+            "choices": ["$(-1;-6)$", "$(3;4)$", "$(2;5)$", "$(3;-6)$"],
+            "answer": 1,
+            "explain": "$x_B - 1 = 2$ و $y_B - (-1) = 5$، إذن $B(3;4)$. الاختيار $(-1;-6)$ ناتج عن طرح بدل الجمع."
+          }
+        ]
+      },
+      {
+        "concept": "منتصف قطعة",
+        "reminder": "<p>إحداثيات منتصف $I$ القطعة $[AB]$ هي $I\\left(\\frac{x_A + x_B}{2} \\,;\\, \\frac{y_A + y_B}{2}\\right)$: نأخذ معدل الأفاصيل ومعدل الأراتيب.</p><p>مثال: $A(1;2)$ و $B(5;-4)$ تعطيان $I\\left(\\frac{6}{2};\\frac{-2}{2}\\right) = (3;-1)$.</p>",
+        "from": "ch08",
+        "questions": [
+          {
+            "q": "لدينا $A(-2;3)$ و $B(4;1)$. منتصف $[AB]$ هو:",
+            "choices": ["$(3;-1)$", "$(2;4)$", "$(1;2)$", "$(6;-2)$"],
+            "answer": 2,
+            "explain": "$\\left(\\frac{-2+4}{2} \\,;\\, \\frac{3+1}{2}\\right) = (1;2)$. الاختيار $(2;4)$ ينسى القسمة على 2."
+          },
+          {
+            "q": "$I(2;1)$ منتصف $[AB]$ و $A(0;-3)$. النقطة $B$ هي:",
+            "choices": ["$(4;5)$", "$(1;-1)$", "$(2;4)$", "$(4;-1)$"],
+            "answer": 0,
+            "explain": "$\\frac{0 + x_B}{2} = 2$ يعطي $x_B = 4$، و $\\frac{-3 + y_B}{2} = 1$ يعطي $y_B = 5$. إذن $B(4;5)$."
+          }
+        ]
+      },
+      {
+        "concept": "واسط قطعة",
+        "reminder": "<p>واسط القطعة $[AB]$ هو المستقيم العمودي على $(AB)$ والمار من منتصف $[AB]$.</p><p>تنتمي نقطة $M$ إلى واسط $[AB]$ إذا وفقط إذا كان $MA = MB$.</p><p>مثال: $A(1;0)$ و $B(5;0)$. المنتصف هو $(3;0)$ و $(AB)$ هو محور الأفاصيل، إذن الواسط هو المستقيم العمودي $x = 3$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "واسط القطعة $[AB]$ هو المستقيم:",
+            "choices": ["العمودي على $(AB)$ والمار من $A$", "الموازي لـ $(AB)$ والمار من منتصف $[AB]$", "المار من $A$ ومن منتصف $[AB]$", "العمودي على $(AB)$ والمار من منتصف $[AB]$"],
+            "answer": 3,
+            "explain": "الواسط يقطع $[AB]$ في منتصفها وهو عمودي على $(AB)$."
+          },
+          {
+            "q": "النقطة $M$ تنتمي إلى واسط $[AB]$ و $MA = 7$. إذن $MB$ يساوي:",
+            "choices": ["$7$", "$14$", "$\\frac{7}{2}$", "لا يمكن أن نعرف"],
+            "answer": 0,
+            "explain": "كل نقطة من الواسط متساوية المسافة عن $A$ و $B$: $MB = MA = 7$."
+          },
+          {
+            "q": "في معلم متعامد ممنظم، $A(-1;2)$ و $B(3;2)$. معادلة واسط $[AB]$ هي:",
+            "choices": ["$y = 2$", "$x = 1$", "$x = 2$", "$x = 4$"],
+            "answer": 1,
+            "explain": "المنتصف هو $(1;2)$. المستقيم $(AB)$ أفقي ($y = 2$)، إذن الواسط عمودي: $x = 1$."
+          }
+        ]
+      },
+      {
+        "concept": "الاستقامية والمستقيمية",
+        "reminder": "<p>إذا كان $\\overrightarrow{AC} = k\\overrightarrow{AB}$، فإن المتجهتين مستقيميتان والنقط $A$ و $B$ و $C$ مستقيمية. ولدينا $AC = |k| \\times AB$.</p><p>إذا كان $k \\gt 0$، فإن $B$ و $C$ في نفس الجهة بالنسبة لـ $A$. وإذا كان $k \\lt 0$، فإن $A$ توجد بين $B$ و $C$.</p><p>مثال: $\\overrightarrow{AC} = -2\\overrightarrow{AB}$ و $AB = 3$. إذن $A$ بين $B$ و $C$، و $AC = 6$.</p>",
+        "from": "ch06",
+        "questions": [
+          {
+            "q": "$\\overrightarrow{AC} = 3\\overrightarrow{AB}$ و $AB = 2$. إذن $AC$ يساوي:",
+            "choices": ["$-6$", "$5$", "$6$", "$\\frac{2}{3}$"],
+            "answer": 2,
+            "explain": "$AC = |3| \\times AB = 3 \\times 2 = 6$. الطول لا يكون سالبا أبدا."
+          },
+          {
+            "q": "$\\overrightarrow{AC} = -2\\overrightarrow{AB}$. ماذا يمكن أن نقول عن النقط؟",
+            "choices": ["$A$ توجد بين $B$ و $C$", "$B$ توجد بين $A$ و $C$", "$C$ توجد بين $A$ و $B$", "$A$ و $B$ و $C$ غير مستقيمية"],
+            "answer": 0,
+            "explain": "المعامل $-2$ سالب: المتجهتان $\\overrightarrow{AC}$ و $\\overrightarrow{AB}$ متعاكستان في المنحى، إذن $A$ توجد بين $B$ و $C$."
+          },
+          {
+            "q": "لدينا $\\vec{u}(2;-1)$ و $\\vec{v}(-6;3)$. ما هو العدد الحقيقي $k$ الذي يحقق $\\vec{v} = k\\vec{u}$؟",
+            "choices": ["$3$", "$-3$", "$-\\frac{1}{3}$", "$\\frac{1}{3}$"],
+            "answer": 1,
+            "explain": "$-3 \\times 2 = -6$ و $-3 \\times (-1) = 3$، إذن $\\vec{v} = -3\\vec{u}$."
+          }
+        ]
+      },
+      {
+        "concept": "التكبير والتصغير",
+        "reminder": "<p>في تكبير أو تصغير نسبته $k$ (مع $k \\gt 0$)، تضرب الأطوال في $k$ والمساحات في $k^2$.</p><p>مثال: بالنسبة $3$، تصبح قطعة طولها 2 cm قطعة طولها 6 cm، ويصبح مربع مساحته 5 cm² مربعا مساحته $5 \\times 9 = 45$ cm².</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "نكبر مستطيلا مساحته 5 cm² بالنسبة $2$. مساحته الجديدة هي:",
+            "choices": ["10 cm²", "25 cm²", "7 cm²", "20 cm²"],
+            "answer": 3,
+            "explain": "تضرب المساحة في $2^2 = 4$: $5 \\times 4 = 20$ cm². الاختيار 10 cm² يضرب المساحة في 2 فقط."
+          },
+          {
+            "q": "نصغر قطعة طولها 9 cm بالنسبة $\\frac{1}{3}$. طولها الجديد هو:",
+            "choices": ["27 cm", "3 cm", "1 cm", "6 cm"],
+            "answer": 1,
+            "explain": "$9 \\times \\frac{1}{3} = 3$ cm. الاختيار 1 cm يستعمل نسبة المساحات $\\frac{1}{9}$."
+          },
+          {
+            "q": "تكبير يضرب المساحات في $16$. نسبته هي:",
+            "choices": ["$16$", "$8$", "$4$", "$256$"],
+            "answer": 2,
+            "explain": "تضرب المساحات في $k^2$. إذن $k^2 = 16$ و $k = 4$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "صورة $A(3;-1)$ بالإزاحة ذات المتجهة $\\vec{u}(-2;5)$ هي:",
+          "choices": ["$(5;-6)$", "$(1;4)$", "$(-5;6)$", "$(-6;-5)$"],
+          "answer": 1,
+          "explain": "نضيف إحداثيات $\\vec{u}$: $(3-2 \\,;\\, -1+5) = (1;4)$. الاختيار $(5;-6)$ ناتج عن طرح."
+        },
+        {
+          "q": "إزاحة تحول $A(1;2)$ إلى $A'(4;0)$. متجهتها $\\vec{u}$ هي:",
+          "choices": ["$(-3;2)$", "$(5;2)$", "$(4;0)$", "$(3;-2)$"],
+          "answer": 3,
+          "explain": "$\\vec{u} = \\overrightarrow{AA'}(4-1 \\,;\\, 0-2) = (3;-2)$. الاختيار $(-3;2)$ هو $\\overrightarrow{A'A}$."
+        }
+      ],
+      [
+        {
+          "q": "صورة $A(3;-2)$ بالتماثل المركزي الذي مركزه $O(0;0)$ هي:",
+          "choices": ["$(-3;2)$", "$(3;2)$", "$(-3;-2)$", "$(2;-3)$"],
+          "answer": 0,
+          "explain": "$x' = 2\\times0 - 3 = -3$ و $y' = 2\\times0 - (-2) = 2$. الإحداثيتان تغيران إشارتهما."
+        },
+        {
+          "q": "التماثل المركزي الذي مركزه $\\Omega$ يحول $A(1;4)$ إلى $A'(5;-2)$. المركز $\\Omega$ هو:",
+          "choices": ["$(4;-6)$", "$(6;2)$", "$(3;1)$", "$(2;-3)$"],
+          "answer": 2,
+          "explain": "$\\Omega$ منتصف $[AA']$: $\\left(\\frac{1+5}{2} \\,;\\, \\frac{4-2}{2}\\right) = (3;1)$."
+        }
+      ],
+      [
+        {
+          "q": "في معلم متعامد ممنظم، صورة $B(-2;-5)$ بالتماثل الذي محوره محور الأفاصيل هي:",
+          "choices": ["$(2;-5)$", "$(-2;5)$", "$(2;5)$", "$(-5;-2)$"],
+          "answer": 1,
+          "explain": "بالتماثل الذي محوره محور الأفاصيل، يبقى الأفصول نفسه ويغير الأرتوب إشارته: $(-2;5)$."
+        },
+        {
+          "q": "ما هي النقط الصامدة بالتماثل المحوري الذي محوره $(D)$؟",
+          "choices": ["لا توجد أي نقطة", "نقطة واحدة فقط", "جميع نقط $(D)$", "جميع نقط المستوى"],
+          "answer": 2,
+          "explain": "إذا كانت $M \\in (D)$، فإن $M' = M$. وإذا كانت $M \\notin (D)$، فإن $M'$ توجد في الجهة الأخرى من $(D)$، إذن $M' \\neq M$."
+        }
+      ],
+      [
+        {
+          "q": "صورة $A(-1;3)$ بالتحاكي الذي مركزه $O(0;0)$ ونسبته $2$ هي:",
+          "choices": ["$(1;5)$", "$(2;-6)$", "$\\left(-\\frac{1}{2};\\frac{3}{2}\\right)$", "$(-2;6)$"],
+          "answer": 3,
+          "explain": "$\\overrightarrow{OA'} = 2\\overrightarrow{OA}$، إذن $A'(2\\times(-1) \\,;\\, 2\\times3) = (-2;6)$. الاختيار $(1;5)$ يضيف 2 بدل الضرب."
+        },
+        {
+          "q": "لدينا $\\Omega(1;0)$ و $A(3;1)$. صورة $A$ بالتحاكي الذي مركزه $\\Omega$ ونسبته $-2$ هي:",
+          "choices": ["$(-3;-2)$", "$(-4;-2)$", "$(-6;-2)$", "$(5;2)$"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{\\Omega A}(2;1)$، إذن $\\overrightarrow{\\Omega A'}(-4;-2)$ و $A'(1-4 \\,;\\, 0-2) = (-3;-2)$. الاختيار $(-4;-2)$ ينسى إضافة إحداثيات $\\Omega$."
+        }
+      ],
+      [
+        {
+          "q": "تحاك نسبته $-2$ يحول $M$ و $N$ إلى $M'$ و $N'$. إذن:",
+          "choices": ["$\\overrightarrow{M'N'} = 2\\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = -2\\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = \\overrightarrow{MN}$", "$\\overrightarrow{M'N'} = -\\frac{1}{2}\\overrightarrow{MN}$"],
+          "answer": 1,
+          "explain": "بالنسبة لتحاك نسبته $k$، لدينا $\\overrightarrow{M'N'} = k\\,\\overrightarrow{MN}$، وهنا $k = -2$."
+        },
+        {
+          "q": "تحاك نسبته $-2$ يحول مثلثا مساحته 3 cm² إلى مثلث مساحته:",
+          "choices": ["6 cm²", "-12 cm²", "12 cm²", "9 cm²"],
+          "answer": 2,
+          "explain": "تضرب المساحات في $k^2 = (-2)^2 = 4$: $3 \\times 4 = 12$ cm². المساحة لا تكون سالبة أبدا."
+        }
+      ],
+      [
+        {
+          "q": "النقط $A$ و $B$ و $C$ تحقق $\\overrightarrow{AC} = 4\\overrightarrow{AB}$. تماثل مركزي يحولها إلى $A'$ و $B'$ و $C'$. إذن:",
+          "choices": ["$\\overrightarrow{A'C'} = -4\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\frac{1}{4}\\overrightarrow{A'B'}$", "$A'$ و $B'$ و $C'$ غير مستقيمية", "$\\overrightarrow{A'C'} = 4\\overrightarrow{A'B'}$"],
+          "answer": 3,
+          "explain": "معامل الاستقامية محفوظ. التماثل يغير منحى المتجهتين معا، إذن يبقى المعامل $4$."
+        },
+        {
+          "q": "في مثلث $ABC$، $\\widehat{BAC} = 50°$. تحاك نسبته $3$ يحوله إلى $A'B'C'$. إذن قياس $\\widehat{B'A'C'}$ هو:",
+          "choices": ["$50°$", "$150°$", "$130°$", "$100°$"],
+          "answer": 0,
+          "explain": "التحاكي يحافظ على قياسات الزوايا. إنه يضرب الأطوال وليس الزوايا."
+        }
+      ],
+      [
+        {
+          "q": "بإزاحة، صورة مستقيم $(D)$ هي:",
+          "choices": ["مستقيم عمودي على $(D)$", "مستقيم مواز لـ $(D)$", "مستقيم يقطع $(D)$ في نقطة واحدة", "نقطة"],
+          "answer": 1,
+          "explain": "الإزاحة والتماثل المركزي والتحاكي تحول مستقيما إلى مستقيم مواز له."
+        },
+        {
+          "q": "صورة الدائرة التي مركزها $A(2;0)$ وشعاعها 3 بالتماثل المركزي الذي مركزه $O(0;0)$ هي الدائرة:",
+          "choices": ["التي مركزها $(2;0)$ وشعاعها 3", "التي مركزها $(-2;0)$ وشعاعها 6", "التي مركزها $(-2;0)$ وشعاعها 3", "التي مركزها $(0;2)$ وشعاعها 3"],
+          "answer": 2,
+          "explain": "يصبح المركز $A'(-2;0)$. التماثل المركزي يحافظ على المسافات، إذن يبقى الشعاع 3."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "ما هي النقطة الصامدة الوحيدة بالتماثل المركزي الذي مركزه $\\Omega$؟",
+        "choices": ["أصل المعلم $O$", "$\\Omega$", "لا توجد أي نقطة", "جميع نقط المستوى"],
+        "answer": 1,
+        "explain": "$S_{\\Omega}(\\Omega) = \\Omega$، وكل نقطة أخرى لها صورة مختلفة عنها.",
+        "level": 1
+      },
+      {
+        "q": "كم نقطة صامدة لإزاحة متجهتها غير منعدمة؟",
+        "choices": ["نقطة واحدة", "نقطتان", "عدد لا منته من النقط", "لا توجد أي نقطة"],
+        "answer": 3,
+        "explain": "إذا كانت $\\vec{u} \\neq \\vec{0}$، فإن $\\overrightarrow{MM'} = \\vec{u} \\neq \\vec{0}$، إذن $M' \\neq M$ لكل نقطة $M$.",
+        "level": 1
+      },
+      {
+        "q": "التحاكي الذي مركزه $\\Omega$ ونسبته $\\frac{1}{3}$ هو:",
+        "choices": ["تصغير", "تكبير", "إزاحة", "تماثل مركزي"],
+        "answer": 0,
+        "explain": "$|k| = \\frac{1}{3} \\lt 1$، إذن هو تصغير.",
+        "level": 1
+      },
+      {
+        "q": "في معلم متعامد ممنظم، صورة $A(-3;2)$ بالتماثل الذي محوره محور الأراتيب هي:",
+        "choices": ["$(-3;-2)$", "$(3;-2)$", "$(3;2)$", "$(2;-3)$"],
+        "answer": 2,
+        "explain": "بالتماثل الذي محوره محور الأراتيب، يغير الأفصول إشارته ويبقى الأرتوب نفسه: $(3;2)$.",
+        "level": 2
+      },
+      {
+        "q": "إزاحة تحول $A(2;-1)$ إلى $A'(-1;3)$. صورة $B(0;4)$ بهذه الإزاحة هي:",
+        "choices": ["$(3;0)$", "$(-3;8)$", "$(-3;4)$", "$(-1;7)$"],
+        "answer": 1,
+        "explain": "$\\vec{u} = \\overrightarrow{AA'}(-3;4)$، إذن $B'(0-3 \\,;\\, 4+4) = (-3;8)$.",
+        "level": 2
+      },
+      {
+        "q": "التحاكي الذي مركزه $O(0;0)$ يحول $A(2;1)$ إلى $A'(-6;-3)$. نسبته هي:",
+        "choices": ["$3$", "$-\\frac{1}{3}$", "$\\frac{1}{3}$", "$-3$"],
+        "answer": 3,
+        "explain": "$\\overrightarrow{OA'}(-6;-3) = -3\\,\\overrightarrow{OA}$، إذن $k = -3$.",
+        "level": 2
+      },
+      {
+        "q": "تماثل محوري يحول قطعة $[AB]$ طولها 7 إلى $[A'B']$. إذن $A'B'$ يساوي:",
+        "choices": ["$7$", "$-7$", "$14$", "$\\frac{7}{2}$"],
+        "answer": 0,
+        "explain": "التماثل المحوري تقايس: يحافظ على المسافات.",
+        "level": 2
+      },
+      {
+        "q": "لدينا $\\Omega(2;1)$. التحاكي الذي مركزه $\\Omega$ ونسبته $3$ يحول نقطة $A$ إلى $A'(8;7)$. النقطة $A$ هي:",
+        "choices": ["$(2;2)$", "$(20;19)$", "$(4;3)$", "$\\left(\\frac{8}{3};\\frac{7}{3}\\right)$"],
+        "answer": 2,
+        "explain": "$\\overrightarrow{\\Omega A'}(6;6) = 3\\,\\overrightarrow{\\Omega A}$، إذن $\\overrightarrow{\\Omega A}(2;2)$ و $A(2+2 \\,;\\, 1+2) = (4;3)$.",
+        "level": 3
+      },
+      {
+        "q": "تحاك يحول مربعا طول ضلعه 3 إلى مربع مساحته 81. القيمة المطلقة لنسبته هي:",
+        "choices": ["$9$", "$3$", "$27$", "$\\sqrt{3}$"],
+        "answer": 1,
+        "explain": "ضلع المربع الجديد هو $\\sqrt{81} = 9$. إذن $|k| = \\frac{9}{3} = 3$. الاختيار 9 هو نسبة المساحات.",
+        "level": 3
+      },
+      {
+        "q": "صورة المستقيم $(D) : y = x + 2$ بالإزاحة ذات المتجهة $\\vec{u}(3;0)$ هي المستقيم:",
+        "choices": ["$y = x + 5$", "$y = x + 2$", "$y = 3x + 2$", "$y = x - 1$"],
+        "answer": 3,
+        "explain": "النقطة $A(0;2) \\in (D)$ صورتها $A'(3;2)$. الصورة موازية لـ $(D)$، إذن $y = x + p$ مع $2 = 3 + p$، أي $p = -1$.",
+        "level": 3
+      },
+      {
+        "q": "في معلم متعامد ممنظم، صورة المستقيم $y = 2x$ بالتماثل الذي محوره محور الأفاصيل هي المستقيم:",
+        "choices": ["$y = -2x$", "$y = 2x$", "$y = \\frac{1}{2}x$", "$y = -\\frac{1}{2}x$"],
+        "answer": 0,
+        "explain": "النقطة $(x;2x)$ صورتها $(x;-2x)$. الصور تحقق $y = -2x$. التماثل المحوري لا يحافظ دائما على اتجاه مستقيم.",
+        "level": 3
+      }
+    ]
+  }
+}

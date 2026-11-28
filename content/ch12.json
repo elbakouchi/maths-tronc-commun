@@ -1,0 +1,339 @@
+{
+  "id": "ch12",
+  "section": 14,
+  "semester": 2,
+  "weeks": 3,
+  "icon": "📉",
+  "fr": {
+    "title": "Généralités sur les fonctions numériques",
+    "hook": "Le prix d'un taxi dépend de la distance. La température dépend de l'heure. Une fonction décrit comment une grandeur change avec une autre. Sa courbe montre d'un coup d'œil quand elle monte, quand elle descend et où est son maximum.",
+    "objectives": [
+      "Déterminer l'ensemble de définition d'une fonction.",
+      "Reconnaître un point de la courbe représentative.",
+      "Étudier la parité d'une fonction (paire ou impaire).",
+      "Étudier la monotonie avec le taux de variation $T$.",
+      "Dresser un tableau de variation et trouver les extremums.",
+      "Connaître les fonctions de référence et la fonction $x \\mapsto ax^2 + bx + c$.",
+      "Lire des informations sur une courbe."
+    ],
+    "prerequisites": [
+      "Les intervalles de $\\mathbb{R}$ : $[a, b]$, $]a, +\\infty[$, …",
+      "Résoudre une équation et une inéquation du premier degré.",
+      "Les identités remarquables : $(a - b)^2 = a^2 - 2ab + b^2$.",
+      "Placer un point dans un repère."
+    ],
+    "lesson": [
+      {
+        "title": "Fonction et ensemble de définition",
+        "body": "<p>Une <b>fonction numérique</b> $f$ associe à chaque réel $x$ au plus un réel $f(x)$, appelé <b>image</b> de $x$.</p><p>L'<b>ensemble de définition</b> $D_f$ est l'ensemble des réels $x$ qui ont une image.</p><p>Deux règles à retenir :</p><ul><li>Un <b>dénominateur</b> ne doit pas être nul.</li><li>Sous une <b>racine carrée</b>, l'expression doit être positive ou nulle.</li></ul><p>Exemples :</p><ul><li>$f(x) = 3x^2 - x + 1$ : $D_f = \\mathbb{R}$ (polynôme).</li><li>$g(x) = \\frac{1}{x - 2}$ : il faut $x - 2 \\ne 0$, donc $D_g = \\mathbb{R} \\setminus \\{2\\}$.</li><li>$h(x) = \\sqrt{x + 3}$ : il faut $x + 3 \\ge 0$, donc $D_h = [-3, +\\infty[$.</li></ul>",
+        "key": "Dénominateur $\\ne 0$ ; sous la racine $\\ge 0$.",
+        "check": { "q": "Quel est l'ensemble de définition de $f(x) = \\frac{5}{x + 1}$ ?", "a": "$x + 1 \\ne 0$, donc $D_f = \\mathbb{R} \\setminus \\{-1\\}$." }
+      },
+      {
+        "title": "Courbe représentative",
+        "body": "<p>Dans un repère, la <b>courbe représentative</b> $\\mathcal{C}_f$ de $f$ est l'ensemble des points $M(x \\,;\\, f(x))$ avec $x \\in D_f$.</p><p>Un point $A(a \\,;\\, b)$ est sur $\\mathcal{C}_f$ si et seulement si $a \\in D_f$ et $f(a) = b$.</p><p>Exemple : $f(x) = x^2 - 1$. On a $f(2) = 4 - 1 = 3$, donc $A(2 \\,;\\, 3) \\in \\mathcal{C}_f$. Mais $f(1) = 0 \\ne 2$, donc $B(1 \\,;\\, 2) \\notin \\mathcal{C}_f$.</p>",
+        "key": "$A(a \\,;\\, b) \\in \\mathcal{C}_f \\iff a \\in D_f$ et $f(a) = b$",
+        "check": { "q": "Le point $A(-1 \\,;\\, 5)$ est-il sur la courbe de $f(x) = 2x^2 + 3$ ?", "a": "Oui : $f(-1) = 2\\times1 + 3 = 5$." }
+      },
+      {
+        "title": "Fonctions paires et impaires",
+        "body": "<p>On suppose que $D_f$ est <b>symétrique par rapport à 0</b> : pour tout $x \\in D_f$, on a $-x \\in D_f$.</p><ul><li>$f$ est <b>paire</b> si $f(-x) = f(x)$ pour tout $x \\in D_f$. Sa courbe est symétrique par rapport à l'<b>axe des ordonnées</b>.</li><li>$f$ est <b>impaire</b> si $f(-x) = -f(x)$ pour tout $x \\in D_f$. Sa courbe est symétrique par rapport à l'<b>origine</b> $O$.</li></ul><p>Exemples : $x \\mapsto x^2$ est paire, car $(-x)^2 = x^2$. $x \\mapsto x^3$ et $x \\mapsto \\frac{1}{x}$ sont impaires.</p><p>Attention : une fonction peut n'être ni paire ni impaire. Exemple : $f(x) = x^2 + x$, car $f(1) = 2$ et $f(-1) = 0$.</p>",
+        "key": "Paire : $f(-x) = f(x)$. Impaire : $f(-x) = -f(x)$.",
+        "check": { "q": "La fonction $f(x) = 4x$ est-elle paire ou impaire ?", "a": "Impaire : $f(-x) = -4x = -f(x)$, et $D_f = \\mathbb{R}$ est symétrique." }
+      },
+      {
+        "title": "Monotonie et taux de variation",
+        "body": "<p>Soit $I$ un intervalle inclus dans $D_f$.</p><ul><li>$f$ est <b>strictement croissante</b> sur $I$ si : pour tous $x_1 < x_2$ dans $I$, $f(x_1) < f(x_2)$.</li><li>$f$ est <b>strictement décroissante</b> sur $I$ si : pour tous $x_1 < x_2$ dans $I$, $f(x_1) > f(x_2)$.</li><li>$f$ est <b>constante</b> sur $I$ si $f(x_1) = f(x_2)$ pour tous $x_1$, $x_2$ dans $I$.</li></ul><p>Le <b>taux de variation</b> de $f$ entre $x_1$ et $x_2$ (avec $x_1 \\ne x_2$) est $T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$.</p><ul><li>Si $T > 0$ pour tous $x_1 \\ne x_2$ de $I$ : $f$ est strictement croissante sur $I$.</li><li>Si $T < 0$ pour tous $x_1 \\ne x_2$ de $I$ : $f$ est strictement décroissante sur $I$.</li></ul><p>Exemple : $f(x) = x^2$. $T = \\frac{x_1^2 - x_2^2}{x_1 - x_2} = x_1 + x_2$. Sur $[0, +\\infty[$, $T > 0$ : $f$ est strictement croissante.</p>",
+        "key": "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$ : $T > 0$ croissante, $T < 0$ décroissante.",
+        "check": { "q": "Calcule le taux de variation de $f(x) = 3x - 7$.", "a": "$T = \\frac{3x_1 - 7 - 3x_2 + 7}{x_1 - x_2} = 3 > 0$ : $f$ est strictement croissante sur $\\mathbb{R}$." }
+      },
+      {
+        "title": "Tableau de variation et extremums",
+        "body": "<p>Le <b>tableau de variation</b> résume la monotonie de $f$. Une flèche ↗ veut dire croissante, une flèche ↘ veut dire décroissante.</p><p>Exemple pour $f(x) = x^2$ sur $\\mathbb{R}$ :</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$0$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↘</td><td>$0$</td><td>↗</td><td></td></tr></table><p>Extremums sur un intervalle $I$ contenant $a$ :</p><ul><li>$f(a)$ est le <b>maximum</b> de $f$ sur $I$ si $f(x) \\le f(a)$ pour tout $x \\in I$.</li><li>$f(a)$ est le <b>minimum</b> de $f$ sur $I$ si $f(x) \\ge f(a)$ pour tout $x \\in I$.</li></ul><p>Ici, $0$ est le minimum de $x^2$ sur $\\mathbb{R}$, atteint en $x = 0$, car $x^2 \\ge 0$.</p>",
+        "key": "Maximum : $f(x) \\le f(a)$. Minimum : $f(x) \\ge f(a)$.",
+        "check": { "q": "$f$ est croissante sur $[1, 4]$ avec $f(1) = -2$ et $f(4) = 7$. Quel est son maximum sur $[1, 4]$ ?", "a": "$7$, atteint en $x = 4$." }
+      },
+      {
+        "title": "Fonctions de référence",
+        "body": "<ul><li><b>Affine</b> $x \\mapsto ax + b$ : la courbe est une droite. Si $a > 0$, strictement croissante ; si $a < 0$, strictement décroissante ; si $a = 0$, constante.</li><li><b>Carré</b> $x \\mapsto x^2$ et plus généralement $x \\mapsto ax^2$ : la courbe est une <b>parabole</b> de sommet $O$. Fonction paire. Si $a > 0$ : décroissante sur $]-\\infty, 0]$ et croissante sur $[0, +\\infty[$. Si $a < 0$ : c'est l'inverse.</li><li><b>Inverse</b> $x \\mapsto \\frac{1}{x}$ et plus généralement $x \\mapsto \\frac{a}{x}$ : définie sur $\\mathbb{R}^*$. La courbe est une <b>hyperbole</b> de centre $O$. Fonction impaire. Si $a > 0$ : décroissante sur $]-\\infty, 0[$ et sur $]0, +\\infty[$. Si $a < 0$ : croissante sur chacun de ces intervalles.</li><li><b>Racine carrée</b> $x \\mapsto \\sqrt{x}$ : définie sur $[0, +\\infty[$, strictement croissante.</li></ul><p>Exemple : $x \\mapsto -2x^2$ a $a = -2 < 0$. Elle est croissante sur $]-\\infty, 0]$, décroissante sur $[0, +\\infty[$, et son maximum est $0$.</p>",
+        "key": "$ax^2$ : parabole ; $\\frac{a}{x}$ : hyperbole ; le signe de $a$ décide du sens de variation.",
+        "check": { "q": "Quel est le sens de variation de $x \\mapsto \\frac{-4}{x}$ sur $]0, +\\infty[$ ?", "a": "$a = -4 < 0$, donc elle est strictement croissante sur $]0, +\\infty[$." }
+      },
+      {
+        "title": "La fonction $x \\mapsto ax^2 + bx + c$",
+        "body": "<p>Avec $a \\ne 0$, on peut toujours écrire $f(x) = a(x - \\alpha)^2 + \\beta$, avec $\\alpha = -\\frac{b}{2a}$ et $\\beta = f(\\alpha)$.</p><p>La courbe est une <b>parabole</b> de <b>sommet</b> $S(\\alpha \\,;\\, \\beta)$ et d'axe de symétrie la droite $x = \\alpha$.</p><ul><li>Si $a > 0$ : $f$ décroît sur $]-\\infty, \\alpha]$, croît sur $[\\alpha, +\\infty[$. Le minimum est $\\beta$.</li><li>Si $a < 0$ : $f$ croît sur $]-\\infty, \\alpha]$, décroît sur $[\\alpha, +\\infty[$. Le maximum est $\\beta$.</li></ul><p>Exemple : $f(x) = x^2 - 4x + 3$. $\\alpha = -\\frac{-4}{2} = 2$ et $\\beta = 4 - 8 + 3 = -1$. Donc $f(x) = (x - 2)^2 - 1$ et le sommet est $S(2 \\,;\\, -1)$.</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↘</td><td>$-1$</td><td>↗</td><td></td></tr></table>",
+        "key": "Sommet $S\\left(-\\frac{b}{2a} \\,;\\, f\\left(-\\frac{b}{2a}\\right)\\right)$",
+        "check": { "q": "Donne le sommet de la parabole de $f(x) = x^2 + 2x + 5$.", "a": "$\\alpha = -\\frac{2}{2} = -1$ et $\\beta = 1 - 2 + 5 = 4$, donc $S(-1 \\,;\\, 4)$." }
+      },
+      {
+        "title": "Lecture graphique",
+        "body": "<p>Avec la courbe $\\mathcal{C}_f$, on peut lire :</p><ul><li>L'<b>image</b> de $a$ : on monte (ou on descend) verticalement depuis $a$ jusqu'à la courbe, puis on lit l'ordonnée.</li><li>Les <b>antécédents</b> de $k$ : ce sont les abscisses des points d'intersection de $\\mathcal{C}_f$ avec la droite horizontale $y = k$.</li><li>Les solutions de $f(x) = 0$ : les abscisses des points où la courbe coupe l'axe des abscisses.</li><li>Les solutions de $f(x) > 0$ : les $x$ où la courbe est <b>au-dessus</b> de l'axe des abscisses.</li><li>Les variations : la courbe <b>monte</b> quand $f$ croît et <b>descend</b> quand $f$ décroît.</li></ul><p>Exemple : la courbe de $f(x) = x^2 - 4$ coupe l'axe des abscisses en $x = -2$ et $x = 2$. Elle est en dessous entre ces deux valeurs. Donc $f(x) < 0$ pour $x \\in ]-2, 2[$.</p>",
+        "key": "Antécédents de $k$ : intersections de $\\mathcal{C}_f$ avec la droite $y = k$.",
+        "check": { "q": "Combien d'antécédents a le nombre $-1$ par $f(x) = x^2$ ?", "a": "Aucun : $x^2 \\ge 0$, donc la droite $y = -1$ ne coupe pas la parabole." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Trouver un ensemble de définition",
+        "problem": "Détermine l'ensemble de définition de $f(x) = \\frac{2x + 1}{x^2 - 9}$.",
+        "steps": [
+          { "do": "Il faut $x^2 - 9 \\ne 0$.", "why": "Un dénominateur ne peut pas être nul." },
+          { "do": "$x^2 - 9 = (x - 3)(x + 3)$.", "why": "On utilise $a^2 - b^2 = (a - b)(a + b)$." },
+          { "do": "$(x - 3)(x + 3) = 0 \\iff x = 3$ ou $x = -3$.", "why": "Un produit est nul si l'un des facteurs est nul." },
+          { "do": "On enlève $3$ et $-3$ de $\\mathbb{R}$.", "why": "Ce sont les seules valeurs interdites." }
+        ],
+        "answer": "$D_f = \\mathbb{R} \\setminus \\{-3, 3\\}$."
+      },
+      {
+        "title": "Étudier la parité",
+        "problem": "Étudie la parité de $f(x) = \\frac{x}{x^2 + 1}$.",
+        "steps": [
+          { "do": "$x^2 + 1 \\ge 1 > 0$, donc $D_f = \\mathbb{R}$.", "why": "Le dénominateur n'est jamais nul." },
+          { "do": "$\\mathbb{R}$ est symétrique par rapport à 0.", "why": "Si $x \\in \\mathbb{R}$, alors $-x \\in \\mathbb{R}$." },
+          { "do": "$f(-x) = \\frac{-x}{(-x)^2 + 1} = \\frac{-x}{x^2 + 1}$.", "why": "On remplace $x$ par $-x$, et $(-x)^2 = x^2$." },
+          { "do": "Donc $f(-x) = -f(x)$.", "why": "On reconnaît $-\\frac{x}{x^2 + 1}$." }
+        ],
+        "answer": "$f$ est impaire. Sa courbe est symétrique par rapport à l'origine."
+      },
+      {
+        "title": "Monotonie avec le taux de variation",
+        "problem": "Montre que $f(x) = \\frac{3}{x}$ est strictement décroissante sur $]0, +\\infty[$.",
+        "steps": [
+          { "do": "Soient $x_1 \\ne x_2$ dans $]0, +\\infty[$.", "why": "Le taux de variation compare deux valeurs différentes." },
+          { "do": "$f(x_1) - f(x_2) = \\frac{3}{x_1} - \\frac{3}{x_2} = \\frac{3(x_2 - x_1)}{x_1 x_2}$.", "why": "On met au même dénominateur." },
+          { "do": "$T = \\frac{3(x_2 - x_1)}{x_1 x_2 (x_1 - x_2)} = \\frac{-3}{x_1 x_2}$.", "why": "$x_2 - x_1 = -(x_1 - x_2)$, on simplifie." },
+          { "do": "$x_1 > 0$ et $x_2 > 0$, donc $x_1 x_2 > 0$ et $T < 0$.", "why": "Un nombre négatif divisé par un positif est négatif." }
+        ],
+        "answer": "$T < 0$, donc $f$ est strictement décroissante sur $]0, +\\infty[$."
+      },
+      {
+        "title": "Étudier une fonction $ax^2 + bx + c$",
+        "problem": "Soit $f(x) = -2x^2 + 8x - 5$. Trouve le sommet, dresse le tableau de variation et donne l'extremum.",
+        "steps": [
+          { "do": "$\\alpha = -\\frac{b}{2a} = -\\frac{8}{2\\times(-2)} = 2$.", "why": "C'est l'abscisse du sommet." },
+          { "do": "$\\beta = f(2) = -8 + 16 - 5 = 3$.", "why": "L'ordonnée du sommet est l'image de $\\alpha$." },
+          { "do": "Donc $f(x) = -2(x - 2)^2 + 3$. Vérification : $-2(x^2 - 4x + 4) + 3 = -2x^2 + 8x - 5$.", "why": "On contrôle la forme canonique en développant." },
+          { "do": "$a = -2 < 0$ : $f$ croît sur $]-\\infty, 2]$ puis décroît sur $[2, +\\infty[$.", "why": "La parabole est tournée vers le bas." },
+          { "do": "<table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↗</td><td>$3$</td><td>↘</td><td></td></tr></table>", "why": "Le tableau résume les variations." }
+        ],
+        "answer": "Sommet $S(2 \\,;\\, 3)$. Le maximum de $f$ sur $\\mathbb{R}$ est $3$, atteint en $x = 2$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "Pour $f(x) = \\sqrt{x - 1}$, $D_f = ]1, +\\infty[$.", "right": "$D_f = [1, +\\infty[$.", "why": "Sous la racine, l'expression peut être nulle : $\\sqrt{0} = 0$ existe." },
+      { "wrong": "$x \\mapsto \\frac{1}{x}$ est décroissante sur $\\mathbb{R}^*$.", "right": "Elle est décroissante sur $]-\\infty, 0[$ et sur $]0, +\\infty[$, séparément.", "why": "$-1 < 1$ mais $f(-1) = -1 < f(1) = 1$. Elle n'est pas décroissante sur la réunion." },
+      { "wrong": "$f(2) = f(-2)$, donc $f$ est paire.", "right": "Il faut $f(-x) = f(x)$ pour <b>tout</b> $x$ de $D_f$.", "why": "Une seule valeur ne suffit pas. Exemple : $f(x) = x^3 + x^2 - 4x$ donne $f(2) = f(-2) = 4$, mais $f(1) = -2$ et $f(-1) = 4$. Donc $f$ n'est pas paire." },
+      { "wrong": "Une fonction est toujours paire ou impaire.", "right": "Une fonction peut n'être ni paire ni impaire.", "why": "Pour $f(x) = x^2 + x$ : $f(-1) = 0$, alors que $f(1) = 2$ et $-f(1) = -2$." },
+      { "wrong": "Pour $f(x) = x^2 - 6x + 1$, le sommet a pour abscisse $\\alpha = \\frac{b}{2a} = -3$.", "right": "$\\alpha = -\\frac{b}{2a} = -\\frac{-6}{2} = 3$.", "why": "On oublie souvent le signe moins de la formule." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Détermine l'ensemble de définition de $f(x) = \\frac{x + 5}{2x - 6}$.", "hints": ["Le dénominateur ne doit pas être nul.", "Résous $2x - 6 = 0$."], "answer": "$2x - 6 = 0 \\iff x = 3$. Donc $D_f = \\mathbb{R} \\setminus \\{3\\}$." },
+      { "level": 1, "q": "Soit $f(x) = x^2 - 3x$. Calcule $f(-2)$. Le point $A(1 \\,;\\, -2)$ est-il sur $\\mathcal{C}_f$ ?", "hints": ["Remplace $x$ par $-2$ avec des parenthèses.", "Compare $f(1)$ avec $-2$."], "answer": "$f(-2) = 4 + 6 = 10$. $f(1) = 1 - 3 = -2$, donc $A \\in \\mathcal{C}_f$." },
+      { "level": 2, "q": "Étudie la parité de $g(x) = x^4 - 3x^2 + 1$ et de $h(x) = x^2 + x$.", "hints": ["Les deux sont définies sur $\\mathbb{R}$.", "Calcule $g(-x)$, puis compare $h(-1)$ et $h(1)$."], "answer": "$g(-x) = x^4 - 3x^2 + 1 = g(x)$ : $g$ est paire. $h(-1) = 0$, $h(1) = 2$ et $-h(1) = -2$ : $h$ n'est ni paire ni impaire." },
+      { "level": 2, "q": "Montre avec le taux de variation que $f(x) = x^2 + 1$ est strictement croissante sur $[0, +\\infty[$.", "hints": ["$T = \\frac{(x_1^2 + 1) - (x_2^2 + 1)}{x_1 - x_2}$.", "$x_1^2 - x_2^2 = (x_1 - x_2)(x_1 + x_2)$."], "answer": "$T = x_1 + x_2$. Pour $x_1 \\ne x_2$ dans $[0, +\\infty[$, les deux sont positifs et pas tous les deux nuls, donc $T > 0$. $f$ est strictement croissante sur $[0, +\\infty[$." },
+      { "level": 3, "q": "Soit $f(x) = x^2 + 6x + 5$. Écris $f(x)$ sous la forme $a(x - \\alpha)^2 + \\beta$, dresse le tableau de variation et donne l'extremum.", "hints": ["$\\alpha = -\\frac{b}{2a}$.", "$x^2 + 6x = (x + 3)^2 - 9$."], "answer": "$f(x) = (x + 3)^2 - 4$. Sommet $S(-3 \\,;\\, -4)$. $f$ décroît sur $]-\\infty, -3]$ et croît sur $[-3, +\\infty[$. Le minimum est $-4$, atteint en $x = -3$." },
+      { "level": 3, "q": "Une fonction $f$ est définie sur $[-2, 4]$. Elle est strictement croissante sur $[-2, 1]$ avec $f(-2) = 1$ et $f(1) = 5$, puis strictement décroissante sur $[1, 4]$ avec $f(4) = -3$. Sa courbe se trace sans lever le crayon. Donne le maximum, le minimum et le nombre de solutions de $f(x) = 0$.", "hints": ["Dresse le tableau de variation.", "Sur $[-2, 1]$, les valeurs de $f$ vont de $1$ à $5$."], "answer": "Maximum $5$ en $x = 1$. Minimum $-3$ en $x = 4$ (car $-3 < 1$). Sur $[-2, 1]$, $f(x) \\ge 1$ : pas de solution. Sur $[1, 4]$, $f$ descend de $5$ à $-3$ : une seule solution. Donc $f(x) = 0$ a exactement une solution." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "L'ensemble de définition de $f(x) = \\frac{1}{x + 4}$ est :", "choices": ["$\\mathbb{R}$", "$\\mathbb{R} \\setminus \\{4\\}$", "$\\mathbb{R} \\setminus \\{-4\\}$", "$]-4, +\\infty[$"], "answer": 2, "explain": "$x + 4 \\ne 0 \\iff x \\ne -4$." },
+      { "level": 1, "q": "Laquelle de ces fonctions est paire ?", "choices": ["$x \\mapsto x^3$", "$x \\mapsto x^2 + 1$", "$x \\mapsto x + 1$", "$x \\mapsto \\frac{1}{x}$"], "answer": 1, "explain": "$(-x)^2 + 1 = x^2 + 1$. Les fonctions $x^3$ et $\\frac{1}{x}$ sont impaires ; $x + 1$ n'est ni paire ni impaire." },
+      { "level": 1, "q": "Si $f(x) = 2x^2 - 1$, alors $f(-3) = $", "choices": ["$17$", "$-19$", "$35$", "$-17$"], "answer": 0, "explain": "$f(-3) = 2\\times9 - 1 = 17$. Attention : $(-3)^2 = 9$." },
+      { "level": 1, "q": "La fonction $f(x) = -5x + 1$ est :", "choices": ["strictement croissante sur $\\mathbb{R}$", "strictement décroissante sur $\\mathbb{R}$", "constante sur $\\mathbb{R}$", "paire"], "answer": 1, "explain": "C'est une fonction affine avec $a = -5 < 0$." },
+      { "level": 2, "q": "L'ensemble de définition de $f(x) = \\sqrt{x - 3}$ est :", "choices": ["$[3, +\\infty[$", "$]3, +\\infty[$", "$]-\\infty, 3]$", "$\\mathbb{R}$"], "answer": 0, "explain": "Il faut $x - 3 \\ge 0$, donc $x \\ge 3$. La valeur $3$ est permise." },
+      { "level": 2, "q": "La courbe d'une fonction impaire est symétrique par rapport :", "choices": ["à l'axe des abscisses", "à l'axe des ordonnées", "à l'origine $O$", "à la droite $y = x$"], "answer": 2, "explain": "$f(-x) = -f(x)$ : le point $(-x \\,;\\, -f(x))$ est le symétrique de $(x \\,;\\, f(x))$ par rapport à $O$." },
+      { "level": 2, "q": "Le sommet de la parabole de $f(x) = x^2 - 6x + 1$ est :", "choices": ["$S(-3 \\,;\\, -8)$", "$S(3 \\,;\\, -8)$", "$S(3 \\,;\\, 1)$", "$S(6 \\,;\\, 1)$"], "answer": 1, "explain": "$\\alpha = -\\frac{-6}{2} = 3$ et $f(3) = 9 - 18 + 1 = -8$." },
+      { "level": 2, "q": "Si $T < 0$ pour tous $x_1 \\ne x_2$ d'un intervalle $I$, alors $f$ est sur $I$ :", "choices": ["strictement croissante", "constante", "strictement décroissante", "paire"], "answer": 2, "explain": "Un taux de variation négatif signifie que $f(x_1) - f(x_2)$ et $x_1 - x_2$ sont de signes contraires." },
+      { "level": 2, "q": "$f$ est impaire et $f(3) = -4$. Alors $f(-3) = $", "choices": ["$-4$", "$4$", "$3$", "$-3$"], "answer": 1, "explain": "$f(-3) = -f(3) = -(-4) = 4$." },
+      { "level": 3, "q": "Pour $f(x) = -2x^2 + 4x + 1$, on a :", "choices": ["un minimum $3$ en $x = 1$", "un maximum $3$ en $x = 1$", "un maximum $1$ en $x = 3$", "un maximum $7$ en $x = -1$"], "answer": 1, "explain": "$\\alpha = -\\frac{4}{2\\times(-2)} = 1$ et $f(1) = -2 + 4 + 1 = 3$. Comme $a < 0$, c'est un maximum." },
+      { "level": 3, "q": "L'ensemble de définition de $f(x) = \\frac{1}{x^2 - 4}$ est :", "choices": ["$\\mathbb{R} \\setminus \\{4\\}$", "$\\mathbb{R} \\setminus \\{2\\}$", "$\\mathbb{R} \\setminus \\{-2, 2\\}$", "$]-2, 2[$"], "answer": 2, "explain": "$x^2 - 4 = 0 \\iff x = 2$ ou $x = -2$. On enlève ces deux valeurs." },
+      { "level": 3, "q": "Sur $]-\\infty, 0[$, la fonction $g(x) = \\frac{3}{x}$ est :", "choices": ["strictement croissante", "strictement décroissante", "constante", "croissante puis décroissante"], "answer": 1, "explain": "Pour $\\frac{a}{x}$ avec $a = 3 > 0$, la fonction est décroissante sur $]-\\infty, 0[$ et sur $]0, +\\infty[$." }
+    ],
+    "cards": [
+      { "front": "Règles pour l'ensemble de définition", "back": "Dénominateur $\\ne 0$ ; sous une racine carrée $\\ge 0$." },
+      { "front": "Quand $A(a \\,;\\, b)$ est-il sur $\\mathcal{C}_f$ ?", "back": "Quand $a \\in D_f$ et $f(a) = b$." },
+      { "front": "Fonction paire", "back": "$D_f$ symétrique et $f(-x) = f(x)$ ; courbe symétrique par rapport à l'axe des ordonnées." },
+      { "front": "Fonction impaire", "back": "$D_f$ symétrique et $f(-x) = -f(x)$ ; courbe symétrique par rapport à l'origine." },
+      { "front": "Taux de variation", "back": "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$ ; $T > 0$ : croissante ; $T < 0$ : décroissante." },
+      { "front": "Définition du maximum $f(a)$ sur $I$", "back": "$f(x) \\le f(a)$ pour tout $x \\in I$." },
+      { "front": "Variations de $x \\mapsto ax^2$ avec $a > 0$", "back": "Décroissante sur $]-\\infty, 0]$, croissante sur $[0, +\\infty[$." },
+      { "front": "Variations de $x \\mapsto \\frac{a}{x}$ avec $a > 0$", "back": "Décroissante sur $]-\\infty, 0[$ et sur $]0, +\\infty[$." },
+      { "front": "Sommet de la parabole de $ax^2 + bx + c$", "back": "$S(\\alpha \\,;\\, f(\\alpha))$ avec $\\alpha = -\\frac{b}{2a}$." },
+      { "front": "Antécédents de $k$ sur un graphique", "back": "Abscisses des points d'intersection de $\\mathcal{C}_f$ et de la droite $y = k$." }
+    ],
+    "summary": [
+      "$D_f$ : dénominateur $\\ne 0$, sous la racine $\\ge 0$.",
+      "$A(a \\,;\\, b) \\in \\mathcal{C}_f \\iff a \\in D_f$ et $f(a) = b$.",
+      "Paire : $f(-x) = f(x)$ (axe des ordonnées). Impaire : $f(-x) = -f(x)$ (origine).",
+      "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$ : $T > 0$ croissante, $T < 0$ décroissante.",
+      "Le tableau de variation donne les extremums.",
+      "$ax + b$ : droite ; $ax^2$ : parabole ; $\\frac{a}{x}$ : hyperbole ; $\\sqrt{x}$ : croissante sur $[0, +\\infty[$.",
+      "$ax^2 + bx + c = a(x - \\alpha)^2 + \\beta$, sommet $S(\\alpha \\,;\\, \\beta)$ avec $\\alpha = -\\frac{b}{2a}$."
+    ]
+  },
+  "ar": {
+    "title": "عموميات حول الدوال العددية",
+    "hook": "ثمن سيارة الأجرة يتعلق بالمسافة. ودرجة الحرارة تتعلق بالساعة. الدالة تصف كيف يتغير مقدار بدلالة مقدار آخر. ومنحناها يُظهر بنظرة واحدة متى تتزايد، ومتى تتناقص، وأين قيمتها القصوى.",
+    "objectives": [
+      "تحديد مجموعة تعريف دالة.",
+      "التعرف على نقطة من المنحنى الممثل لدالة.",
+      "دراسة زوجية دالة (زوجية أو فردية).",
+      "دراسة رتابة دالة باستعمال معدل التغير $T$.",
+      "إنجاز جدول التغيرات وتحديد المطاريف.",
+      "معرفة الدوال المرجعية والدالة $x \\mapsto ax^2 + bx + c$.",
+      "قراءة معطيات على منحنى."
+    ],
+    "prerequisites": [
+      "مجالات $\\mathbb{R}$: $[a, b]$، $]a, +\\infty[$، …",
+      "حل معادلة ومتراجحة من الدرجة الأولى.",
+      "المتطابقات الهامة: $(a - b)^2 = a^2 - 2ab + b^2$.",
+      "تمثيل نقطة في معلم."
+    ],
+    "lesson": [
+      {
+        "title": "الدالة ومجموعة التعريف",
+        "body": "<p><b>الدالة العددية</b> $f$ تربط كل عدد حقيقي $x$ بعدد حقيقي واحد على الأكثر $f(x)$، يسمى <b>صورة</b> $x$.</p><p><b>مجموعة التعريف</b> $D_f$ هي مجموعة الأعداد الحقيقية $x$ التي لها صورة.</p><p>قاعدتان يجب تذكرهما:</p><ul><li><b>المقام</b> يجب ألا يكون منعدما.</li><li>ما تحت <b>الجذر المربع</b> يجب أن يكون موجبا أو منعدما.</li></ul><p>أمثلة:</p><ul><li>$f(x) = 3x^2 - x + 1$: $D_f = \\mathbb{R}$ (حدودية).</li><li>$g(x) = \\frac{1}{x - 2}$: يجب أن يكون $x - 2 \\ne 0$، إذن $D_g = \\mathbb{R} \\setminus \\{2\\}$.</li><li>$h(x) = \\sqrt{x + 3}$: يجب أن يكون $x + 3 \\ge 0$، إذن $D_h = [-3, +\\infty[$.</li></ul>",
+        "key": "المقام $\\ne 0$؛ ما تحت الجذر $\\ge 0$.",
+        "check": { "q": "ما هي مجموعة تعريف الدالة $f(x) = \\frac{5}{x + 1}$؟", "a": "$x + 1 \\ne 0$، إذن $D_f = \\mathbb{R} \\setminus \\{-1\\}$." }
+      },
+      {
+        "title": "المنحنى الممثل",
+        "body": "<p>في معلم، <b>المنحنى الممثل</b> $\\mathcal{C}_f$ للدالة $f$ هو مجموعة النقط $M(x \\,;\\, f(x))$ حيث $x \\in D_f$.</p><p>تنتمي النقطة $A(a \\,;\\, b)$ إلى $\\mathcal{C}_f$ إذا وفقط إذا كان $a \\in D_f$ و $f(a) = b$.</p><p>مثال: $f(x) = x^2 - 1$. لدينا $f(2) = 4 - 1 = 3$، إذن $A(2 \\,;\\, 3) \\in \\mathcal{C}_f$. لكن $f(1) = 0 \\ne 2$، إذن $B(1 \\,;\\, 2) \\notin \\mathcal{C}_f$.</p>",
+        "key": "$A(a \\,;\\, b) \\in \\mathcal{C}_f \\iff a \\in D_f$ و $f(a) = b$",
+        "check": { "q": "هل النقطة $A(-1 \\,;\\, 5)$ تنتمي إلى منحنى الدالة $f(x) = 2x^2 + 3$؟", "a": "نعم: $f(-1) = 2\\times1 + 3 = 5$." }
+      },
+      {
+        "title": "الدوال الزوجية والدوال الفردية",
+        "body": "<p>نفترض أن $D_f$ <b>متماثلة بالنسبة للصفر</b>: لكل $x \\in D_f$ لدينا $-x \\in D_f$.</p><ul><li>تكون $f$ <b>زوجية</b> إذا كان $f(-x) = f(x)$ لكل $x \\in D_f$. منحناها متماثل بالنسبة لـ <b>محور الأراتيب</b>.</li><li>تكون $f$ <b>فردية</b> إذا كان $f(-x) = -f(x)$ لكل $x \\in D_f$. منحناها متماثل بالنسبة لـ <b>أصل المعلم</b> $O$.</li></ul><p>أمثلة: الدالة $x \\mapsto x^2$ زوجية، لأن $(-x)^2 = x^2$. الدالتان $x \\mapsto x^3$ و $x \\mapsto \\frac{1}{x}$ فرديتان.</p><p>انتبه: يمكن لدالة ألا تكون زوجية ولا فردية. مثال: $f(x) = x^2 + x$، لأن $f(1) = 2$ و $f(-1) = 0$.</p>",
+        "key": "زوجية: $f(-x) = f(x)$. فردية: $f(-x) = -f(x)$.",
+        "check": { "q": "هل الدالة $f(x) = 4x$ زوجية أم فردية؟", "a": "فردية: $f(-x) = -4x = -f(x)$، و $D_f = \\mathbb{R}$ متماثلة." }
+      },
+      {
+        "title": "الرتابة ومعدل التغير",
+        "body": "<p>ليكن $I$ مجالا ضمن $D_f$.</p><ul><li>تكون $f$ <b>تزايدية قطعا</b> على $I$ إذا كان: لكل $x_1 < x_2$ من $I$، $f(x_1) < f(x_2)$.</li><li>تكون $f$ <b>تناقصية قطعا</b> على $I$ إذا كان: لكل $x_1 < x_2$ من $I$، $f(x_1) > f(x_2)$.</li><li>تكون $f$ <b>ثابتة</b> على $I$ إذا كان $f(x_1) = f(x_2)$ لكل $x_1$ و $x_2$ من $I$.</li></ul><p><b>معدل تغير</b> الدالة $f$ بين $x_1$ و $x_2$ (مع $x_1 \\ne x_2$) هو $T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$.</p><ul><li>إذا كان $T > 0$ لكل $x_1 \\ne x_2$ من $I$: $f$ تزايدية قطعا على $I$.</li><li>إذا كان $T < 0$ لكل $x_1 \\ne x_2$ من $I$: $f$ تناقصية قطعا على $I$.</li></ul><p>مثال: $f(x) = x^2$. $T = \\frac{x_1^2 - x_2^2}{x_1 - x_2} = x_1 + x_2$. على $[0, +\\infty[$ لدينا $T > 0$: $f$ تزايدية قطعا.</p>",
+        "key": "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$: $T > 0$ تزايدية، $T < 0$ تناقصية.",
+        "check": { "q": "احسب معدل تغير الدالة $f(x) = 3x - 7$.", "a": "$T = \\frac{3x_1 - 7 - 3x_2 + 7}{x_1 - x_2} = 3 > 0$: $f$ تزايدية قطعا على $\\mathbb{R}$." }
+      },
+      {
+        "title": "جدول التغيرات والمطاريف",
+        "body": "<p><b>جدول التغيرات</b> يلخص رتابة $f$. السهم ↗ يعني تزايدية، والسهم ↘ يعني تناقصية.</p><p>مثال بالنسبة لـ $f(x) = x^2$ على $\\mathbb{R}$:</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$0$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↘</td><td>$0$</td><td>↗</td><td></td></tr></table><p>المطاريف على مجال $I$ يحتوي على $a$:</p><ul><li>$f(a)$ هي <b>القيمة القصوى</b> لـ $f$ على $I$ إذا كان $f(x) \\le f(a)$ لكل $x \\in I$.</li><li>$f(a)$ هي <b>القيمة الدنيا</b> لـ $f$ على $I$ إذا كان $f(x) \\ge f(a)$ لكل $x \\in I$.</li></ul><p>هنا، $0$ هي القيمة الدنيا للدالة $x^2$ على $\\mathbb{R}$، عند $x = 0$، لأن $x^2 \\ge 0$.</p>",
+        "key": "القيمة القصوى: $f(x) \\le f(a)$. القيمة الدنيا: $f(x) \\ge f(a)$.",
+        "check": { "q": "$f$ تزايدية على $[1, 4]$ مع $f(1) = -2$ و $f(4) = 7$. ما قيمتها القصوى على $[1, 4]$؟", "a": "$7$، عند $x = 4$." }
+      },
+      {
+        "title": "الدوال المرجعية",
+        "body": "<ul><li><b>الدالة التآلفية</b> $x \\mapsto ax + b$: منحناها مستقيم. إذا كان $a > 0$ فهي تزايدية قطعا؛ إذا كان $a < 0$ فهي تناقصية قطعا؛ إذا كان $a = 0$ فهي ثابتة.</li><li><b>دالة المربع</b> $x \\mapsto x^2$ وبشكل عام $x \\mapsto ax^2$: منحناها <b>شلجم</b> رأسه $O$. دالة زوجية. إذا كان $a > 0$: تناقصية على $]-\\infty, 0]$ وتزايدية على $[0, +\\infty[$. إذا كان $a < 0$: العكس.</li><li><b>دالة مقلوب</b> $x \\mapsto \\frac{1}{x}$ وبشكل عام $x \\mapsto \\frac{a}{x}$: معرفة على $\\mathbb{R}^*$. منحناها <b>هذلول</b> مركزه $O$. دالة فردية. إذا كان $a > 0$: تناقصية على $]-\\infty, 0[$ وعلى $]0, +\\infty[$. إذا كان $a < 0$: تزايدية على كل من هذين المجالين.</li><li><b>دالة الجذر المربع</b> $x \\mapsto \\sqrt{x}$: معرفة على $[0, +\\infty[$، تزايدية قطعا.</li></ul><p>مثال: الدالة $x \\mapsto -2x^2$ لها $a = -2 < 0$. فهي تزايدية على $]-\\infty, 0]$، وتناقصية على $[0, +\\infty[$، وقيمتها القصوى $0$.</p>",
+        "key": "$ax^2$: شلجم؛ $\\frac{a}{x}$: هذلول؛ إشارة $a$ تحدد منحى التغير.",
+        "check": { "q": "ما منحى تغير الدالة $x \\mapsto \\frac{-4}{x}$ على $]0, +\\infty[$؟", "a": "$a = -4 < 0$، إذن هي تزايدية قطعا على $]0, +\\infty[$." }
+      },
+      {
+        "title": "الدالة $x \\mapsto ax^2 + bx + c$",
+        "body": "<p>مع $a \\ne 0$، يمكن دائما أن نكتب $f(x) = a(x - \\alpha)^2 + \\beta$، حيث $\\alpha = -\\frac{b}{2a}$ و $\\beta = f(\\alpha)$.</p><p>المنحنى <b>شلجم</b> <b>رأسه</b> $S(\\alpha \\,;\\, \\beta)$ ومحور تماثله المستقيم $x = \\alpha$.</p><ul><li>إذا كان $a > 0$: $f$ تناقصية على $]-\\infty, \\alpha]$ وتزايدية على $[\\alpha, +\\infty[$. القيمة الدنيا هي $\\beta$.</li><li>إذا كان $a < 0$: $f$ تزايدية على $]-\\infty, \\alpha]$ وتناقصية على $[\\alpha, +\\infty[$. القيمة القصوى هي $\\beta$.</li></ul><p>مثال: $f(x) = x^2 - 4x + 3$. $\\alpha = -\\frac{-4}{2} = 2$ و $\\beta = 4 - 8 + 3 = -1$. إذن $f(x) = (x - 2)^2 - 1$ والرأس هو $S(2 \\,;\\, -1)$.</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↘</td><td>$-1$</td><td>↗</td><td></td></tr></table>",
+        "key": "الرأس $S\\left(-\\frac{b}{2a} \\,;\\, f\\left(-\\frac{b}{2a}\\right)\\right)$",
+        "check": { "q": "أعط رأس شلجم الدالة $f(x) = x^2 + 2x + 5$.", "a": "$\\alpha = -\\frac{2}{2} = -1$ و $\\beta = 1 - 2 + 5 = 4$، إذن $S(-1 \\,;\\, 4)$." }
+      },
+      {
+        "title": "القراءة المبيانية",
+        "body": "<p>باستعمال المنحنى $\\mathcal{C}_f$، يمكن أن نقرأ:</p><ul><li><b>صورة</b> $a$: ننطلق عموديا من $a$ إلى المنحنى، ثم نقرأ الأرتوب.</li><li><b>سوابق</b> $k$: هي أفاصيل نقط تقاطع $\\mathcal{C}_f$ مع المستقيم الأفقي $y = k$.</li><li>حلول $f(x) = 0$: أفاصيل النقط التي يقطع فيها المنحنى محور الأفاصيل.</li><li>حلول $f(x) > 0$: قيم $x$ التي يكون فيها المنحنى <b>فوق</b> محور الأفاصيل.</li><li>التغيرات: المنحنى <b>يصعد</b> عندما تكون $f$ تزايدية و<b>ينزل</b> عندما تكون $f$ تناقصية.</li></ul><p>مثال: منحنى $f(x) = x^2 - 4$ يقطع محور الأفاصيل في $x = -2$ و $x = 2$. وهو تحت المحور بين هاتين القيمتين. إذن $f(x) < 0$ من أجل $x \\in ]-2, 2[$.</p>",
+        "key": "سوابق $k$: تقاطعات $\\mathcal{C}_f$ مع المستقيم $y = k$.",
+        "check": { "q": "كم عدد سوابق العدد $-1$ بالدالة $f(x) = x^2$؟", "a": "لا توجد: $x^2 \\ge 0$، إذن المستقيم $y = -1$ لا يقطع الشلجم." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "تحديد مجموعة تعريف",
+        "problem": "حدد مجموعة تعريف الدالة $f(x) = \\frac{2x + 1}{x^2 - 9}$.",
+        "steps": [
+          { "do": "يجب أن يكون $x^2 - 9 \\ne 0$.", "why": "المقام لا يمكن أن يكون منعدما." },
+          { "do": "$x^2 - 9 = (x - 3)(x + 3)$.", "why": "نستعمل $a^2 - b^2 = (a - b)(a + b)$." },
+          { "do": "$(x - 3)(x + 3) = 0 \\iff x = 3$ أو $x = -3$.", "why": "يكون الجداء منعدما إذا كان أحد عوامله منعدما." },
+          { "do": "نحذف $3$ و $-3$ من $\\mathbb{R}$.", "why": "هما القيمتان الممنوعتان الوحيدتان." }
+        ],
+        "answer": "$D_f = \\mathbb{R} \\setminus \\{-3, 3\\}$."
+      },
+      {
+        "title": "دراسة الزوجية",
+        "problem": "ادرس زوجية الدالة $f(x) = \\frac{x}{x^2 + 1}$.",
+        "steps": [
+          { "do": "$x^2 + 1 \\ge 1 > 0$، إذن $D_f = \\mathbb{R}$.", "why": "المقام لا ينعدم أبدا." },
+          { "do": "$\\mathbb{R}$ متماثلة بالنسبة للصفر.", "why": "إذا كان $x \\in \\mathbb{R}$ فإن $-x \\in \\mathbb{R}$." },
+          { "do": "$f(-x) = \\frac{-x}{(-x)^2 + 1} = \\frac{-x}{x^2 + 1}$.", "why": "نعوض $x$ بـ $-x$، و $(-x)^2 = x^2$." },
+          { "do": "إذن $f(-x) = -f(x)$.", "why": "نتعرف على $-\\frac{x}{x^2 + 1}$." }
+        ],
+        "answer": "$f$ دالة فردية. منحناها متماثل بالنسبة لأصل المعلم."
+      },
+      {
+        "title": "الرتابة باستعمال معدل التغير",
+        "problem": "بيّن أن الدالة $f(x) = \\frac{3}{x}$ تناقصية قطعا على $]0, +\\infty[$.",
+        "steps": [
+          { "do": "ليكن $x_1 \\ne x_2$ من $]0, +\\infty[$.", "why": "معدل التغير يقارن بين قيمتين مختلفتين." },
+          { "do": "$f(x_1) - f(x_2) = \\frac{3}{x_1} - \\frac{3}{x_2} = \\frac{3(x_2 - x_1)}{x_1 x_2}$.", "why": "نوحد المقامات." },
+          { "do": "$T = \\frac{3(x_2 - x_1)}{x_1 x_2 (x_1 - x_2)} = \\frac{-3}{x_1 x_2}$.", "why": "$x_2 - x_1 = -(x_1 - x_2)$، ثم نبسط." },
+          { "do": "$x_1 > 0$ و $x_2 > 0$، إذن $x_1 x_2 > 0$ و $T < 0$.", "why": "عدد سالب مقسوم على عدد موجب يكون سالبا." }
+        ],
+        "answer": "$T < 0$، إذن $f$ تناقصية قطعا على $]0, +\\infty[$."
+      },
+      {
+        "title": "دراسة دالة من الشكل $ax^2 + bx + c$",
+        "problem": "لتكن $f(x) = -2x^2 + 8x - 5$. حدد الرأس، وأنجز جدول التغيرات، وأعط المطراف.",
+        "steps": [
+          { "do": "$\\alpha = -\\frac{b}{2a} = -\\frac{8}{2\\times(-2)} = 2$.", "why": "هذا أفصول الرأس." },
+          { "do": "$\\beta = f(2) = -8 + 16 - 5 = 3$.", "why": "أرتوب الرأس هو صورة $\\alpha$." },
+          { "do": "إذن $f(x) = -2(x - 2)^2 + 3$. تحقق: $-2(x^2 - 4x + 4) + 3 = -2x^2 + 8x - 5$.", "why": "نتحقق من الشكل النموذجي بالنشر." },
+          { "do": "$a = -2 < 0$: $f$ تزايدية على $]-\\infty, 2]$ ثم تناقصية على $[2, +\\infty[$.", "why": "الشلجم موجه نحو الأسفل." },
+          { "do": "<table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr><tr><td>$f(x)$</td><td></td><td>↗</td><td>$3$</td><td>↘</td><td></td></tr></table>", "why": "الجدول يلخص التغيرات." }
+        ],
+        "answer": "الرأس $S(2 \\,;\\, 3)$. القيمة القصوى للدالة $f$ على $\\mathbb{R}$ هي $3$، عند $x = 2$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "بالنسبة لـ $f(x) = \\sqrt{x - 1}$، $D_f = ]1, +\\infty[$.", "right": "$D_f = [1, +\\infty[$.", "why": "ما تحت الجذر يمكن أن يكون منعدما: $\\sqrt{0} = 0$ موجود." },
+      { "wrong": "الدالة $x \\mapsto \\frac{1}{x}$ تناقصية على $\\mathbb{R}^*$.", "right": "هي تناقصية على $]-\\infty, 0[$ وعلى $]0, +\\infty[$، كل على حدة.", "why": "$-1 < 1$ لكن $f(-1) = -1 < f(1) = 1$. إذن ليست تناقصية على الاتحاد." },
+      { "wrong": "$f(2) = f(-2)$، إذن $f$ زوجية.", "right": "يجب أن يكون $f(-x) = f(x)$ من أجل <b>كل</b> $x$ من $D_f$.", "why": "قيمة واحدة لا تكفي. مثال: $f(x) = x^3 + x^2 - 4x$ تعطي $f(2) = f(-2) = 4$، لكن $f(1) = -2$ و $f(-1) = 4$. إذن $f$ ليست زوجية." },
+      { "wrong": "كل دالة إما زوجية أو فردية.", "right": "يمكن لدالة ألا تكون زوجية ولا فردية.", "why": "بالنسبة لـ $f(x) = x^2 + x$: $f(-1) = 0$، بينما $f(1) = 2$ و $-f(1) = -2$." },
+      { "wrong": "بالنسبة لـ $f(x) = x^2 - 6x + 1$، أفصول الرأس هو $\\alpha = \\frac{b}{2a} = -3$.", "right": "$\\alpha = -\\frac{b}{2a} = -\\frac{-6}{2} = 3$.", "why": "كثيرا ما ننسى إشارة الناقص في الصيغة." }
+    ],
+    "practice": [
+      { "level": 1, "q": "حدد مجموعة تعريف الدالة $f(x) = \\frac{x + 5}{2x - 6}$.", "hints": ["المقام يجب ألا يكون منعدما.", "حل المعادلة $2x - 6 = 0$."], "answer": "$2x - 6 = 0 \\iff x = 3$. إذن $D_f = \\mathbb{R} \\setminus \\{3\\}$." },
+      { "level": 1, "q": "لتكن $f(x) = x^2 - 3x$. احسب $f(-2)$. هل النقطة $A(1 \\,;\\, -2)$ تنتمي إلى $\\mathcal{C}_f$؟", "hints": ["عوض $x$ بـ $-2$ مع استعمال الأقواس.", "قارن $f(1)$ مع $-2$."], "answer": "$f(-2) = 4 + 6 = 10$. $f(1) = 1 - 3 = -2$، إذن $A \\in \\mathcal{C}_f$." },
+      { "level": 2, "q": "ادرس زوجية الدالة $g(x) = x^4 - 3x^2 + 1$ والدالة $h(x) = x^2 + x$.", "hints": ["الدالتان معرفتان على $\\mathbb{R}$.", "احسب $g(-x)$، ثم قارن $h(-1)$ و $h(1)$."], "answer": "$g(-x) = x^4 - 3x^2 + 1 = g(x)$: $g$ زوجية. $h(-1) = 0$ و $h(1) = 2$ و $-h(1) = -2$: $h$ ليست زوجية ولا فردية." },
+      { "level": 2, "q": "بيّن باستعمال معدل التغير أن الدالة $f(x) = x^2 + 1$ تزايدية قطعا على $[0, +\\infty[$.", "hints": ["$T = \\frac{(x_1^2 + 1) - (x_2^2 + 1)}{x_1 - x_2}$.", "$x_1^2 - x_2^2 = (x_1 - x_2)(x_1 + x_2)$."], "answer": "$T = x_1 + x_2$. من أجل $x_1 \\ne x_2$ من $[0, +\\infty[$، العددان موجبان وليسا منعدمين معا، إذن $T > 0$. $f$ تزايدية قطعا على $[0, +\\infty[$." },
+      { "level": 3, "q": "لتكن $f(x) = x^2 + 6x + 5$. اكتب $f(x)$ على الشكل $a(x - \\alpha)^2 + \\beta$، وأنجز جدول التغيرات، وأعط المطراف.", "hints": ["$\\alpha = -\\frac{b}{2a}$.", "$x^2 + 6x = (x + 3)^2 - 9$."], "answer": "$f(x) = (x + 3)^2 - 4$. الرأس $S(-3 \\,;\\, -4)$. $f$ تناقصية على $]-\\infty, -3]$ وتزايدية على $[-3, +\\infty[$. القيمة الدنيا هي $-4$، عند $x = -3$." },
+      { "level": 3, "q": "دالة $f$ معرفة على $[-2, 4]$. هي تزايدية قطعا على $[-2, 1]$ مع $f(-2) = 1$ و $f(1) = 5$، ثم تناقصية قطعا على $[1, 4]$ مع $f(4) = -3$. منحناها يُرسم دون رفع القلم. أعط القيمة القصوى، والقيمة الدنيا، وعدد حلول المعادلة $f(x) = 0$.", "hints": ["أنجز جدول التغيرات.", "على $[-2, 1]$، قيم $f$ تنتقل من $1$ إلى $5$."], "answer": "القيمة القصوى $5$ عند $x = 1$. القيمة الدنيا $-3$ عند $x = 4$ (لأن $-3 < 1$). على $[-2, 1]$ لدينا $f(x) \\ge 1$: لا يوجد حل. على $[1, 4]$، $f$ تنزل من $5$ إلى $-3$: حل واحد فقط. إذن للمعادلة $f(x) = 0$ حل واحد بالضبط." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "مجموعة تعريف الدالة $f(x) = \\frac{1}{x + 4}$ هي:", "choices": ["$\\mathbb{R}$", "$\\mathbb{R} \\setminus \\{4\\}$", "$\\mathbb{R} \\setminus \\{-4\\}$", "$]-4, +\\infty[$"], "answer": 2, "explain": "$x + 4 \\ne 0 \\iff x \\ne -4$." },
+      { "level": 1, "q": "أي من هذه الدوال زوجية؟", "choices": ["$x \\mapsto x^3$", "$x \\mapsto x^2 + 1$", "$x \\mapsto x + 1$", "$x \\mapsto \\frac{1}{x}$"], "answer": 1, "explain": "$(-x)^2 + 1 = x^2 + 1$. الدالتان $x^3$ و $\\frac{1}{x}$ فرديتان؛ و $x + 1$ ليست زوجية ولا فردية." },
+      { "level": 1, "q": "إذا كانت $f(x) = 2x^2 - 1$، فإن $f(-3) = $", "choices": ["$17$", "$-19$", "$35$", "$-17$"], "answer": 0, "explain": "$f(-3) = 2\\times9 - 1 = 17$. انتبه: $(-3)^2 = 9$." },
+      { "level": 1, "q": "الدالة $f(x) = -5x + 1$:", "choices": ["تزايدية قطعا على $\\mathbb{R}$", "تناقصية قطعا على $\\mathbb{R}$", "ثابتة على $\\mathbb{R}$", "زوجية"], "answer": 1, "explain": "إنها دالة تآلفية مع $a = -5 < 0$." },
+      { "level": 2, "q": "مجموعة تعريف الدالة $f(x) = \\sqrt{x - 3}$ هي:", "choices": ["$[3, +\\infty[$", "$]3, +\\infty[$", "$]-\\infty, 3]$", "$\\mathbb{R}$"], "answer": 0, "explain": "يجب أن يكون $x - 3 \\ge 0$، إذن $x \\ge 3$. القيمة $3$ مقبولة." },
+      { "level": 2, "q": "منحنى دالة فردية متماثل بالنسبة:", "choices": ["لمحور الأفاصيل", "لمحور الأراتيب", "لأصل المعلم $O$", "للمستقيم $y = x$"], "answer": 2, "explain": "$f(-x) = -f(x)$: النقطة $(-x \\,;\\, -f(x))$ هي مماثلة النقطة $(x \\,;\\, f(x))$ بالنسبة لـ $O$." },
+      { "level": 2, "q": "رأس شلجم الدالة $f(x) = x^2 - 6x + 1$ هو:", "choices": ["$S(-3 \\,;\\, -8)$", "$S(3 \\,;\\, -8)$", "$S(3 \\,;\\, 1)$", "$S(6 \\,;\\, 1)$"], "answer": 1, "explain": "$\\alpha = -\\frac{-6}{2} = 3$ و $f(3) = 9 - 18 + 1 = -8$." },
+      { "level": 2, "q": "إذا كان $T < 0$ لكل $x_1 \\ne x_2$ من مجال $I$، فإن $f$ على $I$:", "choices": ["تزايدية قطعا", "ثابتة", "تناقصية قطعا", "زوجية"], "answer": 2, "explain": "معدل تغير سالب يعني أن $f(x_1) - f(x_2)$ و $x_1 - x_2$ لهما إشارتان مختلفتان." },
+      { "level": 2, "q": "$f$ فردية و $f(3) = -4$. إذن $f(-3) = $", "choices": ["$-4$", "$4$", "$3$", "$-3$"], "answer": 1, "explain": "$f(-3) = -f(3) = -(-4) = 4$." },
+      { "level": 3, "q": "بالنسبة للدالة $f(x) = -2x^2 + 4x + 1$، لدينا:", "choices": ["قيمة دنيا $3$ عند $x = 1$", "قيمة قصوى $3$ عند $x = 1$", "قيمة قصوى $1$ عند $x = 3$", "قيمة قصوى $7$ عند $x = -1$"], "answer": 1, "explain": "$\\alpha = -\\frac{4}{2\\times(-2)} = 1$ و $f(1) = -2 + 4 + 1 = 3$. بما أن $a < 0$، فهي قيمة قصوى." },
+      { "level": 3, "q": "مجموعة تعريف الدالة $f(x) = \\frac{1}{x^2 - 4}$ هي:", "choices": ["$\\mathbb{R} \\setminus \\{4\\}$", "$\\mathbb{R} \\setminus \\{2\\}$", "$\\mathbb{R} \\setminus \\{-2, 2\\}$", "$]-2, 2[$"], "answer": 2, "explain": "$x^2 - 4 = 0 \\iff x = 2$ أو $x = -2$. نحذف هاتين القيمتين." },
+      { "level": 3, "q": "على $]-\\infty, 0[$، الدالة $g(x) = \\frac{3}{x}$:", "choices": ["تزايدية قطعا", "تناقصية قطعا", "ثابتة", "تزايدية ثم تناقصية"], "answer": 1, "explain": "بالنسبة لـ $\\frac{a}{x}$ مع $a = 3 > 0$، الدالة تناقصية على $]-\\infty, 0[$ وعلى $]0, +\\infty[$." }
+    ],
+    "cards": [
+      { "front": "قواعد مجموعة التعريف", "back": "المقام $\\ne 0$؛ ما تحت الجذر المربع $\\ge 0$." },
+      { "front": "متى تنتمي $A(a \\,;\\, b)$ إلى $\\mathcal{C}_f$؟", "back": "عندما يكون $a \\in D_f$ و $f(a) = b$." },
+      { "front": "الدالة الزوجية", "back": "$D_f$ متماثلة و $f(-x) = f(x)$؛ المنحنى متماثل بالنسبة لمحور الأراتيب." },
+      { "front": "الدالة الفردية", "back": "$D_f$ متماثلة و $f(-x) = -f(x)$؛ المنحنى متماثل بالنسبة لأصل المعلم." },
+      { "front": "معدل التغير", "back": "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$؛ $T > 0$: تزايدية؛ $T < 0$: تناقصية." },
+      { "front": "تعريف القيمة القصوى $f(a)$ على $I$", "back": "$f(x) \\le f(a)$ لكل $x \\in I$." },
+      { "front": "تغيرات $x \\mapsto ax^2$ مع $a > 0$", "back": "تناقصية على $]-\\infty, 0]$، تزايدية على $[0, +\\infty[$." },
+      { "front": "تغيرات $x \\mapsto \\frac{a}{x}$ مع $a > 0$", "back": "تناقصية على $]-\\infty, 0[$ وعلى $]0, +\\infty[$." },
+      { "front": "رأس شلجم $ax^2 + bx + c$", "back": "$S(\\alpha \\,;\\, f(\\alpha))$ مع $\\alpha = -\\frac{b}{2a}$." },
+      { "front": "سوابق $k$ على مبيان", "back": "أفاصيل نقط تقاطع $\\mathcal{C}_f$ مع المستقيم $y = k$." }
+    ],
+    "summary": [
+      "$D_f$: المقام $\\ne 0$، ما تحت الجذر $\\ge 0$.",
+      "$A(a \\,;\\, b) \\in \\mathcal{C}_f \\iff a \\in D_f$ و $f(a) = b$.",
+      "زوجية: $f(-x) = f(x)$ (محور الأراتيب). فردية: $f(-x) = -f(x)$ (أصل المعلم).",
+      "$T = \\frac{f(x_1) - f(x_2)}{x_1 - x_2}$: $T > 0$ تزايدية، $T < 0$ تناقصية.",
+      "جدول التغيرات يعطي المطاريف.",
+      "$ax + b$: مستقيم؛ $ax^2$: شلجم؛ $\\frac{a}{x}$: هذلول؛ $\\sqrt{x}$: تزايدية على $[0, +\\infty[$.",
+      "$ax^2 + bx + c = a(x - \\alpha)^2 + \\beta$، الرأس $S(\\alpha \\,;\\, \\beta)$ مع $\\alpha = -\\frac{b}{2a}$."
+    ]
+  }
+}

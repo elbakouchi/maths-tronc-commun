@@ -1,0 +1,335 @@
+{
+  "id": "ch09",
+  "section": 10,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "🔄",
+  "fr": {
+    "title": "Calcul trigonométrique 1 (règles)",
+    "hook": "Sur une grande roue, ta cabine tourne autour du centre. Sa hauteur monte puis descend, encore et encore. Le sinus d'un angle décrit exactement ce mouvement. Ce chapitre t'apprend à calculer cos et sin pour n'importe quel angle.",
+    "objectives": [
+      "Convertir des degrés en radians et inversement.",
+      "Placer un point sur le cercle trigonométrique et trouver son abscisse curviligne principale.",
+      "Connaître les valeurs remarquables de cos, sin et tan.",
+      "Utiliser $\\cos^2 x + \\sin^2 x = 1$ et $1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$.",
+      "Utiliser les relations entre $x$, $-x$, $\\pi - x$, $\\pi + x$, $\\frac{\\pi}{2} - x$ et $\\frac{\\pi}{2} + x$."
+    ],
+    "prerequisites": [
+      "Le cosinus, le sinus et la tangente d'un angle aigu dans un triangle rectangle.",
+      "Le théorème de Pythagore.",
+      "Les symétries par rapport à un axe et par rapport à un point."
+    ],
+    "lesson": [
+      {
+        "title": "Le radian",
+        "body": "<p>Le <b>radian</b> est une unité de mesure des angles. Un angle de 1 radian intercepte, sur un cercle de rayon $r$, un arc de longueur $r$.</p><p>Un demi-tour mesure $180°$, et aussi $\\pi$ radians. Donc :</p><p>$\\pi \\text{ rad} = 180°$, et pour convertir : $\\text{mesure en rad} = \\dfrac{\\pi}{180} \\times \\text{mesure en degrés}$.</p><ul><li>$30° = \\frac{\\pi}{6}$, $45° = \\frac{\\pi}{4}$, $60° = \\frac{\\pi}{3}$, $90° = \\frac{\\pi}{2}$.</li><li>$120° = \\frac{2\\pi}{3}$, $180° = \\pi$, $360° = 2\\pi$.</li></ul><p>Sur un cercle de rayon $r$, un arc d'angle $\\theta$ radians a pour longueur $\\ell = r\\theta$.</p>",
+        "key": "$\\pi \\text{ rad} = 180°$",
+        "check": { "q": "Convertis $150°$ en radians.", "a": "$150 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{6}$." }
+      },
+      {
+        "title": "Le cercle trigonométrique",
+        "body": "<p>On se place dans un repère orthonormé $(O, \\vec{i}, \\vec{j})$. On note $I(1;0)$ et $J(0;1)$.</p><p>Le <b>cercle trigonométrique</b> est le cercle de centre $O$ et de rayon $1$, orienté dans le <b>sens direct</b> (le sens positif) : le sens contraire des aiguilles d'une montre.</p><p>Quand on part de $I$ et qu'on tourne dans le sens direct, on arrive en $J$ après un quart de tour ($\\frac{\\pi}{2}$), au point $(-1;0)$ après un demi-tour ($\\pi$), puis au point $(0;-1)$ après trois quarts de tour ($\\frac{3\\pi}{2}$).</p><p>Le périmètre du cercle est $2\\pi \\times 1 = 2\\pi$ : un tour complet correspond à $2\\pi$.</p>",
+        "key": "Rayon 1, centre $O$, sens direct = sens contraire des aiguilles d'une montre",
+        "check": { "q": "Quel point du cercle trigonométrique atteint-on en partant de $I$ et en parcourant $\\pi$ dans le sens direct ?", "a": "Le point $(-1;0)$, diamétralement opposé à $I$." }
+      },
+      {
+        "title": "Abscisse curviligne",
+        "body": "<p>On « enroule » la droite des réels sur le cercle, en partant de $I$. À chaque réel $x$ correspond un point $M$ du cercle. On dit que $x$ est une <b>abscisse curviligne</b> de $M$.</p><p>Un point a une infinité d'abscisses curvilignes, car on peut faire des tours en plus. Si $x$ est une abscisse de $M$, toutes ses abscisses sont $x + 2k\\pi$, avec $k \\in \\mathbb{Z}$.</p><p>Parmi elles, une seule est dans l'intervalle $]-\\pi;\\pi]$. C'est l'<b>abscisse curviligne principale</b>.</p><p>Exemple : $\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$. L'abscisse principale est $\\frac{\\pi}{3}$.</p>",
+        "key": "Abscisses de $M$ : $x + 2k\\pi$ ($k \\in \\mathbb{Z}$) ; principale dans $]-\\pi;\\pi]$",
+        "check": { "q": "Trouve l'abscisse curviligne principale du point d'abscisse $\\frac{17\\pi}{6}$.", "a": "$\\frac{17\\pi}{6} - 2\\pi = \\frac{17\\pi}{6} - \\frac{12\\pi}{6} = \\frac{5\\pi}{6}$, et $\\frac{5\\pi}{6} \\in ]-\\pi;\\pi]$." }
+      },
+      {
+        "title": "Cosinus et sinus d'un réel",
+        "body": "<p>Soit $M$ le point du cercle trigonométrique d'abscisse curviligne $x$. Par définition :</p><ul><li>$\\cos x$ est l'<b>abscisse</b> de $M$ ;</li><li>$\\sin x$ est l'<b>ordonnée</b> de $M$.</li></ul><p>Donc $M(\\cos x \\,;\\, \\sin x)$.</p><p>Propriétés, pour tout réel $x$ et tout $k \\in \\mathbb{Z}$ :</p><ul><li>$-1 \\le \\cos x \\le 1$ et $-1 \\le \\sin x \\le 1$.</li><li>$\\cos(x + 2k\\pi) = \\cos x$ et $\\sin(x + 2k\\pi) = \\sin x$.</li><li>$\\cos^2 x + \\sin^2 x = 1$ (c'est Pythagore, car $OM = 1$).</li></ul><p>Signes : si $x \\in [0;\\frac{\\pi}{2}]$, cos et sin sont positifs. Si $x \\in [\\frac{\\pi}{2};\\pi]$, cos est négatif et sin positif.</p>",
+        "key": "$M(\\cos x \\,;\\, \\sin x)$ et $\\cos^2 x + \\sin^2 x = 1$",
+        "check": { "q": "On sait que $\\sin x = \\frac{3}{5}$ et $x \\in [0;\\frac{\\pi}{2}]$. Calcule $\\cos x$.", "a": "$\\cos^2 x = 1 - \\frac{9}{25} = \\frac{16}{25}$. Comme $\\cos x \\ge 0$, on a $\\cos x = \\frac{4}{5}$." }
+      },
+      {
+        "title": "La tangente",
+        "body": "<p>Si $\\cos x \\ne 0$, la <b>tangente</b> de $x$ est : $\\tan x = \\dfrac{\\sin x}{\\cos x}$.</p><p>Elle existe si et seulement si $x \\ne \\frac{\\pi}{2} + k\\pi$, avec $k \\in \\mathbb{Z}$.</p><p>Propriétés :</p><ul><li>$\\tan(x + k\\pi) = \\tan x$.</li><li>$1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$.</li></ul><p>Preuve de la deuxième : $1 + \\frac{\\sin^2 x}{\\cos^2 x} = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\frac{1}{\\cos^2 x}$.</p><p>Lecture géométrique : la droite $(OM)$ coupe la tangente au cercle en $I$ au point $T(1 \\,;\\, \\tan x)$.</p>",
+        "key": "$\\tan x = \\dfrac{\\sin x}{\\cos x}$ et $1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$",
+        "check": { "q": "Si $\\tan x = 2$, combien vaut $\\cos^2 x$ ?", "a": "$\\frac{1}{\\cos^2 x} = 1 + 4 = 5$, donc $\\cos^2 x = \\frac{1}{5}$." }
+      },
+      {
+        "title": "Valeurs remarquables",
+        "body": "<p>Ce tableau est à connaître par cœur :</p><table><tr><th>$x$</th><th>$0$</th><th>$\\frac{\\pi}{6}$</th><th>$\\frac{\\pi}{4}$</th><th>$\\frac{\\pi}{3}$</th><th>$\\frac{\\pi}{2}$</th></tr><tr><td>$\\cos x$</td><td>$1$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{1}{2}$</td><td>$0$</td></tr><tr><td>$\\sin x$</td><td>$0$</td><td>$\\frac{1}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$1$</td></tr><tr><td>$\\tan x$</td><td>$0$</td><td>$\\frac{\\sqrt{3}}{3}$</td><td>$1$</td><td>$\\sqrt{3}$</td><td>non définie</td></tr></table><p>Astuce : la ligne des sinus se lit $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$. La ligne des cosinus est la même, dans l'ordre inverse.</p><p>À retenir aussi : $\\cos \\pi = -1$ et $\\sin \\pi = 0$.</p>",
+        "key": "$\\sin x$ : $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$",
+        "check": { "q": "Donne $\\cos\\frac{\\pi}{6}$ et $\\sin\\frac{\\pi}{3}$.", "a": "Les deux valent $\\frac{\\sqrt{3}}{2}$." }
+      },
+      {
+        "title": "Relations avec $-x$, $\\pi - x$ et $\\pi + x$",
+        "body": "<p>Soit $M$ le point d'abscisse $x$ sur le cercle.</p><ul><li>Le point d'abscisse $-x$ est le symétrique de $M$ par rapport à l'axe des abscisses : $\\cos(-x) = \\cos x$, $\\sin(-x) = -\\sin x$, $\\tan(-x) = -\\tan x$.</li><li>Le point d'abscisse $\\pi - x$ est le symétrique de $M$ par rapport à l'axe des ordonnées : $\\cos(\\pi - x) = -\\cos x$, $\\sin(\\pi - x) = \\sin x$, $\\tan(\\pi - x) = -\\tan x$.</li><li>Le point d'abscisse $\\pi + x$ est le symétrique de $M$ par rapport à $O$ : $\\cos(\\pi + x) = -\\cos x$, $\\sin(\\pi + x) = -\\sin x$, $\\tan(\\pi + x) = \\tan x$.</li></ul><p>Exemple : $\\cos\\frac{3\\pi}{4} = \\cos\\left(\\pi - \\frac{\\pi}{4}\\right) = -\\cos\\frac{\\pi}{4} = -\\frac{\\sqrt{2}}{2}$.</p>",
+        "key": "$\\cos(\\pi - x) = -\\cos x$, $\\sin(\\pi - x) = \\sin x$, $\\cos(\\pi + x) = -\\cos x$, $\\sin(\\pi + x) = -\\sin x$",
+        "check": { "q": "Calcule $\\sin\\frac{7\\pi}{6}$.", "a": "$\\sin\\left(\\pi + \\frac{\\pi}{6}\\right) = -\\sin\\frac{\\pi}{6} = -\\frac{1}{2}$." }
+      },
+      {
+        "title": "Relations avec $\\frac{\\pi}{2} - x$ et $\\frac{\\pi}{2} + x$",
+        "body": "<p>Le point d'abscisse $\\frac{\\pi}{2} - x$ est le symétrique de $M$ par rapport à la droite d'équation $y = x$. Le cosinus et le sinus s'échangent :</p><ul><li>$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$ et $\\sin\\left(\\frac{\\pi}{2} - x\\right) = \\cos x$.</li><li>$\\tan\\left(\\frac{\\pi}{2} - x\\right) = \\dfrac{1}{\\tan x}$ (si $\\tan x$ existe et n'est pas nul).</li></ul><p>Pour $\\frac{\\pi}{2} + x$ :</p><ul><li>$\\cos\\left(\\frac{\\pi}{2} + x\\right) = -\\sin x$ et $\\sin\\left(\\frac{\\pi}{2} + x\\right) = \\cos x$.</li></ul><p>Exemple : $\\cos\\frac{\\pi}{3} = \\cos\\left(\\frac{\\pi}{2} - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$. C'est cohérent avec le tableau.</p>",
+        "key": "$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$, $\\sin\\left(\\frac{\\pi}{2} - x\\right) = \\cos x$, $\\cos\\left(\\frac{\\pi}{2} + x\\right) = -\\sin x$, $\\sin\\left(\\frac{\\pi}{2} + x\\right) = \\cos x$",
+        "check": { "q": "Simplifie $\\cos\\left(\\frac{\\pi}{2} + x\\right) + \\sin x$.", "a": "$-\\sin x + \\sin x = 0$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Calculer cos et sin d'un angle associé",
+        "problem": "Calcule $\\cos\\frac{5\\pi}{6}$ et $\\sin\\frac{5\\pi}{6}$.",
+        "steps": [
+          { "do": "On écrit $\\frac{5\\pi}{6} = \\pi - \\frac{\\pi}{6}$.", "why": "On fait apparaître une valeur remarquable." },
+          { "do": "$\\cos\\frac{5\\pi}{6} = \\cos\\left(\\pi - \\frac{\\pi}{6}\\right) = -\\cos\\frac{\\pi}{6} = -\\frac{\\sqrt{3}}{2}$.", "why": "On utilise $\\cos(\\pi - x) = -\\cos x$." },
+          { "do": "$\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$.", "why": "On utilise $\\sin(\\pi - x) = \\sin x$." },
+          { "do": "Contrôle : $\\frac{5\\pi}{6} \\in [\\frac{\\pi}{2};\\pi]$, donc cos est négatif et sin positif.", "why": "Les signes trouvés sont cohérents." }
+        ],
+        "answer": "$\\cos\\frac{5\\pi}{6} = -\\frac{\\sqrt{3}}{2}$ et $\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$."
+      },
+      {
+        "title": "Trouver cos et tan à partir de sin",
+        "problem": "On sait que $\\sin x = \\frac{3}{5}$ et $x \\in [\\frac{\\pi}{2};\\pi]$. Calcule $\\cos x$ et $\\tan x$.",
+        "steps": [
+          { "do": "$\\cos^2 x = 1 - \\sin^2 x = 1 - \\frac{9}{25} = \\frac{16}{25}$.", "why": "On utilise $\\cos^2 x + \\sin^2 x = 1$." },
+          { "do": "Donc $\\cos x = \\frac{4}{5}$ ou $\\cos x = -\\frac{4}{5}$.", "why": "Un carré égal à $\\frac{16}{25}$ donne deux possibilités." },
+          { "do": "Sur $[\\frac{\\pi}{2};\\pi]$, le cosinus est négatif, donc $\\cos x = -\\frac{4}{5}$.", "why": "Le point $M$ est à gauche de l'axe des ordonnées." },
+          { "do": "$\\tan x = \\frac{\\sin x}{\\cos x} = \\frac{3}{5} \\times \\left(-\\frac{5}{4}\\right) = -\\frac{3}{4}$.", "why": "Diviser par une fraction, c'est multiplier par son inverse." }
+        ],
+        "answer": "$\\cos x = -\\frac{4}{5}$ et $\\tan x = -\\frac{3}{4}$."
+      },
+      {
+        "title": "Simplifier une expression",
+        "problem": "Simplifie $A = \\cos(-x) + \\cos(\\pi - x) + \\sin(\\pi - x) + \\cos\\left(\\frac{\\pi}{2} - x\\right)$.",
+        "steps": [
+          { "do": "$\\cos(-x) = \\cos x$.", "why": "Le cosinus ne change pas quand on change $x$ en $-x$." },
+          { "do": "$\\cos(\\pi - x) = -\\cos x$ et $\\sin(\\pi - x) = \\sin x$.", "why": "Symétrie par rapport à l'axe des ordonnées." },
+          { "do": "$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$.", "why": "Avec $\\frac{\\pi}{2} - x$, cos et sin s'échangent." },
+          { "do": "$A = \\cos x - \\cos x + \\sin x + \\sin x$.", "why": "On remplace chaque terme." }
+        ],
+        "answer": "$A = 2\\sin x$."
+      },
+      {
+        "title": "Abscisse curviligne principale",
+        "problem": "Trouve l'abscisse curviligne principale du point $M$ d'abscisse $\\frac{29\\pi}{4}$.",
+        "steps": [
+          { "do": "On cherche $k \\in \\mathbb{Z}$ tel que $\\frac{29\\pi}{4} - 2k\\pi \\in ]-\\pi;\\pi]$.", "why": "Enlever des tours complets ne change pas le point." },
+          { "do": "$2\\pi = \\frac{8\\pi}{4}$. On enlève 4 tours : $\\frac{29\\pi}{4} - \\frac{32\\pi}{4} = -\\frac{3\\pi}{4}$.", "why": "$\\frac{32\\pi}{4} = 8\\pi$ est le multiple de $2\\pi$ le plus proche." },
+          { "do": "$-\\frac{3\\pi}{4} \\in ]-\\pi;\\pi]$.", "why": "C'est bien dans l'intervalle demandé." },
+          { "do": "Contrôle : $-\\frac{3\\pi}{4} + 8\\pi = \\frac{-3\\pi + 32\\pi}{4} = \\frac{29\\pi}{4}$.", "why": "On retrouve l'abscisse de départ." }
+        ],
+        "answer": "L'abscisse curviligne principale est $-\\frac{3\\pi}{4}$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\cos(\\pi - x) = \\cos x$.", "right": "$\\cos(\\pi - x) = -\\cos x$.", "why": "Les points d'abscisses $x$ et $\\pi - x$ sont symétriques par rapport à l'axe des ordonnées : leurs abscisses sont opposées." },
+      { "wrong": "$\\sin(-x) = \\sin x$.", "right": "$\\sin(-x) = -\\sin x$.", "why": "Les points d'abscisses $x$ et $-x$ sont symétriques par rapport à l'axe des abscisses : leurs ordonnées sont opposées." },
+      { "wrong": "$\\cos x = 1 - \\sin x$.", "right": "$\\cos^2 x = 1 - \\sin^2 x$, puis $\\cos x = \\pm\\sqrt{1 - \\sin^2 x}$ selon le signe.", "why": "La relation porte sur les carrés. Le signe de $\\cos x$ dépend de l'intervalle de $x$." },
+      { "wrong": "L'abscisse curviligne principale de $\\frac{7\\pi}{4}$ est $\\frac{7\\pi}{4}$.", "right": "C'est $\\frac{7\\pi}{4} - 2\\pi = -\\frac{\\pi}{4}$.", "why": "L'abscisse principale doit être dans $]-\\pi;\\pi]$, et $\\frac{7\\pi}{4} > \\pi$." },
+      { "wrong": "$\\sin\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.", "right": "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$.", "why": "C'est $\\cos\\frac{\\pi}{6}$ qui vaut $\\frac{\\sqrt{3}}{2}$. Pense au petit angle : son sinus est petit." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Convertis $135°$ en radians, puis $\\frac{5\\pi}{3}$ rad en degrés.", "hints": ["Multiplie par $\\frac{\\pi}{180}$ pour passer en radians.", "Remplace $\\pi$ par $180°$ pour passer en degrés."], "answer": "$135° = \\frac{3\\pi}{4}$ et $\\frac{5\\pi}{3} = \\frac{5 \\times 180°}{3} = 300°$." },
+      { "level": 1, "q": "Donne $\\cos\\frac{\\pi}{3}$, $\\sin\\frac{\\pi}{4}$ et $\\tan\\frac{\\pi}{6}$.", "hints": ["Utilise le tableau des valeurs remarquables."], "answer": "$\\cos\\frac{\\pi}{3} = \\frac{1}{2}$, $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, $\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$." },
+      { "level": 2, "q": "Trouve l'abscisse curviligne principale du point d'abscisse $\\frac{31\\pi}{6}$.", "hints": ["$2\\pi = \\frac{12\\pi}{6}$.", "Enlève des multiples de $\\frac{12\\pi}{6}$ jusqu'à tomber dans $]-\\pi;\\pi]$."], "answer": "$\\frac{31\\pi}{6} - \\frac{36\\pi}{6} = -\\frac{5\\pi}{6}$ (on a enlevé $6\\pi$)." },
+      { "level": 2, "q": "Calcule $\\cos\\frac{3\\pi}{4}$, $\\sin\\frac{7\\pi}{6}$ et $\\tan\\frac{2\\pi}{3}$.", "hints": ["$\\frac{3\\pi}{4} = \\pi - \\frac{\\pi}{4}$ et $\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6}$.", "$\\frac{2\\pi}{3} = \\pi - \\frac{\\pi}{3}$."], "answer": "$\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$, $\\sin\\frac{7\\pi}{6} = -\\frac{1}{2}$, $\\tan\\frac{2\\pi}{3} = -\\sqrt{3}$." },
+      { "level": 3, "q": "On sait que $\\cos x = -\\frac{1}{3}$ et $x \\in [-\\pi;0]$. Calcule $\\sin x$ et $\\tan x$.", "hints": ["$\\sin^2 x = 1 - \\cos^2 x$.", "Sur $[-\\pi;0]$, le point est sous l'axe des abscisses : $\\sin x \\le 0$."], "answer": "$\\sin^2 x = \\frac{8}{9}$, donc $\\sin x = -\\frac{2\\sqrt{2}}{3}$. Puis $\\tan x = \\frac{-2\\sqrt{2}/3}{-1/3} = 2\\sqrt{2}$." },
+      { "level": 3, "q": "Montre que pour tout réel $x$ : $(\\cos x + \\sin x)^2 + (\\cos x - \\sin x)^2 = 2$.", "hints": ["Développe les deux carrés avec les identités remarquables.", "Les doubles produits s'annulent."], "answer": "On obtient $\\cos^2 x + 2\\cos x\\sin x + \\sin^2 x + \\cos^2 x - 2\\cos x\\sin x + \\sin^2 x = 2(\\cos^2 x + \\sin^2 x) = 2$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "$60°$ en radians vaut :", "choices": ["$\\frac{\\pi}{6}$", "$\\frac{\\pi}{3}$", "$\\frac{2\\pi}{3}$", "$\\frac{\\pi}{4}$"], "answer": 1, "explain": "$60 \\times \\frac{\\pi}{180} = \\frac{\\pi}{3}$." },
+      { "level": 1, "q": "$\\sin\\frac{\\pi}{6} = $", "choices": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$1$"], "answer": 0, "explain": "D'après le tableau des valeurs remarquables, $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$." },
+      { "level": 1, "q": "$\\cos\\frac{\\pi}{2} = $", "choices": ["$1$", "$-1$", "$0$", "$\\frac{1}{2}$"], "answer": 2, "explain": "Le point d'abscisse $\\frac{\\pi}{2}$ est $J(0;1)$. Son abscisse est 0." },
+      { "level": 1, "q": "Pour tout réel $x$, $\\cos^2 x + \\sin^2 x = $", "choices": ["$0$", "$2$", "$1$", "$\\tan^2 x$"], "answer": 2, "explain": "C'est la relation fondamentale, qui vient de $OM = 1$." },
+      { "level": 2, "q": "$\\cos(\\pi - x) = $", "choices": ["$-\\cos x$", "$\\cos x$", "$\\sin x$", "$-\\sin x$"], "answer": 0, "explain": "Les points d'abscisses $x$ et $\\pi - x$ sont symétriques par rapport à l'axe des ordonnées." },
+      { "level": 2, "q": "$\\sin\\left(\\frac{\\pi}{2} - x\\right) = $", "choices": ["$\\sin x$", "$-\\cos x$", "$\\cos x$", "$-\\sin x$"], "answer": 2, "explain": "Avec $\\frac{\\pi}{2} - x$, le sinus et le cosinus s'échangent." },
+      { "level": 2, "q": "L'abscisse curviligne principale de $\\frac{9\\pi}{4}$ est :", "choices": ["$\\frac{9\\pi}{4}$", "$\\frac{\\pi}{4}$", "$-\\frac{\\pi}{4}$", "$\\frac{5\\pi}{4}$"], "answer": 1, "explain": "$\\frac{9\\pi}{4} - 2\\pi = \\frac{\\pi}{4}$, qui est dans $]-\\pi;\\pi]$." },
+      { "level": 2, "q": "$\\tan\\frac{\\pi}{3} = $", "choices": ["$\\frac{\\sqrt{3}}{3}$", "$1$", "$\\frac{\\sqrt{3}}{2}$", "$\\sqrt{3}$"], "answer": 3, "explain": "$\\tan\\frac{\\pi}{3} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$." },
+      { "level": 2, "q": "Sur un cercle de rayon 3, un arc d'angle $\\frac{\\pi}{3}$ rad a pour longueur :", "choices": ["$\\pi$", "$3\\pi$", "$\\frac{\\pi}{9}$", "$60$"], "answer": 0, "explain": "$\\ell = r\\theta = 3 \\times \\frac{\\pi}{3} = \\pi$." },
+      { "level": 3, "q": "$\\cos\\frac{2\\pi}{3} = $", "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$"], "answer": 0, "explain": "$\\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = -\\cos\\frac{\\pi}{3} = -\\frac{1}{2}$." },
+      { "level": 3, "q": "Si $\\sin x = \\frac{4}{5}$ et $x \\in [\\frac{\\pi}{2};\\pi]$, alors $\\cos x = $", "choices": ["$\\frac{3}{5}$", "$-\\frac{3}{5}$", "$\\frac{1}{5}$", "$-\\frac{1}{5}$"], "answer": 1, "explain": "$\\cos^2 x = 1 - \\frac{16}{25} = \\frac{9}{25}$. Sur $[\\frac{\\pi}{2};\\pi]$, $\\cos x \\le 0$, donc $\\cos x = -\\frac{3}{5}$." },
+      { "level": 3, "q": "$\\sin(\\pi + x) + \\sin(-x) = $", "choices": ["$0$", "$2\\sin x$", "$-2\\sin x$", "$-2\\cos x$"], "answer": 2, "explain": "$\\sin(\\pi + x) = -\\sin x$ et $\\sin(-x) = -\\sin x$. La somme vaut $-2\\sin x$." },
+      { "level": 3, "q": "Si $\\cos x = \\frac{1}{2}$, alors $1 + \\tan^2 x = $", "choices": ["$2$", "$4$", "$\\frac{1}{4}$", "$\\frac{5}{4}$"], "answer": 1, "explain": "$1 + \\tan^2 x = \\frac{1}{\\cos^2 x} = \\frac{1}{1/4} = 4$." }
+    ],
+    "cards": [
+      { "front": "Conversion degrés ↔ radians", "back": "$\\pi \\text{ rad} = 180°$" },
+      { "front": "Longueur d'un arc d'angle $\\theta$ (rayon $r$)", "back": "$\\ell = r\\theta$ ($\\theta$ en radians)" },
+      { "front": "Abscisses curvilignes d'un même point", "back": "$x + 2k\\pi$, avec $k \\in \\mathbb{Z}$" },
+      { "front": "Intervalle de l'abscisse curviligne principale", "back": "$]-\\pi;\\pi]$" },
+      { "front": "Coordonnées du point $M$ d'abscisse $x$", "back": "$M(\\cos x \\,;\\, \\sin x)$" },
+      { "front": "Relation fondamentale", "back": "$\\cos^2 x + \\sin^2 x = 1$" },
+      { "front": "Relation entre $\\tan$ et $\\cos$", "back": "$1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$" },
+      { "front": "$\\cos$, $\\sin$, $\\tan$ de $\\frac{\\pi}{4}$", "back": "$\\frac{\\sqrt{2}}{2}$, $\\frac{\\sqrt{2}}{2}$, $1$" },
+      { "front": "$\\cos(-x)$ et $\\sin(-x)$", "back": "$\\cos x$ et $-\\sin x$" },
+      { "front": "$\\cos(\\pi + x)$ et $\\sin(\\pi + x)$", "back": "$-\\cos x$ et $-\\sin x$" },
+      { "front": "$\\cos\\left(\\frac{\\pi}{2} + x\\right)$ et $\\sin\\left(\\frac{\\pi}{2} + x\\right)$", "back": "$-\\sin x$ et $\\cos x$" }
+    ],
+    "summary": [
+      "$\\pi \\text{ rad} = 180°$ ; longueur d'arc $\\ell = r\\theta$.",
+      "Cercle trigonométrique : centre $O$, rayon 1, sens direct.",
+      "Abscisses d'un point : $x + 2k\\pi$ ; la principale est dans $]-\\pi;\\pi]$.",
+      "$M(\\cos x \\,;\\, \\sin x)$, $\\cos^2 x + \\sin^2 x = 1$, $\\tan x = \\frac{\\sin x}{\\cos x}$.",
+      "$1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$.",
+      "$-x$ : sin change de signe. $\\pi - x$ : cos change de signe. $\\pi + x$ : les deux changent de signe.",
+      "$\\frac{\\pi}{2} - x$ : cos et sin s'échangent. $\\frac{\\pi}{2} + x$ : $\\cos \\to -\\sin$ et $\\sin \\to \\cos$."
+    ]
+  },
+  "ar": {
+    "title": "الحساب المثلثي 1 (قواعد في الحساب المثلثي)",
+    "hook": "في العجلة الدوارة الكبيرة، تدور مقصورتك حول المركز. يرتفع علوها ثم ينخفض، مرة بعد مرة. جيب الزاوية يصف هذه الحركة بالضبط. في هذا الدرس ستتعلم حساب cos و sin لأي زاوية.",
+    "objectives": [
+      "تحويل الدرجات إلى الراديان والعكس.",
+      "تمثيل نقطة على الدائرة المثلثية وإيجاد أفصولها المنحني الرئيسي.",
+      "معرفة القيم الاعتيادية لـ cos و sin و tan.",
+      "استعمال $\\cos^2 x + \\sin^2 x = 1$ و $1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$.",
+      "استعمال العلاقات بين $x$ و $-x$ و $\\pi - x$ و $\\pi + x$ و $\\frac{\\pi}{2} - x$ و $\\frac{\\pi}{2} + x$."
+    ],
+    "prerequisites": [
+      "جيب التمام والجيب والظل لزاوية حادة في مثلث قائم الزاوية.",
+      "مبرهنة فيثاغورس.",
+      "التماثل بالنسبة لمستقيم والتماثل بالنسبة لنقطة."
+    ],
+    "lesson": [
+      {
+        "title": "الراديان",
+        "body": "<p><b>الراديان</b> وحدة لقياس الزوايا. الزاوية التي قياسها 1 راديان تحصر، على دائرة شعاعها $r$، قوسا طوله $r$.</p><p>نصف دورة قياسه $180°$، وهو أيضا $\\pi$ راديان. إذن:</p><p>$\\pi \\text{ rad} = 180°$، وللتحويل: القياس بالراديان $= \\dfrac{\\pi}{180} \\times$ القياس بالدرجات.</p><ul><li>$30° = \\frac{\\pi}{6}$، $45° = \\frac{\\pi}{4}$، $60° = \\frac{\\pi}{3}$، $90° = \\frac{\\pi}{2}$.</li><li>$120° = \\frac{2\\pi}{3}$، $180° = \\pi$، $360° = 2\\pi$.</li></ul><p>على دائرة شعاعها $r$، طول قوس زاويته $\\theta$ راديان هو $\\ell = r\\theta$.</p>",
+        "key": "$\\pi \\text{ rad} = 180°$",
+        "check": { "q": "حوّل $150°$ إلى الراديان.", "a": "$150 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{6}$." }
+      },
+      {
+        "title": "الدائرة المثلثية",
+        "body": "<p>نعتبر معلما متعامدا ممنظما $(O, \\vec{i}, \\vec{j})$. نضع $I(1;0)$ و $J(0;1)$.</p><p><b>الدائرة المثلثية</b> هي الدائرة التي مركزها $O$ وشعاعها $1$، موجهة في <b>المنحى المباشر</b> (المنحى الموجب): عكس منحى دوران عقارب الساعة.</p><p>عندما ننطلق من $I$ وندور في المنحى المباشر، نصل إلى $J$ بعد ربع دورة ($\\frac{\\pi}{2}$)، ثم إلى النقطة $(-1;0)$ بعد نصف دورة ($\\pi$)، ثم إلى النقطة $(0;-1)$ بعد ثلاثة أرباع دورة ($\\frac{3\\pi}{2}$).</p><p>محيط الدائرة هو $2\\pi \\times 1 = 2\\pi$: دورة كاملة توافق $2\\pi$.</p>",
+        "key": "الشعاع 1، المركز $O$، المنحى المباشر = عكس منحى عقارب الساعة",
+        "check": { "q": "إلى أي نقطة من الدائرة المثلثية نصل إذا انطلقنا من $I$ وقطعنا $\\pi$ في المنحى المباشر؟", "a": "النقطة $(-1;0)$، المقابلة قطريا للنقطة $I$." }
+      },
+      {
+        "title": "الأفصول المنحني",
+        "body": "<p>«نلف» المستقيم العددي على الدائرة، انطلاقا من $I$. لكل عدد حقيقي $x$ توافق نقطة $M$ من الدائرة. نقول إن $x$ <b>أفصول منحني</b> للنقطة $M$.</p><p>للنقطة ما لا نهاية من الأفاصيل المنحنية، لأنه يمكن إضافة دورات. إذا كان $x$ أفصولا للنقطة $M$، فإن جميع أفاصيلها هي $x + 2k\\pi$، مع $k \\in \\mathbb{Z}$.</p><p>من بينها، أفصول واحد فقط ينتمي إلى المجال $]-\\pi;\\pi]$. إنه <b>الأفصول المنحني الرئيسي</b>.</p><p>مثال: $\\frac{7\\pi}{3} = \\frac{\\pi}{3} + 2\\pi$. الأفصول الرئيسي هو $\\frac{\\pi}{3}$.</p>",
+        "key": "أفاصيل $M$: $x + 2k\\pi$ ($k \\in \\mathbb{Z}$) ؛ الرئيسي في $]-\\pi;\\pi]$",
+        "check": { "q": "حدد الأفصول المنحني الرئيسي للنقطة التي أفصولها $\\frac{17\\pi}{6}$.", "a": "$\\frac{17\\pi}{6} - 2\\pi = \\frac{17\\pi}{6} - \\frac{12\\pi}{6} = \\frac{5\\pi}{6}$، و $\\frac{5\\pi}{6} \\in ]-\\pi;\\pi]$." }
+      },
+      {
+        "title": "جيب التمام وجيب عدد حقيقي",
+        "body": "<p>لتكن $M$ النقطة من الدائرة المثلثية التي أفصولها المنحني $x$. حسب التعريف:</p><ul><li>$\\cos x$ هو <b>أفصول</b> النقطة $M$؛</li><li>$\\sin x$ هو <b>أرتوب</b> النقطة $M$.</li></ul><p>إذن $M(\\cos x \\,;\\, \\sin x)$.</p><p>خاصيات، لكل عدد حقيقي $x$ ولكل $k \\in \\mathbb{Z}$:</p><ul><li>$-1 \\le \\cos x \\le 1$ و $-1 \\le \\sin x \\le 1$.</li><li>$\\cos(x + 2k\\pi) = \\cos x$ و $\\sin(x + 2k\\pi) = \\sin x$.</li><li>$\\cos^2 x + \\sin^2 x = 1$ (إنها مبرهنة فيثاغورس، لأن $OM = 1$).</li></ul><p>الإشارات: إذا كان $x \\in [0;\\frac{\\pi}{2}]$، فإن cos و sin موجبان. إذا كان $x \\in [\\frac{\\pi}{2};\\pi]$، فإن cos سالب و sin موجب.</p>",
+        "key": "$M(\\cos x \\,;\\, \\sin x)$ و $\\cos^2 x + \\sin^2 x = 1$",
+        "check": { "q": "نعلم أن $\\sin x = \\frac{3}{5}$ و $x \\in [0;\\frac{\\pi}{2}]$. احسب $\\cos x$.", "a": "$\\cos^2 x = 1 - \\frac{9}{25} = \\frac{16}{25}$. بما أن $\\cos x \\ge 0$، فإن $\\cos x = \\frac{4}{5}$." }
+      },
+      {
+        "title": "الظل",
+        "body": "<p>إذا كان $\\cos x \\ne 0$، فإن <b>ظل</b> $x$ هو: $\\tan x = \\dfrac{\\sin x}{\\cos x}$.</p><p>يكون معرفا إذا وفقط إذا كان $x \\ne \\frac{\\pi}{2} + k\\pi$، مع $k \\in \\mathbb{Z}$.</p><p>خاصيات:</p><ul><li>$\\tan(x + k\\pi) = \\tan x$.</li><li>$1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$.</li></ul><p>برهان الخاصية الثانية: $1 + \\frac{\\sin^2 x}{\\cos^2 x} = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\frac{1}{\\cos^2 x}$.</p><p>قراءة هندسية: المستقيم $(OM)$ يقطع المماس للدائرة في $I$ في النقطة $T(1 \\,;\\, \\tan x)$.</p>",
+        "key": "$\\tan x = \\dfrac{\\sin x}{\\cos x}$ و $1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$",
+        "check": { "q": "إذا كان $\\tan x = 2$، فكم يساوي $\\cos^2 x$؟", "a": "$\\frac{1}{\\cos^2 x} = 1 + 4 = 5$، إذن $\\cos^2 x = \\frac{1}{5}$." }
+      },
+      {
+        "title": "القيم الاعتيادية",
+        "body": "<p>يجب حفظ هذا الجدول:</p><table><tr><th>$x$</th><th>$0$</th><th>$\\frac{\\pi}{6}$</th><th>$\\frac{\\pi}{4}$</th><th>$\\frac{\\pi}{3}$</th><th>$\\frac{\\pi}{2}$</th></tr><tr><td>$\\cos x$</td><td>$1$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{1}{2}$</td><td>$0$</td></tr><tr><td>$\\sin x$</td><td>$0$</td><td>$\\frac{1}{2}$</td><td>$\\frac{\\sqrt{2}}{2}$</td><td>$\\frac{\\sqrt{3}}{2}$</td><td>$1$</td></tr><tr><td>$\\tan x$</td><td>$0$</td><td>$\\frac{\\sqrt{3}}{3}$</td><td>$1$</td><td>$\\sqrt{3}$</td><td>غير معرف</td></tr></table><p>طريقة للحفظ: سطر الجيوب يُقرأ $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$. وسطر جيوب التمام هو نفسه، بالترتيب المعاكس.</p><p>احفظ أيضا: $\\cos \\pi = -1$ و $\\sin \\pi = 0$.</p>",
+        "key": "$\\sin x$: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$",
+        "check": { "q": "أعط $\\cos\\frac{\\pi}{6}$ و $\\sin\\frac{\\pi}{3}$.", "a": "كلاهما يساوي $\\frac{\\sqrt{3}}{2}$." }
+      },
+      {
+        "title": "العلاقات مع $-x$ و $\\pi - x$ و $\\pi + x$",
+        "body": "<p>لتكن $M$ النقطة التي أفصولها $x$ على الدائرة.</p><ul><li>النقطة التي أفصولها $-x$ هي مماثلة $M$ بالنسبة لمحور الأفاصيل: $\\cos(-x) = \\cos x$، $\\sin(-x) = -\\sin x$، $\\tan(-x) = -\\tan x$.</li><li>النقطة التي أفصولها $\\pi - x$ هي مماثلة $M$ بالنسبة لمحور الأراتيب: $\\cos(\\pi - x) = -\\cos x$، $\\sin(\\pi - x) = \\sin x$، $\\tan(\\pi - x) = -\\tan x$.</li><li>النقطة التي أفصولها $\\pi + x$ هي مماثلة $M$ بالنسبة للنقطة $O$: $\\cos(\\pi + x) = -\\cos x$، $\\sin(\\pi + x) = -\\sin x$، $\\tan(\\pi + x) = \\tan x$.</li></ul><p>مثال: $\\cos\\frac{3\\pi}{4} = \\cos\\left(\\pi - \\frac{\\pi}{4}\\right) = -\\cos\\frac{\\pi}{4} = -\\frac{\\sqrt{2}}{2}$.</p>",
+        "key": "$\\cos(\\pi - x) = -\\cos x$، $\\sin(\\pi - x) = \\sin x$، $\\cos(\\pi + x) = -\\cos x$، $\\sin(\\pi + x) = -\\sin x$",
+        "check": { "q": "احسب $\\sin\\frac{7\\pi}{6}$.", "a": "$\\sin\\left(\\pi + \\frac{\\pi}{6}\\right) = -\\sin\\frac{\\pi}{6} = -\\frac{1}{2}$." }
+      },
+      {
+        "title": "العلاقات مع $\\frac{\\pi}{2} - x$ و $\\frac{\\pi}{2} + x$",
+        "body": "<p>النقطة التي أفصولها $\\frac{\\pi}{2} - x$ هي مماثلة $M$ بالنسبة للمستقيم الذي معادلته $y = x$. جيب التمام والجيب يتبادلان:</p><ul><li>$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$ و $\\sin\\left(\\frac{\\pi}{2} - x\\right) = \\cos x$.</li><li>$\\tan\\left(\\frac{\\pi}{2} - x\\right) = \\dfrac{1}{\\tan x}$ (إذا كان $\\tan x$ معرفا وغير منعدم).</li></ul><p>بالنسبة لـ $\\frac{\\pi}{2} + x$:</p><ul><li>$\\cos\\left(\\frac{\\pi}{2} + x\\right) = -\\sin x$ و $\\sin\\left(\\frac{\\pi}{2} + x\\right) = \\cos x$.</li></ul><p>مثال: $\\cos\\frac{\\pi}{3} = \\cos\\left(\\frac{\\pi}{2} - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$. وهذا يوافق الجدول.</p>",
+        "key": "$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$، $\\sin\\left(\\frac{\\pi}{2} - x\\right) = \\cos x$، $\\cos\\left(\\frac{\\pi}{2} + x\\right) = -\\sin x$، $\\sin\\left(\\frac{\\pi}{2} + x\\right) = \\cos x$",
+        "check": { "q": "بسّط $\\cos\\left(\\frac{\\pi}{2} + x\\right) + \\sin x$.", "a": "$-\\sin x + \\sin x = 0$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "حساب cos و sin لزاوية مرتبطة",
+        "problem": "احسب $\\cos\\frac{5\\pi}{6}$ و $\\sin\\frac{5\\pi}{6}$.",
+        "steps": [
+          { "do": "نكتب $\\frac{5\\pi}{6} = \\pi - \\frac{\\pi}{6}$.", "why": "نُظهر قيمة اعتيادية." },
+          { "do": "$\\cos\\frac{5\\pi}{6} = \\cos\\left(\\pi - \\frac{\\pi}{6}\\right) = -\\cos\\frac{\\pi}{6} = -\\frac{\\sqrt{3}}{2}$.", "why": "نستعمل $\\cos(\\pi - x) = -\\cos x$." },
+          { "do": "$\\sin\\frac{5\\pi}{6} = \\sin\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2}$.", "why": "نستعمل $\\sin(\\pi - x) = \\sin x$." },
+          { "do": "مراقبة: $\\frac{5\\pi}{6} \\in [\\frac{\\pi}{2};\\pi]$، إذن cos سالب و sin موجب.", "why": "الإشارات المحصل عليها منسجمة." }
+        ],
+        "answer": "$\\cos\\frac{5\\pi}{6} = -\\frac{\\sqrt{3}}{2}$ و $\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$."
+      },
+      {
+        "title": "إيجاد cos و tan انطلاقا من sin",
+        "problem": "نعلم أن $\\sin x = \\frac{3}{5}$ و $x \\in [\\frac{\\pi}{2};\\pi]$. احسب $\\cos x$ و $\\tan x$.",
+        "steps": [
+          { "do": "$\\cos^2 x = 1 - \\sin^2 x = 1 - \\frac{9}{25} = \\frac{16}{25}$.", "why": "نستعمل $\\cos^2 x + \\sin^2 x = 1$." },
+          { "do": "إذن $\\cos x = \\frac{4}{5}$ أو $\\cos x = -\\frac{4}{5}$.", "why": "مربع يساوي $\\frac{16}{25}$ يعطي إمكانيتين." },
+          { "do": "على $[\\frac{\\pi}{2};\\pi]$، جيب التمام سالب، إذن $\\cos x = -\\frac{4}{5}$.", "why": "النقطة $M$ توجد على يسار محور الأراتيب." },
+          { "do": "$\\tan x = \\frac{\\sin x}{\\cos x} = \\frac{3}{5} \\times \\left(-\\frac{5}{4}\\right) = -\\frac{3}{4}$.", "why": "القسمة على كسر هي الضرب في مقلوبه." }
+        ],
+        "answer": "$\\cos x = -\\frac{4}{5}$ و $\\tan x = -\\frac{3}{4}$."
+      },
+      {
+        "title": "تبسيط تعبير",
+        "problem": "بسّط $A = \\cos(-x) + \\cos(\\pi - x) + \\sin(\\pi - x) + \\cos\\left(\\frac{\\pi}{2} - x\\right)$.",
+        "steps": [
+          { "do": "$\\cos(-x) = \\cos x$.", "why": "جيب التمام لا يتغير عندما نعوض $x$ بـ $-x$." },
+          { "do": "$\\cos(\\pi - x) = -\\cos x$ و $\\sin(\\pi - x) = \\sin x$.", "why": "تماثل بالنسبة لمحور الأراتيب." },
+          { "do": "$\\cos\\left(\\frac{\\pi}{2} - x\\right) = \\sin x$.", "why": "مع $\\frac{\\pi}{2} - x$، يتبادل cos و sin." },
+          { "do": "$A = \\cos x - \\cos x + \\sin x + \\sin x$.", "why": "نعوض كل حد." }
+        ],
+        "answer": "$A = 2\\sin x$."
+      },
+      {
+        "title": "الأفصول المنحني الرئيسي",
+        "problem": "حدد الأفصول المنحني الرئيسي للنقطة $M$ التي أفصولها $\\frac{29\\pi}{4}$.",
+        "steps": [
+          { "do": "نبحث عن $k \\in \\mathbb{Z}$ بحيث $\\frac{29\\pi}{4} - 2k\\pi \\in ]-\\pi;\\pi]$.", "why": "حذف دورات كاملة لا يغير النقطة." },
+          { "do": "$2\\pi = \\frac{8\\pi}{4}$. نحذف 4 دورات: $\\frac{29\\pi}{4} - \\frac{32\\pi}{4} = -\\frac{3\\pi}{4}$.", "why": "$\\frac{32\\pi}{4} = 8\\pi$ هو أقرب مضاعف لـ $2\\pi$." },
+          { "do": "$-\\frac{3\\pi}{4} \\in ]-\\pi;\\pi]$.", "why": "إنه فعلا في المجال المطلوب." },
+          { "do": "مراقبة: $-\\frac{3\\pi}{4} + 8\\pi = \\frac{-3\\pi + 32\\pi}{4} = \\frac{29\\pi}{4}$.", "why": "نجد الأفصول الأصلي." }
+        ],
+        "answer": "الأفصول المنحني الرئيسي هو $-\\frac{3\\pi}{4}$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\cos(\\pi - x) = \\cos x$.", "right": "$\\cos(\\pi - x) = -\\cos x$.", "why": "النقطتان اللتان أفصولاهما $x$ و $\\pi - x$ متماثلتان بالنسبة لمحور الأراتيب: أفصولاهما متقابلان." },
+      { "wrong": "$\\sin(-x) = \\sin x$.", "right": "$\\sin(-x) = -\\sin x$.", "why": "النقطتان اللتان أفصولاهما $x$ و $-x$ متماثلتان بالنسبة لمحور الأفاصيل: أرتوباهما متقابلان." },
+      { "wrong": "$\\cos x = 1 - \\sin x$.", "right": "$\\cos^2 x = 1 - \\sin^2 x$، ثم $\\cos x = \\pm\\sqrt{1 - \\sin^2 x}$ حسب الإشارة.", "why": "العلاقة تخص المربعات. وإشارة $\\cos x$ تتعلق بمجال $x$." },
+      { "wrong": "الأفصول المنحني الرئيسي لـ $\\frac{7\\pi}{4}$ هو $\\frac{7\\pi}{4}$.", "right": "إنه $\\frac{7\\pi}{4} - 2\\pi = -\\frac{\\pi}{4}$.", "why": "الأفصول الرئيسي يجب أن ينتمي إلى $]-\\pi;\\pi]$، و $\\frac{7\\pi}{4} > \\pi$." },
+      { "wrong": "$\\sin\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.", "right": "$\\sin\\frac{\\pi}{6} = \\frac{1}{2}$.", "why": "$\\cos\\frac{\\pi}{6}$ هو الذي يساوي $\\frac{\\sqrt{3}}{2}$. فكر في الزاوية الصغيرة: جيبها صغير." }
+    ],
+    "practice": [
+      { "level": 1, "q": "حوّل $135°$ إلى الراديان، ثم $\\frac{5\\pi}{3}$ rad إلى الدرجات.", "hints": ["اضرب في $\\frac{\\pi}{180}$ للتحويل إلى الراديان.", "عوض $\\pi$ بـ $180°$ للتحويل إلى الدرجات."], "answer": "$135° = \\frac{3\\pi}{4}$ و $\\frac{5\\pi}{3} = \\frac{5 \\times 180°}{3} = 300°$." },
+      { "level": 1, "q": "أعط $\\cos\\frac{\\pi}{3}$ و $\\sin\\frac{\\pi}{4}$ و $\\tan\\frac{\\pi}{6}$.", "hints": ["استعمل جدول القيم الاعتيادية."], "answer": "$\\cos\\frac{\\pi}{3} = \\frac{1}{2}$، $\\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$، $\\tan\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{3}$." },
+      { "level": 2, "q": "حدد الأفصول المنحني الرئيسي للنقطة التي أفصولها $\\frac{31\\pi}{6}$.", "hints": ["$2\\pi = \\frac{12\\pi}{6}$.", "احذف مضاعفات $\\frac{12\\pi}{6}$ حتى تصل إلى $]-\\pi;\\pi]$."], "answer": "$\\frac{31\\pi}{6} - \\frac{36\\pi}{6} = -\\frac{5\\pi}{6}$ (حذفنا $6\\pi$)." },
+      { "level": 2, "q": "احسب $\\cos\\frac{3\\pi}{4}$ و $\\sin\\frac{7\\pi}{6}$ و $\\tan\\frac{2\\pi}{3}$.", "hints": ["$\\frac{3\\pi}{4} = \\pi - \\frac{\\pi}{4}$ و $\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6}$.", "$\\frac{2\\pi}{3} = \\pi - \\frac{\\pi}{3}$."], "answer": "$\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$، $\\sin\\frac{7\\pi}{6} = -\\frac{1}{2}$، $\\tan\\frac{2\\pi}{3} = -\\sqrt{3}$." },
+      { "level": 3, "q": "نعلم أن $\\cos x = -\\frac{1}{3}$ و $x \\in [-\\pi;0]$. احسب $\\sin x$ و $\\tan x$.", "hints": ["$\\sin^2 x = 1 - \\cos^2 x$.", "على $[-\\pi;0]$، النقطة توجد تحت محور الأفاصيل: $\\sin x \\le 0$."], "answer": "$\\sin^2 x = \\frac{8}{9}$، إذن $\\sin x = -\\frac{2\\sqrt{2}}{3}$. ثم $\\tan x = \\frac{-2\\sqrt{2}/3}{-1/3} = 2\\sqrt{2}$." },
+      { "level": 3, "q": "بيّن أنه لكل عدد حقيقي $x$: $(\\cos x + \\sin x)^2 + (\\cos x - \\sin x)^2 = 2$.", "hints": ["انشر المربعين باستعمال المتطابقات الهامة.", "الجداءات المضاعفة تتلاشى."], "answer": "نحصل على $\\cos^2 x + 2\\cos x\\sin x + \\sin^2 x + \\cos^2 x - 2\\cos x\\sin x + \\sin^2 x = 2(\\cos^2 x + \\sin^2 x) = 2$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "قياس $60°$ بالراديان هو:", "choices": ["$\\frac{\\pi}{6}$", "$\\frac{\\pi}{3}$", "$\\frac{2\\pi}{3}$", "$\\frac{\\pi}{4}$"], "answer": 1, "explain": "$60 \\times \\frac{\\pi}{180} = \\frac{\\pi}{3}$." },
+      { "level": 1, "q": "$\\sin\\frac{\\pi}{6} = $", "choices": ["$\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{2}}{2}$", "$1$"], "answer": 0, "explain": "حسب جدول القيم الاعتيادية، $\\sin\\frac{\\pi}{6} = \\frac{1}{2}$." },
+      { "level": 1, "q": "$\\cos\\frac{\\pi}{2} = $", "choices": ["$1$", "$-1$", "$0$", "$\\frac{1}{2}$"], "answer": 2, "explain": "النقطة التي أفصولها $\\frac{\\pi}{2}$ هي $J(0;1)$. أفصولها 0." },
+      { "level": 1, "q": "لكل عدد حقيقي $x$، $\\cos^2 x + \\sin^2 x = $", "choices": ["$0$", "$2$", "$1$", "$\\tan^2 x$"], "answer": 2, "explain": "إنها العلاقة الأساسية، وهي ناتجة عن $OM = 1$." },
+      { "level": 2, "q": "$\\cos(\\pi - x) = $", "choices": ["$-\\cos x$", "$\\cos x$", "$\\sin x$", "$-\\sin x$"], "answer": 0, "explain": "النقطتان اللتان أفصولاهما $x$ و $\\pi - x$ متماثلتان بالنسبة لمحور الأراتيب." },
+      { "level": 2, "q": "$\\sin\\left(\\frac{\\pi}{2} - x\\right) = $", "choices": ["$\\sin x$", "$-\\cos x$", "$\\cos x$", "$-\\sin x$"], "answer": 2, "explain": "مع $\\frac{\\pi}{2} - x$، يتبادل الجيب وجيب التمام." },
+      { "level": 2, "q": "الأفصول المنحني الرئيسي لـ $\\frac{9\\pi}{4}$ هو:", "choices": ["$\\frac{9\\pi}{4}$", "$\\frac{\\pi}{4}$", "$-\\frac{\\pi}{4}$", "$\\frac{5\\pi}{4}$"], "answer": 1, "explain": "$\\frac{9\\pi}{4} - 2\\pi = \\frac{\\pi}{4}$، وهو ينتمي إلى $]-\\pi;\\pi]$." },
+      { "level": 2, "q": "$\\tan\\frac{\\pi}{3} = $", "choices": ["$\\frac{\\sqrt{3}}{3}$", "$1$", "$\\frac{\\sqrt{3}}{2}$", "$\\sqrt{3}$"], "answer": 3, "explain": "$\\tan\\frac{\\pi}{3} = \\frac{\\sqrt{3}/2}{1/2} = \\sqrt{3}$." },
+      { "level": 2, "q": "على دائرة شعاعها 3، طول قوس زاويته $\\frac{\\pi}{3}$ rad هو:", "choices": ["$\\pi$", "$3\\pi$", "$\\frac{\\pi}{9}$", "$60$"], "answer": 0, "explain": "$\\ell = r\\theta = 3 \\times \\frac{\\pi}{3} = \\pi$." },
+      { "level": 3, "q": "$\\cos\\frac{2\\pi}{3} = $", "choices": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{\\sqrt{3}}{2}$", "$\\frac{\\sqrt{3}}{2}$"], "answer": 0, "explain": "$\\cos\\left(\\pi - \\frac{\\pi}{3}\\right) = -\\cos\\frac{\\pi}{3} = -\\frac{1}{2}$." },
+      { "level": 3, "q": "إذا كان $\\sin x = \\frac{4}{5}$ و $x \\in [\\frac{\\pi}{2};\\pi]$، فإن $\\cos x = $", "choices": ["$\\frac{3}{5}$", "$-\\frac{3}{5}$", "$\\frac{1}{5}$", "$-\\frac{1}{5}$"], "answer": 1, "explain": "$\\cos^2 x = 1 - \\frac{16}{25} = \\frac{9}{25}$. على $[\\frac{\\pi}{2};\\pi]$، $\\cos x \\le 0$، إذن $\\cos x = -\\frac{3}{5}$." },
+      { "level": 3, "q": "$\\sin(\\pi + x) + \\sin(-x) = $", "choices": ["$0$", "$2\\sin x$", "$-2\\sin x$", "$-2\\cos x$"], "answer": 2, "explain": "$\\sin(\\pi + x) = -\\sin x$ و $\\sin(-x) = -\\sin x$. المجموع يساوي $-2\\sin x$." },
+      { "level": 3, "q": "إذا كان $\\cos x = \\frac{1}{2}$، فإن $1 + \\tan^2 x = $", "choices": ["$2$", "$4$", "$\\frac{1}{4}$", "$\\frac{5}{4}$"], "answer": 1, "explain": "$1 + \\tan^2 x = \\frac{1}{\\cos^2 x} = \\frac{1}{1/4} = 4$." }
+    ],
+    "cards": [
+      { "front": "التحويل بين الدرجات والراديان", "back": "$\\pi \\text{ rad} = 180°$" },
+      { "front": "طول قوس زاويته $\\theta$ (الشعاع $r$)", "back": "$\\ell = r\\theta$ ($\\theta$ بالراديان)" },
+      { "front": "الأفاصيل المنحنية لنفس النقطة", "back": "$x + 2k\\pi$، مع $k \\in \\mathbb{Z}$" },
+      { "front": "مجال الأفصول المنحني الرئيسي", "back": "$]-\\pi;\\pi]$" },
+      { "front": "إحداثيتا النقطة $M$ التي أفصولها $x$", "back": "$M(\\cos x \\,;\\, \\sin x)$" },
+      { "front": "العلاقة الأساسية", "back": "$\\cos^2 x + \\sin^2 x = 1$" },
+      { "front": "العلاقة بين $\\tan$ و $\\cos$", "back": "$1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$" },
+      { "front": "$\\cos$ و $\\sin$ و $\\tan$ للعدد $\\frac{\\pi}{4}$", "back": "$\\frac{\\sqrt{2}}{2}$، $\\frac{\\sqrt{2}}{2}$، $1$" },
+      { "front": "$\\cos(-x)$ و $\\sin(-x)$", "back": "$\\cos x$ و $-\\sin x$" },
+      { "front": "$\\cos(\\pi + x)$ و $\\sin(\\pi + x)$", "back": "$-\\cos x$ و $-\\sin x$" },
+      { "front": "$\\cos\\left(\\frac{\\pi}{2} + x\\right)$ و $\\sin\\left(\\frac{\\pi}{2} + x\\right)$", "back": "$-\\sin x$ و $\\cos x$" }
+    ],
+    "summary": [
+      "$\\pi \\text{ rad} = 180°$ ؛ طول القوس $\\ell = r\\theta$.",
+      "الدائرة المثلثية: المركز $O$، الشعاع 1، المنحى المباشر.",
+      "أفاصيل نقطة: $x + 2k\\pi$ ؛ الرئيسي ينتمي إلى $]-\\pi;\\pi]$.",
+      "$M(\\cos x \\,;\\, \\sin x)$، $\\cos^2 x + \\sin^2 x = 1$، $\\tan x = \\frac{\\sin x}{\\cos x}$.",
+      "$1 + \\tan^2 x = \\frac{1}{\\cos^2 x}$.",
+      "$-x$: تتغير إشارة sin. $\\pi - x$: تتغير إشارة cos. $\\pi + x$: تتغير إشارتاهما معا.",
+      "$\\frac{\\pi}{2} - x$: يتبادل cos و sin. $\\frac{\\pi}{2} + x$: $\\cos \\to -\\sin$ و $\\sin \\to \\cos$."
+    ]
+  }
+}

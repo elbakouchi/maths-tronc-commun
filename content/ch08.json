@@ -1,0 +1,335 @@
+{
+  "id": "ch08",
+  "section": 9,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "📈",
+  "fr": {
+    "title": "La droite dans le plan",
+    "hook": "Sur une carte, une route droite relie deux villes. Avec deux nombres pour chaque ville, on peut écrire l'équation de cette route et savoir si un village est dessus. C'est ce que fait un GPS : il transforme la géométrie en calculs.",
+    "objectives": [
+      "Calculer les coordonnées d'un vecteur et du milieu d'un segment.",
+      "Utiliser le déterminant pour tester la colinéarité de deux vecteurs et l'alignement de trois points.",
+      "Écrire une représentation paramétrique et une équation cartésienne d'une droite.",
+      "Trouver le coefficient directeur et l'équation réduite d'une droite.",
+      "Étudier le parallélisme et l'intersection de deux droites."
+    ],
+    "prerequisites": [
+      "Les vecteurs : somme, produit par un réel, relation de Chasles.",
+      "Résoudre une équation du premier degré : $2x - 6 = 0 \\iff x = 3$.",
+      "Placer un point dans un repère."
+    ],
+    "lesson": [
+      {
+        "title": "Repère et coordonnées",
+        "body": "<p>Un <b>repère</b> du plan est formé d'un point $O$ (l'origine) et de deux vecteurs non colinéaires $\\vec{i}$ et $\\vec{j}$. On le note $(O, \\vec{i}, \\vec{j})$.</p><p>Un point $M$ a pour coordonnées $(x;y)$ si $\\overrightarrow{OM} = x\\vec{i} + y\\vec{j}$. Le nombre $x$ est l'<b>abscisse</b>, le nombre $y$ est l'<b>ordonnée</b>.</p><p>Un vecteur $\\vec{u} = a\\vec{i} + b\\vec{j}$ a pour coordonnées $\\vec{u}(a;b)$.</p><p>Pour deux points $A$ et $B$ : $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$. On fait toujours « arrivée moins départ ».</p><p>Exemple : $A(1;2)$ et $B(4;-1)$ donnent $\\overrightarrow{AB}(3;-3)$.</p><p>Si $\\vec{u}(a;b)$, $\\vec{v}(a';b')$ et $k$ est un réel : $\\vec{u}+\\vec{v}(a+a' \\,;\\, b+b')$ et $k\\vec{u}(ka;kb)$.</p>",
+        "key": "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$",
+        "check": { "q": "Calcule les coordonnées de $\\overrightarrow{AB}$ avec $A(-2;5)$ et $B(3;1)$.", "a": "$\\overrightarrow{AB}(3-(-2) \\,;\\, 1-5) = (5;-4)$." }
+      },
+      {
+        "title": "Milieu et distance",
+        "body": "<p>Le <b>milieu</b> $I$ du segment $[AB]$ a pour coordonnées : $I\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$. On fait la moyenne des abscisses et la moyenne des ordonnées.</p><p>Si le repère est <b>orthonormé</b> (les vecteurs $\\vec{i}$ et $\\vec{j}$ sont perpendiculaires et de longueur 1), la distance est : $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</p><p>Exemple : $A(1;2)$ et $B(4;6)$. Le milieu est $I\\left(\\frac{5}{2};4\\right)$. La distance est $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "key": "$I\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$",
+        "check": { "q": "Donne le milieu de $[AB]$ avec $A(-3;4)$ et $B(5;0)$.", "a": "$I\\left(\\frac{-3+5}{2};\\frac{4+0}{2}\\right) = (1;2)$." }
+      },
+      {
+        "title": "Déterminant et colinéarité",
+        "body": "<p>Le <b>déterminant</b> des vecteurs $\\vec{u}(a;b)$ et $\\vec{v}(a';b')$ est le nombre :</p><p>$\\det(\\vec{u},\\vec{v}) = \\begin{vmatrix} a & a' \\\\ b & b' \\end{vmatrix} = ab' - a'b$.</p><p>On multiplie « en croix » puis on soustrait.</p><p><b>Propriété :</b> $\\vec{u}$ et $\\vec{v}$ sont colinéaires si et seulement si $\\det(\\vec{u},\\vec{v}) = 0$.</p><ul><li>$\\vec{u}(2;3)$ et $\\vec{v}(4;6)$ : $2\\times6 - 4\\times3 = 0$, donc ils sont colinéaires.</li><li>$\\vec{u}(1;2)$ et $\\vec{v}(3;1)$ : $1\\times1 - 3\\times2 = -5 \\ne 0$, donc ils ne sont pas colinéaires.</li></ul><p><b>Alignement :</b> trois points $A$, $B$, $C$ sont alignés si et seulement si $\\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 0$.</p>",
+        "key": "$\\vec{u}$ et $\\vec{v}$ colinéaires $\\iff ab' - a'b = 0$",
+        "check": { "q": "Les points $A(1;1)$, $B(2;3)$ et $C(4;7)$ sont-ils alignés ?", "a": "Oui. $\\overrightarrow{AB}(1;2)$, $\\overrightarrow{AC}(3;6)$ et $1\\times6 - 3\\times2 = 0$." }
+      },
+      {
+        "title": "Représentation paramétrique",
+        "body": "<p>Un <b>vecteur directeur</b> d'une droite $(D)$ est un vecteur non nul qui a la même direction que $(D)$.</p><p>Soit $(D)$ la droite qui passe par $A(x_A;y_A)$ et de vecteur directeur $\\vec{u}(a;b)$. Un point $M(x;y)$ est sur $(D)$ si et seulement si il existe un réel $t$ tel que $\\overrightarrow{AM} = t\\vec{u}$.</p><p>Cela donne la <b>représentation paramétrique</b> : $\\begin{cases} x = x_A + at \\\\ y = y_A + bt \\end{cases}$ avec $t \\in \\mathbb{R}$.</p><p>Exemple : $A(1;-2)$ et $\\vec{u}(3;1)$ donnent $\\begin{cases} x = 1 + 3t \\\\ y = -2 + t \\end{cases}$. Pour $t = 1$, on obtient le point $(4;-1)$ de la droite.</p>",
+        "key": "$\\begin{cases} x = x_A + at \\\\ y = y_A + bt \\end{cases}$, $t \\in \\mathbb{R}$",
+        "check": { "q": "Le point $(7;0)$ est-il sur la droite $\\begin{cases} x = 1 + 3t \\\\ y = -2 + t \\end{cases}$ ?", "a": "Oui. Avec $t = 2$ : $x = 1 + 6 = 7$ et $y = -2 + 2 = 0$." }
+      },
+      {
+        "title": "Équation cartésienne",
+        "body": "<p>Toute droite a une équation de la forme $ax + by + c = 0$, avec $(a;b) \\ne (0;0)$ ($a$ et $b$ ne sont pas nuls en même temps). C'est une <b>équation cartésienne</b>.</p><p>Le vecteur $\\vec{u}(-b;a)$ est un vecteur directeur de cette droite.</p><p><b>Méthode :</b> $M(x;y)$ est sur la droite qui passe par $A$ et de vecteur directeur $\\vec{u}$ si et seulement si $\\det(\\overrightarrow{AM},\\vec{u}) = 0$.</p><p>Exemple : $A(1;-2)$ et $\\vec{u}(3;1)$. On a $\\overrightarrow{AM}(x-1;y+2)$. Donc $(x-1)\\times1 - 3(y+2) = 0$, soit $x - 3y - 7 = 0$.</p><p>Vérification avec $A$ : $1 - 3\\times(-2) - 7 = 1 + 6 - 7 = 0$.</p>",
+        "key": "$(D) : ax + by + c = 0$ a pour vecteur directeur $\\vec{u}(-b;a)$",
+        "check": { "q": "Donne un vecteur directeur de la droite $2x - 5y + 1 = 0$.", "a": "Ici $a = 2$ et $b = -5$, donc $\\vec{u}(-b;a) = (5;2)$." }
+      },
+      {
+        "title": "Coefficient directeur et équation réduite",
+        "body": "<p>Si $b \\ne 0$, on peut isoler $y$ dans $ax + by + c = 0$. On obtient l'<b>équation réduite</b> $y = mx + p$.</p><ul><li>$m$ est le <b>coefficient directeur</b> (la pente).</li><li>$p$ est l'<b>ordonnée à l'origine</b> : la droite coupe l'axe des ordonnées au point $(0;p)$.</li><li>Le vecteur $\\vec{u}(1;m)$ est un vecteur directeur.</li></ul><p>Pour la droite $(AB)$ avec $x_A \\ne x_B$ : $m = \\dfrac{y_B - y_A}{x_B - x_A}$.</p><p>Si $b = 0$, la droite est <b>verticale</b>. Son équation est $x = k$ et elle n'a pas de coefficient directeur.</p><p>Exemple : $A(1;2)$ et $B(3;8)$. On a $m = \\frac{8-2}{3-1} = 3$. Donc $y = 3x + p$. Avec $A$ : $2 = 3 + p$, donc $p = -1$. L'équation réduite est $y = 3x - 1$.</p>",
+        "key": "$y = mx + p$ avec $m = \\dfrac{y_B - y_A}{x_B - x_A}$",
+        "check": { "q": "Quel est le coefficient directeur de la droite $4x + 2y - 6 = 0$ ?", "a": "$2y = -4x + 6$, donc $y = -2x + 3$ et $m = -2$." }
+      },
+      {
+        "title": "Droites parallèles",
+        "body": "<p>Deux droites sont <b>parallèles</b> si leurs vecteurs directeurs sont colinéaires.</p><p>Avec les équations cartésiennes $(D) : ax + by + c = 0$ et $(D') : a'x + b'y + c' = 0$ :</p><p>$(D) \\parallel (D') \\iff ab' - a'b = 0$.</p><p>Avec les équations réduites $y = mx + p$ et $y = m'x + p'$ : les droites sont parallèles si et seulement si $m = m'$. Si en plus $p = p'$, elles sont confondues.</p><p>Exemple : $y = 2x + 1$ et $4x - 2y + 5 = 0$. La deuxième s'écrit $y = 2x + \\frac{5}{2}$. Même pente 2, donc elles sont parallèles (et distinctes).</p>",
+        "key": "$(D) \\parallel (D') \\iff ab' - a'b = 0 \\iff m = m'$",
+        "check": { "q": "Les droites $3x - y + 1 = 0$ et $6x - 2y = 0$ sont-elles parallèles ?", "a": "Oui : $3\\times(-2) - 6\\times(-1) = -6 + 6 = 0$. Elles sont distinctes : $y = 3x + 1$ et $y = 3x$." }
+      },
+      {
+        "title": "Intersection de deux droites",
+        "body": "<p>Si $ab' - a'b \\ne 0$, les droites $(D)$ et $(D')$ sont <b>sécantes</b> : elles se coupent en un seul point.</p><p>Pour trouver ce point, on résout le système formé par les deux équations.</p><p>Exemple : $(D) : x + y - 3 = 0$ et $(D') : 2x - y = 0$.</p><ul><li>$1\\times(-1) - 2\\times1 = -3 \\ne 0$ : les droites sont sécantes.</li><li>La deuxième équation donne $y = 2x$.</li><li>On remplace dans la première : $x + 2x - 3 = 0$, donc $x = 1$ et $y = 2$.</li></ul><p>Le point d'intersection est $(1;2)$.</p>",
+        "key": "$ab' - a'b \\ne 0 \\iff$ un seul point d'intersection",
+        "check": { "q": "Trouve l'intersection des droites $y = x + 1$ et $y = -x + 5$.", "a": "$x + 1 = -x + 5$, donc $x = 2$ et $y = 3$. Le point est $(2;3)$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Équation cartésienne d'une droite (AB)",
+        "problem": "Dans un repère, on donne $A(2;1)$ et $B(4;5)$. Trouve une équation cartésienne de la droite $(AB)$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(4-2 \\,;\\, 5-1) = (2;4)$.", "why": "Ce vecteur est un vecteur directeur de $(AB)$." },
+          { "do": "Soit $M(x;y)$. Alors $\\overrightarrow{AM}(x-2;y-1)$.", "why": "On cherche une condition sur $x$ et $y$." },
+          { "do": "$M \\in (AB) \\iff \\det(\\overrightarrow{AM},\\overrightarrow{AB}) = 0 \\iff (x-2)\\times4 - 2\\times(y-1) = 0$.", "why": "$M$ est sur la droite si $\\overrightarrow{AM}$ et $\\overrightarrow{AB}$ sont colinéaires." },
+          { "do": "On développe : $4x - 8 - 2y + 2 = 0$, soit $4x - 2y - 6 = 0$.", "why": "On regroupe les termes." },
+          { "do": "On divise par 2 : $2x - y - 3 = 0$.", "why": "Une équation plus simple décrit la même droite." },
+          { "do": "Vérification : $A$ donne $4 - 1 - 3 = 0$ et $B$ donne $8 - 5 - 3 = 0$.", "why": "Les deux points doivent vérifier l'équation." }
+        ],
+        "answer": "$(AB) : 2x - y - 3 = 0$."
+      },
+      {
+        "title": "Tester l'alignement de trois points",
+        "problem": "Les points $A(-1;2)$, $B(1;3)$ et $C(5;5)$ sont-ils alignés ?",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(1-(-1) \\,;\\, 3-2) = (2;1)$.", "why": "Arrivée moins départ." },
+          { "do": "$\\overrightarrow{AC}(5-(-1) \\,;\\, 5-2) = (6;3)$.", "why": "Même méthode." },
+          { "do": "$\\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 2\\times3 - 6\\times1 = 0$.", "why": "On applique $ab' - a'b$." },
+          { "do": "Le déterminant est nul, donc les vecteurs sont colinéaires.", "why": "C'est la propriété du déterminant." }
+        ],
+        "answer": "Oui, $A$, $B$ et $C$ sont alignés (on a même $\\overrightarrow{AC} = 3\\overrightarrow{AB}$)."
+      },
+      {
+        "title": "Point d'intersection de deux droites",
+        "problem": "Étudie l'intersection de $(D) : 2x + y - 5 = 0$ et $(D') : x - 3y + 1 = 0$.",
+        "steps": [
+          { "do": "$ab' - a'b = 2\\times(-3) - 1\\times1 = -7 \\ne 0$.", "why": "Le déterminant n'est pas nul, donc les droites sont sécantes." },
+          { "do": "De $(D)$ : $y = 5 - 2x$.", "why": "On isole une inconnue facile." },
+          { "do": "On remplace dans $(D')$ : $x - 3(5 - 2x) + 1 = 0$, soit $7x - 14 = 0$.", "why": "On obtient une équation à une seule inconnue." },
+          { "do": "Donc $x = 2$, puis $y = 5 - 4 = 1$.", "why": "On revient à l'expression de $y$." },
+          { "do": "Vérification dans $(D')$ : $2 - 3 + 1 = 0$.", "why": "Le point doit être sur les deux droites." }
+        ],
+        "answer": "Les droites se coupent au point $(2;1)$."
+      },
+      {
+        "title": "Droite parallèle passant par un point",
+        "problem": "Trouve l'équation réduite de la droite $(\\Delta)$ qui passe par $A(1;4)$ et qui est parallèle à $(D) : y = -2x + 7$.",
+        "steps": [
+          { "do": "$(\\Delta)$ a la même pente que $(D)$ : $m = -2$.", "why": "Deux droites parallèles ont le même coefficient directeur." },
+          { "do": "Donc $(\\Delta) : y = -2x + p$.", "why": "Il reste à trouver $p$." },
+          { "do": "$A \\in (\\Delta)$ : $4 = -2\\times1 + p$, donc $p = 6$.", "why": "Les coordonnées de $A$ vérifient l'équation." }
+        ],
+        "answer": "$(\\Delta) : y = -2x + 6$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\overrightarrow{AB}(x_A - x_B \\,;\\, y_A - y_B)$.", "right": "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$.", "why": "On fait toujours « arrivée moins départ ». L'erreur donne le vecteur $\\overrightarrow{BA}$." },
+      { "wrong": "Un vecteur directeur de $ax + by + c = 0$ est $(a;b)$.", "right": "Un vecteur directeur est $(-b;a)$.", "why": "Exemple : pour $x - y = 0$ (la droite $y = x$), $(1;1)$ est directeur, mais $(a;b) = (1;-1)$ ne l'est pas." },
+      { "wrong": "$m = \\dfrac{x_B - x_A}{y_B - y_A}$.", "right": "$m = \\dfrac{y_B - y_A}{x_B - x_A}$.", "why": "La pente, c'est la variation verticale divisée par la variation horizontale." },
+      { "wrong": "$\\det(\\vec{u},\\vec{v}) = ab' + a'b$.", "right": "$\\det(\\vec{u},\\vec{v}) = ab' - a'b$.", "why": "C'est une différence de deux produits en croix, pas une somme." },
+      { "wrong": "La droite $x = 3$ a pour coefficient directeur 0.", "right": "La droite $x = 3$ est verticale et n'a pas de coefficient directeur.", "why": "C'est la droite horizontale $y = 3$ qui a une pente nulle." }
+    ],
+    "practice": [
+      { "level": 1, "q": "On donne $A(3;-1)$ et $B(-1;5)$. Calcule les coordonnées de $\\overrightarrow{AB}$ et du milieu $I$ de $[AB]$.", "hints": ["$\\overrightarrow{AB}$ : arrivée moins départ.", "Milieu : moyenne des abscisses et moyenne des ordonnées."], "answer": "$\\overrightarrow{AB}(-4;6)$ et $I(1;2)$." },
+      { "level": 1, "q": "Les vecteurs $\\vec{u}(3;-6)$ et $\\vec{v}(-1;2)$ sont-ils colinéaires ?", "hints": ["Calcule $ab' - a'b$."], "answer": "Oui : $3\\times2 - (-1)\\times(-6) = 6 - 6 = 0$. On a $\\vec{u} = -3\\vec{v}$." },
+      { "level": 2, "q": "Trouve une équation cartésienne de la droite qui passe par $A(1;3)$ et de vecteur directeur $\\vec{u}(2;-1)$.", "hints": ["$\\overrightarrow{AM}(x-1;y-3)$.", "Écris $\\det(\\overrightarrow{AM},\\vec{u}) = 0$."], "answer": "$(x-1)(-1) - 2(y-3) = 0$, soit $x + 2y - 7 = 0$." },
+      { "level": 2, "q": "Trouve l'équation réduite de la droite $(AB)$ avec $A(-1;-4)$ et $B(2;5)$.", "hints": ["$m = \\frac{y_B - y_A}{x_B - x_A}$.", "Remplace les coordonnées de $A$ dans $y = mx + p$."], "answer": "$m = \\frac{9}{3} = 3$ et $p = -1$, donc $y = 3x - 1$." },
+      { "level": 3, "q": "Trouve le réel $m$ pour que $(D) : mx + 2y - 1 = 0$ soit parallèle à $(D') : 3x - y + 4 = 0$.", "hints": ["Écris la condition $ab' - a'b = 0$.", "Ici $a = m$, $b = 2$, $a' = 3$, $b' = -1$."], "answer": "$m\\times(-1) - 3\\times2 = 0$, donc $m = -6$." },
+      { "level": 3, "q": "La droite $(D)$ a pour représentation paramétrique $\\begin{cases} x = 1 + 2t \\\\ y = -1 + t \\end{cases}$. Trouve une équation cartésienne de $(D)$, puis son intersection avec $(D') : x + y - 6 = 0$.", "hints": ["De la deuxième ligne : $t = y + 1$.", "Pour l'intersection, remplace $x$ et $y$ en fonction de $t$ dans $(D')$."], "answer": "$x = 1 + 2(y+1)$ donne $x - 2y - 3 = 0$. Intersection : $3t - 6 = 0$, donc $t = 2$ et le point est $(5;1)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Avec $A(2;5)$ et $B(6;1)$, les coordonnées de $\\overrightarrow{AB}$ sont :", "choices": ["$(4;-4)$", "$(-4;4)$", "$(8;6)$", "$(4;4)$"], "answer": 0, "explain": "$\\overrightarrow{AB}(6-2 \\,;\\, 1-5) = (4;-4)$." },
+      { "level": 1, "q": "Le milieu de $[AB]$ avec $A(-2;3)$ et $B(4;7)$ est :", "choices": ["$(3;2)$", "$(1;5)$", "$(2;10)$", "$(6;4)$"], "answer": 1, "explain": "$\\left(\\frac{-2+4}{2};\\frac{3+7}{2}\\right) = (1;5)$." },
+      { "level": 1, "q": "Le coefficient directeur de la droite $y = -4x + 7$ est :", "choices": ["$7$", "$4$", "$-4$", "$\\frac{1}{4}$"], "answer": 2, "explain": "Dans $y = mx + p$, la pente est le nombre devant $x$ : $m = -4$." },
+      { "level": 1, "q": "Quelle droite est parallèle à $y = 3x - 2$ ?", "choices": ["$y = -3x - 2$", "$y = \\frac{1}{3}x$", "$y = -2x + 3$", "$y = 3x + 5$"], "answer": 3, "explain": "Deux droites parallèles ont la même pente. Seule $y = 3x + 5$ a la pente 3." },
+      { "level": 2, "q": "$\\det(\\vec{u},\\vec{v})$ avec $\\vec{u}(2;-1)$ et $\\vec{v}(3;4)$ vaut :", "choices": ["$5$", "$11$", "$-11$", "$2$"], "answer": 1, "explain": "$ab' - a'b = 2\\times4 - 3\\times(-1) = 8 + 3 = 11$." },
+      { "level": 2, "q": "Un vecteur directeur de la droite $3x - 2y + 5 = 0$ est :", "choices": ["$(2;3)$", "$(3;-2)$", "$(-2;3)$", "$(3;2)$"], "answer": 0, "explain": "$a = 3$ et $b = -2$, donc $\\vec{u}(-b;a) = (2;3)$." },
+      { "level": 2, "q": "Le coefficient directeur de $(AB)$ avec $A(1;2)$ et $B(3;10)$ est :", "choices": ["$\\frac{1}{4}$", "$8$", "$4$", "$6$"], "answer": 2, "explain": "$m = \\frac{10-2}{3-1} = \\frac{8}{2} = 4$." },
+      { "level": 2, "q": "Quel point appartient à la droite $2x - y - 3 = 0$ ?", "choices": ["$(0;3)$", "$(2;0)$", "$(1;-1)$", "$(1;1)$"], "answer": 2, "explain": "$2\\times1 - (-1) - 3 = 2 + 1 - 3 = 0$. Les autres points ne vérifient pas l'équation." },
+      { "level": 2, "q": "Pour quelle valeur de $m$ les vecteurs $\\vec{u}(m;2)$ et $\\vec{v}(3;6)$ sont-ils colinéaires ?", "choices": ["$1$", "$4$", "$9$", "$-1$"], "answer": 0, "explain": "$m\\times6 - 3\\times2 = 0$, donc $6m = 6$ et $m = 1$." },
+      { "level": 3, "q": "Les droites $2x + y - 4 = 0$ et $x - y + 1 = 0$ se coupent au point :", "choices": ["$(2;0)$", "$(1;2)$", "$(0;1)$", "$(2;1)$"], "answer": 1, "explain": "$y = 4 - 2x$, puis $x - (4 - 2x) + 1 = 0$, donc $3x = 3$, $x = 1$ et $y = 2$." },
+      { "level": 3, "q": "Un vecteur directeur de la droite $\\begin{cases} x = 2 + t \\\\ y = 1 - 3t \\end{cases}$ est :", "choices": ["$(2;1)$", "$(1;3)$", "$(-3;1)$", "$(1;-3)$"], "answer": 3, "explain": "On lit les coefficients de $t$ : $\\vec{u}(1;-3)$. Le point $(2;1)$ est un point de la droite, pas un vecteur directeur." },
+      { "level": 3, "q": "L'équation de la droite verticale qui passe par $A(2;-5)$ est :", "choices": ["$y = -5$", "$x = 2$", "$y = 2$", "$x = -5$"], "answer": 1, "explain": "Tous les points d'une droite verticale ont la même abscisse, ici 2." }
+    ],
+    "cards": [
+      { "front": "Coordonnées de $\\overrightarrow{AB}$", "back": "$(x_B - x_A \\,;\\, y_B - y_A)$" },
+      { "front": "Coordonnées du milieu de $[AB]$", "back": "$\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$" },
+      { "front": "Distance $AB$ (repère orthonormé)", "back": "$\\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$" },
+      { "front": "Déterminant de $\\vec{u}(a;b)$ et $\\vec{v}(a';b')$", "back": "$ab' - a'b$" },
+      { "front": "Condition de colinéarité", "back": "$\\det(\\vec{u},\\vec{v}) = 0$" },
+      { "front": "Représentation paramétrique (point $A$, vecteur $\\vec{u}(a;b)$)", "back": "$x = x_A + at$, $y = y_A + bt$, $t \\in \\mathbb{R}$" },
+      { "front": "Vecteur directeur de $ax + by + c = 0$", "back": "$\\vec{u}(-b;a)$" },
+      { "front": "Coefficient directeur de $(AB)$", "back": "$m = \\dfrac{y_B - y_A}{x_B - x_A}$ (si $x_A \\ne x_B$)" },
+      { "front": "Condition de parallélisme de deux droites", "back": "$ab' - a'b = 0$, ou bien $m = m'$" },
+      { "front": "Équation d'une droite verticale", "back": "$x = k$ (pas de coefficient directeur)" }
+    ],
+    "summary": [
+      "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$ et milieu $= $ moyenne des coordonnées.",
+      "$\\det(\\vec{u},\\vec{v}) = ab' - a'b$ ; colinéaires $\\iff \\det = 0$.",
+      "$A$, $B$, $C$ alignés $\\iff \\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 0$.",
+      "Représentation paramétrique : $x = x_A + at$, $y = y_A + bt$.",
+      "Équation cartésienne $ax + by + c = 0$, vecteur directeur $(-b;a)$.",
+      "Équation réduite $y = mx + p$ ; droite verticale $x = k$.",
+      "Parallèles $\\iff ab' - a'b = 0$ ; sinon, un seul point d'intersection (on résout le système)."
+    ]
+  },
+  "ar": {
+    "title": "المستقيم في المستوى",
+    "hook": "على الخريطة، تربط طريق مستقيمة بين مدينتين. بعددين لكل مدينة، يمكننا كتابة معادلة هذه الطريق ومعرفة هل قرية ما توجد عليها. هذا ما يفعله جهاز GPS: يحول الهندسة إلى حسابات.",
+    "objectives": [
+      "حساب إحداثيتي متجهة وإحداثيتي منتصف قطعة.",
+      "استعمال المحددة لدراسة استقامية متجهتين واستقامية ثلاث نقط.",
+      "كتابة تمثيل بارامتري ومعادلة ديكارتية لمستقيم.",
+      "إيجاد المعامل الموجه والمعادلة المختصرة لمستقيم.",
+      "دراسة توازي مستقيمين وتقاطعهما."
+    ],
+    "prerequisites": [
+      "المتجهات: المجموع، جداء متجهة في عدد حقيقي، علاقة شال.",
+      "حل معادلة من الدرجة الأولى: $2x - 6 = 0 \\iff x = 3$.",
+      "تمثيل نقطة في معلم."
+    ],
+    "lesson": [
+      {
+        "title": "المعلم والإحداثيات",
+        "body": "<p><b>المعلم</b> في المستوى يتكون من نقطة $O$ (الأصل) ومتجهتين غير مستقيميتين $\\vec{i}$ و $\\vec{j}$. نرمز له بـ $(O, \\vec{i}, \\vec{j})$.</p><p>إحداثيتا النقطة $M$ هما $(x;y)$ إذا كان $\\overrightarrow{OM} = x\\vec{i} + y\\vec{j}$. العدد $x$ هو <b>الأفصول</b>، والعدد $y$ هو <b>الأرتوب</b>.</p><p>المتجهة $\\vec{u} = a\\vec{i} + b\\vec{j}$ إحداثيتاها $\\vec{u}(a;b)$.</p><p>بالنسبة لنقطتين $A$ و $B$: $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$. نحسب دائما «الوصول ناقص الانطلاق».</p><p>مثال: $A(1;2)$ و $B(4;-1)$ تعطيان $\\overrightarrow{AB}(3;-3)$.</p><p>إذا كان $\\vec{u}(a;b)$ و $\\vec{v}(a';b')$ و $k$ عددا حقيقيا: $\\vec{u}+\\vec{v}(a+a' \\,;\\, b+b')$ و $k\\vec{u}(ka;kb)$.</p>",
+        "key": "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$",
+        "check": { "q": "احسب إحداثيتي $\\overrightarrow{AB}$ مع $A(-2;5)$ و $B(3;1)$.", "a": "$\\overrightarrow{AB}(3-(-2) \\,;\\, 1-5) = (5;-4)$." }
+      },
+      {
+        "title": "المنتصف والمسافة",
+        "body": "<p>إحداثيتا <b>منتصف</b> القطعة $[AB]$ هما: $I\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$. نحسب معدل الأفاصيل ومعدل الأراتيب.</p><p>إذا كان المعلم <b>متعامدا ممنظما</b> (المتجهتان $\\vec{i}$ و $\\vec{j}$ متعامدتان وطول كل منهما 1)، فإن المسافة هي: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</p><p>مثال: $A(1;2)$ و $B(4;6)$. المنتصف هو $I\\left(\\frac{5}{2};4\\right)$. والمسافة هي $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "key": "$I\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$",
+        "check": { "q": "أعط منتصف $[AB]$ مع $A(-3;4)$ و $B(5;0)$.", "a": "$I\\left(\\frac{-3+5}{2};\\frac{4+0}{2}\\right) = (1;2)$." }
+      },
+      {
+        "title": "المحددة والاستقامية",
+        "body": "<p><b>محددة</b> المتجهتين $\\vec{u}(a;b)$ و $\\vec{v}(a';b')$ هي العدد:</p><p>$\\det(\\vec{u},\\vec{v}) = \\begin{vmatrix} a & a' \\\\ b & b' \\end{vmatrix} = ab' - a'b$.</p><p>نضرب «تقاطعيا» ثم نطرح.</p><p><b>خاصية:</b> تكون $\\vec{u}$ و $\\vec{v}$ مستقيميتين إذا وفقط إذا كان $\\det(\\vec{u},\\vec{v}) = 0$.</p><ul><li>$\\vec{u}(2;3)$ و $\\vec{v}(4;6)$: $2\\times6 - 4\\times3 = 0$، إذن هما مستقيميتان.</li><li>$\\vec{u}(1;2)$ و $\\vec{v}(3;1)$: $1\\times1 - 3\\times2 = -5 \\ne 0$، إذن هما غير مستقيميتين.</li></ul><p><b>استقامية النقط:</b> تكون النقط $A$ و $B$ و $C$ مستقيمية إذا وفقط إذا كان $\\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 0$.</p>",
+        "key": "$\\vec{u}$ و $\\vec{v}$ مستقيميتان $\\iff ab' - a'b = 0$",
+        "check": { "q": "هل النقط $A(1;1)$ و $B(2;3)$ و $C(4;7)$ مستقيمية؟", "a": "نعم. $\\overrightarrow{AB}(1;2)$ و $\\overrightarrow{AC}(3;6)$ و $1\\times6 - 3\\times2 = 0$." }
+      },
+      {
+        "title": "التمثيل البارامتري",
+        "body": "<p><b>المتجهة الموجهة</b> لمستقيم $(D)$ هي متجهة غير منعدمة لها نفس اتجاه $(D)$.</p><p>ليكن $(D)$ المستقيم المار من $A(x_A;y_A)$ والموجه بالمتجهة $\\vec{u}(a;b)$. تنتمي النقطة $M(x;y)$ إلى $(D)$ إذا وفقط إذا وُجد عدد حقيقي $t$ بحيث $\\overrightarrow{AM} = t\\vec{u}$.</p><p>نحصل على <b>التمثيل البارامتري</b>: $\\begin{cases} x = x_A + at \\\\ y = y_A + bt \\end{cases}$ مع $t \\in \\mathbb{R}$.</p><p>مثال: $A(1;-2)$ و $\\vec{u}(3;1)$ تعطيان $\\begin{cases} x = 1 + 3t \\\\ y = -2 + t \\end{cases}$. من أجل $t = 1$، نحصل على النقطة $(4;-1)$ من المستقيم.</p>",
+        "key": "$\\begin{cases} x = x_A + at \\\\ y = y_A + bt \\end{cases}$، $t \\in \\mathbb{R}$",
+        "check": { "q": "هل النقطة $(7;0)$ تنتمي إلى المستقيم $\\begin{cases} x = 1 + 3t \\\\ y = -2 + t \\end{cases}$؟", "a": "نعم. من أجل $t = 2$: $x = 1 + 6 = 7$ و $y = -2 + 2 = 0$." }
+      },
+      {
+        "title": "المعادلة الديكارتية",
+        "body": "<p>لكل مستقيم معادلة على شكل $ax + by + c = 0$، حيث $(a;b) \\ne (0;0)$ ($a$ و $b$ ليسا منعدمين معا). هذه <b>معادلة ديكارتية</b>.</p><p>المتجهة $\\vec{u}(-b;a)$ متجهة موجهة لهذا المستقيم.</p><p><b>الطريقة:</b> تنتمي $M(x;y)$ إلى المستقيم المار من $A$ والموجه بـ $\\vec{u}$ إذا وفقط إذا كان $\\det(\\overrightarrow{AM},\\vec{u}) = 0$.</p><p>مثال: $A(1;-2)$ و $\\vec{u}(3;1)$. لدينا $\\overrightarrow{AM}(x-1;y+2)$. إذن $(x-1)\\times1 - 3(y+2) = 0$، أي $x - 3y - 7 = 0$.</p><p>تحقق بالنقطة $A$: $1 - 3\\times(-2) - 7 = 1 + 6 - 7 = 0$.</p>",
+        "key": "$(D) : ax + by + c = 0$ موجه بالمتجهة $\\vec{u}(-b;a)$",
+        "check": { "q": "أعط متجهة موجهة للمستقيم $2x - 5y + 1 = 0$.", "a": "هنا $a = 2$ و $b = -5$، إذن $\\vec{u}(-b;a) = (5;2)$." }
+      },
+      {
+        "title": "المعامل الموجه والمعادلة المختصرة",
+        "body": "<p>إذا كان $b \\ne 0$، يمكننا عزل $y$ في $ax + by + c = 0$. نحصل على <b>المعادلة المختصرة</b> $y = mx + p$.</p><ul><li>$m$ هو <b>المعامل الموجه</b> (الميل).</li><li>$p$ هو <b>الأرتوب عند الأصل</b>: يقطع المستقيم محور الأراتيب في النقطة $(0;p)$.</li><li>المتجهة $\\vec{u}(1;m)$ متجهة موجهة.</li></ul><p>بالنسبة للمستقيم $(AB)$ مع $x_A \\ne x_B$: $m = \\dfrac{y_B - y_A}{x_B - x_A}$.</p><p>إذا كان $b = 0$، فإن المستقيم <b>عمودي</b> (مواز لمحور الأراتيب). معادلته $x = k$ وليس له معامل موجه.</p><p>مثال: $A(1;2)$ و $B(3;8)$. لدينا $m = \\frac{8-2}{3-1} = 3$. إذن $y = 3x + p$. بالنقطة $A$: $2 = 3 + p$، إذن $p = -1$. المعادلة المختصرة هي $y = 3x - 1$.</p>",
+        "key": "$y = mx + p$ مع $m = \\dfrac{y_B - y_A}{x_B - x_A}$",
+        "check": { "q": "ما هو المعامل الموجه للمستقيم $4x + 2y - 6 = 0$؟", "a": "$2y = -4x + 6$، إذن $y = -2x + 3$ و $m = -2$." }
+      },
+      {
+        "title": "المستقيمات المتوازية",
+        "body": "<p>يكون مستقيمان <b>متوازيين</b> إذا كانت متجهتاهما الموجهتان مستقيميتين.</p><p>بالمعادلتين الديكارتيتين $(D) : ax + by + c = 0$ و $(D') : a'x + b'y + c' = 0$:</p><p>$(D) \\parallel (D') \\iff ab' - a'b = 0$.</p><p>بالمعادلتين المختصرتين $y = mx + p$ و $y = m'x + p'$: يكون المستقيمان متوازيين إذا وفقط إذا كان $m = m'$. وإذا كان أيضا $p = p'$، فإنهما منطبقان.</p><p>مثال: $y = 2x + 1$ و $4x - 2y + 5 = 0$. المعادلة الثانية تُكتب $y = 2x + \\frac{5}{2}$. نفس الميل 2، إذن المستقيمان متوازيان (ومختلفان).</p>",
+        "key": "$(D) \\parallel (D') \\iff ab' - a'b = 0 \\iff m = m'$",
+        "check": { "q": "هل المستقيمان $3x - y + 1 = 0$ و $6x - 2y = 0$ متوازيان؟", "a": "نعم: $3\\times(-2) - 6\\times(-1) = -6 + 6 = 0$. وهما مختلفان: $y = 3x + 1$ و $y = 3x$." }
+      },
+      {
+        "title": "تقاطع مستقيمين",
+        "body": "<p>إذا كان $ab' - a'b \\ne 0$، فإن المستقيمين $(D)$ و $(D')$ <b>متقاطعان</b>: يتقاطعان في نقطة واحدة.</p><p>لإيجاد هذه النقطة، نحل النظمة المكونة من المعادلتين.</p><p>مثال: $(D) : x + y - 3 = 0$ و $(D') : 2x - y = 0$.</p><ul><li>$1\\times(-1) - 2\\times1 = -3 \\ne 0$: المستقيمان متقاطعان.</li><li>المعادلة الثانية تعطي $y = 2x$.</li><li>نعوض في الأولى: $x + 2x - 3 = 0$، إذن $x = 1$ و $y = 2$.</li></ul><p>نقطة التقاطع هي $(1;2)$.</p>",
+        "key": "$ab' - a'b \\ne 0 \\iff$ نقطة تقاطع واحدة",
+        "check": { "q": "حدد تقاطع المستقيمين $y = x + 1$ و $y = -x + 5$.", "a": "$x + 1 = -x + 5$، إذن $x = 2$ و $y = 3$. النقطة هي $(2;3)$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "معادلة ديكارتية للمستقيم (AB)",
+        "problem": "في معلم، نعتبر $A(2;1)$ و $B(4;5)$. حدد معادلة ديكارتية للمستقيم $(AB)$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(4-2 \\,;\\, 5-1) = (2;4)$.", "why": "هذه المتجهة موجهة للمستقيم $(AB)$." },
+          { "do": "لتكن $M(x;y)$. إذن $\\overrightarrow{AM}(x-2;y-1)$.", "why": "نبحث عن شرط على $x$ و $y$." },
+          { "do": "$M \\in (AB) \\iff \\det(\\overrightarrow{AM},\\overrightarrow{AB}) = 0 \\iff (x-2)\\times4 - 2\\times(y-1) = 0$.", "why": "تنتمي $M$ إلى المستقيم إذا كانت $\\overrightarrow{AM}$ و $\\overrightarrow{AB}$ مستقيميتين." },
+          { "do": "ننشر: $4x - 8 - 2y + 2 = 0$، أي $4x - 2y - 6 = 0$.", "why": "نجمع الحدود." },
+          { "do": "نقسم على 2: $2x - y - 3 = 0$.", "why": "معادلة أبسط تمثل نفس المستقيم." },
+          { "do": "تحقق: $A$ تعطي $4 - 1 - 3 = 0$ و $B$ تعطي $8 - 5 - 3 = 0$.", "why": "يجب أن تحقق النقطتان المعادلة." }
+        ],
+        "answer": "$(AB) : 2x - y - 3 = 0$."
+      },
+      {
+        "title": "دراسة استقامية ثلاث نقط",
+        "problem": "هل النقط $A(-1;2)$ و $B(1;3)$ و $C(5;5)$ مستقيمية؟",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(1-(-1) \\,;\\, 3-2) = (2;1)$.", "why": "الوصول ناقص الانطلاق." },
+          { "do": "$\\overrightarrow{AC}(5-(-1) \\,;\\, 5-2) = (6;3)$.", "why": "نفس الطريقة." },
+          { "do": "$\\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 2\\times3 - 6\\times1 = 0$.", "why": "نطبق $ab' - a'b$." },
+          { "do": "المحددة منعدمة، إذن المتجهتان مستقيميتان.", "why": "هذه هي خاصية المحددة." }
+        ],
+        "answer": "نعم، النقط $A$ و $B$ و $C$ مستقيمية (ولدينا أيضا $\\overrightarrow{AC} = 3\\overrightarrow{AB}$)."
+      },
+      {
+        "title": "نقطة تقاطع مستقيمين",
+        "problem": "ادرس تقاطع $(D) : 2x + y - 5 = 0$ و $(D') : x - 3y + 1 = 0$.",
+        "steps": [
+          { "do": "$ab' - a'b = 2\\times(-3) - 1\\times1 = -7 \\ne 0$.", "why": "المحددة غير منعدمة، إذن المستقيمان متقاطعان." },
+          { "do": "من $(D)$: $y = 5 - 2x$.", "why": "نعزل مجهولا سهلا." },
+          { "do": "نعوض في $(D')$: $x - 3(5 - 2x) + 1 = 0$، أي $7x - 14 = 0$.", "why": "نحصل على معادلة بمجهول واحد." },
+          { "do": "إذن $x = 2$، ثم $y = 5 - 4 = 1$.", "why": "نعود إلى عبارة $y$." },
+          { "do": "تحقق في $(D')$: $2 - 3 + 1 = 0$.", "why": "يجب أن تنتمي النقطة إلى المستقيمين معا." }
+        ],
+        "answer": "يتقاطع المستقيمان في النقطة $(2;1)$."
+      },
+      {
+        "title": "مستقيم مواز يمر من نقطة",
+        "problem": "حدد المعادلة المختصرة للمستقيم $(\\Delta)$ المار من $A(1;4)$ والموازي للمستقيم $(D) : y = -2x + 7$.",
+        "steps": [
+          { "do": "للمستقيم $(\\Delta)$ نفس ميل $(D)$: $m = -2$.", "why": "مستقيمان متوازيان لهما نفس المعامل الموجه." },
+          { "do": "إذن $(\\Delta) : y = -2x + p$.", "why": "يبقى إيجاد $p$." },
+          { "do": "$A \\in (\\Delta)$: $4 = -2\\times1 + p$، إذن $p = 6$.", "why": "إحداثيتا $A$ تحققان المعادلة." }
+        ],
+        "answer": "$(\\Delta) : y = -2x + 6$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\overrightarrow{AB}(x_A - x_B \\,;\\, y_A - y_B)$.", "right": "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$.", "why": "نحسب دائما «الوصول ناقص الانطلاق». الخطأ يعطي المتجهة $\\overrightarrow{BA}$." },
+      { "wrong": "المتجهة الموجهة للمستقيم $ax + by + c = 0$ هي $(a;b)$.", "right": "المتجهة الموجهة هي $(-b;a)$.", "why": "مثال: بالنسبة لـ $x - y = 0$ (المستقيم $y = x$)، المتجهة $(1;1)$ موجهة، لكن $(a;b) = (1;-1)$ ليست موجهة." },
+      { "wrong": "$m = \\dfrac{x_B - x_A}{y_B - y_A}$.", "right": "$m = \\dfrac{y_B - y_A}{x_B - x_A}$.", "why": "الميل هو التغير العمودي مقسوما على التغير الأفقي." },
+      { "wrong": "$\\det(\\vec{u},\\vec{v}) = ab' + a'b$.", "right": "$\\det(\\vec{u},\\vec{v}) = ab' - a'b$.", "why": "إنها فرق جداءين تقاطعيين، وليست مجموعا." },
+      { "wrong": "المعامل الموجه للمستقيم $x = 3$ هو 0.", "right": "المستقيم $x = 3$ عمودي وليس له معامل موجه.", "why": "المستقيم الأفقي $y = 3$ هو الذي ميله منعدم." }
+    ],
+    "practice": [
+      { "level": 1, "q": "نعتبر $A(3;-1)$ و $B(-1;5)$. احسب إحداثيتي $\\overrightarrow{AB}$ وإحداثيتي المنتصف $I$ للقطعة $[AB]$.", "hints": ["$\\overrightarrow{AB}$: الوصول ناقص الانطلاق.", "المنتصف: معدل الأفاصيل ومعدل الأراتيب."], "answer": "$\\overrightarrow{AB}(-4;6)$ و $I(1;2)$." },
+      { "level": 1, "q": "هل المتجهتان $\\vec{u}(3;-6)$ و $\\vec{v}(-1;2)$ مستقيميتان؟", "hints": ["احسب $ab' - a'b$."], "answer": "نعم: $3\\times2 - (-1)\\times(-6) = 6 - 6 = 0$. ولدينا $\\vec{u} = -3\\vec{v}$." },
+      { "level": 2, "q": "حدد معادلة ديكارتية للمستقيم المار من $A(1;3)$ والموجه بالمتجهة $\\vec{u}(2;-1)$.", "hints": ["$\\overrightarrow{AM}(x-1;y-3)$.", "اكتب $\\det(\\overrightarrow{AM},\\vec{u}) = 0$."], "answer": "$(x-1)(-1) - 2(y-3) = 0$، أي $x + 2y - 7 = 0$." },
+      { "level": 2, "q": "حدد المعادلة المختصرة للمستقيم $(AB)$ مع $A(-1;-4)$ و $B(2;5)$.", "hints": ["$m = \\frac{y_B - y_A}{x_B - x_A}$.", "عوض إحداثيتي $A$ في $y = mx + p$."], "answer": "$m = \\frac{9}{3} = 3$ و $p = -1$، إذن $y = 3x - 1$." },
+      { "level": 3, "q": "حدد العدد الحقيقي $m$ لكي يكون $(D) : mx + 2y - 1 = 0$ موازيا للمستقيم $(D') : 3x - y + 4 = 0$.", "hints": ["اكتب الشرط $ab' - a'b = 0$.", "هنا $a = m$ و $b = 2$ و $a' = 3$ و $b' = -1$."], "answer": "$m\\times(-1) - 3\\times2 = 0$، إذن $m = -6$." },
+      { "level": 3, "q": "للمستقيم $(D)$ التمثيل البارامتري $\\begin{cases} x = 1 + 2t \\\\ y = -1 + t \\end{cases}$. حدد معادلة ديكارتية للمستقيم $(D)$، ثم تقاطعه مع $(D') : x + y - 6 = 0$.", "hints": ["من السطر الثاني: $t = y + 1$.", "للتقاطع، عوض $x$ و $y$ بدلالة $t$ في $(D')$."], "answer": "$x = 1 + 2(y+1)$ تعطي $x - 2y - 3 = 0$. التقاطع: $3t - 6 = 0$، إذن $t = 2$ والنقطة هي $(5;1)$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "مع $A(2;5)$ و $B(6;1)$، إحداثيتا $\\overrightarrow{AB}$ هما:", "choices": ["$(4;-4)$", "$(-4;4)$", "$(8;6)$", "$(4;4)$"], "answer": 0, "explain": "$\\overrightarrow{AB}(6-2 \\,;\\, 1-5) = (4;-4)$." },
+      { "level": 1, "q": "منتصف $[AB]$ مع $A(-2;3)$ و $B(4;7)$ هو:", "choices": ["$(3;2)$", "$(1;5)$", "$(2;10)$", "$(6;4)$"], "answer": 1, "explain": "$\\left(\\frac{-2+4}{2};\\frac{3+7}{2}\\right) = (1;5)$." },
+      { "level": 1, "q": "المعامل الموجه للمستقيم $y = -4x + 7$ هو:", "choices": ["$7$", "$4$", "$-4$", "$\\frac{1}{4}$"], "answer": 2, "explain": "في $y = mx + p$، الميل هو العدد أمام $x$: $m = -4$." },
+      { "level": 1, "q": "أي مستقيم يوازي $y = 3x - 2$؟", "choices": ["$y = -3x - 2$", "$y = \\frac{1}{3}x$", "$y = -2x + 3$", "$y = 3x + 5$"], "answer": 3, "explain": "المستقيمان المتوازيان لهما نفس الميل. فقط $y = 3x + 5$ ميله 3." },
+      { "level": 2, "q": "قيمة $\\det(\\vec{u},\\vec{v})$ مع $\\vec{u}(2;-1)$ و $\\vec{v}(3;4)$ هي:", "choices": ["$5$", "$11$", "$-11$", "$2$"], "answer": 1, "explain": "$ab' - a'b = 2\\times4 - 3\\times(-1) = 8 + 3 = 11$." },
+      { "level": 2, "q": "متجهة موجهة للمستقيم $3x - 2y + 5 = 0$ هي:", "choices": ["$(2;3)$", "$(3;-2)$", "$(-2;3)$", "$(3;2)$"], "answer": 0, "explain": "$a = 3$ و $b = -2$، إذن $\\vec{u}(-b;a) = (2;3)$." },
+      { "level": 2, "q": "المعامل الموجه للمستقيم $(AB)$ مع $A(1;2)$ و $B(3;10)$ هو:", "choices": ["$\\frac{1}{4}$", "$8$", "$4$", "$6$"], "answer": 2, "explain": "$m = \\frac{10-2}{3-1} = \\frac{8}{2} = 4$." },
+      { "level": 2, "q": "أي نقطة تنتمي إلى المستقيم $2x - y - 3 = 0$؟", "choices": ["$(0;3)$", "$(2;0)$", "$(1;-1)$", "$(1;1)$"], "answer": 2, "explain": "$2\\times1 - (-1) - 3 = 2 + 1 - 3 = 0$. النقط الأخرى لا تحقق المعادلة." },
+      { "level": 2, "q": "من أجل أي قيمة لـ $m$ تكون المتجهتان $\\vec{u}(m;2)$ و $\\vec{v}(3;6)$ مستقيميتين؟", "choices": ["$1$", "$4$", "$9$", "$-1$"], "answer": 0, "explain": "$m\\times6 - 3\\times2 = 0$، إذن $6m = 6$ و $m = 1$." },
+      { "level": 3, "q": "يتقاطع المستقيمان $2x + y - 4 = 0$ و $x - y + 1 = 0$ في النقطة:", "choices": ["$(2;0)$", "$(1;2)$", "$(0;1)$", "$(2;1)$"], "answer": 1, "explain": "$y = 4 - 2x$، ثم $x - (4 - 2x) + 1 = 0$، إذن $3x = 3$ و $x = 1$ و $y = 2$." },
+      { "level": 3, "q": "متجهة موجهة للمستقيم $\\begin{cases} x = 2 + t \\\\ y = 1 - 3t \\end{cases}$ هي:", "choices": ["$(2;1)$", "$(1;3)$", "$(-3;1)$", "$(1;-3)$"], "answer": 3, "explain": "نقرأ معاملي $t$: $\\vec{u}(1;-3)$. النقطة $(2;1)$ نقطة من المستقيم، وليست متجهة موجهة." },
+      { "level": 3, "q": "معادلة المستقيم العمودي المار من $A(2;-5)$ هي:", "choices": ["$y = -5$", "$x = 2$", "$y = 2$", "$x = -5$"], "answer": 1, "explain": "جميع نقط المستقيم العمودي لها نفس الأفصول، هنا 2." }
+    ],
+    "cards": [
+      { "front": "إحداثيتا $\\overrightarrow{AB}$", "back": "$(x_B - x_A \\,;\\, y_B - y_A)$" },
+      { "front": "إحداثيتا منتصف $[AB]$", "back": "$\\left(\\dfrac{x_A + x_B}{2} \\,;\\, \\dfrac{y_A + y_B}{2}\\right)$" },
+      { "front": "المسافة $AB$ (معلم متعامد ممنظم)", "back": "$\\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$" },
+      { "front": "محددة $\\vec{u}(a;b)$ و $\\vec{v}(a';b')$", "back": "$ab' - a'b$" },
+      { "front": "شرط الاستقامية", "back": "$\\det(\\vec{u},\\vec{v}) = 0$" },
+      { "front": "التمثيل البارامتري (النقطة $A$، المتجهة $\\vec{u}(a;b)$)", "back": "$x = x_A + at$، $y = y_A + bt$، $t \\in \\mathbb{R}$" },
+      { "front": "متجهة موجهة للمستقيم $ax + by + c = 0$", "back": "$\\vec{u}(-b;a)$" },
+      { "front": "المعامل الموجه للمستقيم $(AB)$", "back": "$m = \\dfrac{y_B - y_A}{x_B - x_A}$ (إذا كان $x_A \\ne x_B$)" },
+      { "front": "شرط توازي مستقيمين", "back": "$ab' - a'b = 0$، أو $m = m'$" },
+      { "front": "معادلة مستقيم عمودي", "back": "$x = k$ (ليس له معامل موجه)" }
+    ],
+    "summary": [
+      "$\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$ والمنتصف $= $ معدل الإحداثيات.",
+      "$\\det(\\vec{u},\\vec{v}) = ab' - a'b$ ؛ مستقيميتان $\\iff \\det = 0$.",
+      "$A$ و $B$ و $C$ مستقيمية $\\iff \\det(\\overrightarrow{AB},\\overrightarrow{AC}) = 0$.",
+      "التمثيل البارامتري: $x = x_A + at$، $y = y_A + bt$.",
+      "المعادلة الديكارتية $ax + by + c = 0$، والمتجهة الموجهة $(-b;a)$.",
+      "المعادلة المختصرة $y = mx + p$ ؛ المستقيم العمودي $x = k$.",
+      "متوازيان $\\iff ab' - a'b = 0$ ؛ وإلا فنقطة تقاطع واحدة (نحل النظمة)."
+    ]
+  }
+}

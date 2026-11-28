@@ -1,0 +1,315 @@
+{
+  "id": "ch06",
+  "section": 7,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "➡️",
+  "fr": {
+    "title": "Calcul vectoriel dans le plan",
+    "hook": "Un bateau avance vers l'est, mais le courant le pousse vers le nord. Où arrive-t-il ? Pour le savoir, on additionne deux déplacements. Un déplacement, avec sa direction, son sens et sa longueur, c'est exactement ce qu'on appelle un vecteur.",
+    "objectives": [
+      "Reconnaître un vecteur par sa direction, son sens et sa longueur.",
+      "Utiliser l'égalité de deux vecteurs et le lien avec le parallélogramme.",
+      "Additionner des vecteurs avec la relation de Chasles.",
+      "Multiplier un vecteur par un réel et construire le point obtenu.",
+      "Caractériser le milieu d'un segment avec des vecteurs.",
+      "Démontrer un alignement de points ou un parallélisme de droites avec des vecteurs colinéaires."
+    ],
+    "prerequisites": [
+      "Les propriétés du parallélogramme : ses diagonales ont le même milieu.",
+      "La notion de droites parallèles et de points alignés.",
+      "Le calcul avec les fractions : $\\dfrac{1}{3} + \\dfrac{2}{3} = 1$."
+    ],
+    "lesson": [
+      {
+        "title": "Qu'est-ce qu'un vecteur ?",
+        "body": "<p>Soit $A$ et $B$ deux points distincts. Le vecteur $\\overrightarrow{AB}$ représente le déplacement de $A$ vers $B$. Il est défini par :</p><ul><li>sa <b>direction</b> : celle de la droite $(AB)$ ;</li><li>son <b>sens</b> : de $A$ vers $B$ ;</li><li>sa <b>longueur</b> (sa norme) : la distance $AB$. On écrit $\\|\\overrightarrow{AB}\\| = AB$.</li></ul><p>Le vecteur $\\overrightarrow{AA}$ est le <b>vecteur nul</b>, noté $\\vec{0}$.</p><p>Le vecteur $\\overrightarrow{BA}$ a la même direction et la même longueur que $\\overrightarrow{AB}$, mais le sens contraire. C'est l'<b>opposé</b> de $\\overrightarrow{AB}$ : $\\overrightarrow{BA} = -\\overrightarrow{AB}$.</p>",
+        "key": "Vecteur = direction + sens + longueur. $\\overrightarrow{BA} = -\\overrightarrow{AB}$",
+        "check": { "q": "Si $AB = 5$ cm, quelle est la longueur de $\\overrightarrow{BA}$ ?", "a": "5 cm. L'opposé a la même longueur, seul le sens change." }
+      },
+      {
+        "title": "Égalité de deux vecteurs et parallélogramme",
+        "body": "<p>Deux vecteurs sont <b>égaux</b> s'ils ont la même direction, le même sens et la même longueur.</p><p>Propriété clé : $\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ est un parallélogramme (éventuellement aplati).</p><p>Attention à l'ordre des lettres ! Dans le parallélogramme $ABCD$, on tourne dans l'ordre $A \\to B \\to C \\to D$. Les côtés $[AB]$ et $[DC]$ sont parallèles et de même longueur, et on va de $A$ vers $B$ comme on va de $D$ vers $C$.</p><p>Dans un parallélogramme $ABCD$ : $\\overrightarrow{AB} = \\overrightarrow{DC}$ et $\\overrightarrow{AD} = \\overrightarrow{BC}$.</p>",
+        "key": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ parallélogramme",
+        "check": { "q": "$ABCD$ est un parallélogramme. Quel vecteur est égal à $\\overrightarrow{AD}$ ?", "a": "$\\overrightarrow{BC}$." }
+      },
+      {
+        "title": "Somme de vecteurs et relation de Chasles",
+        "body": "<p><b>Relation de Chasles</b> : pour tous points $A$, $B$, $C$ : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p><p>Image : aller de $A$ à $B$, puis de $B$ à $C$, revient à aller de $A$ à $C$. La fin du premier vecteur doit être le début du second.</p><p><b>Règle du parallélogramme</b> : si $ABCD$ est un parallélogramme, alors $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ (la diagonale issue de $A$).</p><p>Pour soustraire, on ajoute l'opposé : $\\overrightarrow{AB} - \\overrightarrow{CB} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p><p>Exemple : $\\overrightarrow{AB} + \\overrightarrow{CA} + \\overrightarrow{BC} = \\overrightarrow{CA} + \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CC} = \\vec{0}$.</p>",
+        "key": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$",
+        "check": { "q": "Simplifie $\\overrightarrow{MN} - \\overrightarrow{MP}$.", "a": "$\\overrightarrow{MN} - \\overrightarrow{MP} = \\overrightarrow{PM} + \\overrightarrow{MN} = \\overrightarrow{PN}$." }
+      },
+      {
+        "title": "Multiplication d'un vecteur par un réel",
+        "body": "<p>Soit $\\vec{u}$ un vecteur non nul et $k$ un réel non nul. Le vecteur $k\\vec{u}$ :</p><ul><li>a la <b>même direction</b> que $\\vec{u}$ ;</li><li>a le <b>même sens</b> que $\\vec{u}$ si $k \\gt 0$, et le <b>sens contraire</b> si $k \\lt 0$ ;</li><li>a pour longueur $|k| \\times \\|\\vec{u}\\|$.</li></ul><p>Règles de calcul : $k(\\vec{u} + \\vec{v}) = k\\vec{u} + k\\vec{v}$ ; $(k + k')\\vec{u} = k\\vec{u} + k'\\vec{u}$ ; $k(k'\\vec{u}) = (kk')\\vec{u}$.</p><p>Et : $k\\vec{u} = \\vec{0} \\iff k = 0$ ou $\\vec{u} = \\vec{0}$.</p><p>Exemple : pour placer $M$ tel que $\\overrightarrow{AM} = 3\\overrightarrow{AB}$, on place $M$ sur la demi-droite $[AB)$, à une distance $AM = 3AB$ de $A$.</p>",
+        "key": "$k\\vec{u}$ : même direction ; même sens si $k \\gt 0$ ; longueur $|k|\\times\\|\\vec{u}\\|$",
+        "check": { "q": "$AB = 3$ cm et $\\overrightarrow{AM} = -2\\overrightarrow{AB}$. Où est $M$ ?", "a": "Sur la droite $(AB)$, du côté opposé à $B$ par rapport à $A$, avec $AM = 2 \\times 3 = 6$ cm." }
+      },
+      {
+        "title": "Milieu d'un segment",
+        "body": "<p>Soit $I$ un point et $[AB]$ un segment. Les phrases suivantes disent toutes la même chose : « $I$ est le milieu de $[AB]$ ».</p><ul><li>$\\overrightarrow{AI} = \\overrightarrow{IB}$</li><li>$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$</li><li>$\\overrightarrow{AB} = 2\\overrightarrow{AI}$</li><li>Pour tout point $M$ : $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$</li></ul><p>Preuve de la dernière : $\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI} + \\overrightarrow{IA} + \\overrightarrow{MI} + \\overrightarrow{IB} = 2\\overrightarrow{MI} + \\vec{0}$.</p>",
+        "key": "$I$ milieu de $[AB] \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$",
+        "check": { "q": "$I$ est le milieu de $[AB]$. Écris $\\overrightarrow{AB}$ en fonction de $\\overrightarrow{IB}$.", "a": "$\\overrightarrow{AB} = \\overrightarrow{AI} + \\overrightarrow{IB} = \\overrightarrow{IB} + \\overrightarrow{IB} = 2\\overrightarrow{IB}$." }
+      },
+      {
+        "title": "Vecteurs colinéaires",
+        "body": "<p>Deux vecteurs $\\vec{u}$ et $\\vec{v}$ sont <b>colinéaires</b> s'il existe un réel $k$ tel que $\\vec{v} = k\\vec{u}$ (ou si $\\vec{u} = \\vec{0}$).</p><p>Autrement dit : deux vecteurs non nuls sont colinéaires quand ils ont la <b>même direction</b>.</p><p>Le vecteur nul est colinéaire à tous les vecteurs.</p><p>Exemple : $\\vec{u} = 2\\overrightarrow{AB} - \\overrightarrow{AC}$ et $\\vec{v} = -4\\overrightarrow{AB} + 2\\overrightarrow{AC}$. On remarque que $\\vec{v} = -2\\vec{u}$. Donc $\\vec{u}$ et $\\vec{v}$ sont colinéaires.</p>",
+        "key": "$\\vec{u}$ et $\\vec{v}$ colinéaires $\\iff \\vec{v} = k\\vec{u}$",
+        "check": { "q": "$\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC}$ et $\\vec{v} = 3\\overrightarrow{AB} + 3\\overrightarrow{AC}$ sont-ils colinéaires ?", "a": "Oui, car $\\vec{v} = 3\\vec{u}$." }
+      },
+      {
+        "title": "Alignement de points et droites parallèles",
+        "body": "<p>Les vecteurs colinéaires servent à démontrer deux choses :</p><ul><li><b>Alignement</b> : $A$, $B$, $C$ sont alignés $\\iff \\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires.</li><li><b>Parallélisme</b> : $(AB) \\parallel (CD) \\iff \\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires.</li></ul><p>Exemple : si $\\overrightarrow{AC} = 3\\overrightarrow{AB}$, alors $A$, $B$ et $C$ sont alignés.</p><p>Exemple : si $\\overrightarrow{CD} = -2\\overrightarrow{AB}$, alors les droites $(AB)$ et $(CD)$ sont parallèles.</p><p>Méthode : avec la relation de Chasles, on exprime les deux vecteurs avec les mêmes vecteurs de base (par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$), puis on cherche le réel $k$.</p>",
+        "key": "Alignés ou parallèles $\\iff$ vecteurs colinéaires",
+        "check": { "q": "On sait que $\\overrightarrow{EF} = \\dfrac{1}{2}\\overrightarrow{GH}$. Que dire des droites $(EF)$ et $(GH)$ ?", "a": "Les vecteurs sont colinéaires, donc $(EF)$ et $(GH)$ sont parallèles (ou confondues)." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Simplifier une somme avec Chasles",
+        "problem": "Simplifie $\\vec{u} = \\overrightarrow{AB} - \\overrightarrow{CB} + \\overrightarrow{CD} - \\overrightarrow{AD}$.",
+        "steps": [
+          { "do": "$-\\overrightarrow{CB} = \\overrightarrow{BC}$ et $-\\overrightarrow{AD} = \\overrightarrow{DA}$.", "why": "Soustraire un vecteur, c'est ajouter son opposé." },
+          { "do": "$\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA}$.", "why": "J'écris les vecteurs dans un ordre où chaque fin est le début du suivant." },
+          { "do": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, puis $\\overrightarrow{AC} + \\overrightarrow{CD} = \\overrightarrow{AD}$, puis $\\overrightarrow{AD} + \\overrightarrow{DA} = \\overrightarrow{AA}$.", "why": "J'applique la relation de Chasles plusieurs fois." }
+        ],
+        "answer": "$\\vec{u} = \\overrightarrow{AA} = \\vec{0}$"
+      },
+      {
+        "title": "Construire un point et trouver un milieu",
+        "problem": "$ABC$ est un triangle et $I$ est le milieu de $[BC]$. On place $M$ tel que $\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC}$. Montre que $I$ est le milieu de $[AM]$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB} + \\overrightarrow{AC}$ est la diagonale du parallélogramme construit sur $[AB]$ et $[AC]$. Donc $ABMC$ est un parallélogramme.", "why": "C'est la règle du parallélogramme." },
+          { "do": "$I$ est le milieu de $[BC]$, donc $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$.", "why": "J'utilise $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ avec le point $A$ à la place de $M$, et le segment $[BC]$." },
+          { "do": "Donc $\\overrightarrow{AM} = 2\\overrightarrow{AI}$.", "why": "Les deux expressions sont égales à $\\overrightarrow{AB} + \\overrightarrow{AC}$." },
+          { "do": "$\\overrightarrow{AM} = 2\\overrightarrow{AI}$ veut dire que $I$ est le milieu de $[AM]$.", "why": "C'est une caractérisation du milieu." }
+        ],
+        "answer": "$I$ est le milieu de $[AM]$ : les diagonales $[BC]$ et $[AM]$ du parallélogramme $ABMC$ ont le même milieu."
+      },
+      {
+        "title": "Démontrer un alignement",
+        "problem": "$ABC$ est un triangle. Le point $E$ vérifie $\\overrightarrow{AE} = 2\\overrightarrow{AB} - \\overrightarrow{AC}$. Montre que $B$, $C$ et $E$ sont alignés.",
+        "steps": [
+          { "do": "$\\overrightarrow{BE} = \\overrightarrow{BA} + \\overrightarrow{AE}$.", "why": "Relation de Chasles : je passe par $A$ car je connais $\\overrightarrow{AE}$." },
+          { "do": "$\\overrightarrow{BE} = -\\overrightarrow{AB} + 2\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{AB} - \\overrightarrow{AC}$.", "why": "Je remplace et je regroupe les $\\overrightarrow{AB}$." },
+          { "do": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$.", "why": "Je transforme la différence avec Chasles." },
+          { "do": "$\\overrightarrow{BE} = \\overrightarrow{CB}$ : les vecteurs $\\overrightarrow{BE}$ et $\\overrightarrow{BC}$ sont colinéaires ($\\overrightarrow{BE} = -\\overrightarrow{BC}$).", "why": "Deux vecteurs colinéaires avec le point commun $B$ donnent l'alignement." }
+        ],
+        "answer": "$B$, $C$ et $E$ sont alignés. De plus, $B$ est le milieu de $[CE]$."
+      },
+      {
+        "title": "Démontrer un parallélisme",
+        "problem": "$ABC$ est un triangle. $M$ et $N$ vérifient $\\overrightarrow{AM} = \\dfrac{1}{3}\\overrightarrow{AB}$ et $\\overrightarrow{AN} = \\dfrac{1}{3}\\overrightarrow{AC}$. Montre que $(MN) \\parallel (BC)$.",
+        "steps": [
+          { "do": "$\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AN} = -\\dfrac{1}{3}\\overrightarrow{AB} + \\dfrac{1}{3}\\overrightarrow{AC}$.", "why": "Chasles en passant par $A$." },
+          { "do": "$\\overrightarrow{MN} = \\dfrac{1}{3}(\\overrightarrow{BA} + \\overrightarrow{AC})$.", "why": "Je factorise par $\\dfrac{1}{3}$ et $-\\overrightarrow{AB} = \\overrightarrow{BA}$." },
+          { "do": "$\\overrightarrow{MN} = \\dfrac{1}{3}\\overrightarrow{BC}$.", "why": "Chasles : $\\overrightarrow{BA} + \\overrightarrow{AC} = \\overrightarrow{BC}$." }
+        ],
+        "answer": "$\\overrightarrow{MN}$ et $\\overrightarrow{BC}$ sont colinéaires, donc $(MN) \\parallel (BC)$, et $MN = \\dfrac{1}{3}BC$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$.", "right": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. Et $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$ avec $I$ milieu de $[BC]$.", "why": "Chasles ne marche que si la fin du premier vecteur est le début du second." },
+      { "wrong": "$\\overrightarrow{AB} = \\overrightarrow{CD}$, donc $ABCD$ est un parallélogramme.", "right": "$\\overrightarrow{AB} = \\overrightarrow{CD}$, donc $ABDC$ est un parallélogramme.", "why": "Le bon ordre est : $\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ parallélogramme. L'ordre des lettres compte." },
+      { "wrong": "$AB = CD$, donc $\\overrightarrow{AB} = \\overrightarrow{CD}$.", "right": "Il faut aussi la même direction et le même sens.", "why": "Deux segments de même longueur peuvent être orientés de façons différentes." },
+      { "wrong": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}$.", "right": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$.", "why": "On remplace $-\\overrightarrow{AC}$ par $\\overrightarrow{CA}$, puis on applique Chasles dans le bon ordre." }
+    ],
+    "practice": [
+      { "level": 1, "q": "$ABCD$ est un parallélogramme. Complète : $\\overrightarrow{AB} = \\overrightarrow{D\\ldots}$ et $\\overrightarrow{AB} + \\overrightarrow{AD} = \\ldots$", "hints": ["Dans $ABCD$, le côté $[AB]$ est parallèle à $[DC]$.", "Règle du parallélogramme : la somme donne la diagonale issue de $A$."], "answer": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ et $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$." },
+      { "level": 1, "q": "Simplifie $\\overrightarrow{MA} + \\overrightarrow{AN} + \\overrightarrow{NP}$.", "hints": ["Chaque vecteur commence là où le précédent finit."], "answer": "$\\overrightarrow{MP}$." },
+      { "level": 2, "q": "Simplifie $\\vec{u} = 3\\overrightarrow{AB} - 2\\overrightarrow{AC} + 2\\overrightarrow{BC}$.", "hints": ["Regroupe : $-2\\overrightarrow{AC} + 2\\overrightarrow{BC} = -2(\\overrightarrow{AC} - \\overrightarrow{BC})$.", "$\\overrightarrow{AC} - \\overrightarrow{BC} = \\overrightarrow{AC} + \\overrightarrow{CB} = \\overrightarrow{AB}$."], "answer": "$\\vec{u} = 3\\overrightarrow{AB} - 2\\overrightarrow{AB} = \\overrightarrow{AB}$." },
+      { "level": 2, "q": "$AB = 4$ cm. Place $M$ tel que $\\overrightarrow{AM} = -\\dfrac{1}{2}\\overrightarrow{AB}$. Calcule $AM$ et $BM$.", "hints": ["Le coefficient est négatif : $M$ est du côté opposé à $B$ par rapport à $A$.", "$AM = \\dfrac{1}{2} \\times 4$."], "answer": "$M$ est sur la droite $(AB)$, de l'autre côté de $A$ par rapport à $B$. $AM = 2$ cm et $BM = 4 + 2 = 6$ cm." },
+      { "level": 3, "q": "$ABC$ est un triangle et $E$ vérifie $\\overrightarrow{AE} = 3\\overrightarrow{AB} - 2\\overrightarrow{AC}$. Montre que $B$, $C$ et $E$ sont alignés.", "hints": ["Calcule $\\overrightarrow{BE} = \\overrightarrow{BA} + \\overrightarrow{AE}$.", "Tu dois trouver $2\\overrightarrow{AB} - 2\\overrightarrow{AC}$."], "answer": "$\\overrightarrow{BE} = -\\overrightarrow{AB} + 3\\overrightarrow{AB} - 2\\overrightarrow{AC} = 2(\\overrightarrow{AB} - \\overrightarrow{AC}) = 2\\overrightarrow{CB}$. Donc $\\overrightarrow{BE} = -2\\overrightarrow{BC}$ : $B$, $C$, $E$ sont alignés." },
+      { "level": 3, "q": "$ABC$ est un triangle et $I$ est le milieu de $[BC]$. Démontre que $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$.", "hints": ["Écris $\\overrightarrow{AB} = \\overrightarrow{AI} + \\overrightarrow{IB}$ et $\\overrightarrow{AC} = \\overrightarrow{AI} + \\overrightarrow{IC}$.", "Que vaut $\\overrightarrow{IB} + \\overrightarrow{IC}$ ?"], "answer": "$\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI} + (\\overrightarrow{IB} + \\overrightarrow{IC}) = 2\\overrightarrow{AI} + \\vec{0} = 2\\overrightarrow{AI}$, car $I$ est le milieu de $[BC]$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "$\\overrightarrow{AB} + \\overrightarrow{BC} = $", "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{BA}$", "$\\vec{0}$"], "answer": 0, "explain": "C'est la relation de Chasles." },
+      { "level": 1, "q": "L'opposé du vecteur $\\overrightarrow{AB}$ est :", "choices": ["$\\overrightarrow{AB}$", "$\\overrightarrow{BA}$", "$2\\overrightarrow{AB}$", "$\\vec{0}$"], "answer": 1, "explain": "$\\overrightarrow{BA}$ a la même direction et la même longueur, mais le sens contraire : $\\overrightarrow{AB} + \\overrightarrow{BA} = \\vec{0}$." },
+      { "level": 1, "q": "$ABCD$ est un parallélogramme si et seulement si :", "choices": ["$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{AB} = \\overrightarrow{DC}$", "$\\overrightarrow{AC} = \\overrightarrow{BD}$", "$\\overrightarrow{AD} = \\overrightarrow{CB}$"], "answer": 1, "explain": "Dans $ABCD$, on va de $A$ à $B$ comme de $D$ à $C$." },
+      { "level": 1, "q": "Le vecteur $\\overrightarrow{AA}$ est égal à :", "choices": ["$0$", "$\\overrightarrow{AB}$", "le point $A$", "$\\vec{0}$"], "answer": 3, "explain": "$\\overrightarrow{AA}$ est le vecteur nul $\\vec{0}$. C'est un vecteur, pas le nombre 0." },
+      { "level": 2, "q": "$I$ est le milieu de $[AB]$ si et seulement si :", "choices": ["$\\overrightarrow{IA} = \\overrightarrow{IB}$", "$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$", "$\\overrightarrow{AI} = 2\\overrightarrow{AB}$", "$\\overrightarrow{AB} = \\overrightarrow{IB}$"], "answer": 1, "explain": "$\\overrightarrow{IA}$ et $\\overrightarrow{IB}$ sont opposés quand $I$ est au milieu. $\\overrightarrow{IA} = \\overrightarrow{IB}$ voudrait dire $A = B$." },
+      { "level": 2, "q": "$\\overrightarrow{AB} - \\overrightarrow{AC} = $", "choices": ["$\\overrightarrow{BC}$", "$\\overrightarrow{CB}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{BA}$"], "answer": 1, "explain": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$." },
+      { "level": 2, "q": "$AB = 2$ et $\\overrightarrow{AM} = -3\\overrightarrow{AB}$. Alors $AM = $", "choices": ["$-6$", "$6$", "$3$", "$5$"], "answer": 1, "explain": "La longueur est $|-3| \\times 2 = 6$. Une longueur n'est jamais négative." },
+      { "level": 2, "q": "Les vecteurs $\\vec{u}$ (non nul) et $\\vec{v} = -\\dfrac{1}{2}\\vec{u}$ sont :", "choices": ["colinéaires et de même sens", "colinéaires et de sens contraires", "non colinéaires", "égaux"], "answer": 1, "explain": "$\\vec{v} = k\\vec{u}$ avec $k = -\\dfrac{1}{2} \\lt 0$ : même direction, sens contraire." },
+      { "level": 2, "q": "$\\overrightarrow{AB} + \\overrightarrow{CA} + \\overrightarrow{BC} = $", "choices": ["$\\overrightarrow{AC}$", "$2\\overrightarrow{AC}$", "$\\vec{0}$", "$\\overrightarrow{BA}$"], "answer": 2, "explain": "On réordonne : $\\overrightarrow{CA} + \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CC} = \\vec{0}$." },
+      { "level": 3, "q": "Si $\\overrightarrow{AC} = -2\\overrightarrow{AB}$, alors :", "choices": ["$A$, $B$ et $C$ sont alignés", "$ABC$ est un vrai triangle", "$A$ est le milieu de $[BC]$", "$B$ est le milieu de $[AC]$"], "answer": 0, "explain": "$\\overrightarrow{AC}$ et $\\overrightarrow{AB}$ sont colinéaires, donc les points sont alignés. $A$ n'est pas le milieu, car $AC = 2AB$ et non $AC = AB$." },
+      { "level": 3, "q": "$M$ n'est pas sur $(BC)$ et $\\overrightarrow{MN} = \\dfrac{1}{2}\\overrightarrow{BC}$. Alors :", "choices": ["$(MN) \\perp (BC)$", "$(MN) \\parallel (BC)$", "$MN = BC$", "$M = B$"], "answer": 1, "explain": "$\\overrightarrow{MN}$ et $\\overrightarrow{BC}$ sont colinéaires, donc les droites sont parallèles. Et $MN = \\dfrac{1}{2}BC$." },
+      { "level": 3, "q": "Si pour tout point $M$ on a $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$, alors $I$ est :", "choices": ["le symétrique de $A$ par rapport à $B$", "le point $A$", "le point tel que $\\overrightarrow{AI} = 2\\overrightarrow{AB}$", "le milieu de $[AB]$"], "answer": 3, "explain": "Avec $M = I$ : $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$, donc $I$ est le milieu de $[AB]$." }
+    ],
+    "cards": [
+      { "front": "Les 3 caractéristiques d'un vecteur non nul", "back": "Direction, sens, longueur (norme)." },
+      { "front": "Vecteur opposé de $\\overrightarrow{AB}$", "back": "$\\overrightarrow{BA} = -\\overrightarrow{AB}$" },
+      { "front": "Relation de Chasles", "back": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$" },
+      { "front": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ équivaut à…", "back": "$ABCD$ est un parallélogramme." },
+      { "front": "Règle du parallélogramme", "back": "$ABCD$ parallélogramme : $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$" },
+      { "front": "$I$ milieu de $[AB]$ (avec des vecteurs)", "back": "$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$, ou $\\overrightarrow{AB} = 2\\overrightarrow{AI}$" },
+      { "front": "Longueur et sens de $k\\vec{u}$", "back": "Longueur $|k|\\times\\|\\vec{u}\\|$ ; même sens si $k \\gt 0$, sens contraire si $k \\lt 0$." },
+      { "front": "Vecteurs colinéaires", "back": "Il existe un réel $k$ tel que $\\vec{v} = k\\vec{u}$." },
+      { "front": "Comment montrer que $A$, $B$, $C$ sont alignés ?", "back": "Montrer que $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires." },
+      { "front": "Comment montrer que $(AB) \\parallel (CD)$ ?", "back": "Montrer que $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires." }
+    ],
+    "summary": [
+      "Un vecteur a une direction, un sens et une longueur. $\\overrightarrow{AA} = \\vec{0}$ et $\\overrightarrow{BA} = -\\overrightarrow{AB}$.",
+      "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ est un parallélogramme.",
+      "Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.",
+      "$k\\vec{u}$ : même direction que $\\vec{u}$, même sens si $k \\gt 0$, longueur $|k|\\times\\|\\vec{u}\\|$.",
+      "$I$ milieu de $[AB] \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0} \\iff \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ pour tout $M$.",
+      "Colinéaires : $\\vec{v} = k\\vec{u}$.",
+      "Alignement : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires. Parallélisme : $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ colinéaires."
+    ]
+  },
+  "ar": {
+    "title": "الحساب المتجهي في المستوى",
+    "hook": "قارب يسير نحو الشرق، لكن التيار يدفعه نحو الشمال. أين سيصل؟ لمعرفة ذلك، نجمع انتقالين. والانتقال، باتجاهه ومنحاه وطوله، هو بالضبط ما نسميه متجهة.",
+    "objectives": [
+      "التعرف على متجهة من خلال اتجاهها ومنحاها ومنظمها.",
+      "استعمال تساوي متجهتين وعلاقته بمتوازي الأضلاع.",
+      "جمع متجهات باستعمال علاقة شال.",
+      "ضرب متجهة في عدد حقيقي وإنشاء النقطة المحصل عليها.",
+      "تمييز منتصف قطعة باستعمال المتجهات.",
+      "البرهنة على استقامية نقط أو توازي مستقيمين باستعمال متجهتين مستقيميتين."
+    ],
+    "prerequisites": [
+      "خاصيات متوازي الأضلاع: قطراه لهما نفس المنتصف.",
+      "مفهوم المستقيمات المتوازية والنقط المستقيمية.",
+      "الحساب على الكسور: $\\dfrac{1}{3} + \\dfrac{2}{3} = 1$."
+    ],
+    "lesson": [
+      {
+        "title": "ما هي المتجهة؟",
+        "body": "<p>لتكن $A$ و $B$ نقطتين مختلفتين. المتجهة $\\overrightarrow{AB}$ تمثل الانتقال من $A$ إلى $B$. وهي معرفة بـ:</p><ul><li><b>اتجاهها</b>: اتجاه المستقيم $(AB)$؛</li><li><b>منحاها</b>: من $A$ نحو $B$؛</li><li><b>منظمها</b> (طولها): المسافة $AB$. نكتب $\\|\\overrightarrow{AB}\\| = AB$.</li></ul><p>المتجهة $\\overrightarrow{AA}$ هي <b>المتجهة المنعدمة</b>، ونرمز لها بـ $\\vec{0}$.</p><p>المتجهة $\\overrightarrow{BA}$ لها نفس اتجاه ونفس منظم $\\overrightarrow{AB}$، لكن منحاها معاكس. إنها <b>مقابلة</b> $\\overrightarrow{AB}$: $\\overrightarrow{BA} = -\\overrightarrow{AB}$.</p>",
+        "key": "المتجهة = اتجاه + منحى + منظم. $\\overrightarrow{BA} = -\\overrightarrow{AB}$",
+        "check": { "q": "إذا كان $AB = 5$ cm، فما منظم $\\overrightarrow{BA}$؟", "a": "5 cm. المتجهة المقابلة لها نفس المنظم، المنحى فقط هو الذي يتغير." }
+      },
+      {
+        "title": "تساوي متجهتين ومتوازي الأضلاع",
+        "body": "<p>تكون متجهتان <b>متساويتين</b> إذا كان لهما نفس الاتجاه ونفس المنحى ونفس المنظم.</p><p>خاصية أساسية: $\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع (قد يكون مفلطحا).</p><p>انتبه لترتيب الحروف! في متوازي الأضلاع $ABCD$، ندور بالترتيب $A \\to B \\to C \\to D$. الضلعان $[AB]$ و $[DC]$ متوازيان ولهما نفس الطول، وننتقل من $A$ إلى $B$ كما ننتقل من $D$ إلى $C$.</p><p>في متوازي الأضلاع $ABCD$: $\\overrightarrow{AB} = \\overrightarrow{DC}$ و $\\overrightarrow{AD} = \\overrightarrow{BC}$.</p>",
+        "key": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع",
+        "check": { "q": "$ABCD$ متوازي أضلاع. ما المتجهة التي تساوي $\\overrightarrow{AD}$؟", "a": "$\\overrightarrow{BC}$." }
+      },
+      {
+        "title": "مجموع متجهتين وعلاقة شال",
+        "body": "<p><b>علاقة شال</b>: لكل النقط $A$ و $B$ و $C$: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p><p>صورة: الذهاب من $A$ إلى $B$، ثم من $B$ إلى $C$، يعادل الذهاب من $A$ إلى $C$. يجب أن تكون نهاية المتجهة الأولى هي بداية الثانية.</p><p><b>قاعدة متوازي الأضلاع</b>: إذا كان $ABCD$ متوازي أضلاع، فإن $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ (القطر المنطلق من $A$).</p><p>للطرح، نضيف المقابلة: $\\overrightarrow{AB} - \\overrightarrow{CB} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p><p>مثال: $\\overrightarrow{AB} + \\overrightarrow{CA} + \\overrightarrow{BC} = \\overrightarrow{CA} + \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CC} = \\vec{0}$.</p>",
+        "key": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$",
+        "check": { "q": "بسط $\\overrightarrow{MN} - \\overrightarrow{MP}$.", "a": "$\\overrightarrow{MN} - \\overrightarrow{MP} = \\overrightarrow{PM} + \\overrightarrow{MN} = \\overrightarrow{PN}$." }
+      },
+      {
+        "title": "ضرب متجهة في عدد حقيقي",
+        "body": "<p>لتكن $\\vec{u}$ متجهة غير منعدمة و $k$ عددا حقيقيا غير منعدم. المتجهة $k\\vec{u}$:</p><ul><li>لها <b>نفس اتجاه</b> $\\vec{u}$؛</li><li>لها <b>نفس منحى</b> $\\vec{u}$ إذا كان $k \\gt 0$، و<b>منحى معاكس</b> إذا كان $k \\lt 0$؛</li><li>منظمها هو $|k| \\times \\|\\vec{u}\\|$.</li></ul><p>قواعد الحساب: $k(\\vec{u} + \\vec{v}) = k\\vec{u} + k\\vec{v}$ ؛ $(k + k')\\vec{u} = k\\vec{u} + k'\\vec{u}$ ؛ $k(k'\\vec{u}) = (kk')\\vec{u}$.</p><p>و: $k\\vec{u} = \\vec{0} \\iff k = 0$ أو $\\vec{u} = \\vec{0}$.</p><p>مثال: لإنشاء $M$ بحيث $\\overrightarrow{AM} = 3\\overrightarrow{AB}$، نضع $M$ على نصف المستقيم $[AB)$، على مسافة $AM = 3AB$ من $A$.</p>",
+        "key": "$k\\vec{u}$: نفس الاتجاه؛ نفس المنحى إذا كان $k \\gt 0$؛ المنظم $|k|\\times\\|\\vec{u}\\|$",
+        "check": { "q": "$AB = 3$ cm و $\\overrightarrow{AM} = -2\\overrightarrow{AB}$. أين توجد $M$؟", "a": "على المستقيم $(AB)$، في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$، مع $AM = 2 \\times 3 = 6$ cm." }
+      },
+      {
+        "title": "منتصف قطعة",
+        "body": "<p>لتكن $I$ نقطة و $[AB]$ قطعة. العبارات التالية كلها تعني نفس الشيء: « $I$ منتصف $[AB]$ ».</p><ul><li>$\\overrightarrow{AI} = \\overrightarrow{IB}$</li><li>$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$</li><li>$\\overrightarrow{AB} = 2\\overrightarrow{AI}$</li><li>لكل نقطة $M$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$</li></ul><p>برهان الأخيرة: $\\overrightarrow{MA} + \\overrightarrow{MB} = \\overrightarrow{MI} + \\overrightarrow{IA} + \\overrightarrow{MI} + \\overrightarrow{IB} = 2\\overrightarrow{MI} + \\vec{0}$.</p>",
+        "key": "$I$ منتصف $[AB] \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$",
+        "check": { "q": "$I$ منتصف $[AB]$. اكتب $\\overrightarrow{AB}$ بدلالة $\\overrightarrow{IB}$.", "a": "$\\overrightarrow{AB} = \\overrightarrow{AI} + \\overrightarrow{IB} = \\overrightarrow{IB} + \\overrightarrow{IB} = 2\\overrightarrow{IB}$." }
+      },
+      {
+        "title": "المتجهتان المستقيميتان",
+        "body": "<p>نقول إن المتجهتين $\\vec{u}$ و $\\vec{v}$ <b>مستقيميتان</b> إذا وجد عدد حقيقي $k$ بحيث $\\vec{v} = k\\vec{u}$ (أو إذا كانت $\\vec{u} = \\vec{0}$).</p><p>بعبارة أخرى: متجهتان غير منعدمتين تكونان مستقيميتين عندما يكون لهما <b>نفس الاتجاه</b>.</p><p>المتجهة المنعدمة مستقيمية مع جميع المتجهات.</p><p>مثال: $\\vec{u} = 2\\overrightarrow{AB} - \\overrightarrow{AC}$ و $\\vec{v} = -4\\overrightarrow{AB} + 2\\overrightarrow{AC}$. نلاحظ أن $\\vec{v} = -2\\vec{u}$. إذن $\\vec{u}$ و $\\vec{v}$ مستقيميتان.</p>",
+        "key": "$\\vec{u}$ و $\\vec{v}$ مستقيميتان $\\iff \\vec{v} = k\\vec{u}$",
+        "check": { "q": "هل المتجهتان $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{AC}$ و $\\vec{v} = 3\\overrightarrow{AB} + 3\\overrightarrow{AC}$ مستقيميتان؟", "a": "نعم، لأن $\\vec{v} = 3\\vec{u}$." }
+      },
+      {
+        "title": "استقامية النقط وتوازي المستقيمات",
+        "body": "<p>تستعمل المتجهات المستقيمية للبرهنة على أمرين:</p><ul><li><b>الاستقامية</b>: $A$ و $B$ و $C$ نقط مستقيمية $\\iff \\overrightarrow{AB}$ و $\\overrightarrow{AC}$ مستقيميتان.</li><li><b>التوازي</b>: $(AB) \\parallel (CD) \\iff \\overrightarrow{AB}$ و $\\overrightarrow{CD}$ مستقيميتان.</li></ul><p>مثال: إذا كان $\\overrightarrow{AC} = 3\\overrightarrow{AB}$، فإن $A$ و $B$ و $C$ نقط مستقيمية.</p><p>مثال: إذا كان $\\overrightarrow{CD} = -2\\overrightarrow{AB}$، فإن المستقيمين $(AB)$ و $(CD)$ متوازيان.</p><p>الطريقة: باستعمال علاقة شال، نعبر عن المتجهتين بدلالة نفس المتجهات الأساسية (مثلا $\\overrightarrow{AB}$ و $\\overrightarrow{AC}$)، ثم نبحث عن العدد $k$.</p>",
+        "key": "مستقيمية أو متوازية $\\iff$ متجهتان مستقيميتان",
+        "check": { "q": "نعلم أن $\\overrightarrow{EF} = \\dfrac{1}{2}\\overrightarrow{GH}$. ماذا تقول عن المستقيمين $(EF)$ و $(GH)$؟", "a": "المتجهتان مستقيميتان، إذن $(EF)$ و $(GH)$ متوازيان (أو منطبقان)." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "تبسيط مجموع باستعمال علاقة شال",
+        "problem": "بسط $\\vec{u} = \\overrightarrow{AB} - \\overrightarrow{CB} + \\overrightarrow{CD} - \\overrightarrow{AD}$.",
+        "steps": [
+          { "do": "$-\\overrightarrow{CB} = \\overrightarrow{BC}$ و $-\\overrightarrow{AD} = \\overrightarrow{DA}$.", "why": "طرح متجهة يعني إضافة مقابلتها." },
+          { "do": "$\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} + \\overrightarrow{DA}$.", "why": "أكتب المتجهات بترتيب تكون فيه نهاية كل متجهة بداية التي تليها." },
+          { "do": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$، ثم $\\overrightarrow{AC} + \\overrightarrow{CD} = \\overrightarrow{AD}$، ثم $\\overrightarrow{AD} + \\overrightarrow{DA} = \\overrightarrow{AA}$.", "why": "أطبق علاقة شال عدة مرات." }
+        ],
+        "answer": "$\\vec{u} = \\overrightarrow{AA} = \\vec{0}$"
+      },
+      {
+        "title": "إنشاء نقطة وإيجاد منتصف",
+        "problem": "$ABC$ مثلث و $I$ منتصف $[BC]$. نضع $M$ بحيث $\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC}$. بين أن $I$ منتصف $[AM]$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB} + \\overrightarrow{AC}$ هو قطر متوازي الأضلاع المنشأ على $[AB]$ و $[AC]$. إذن $ABMC$ متوازي أضلاع.", "why": "هذه هي قاعدة متوازي الأضلاع." },
+          { "do": "$I$ منتصف $[BC]$، إذن $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$.", "why": "أستعمل $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ مع النقطة $A$ مكان $M$، والقطعة $[BC]$." },
+          { "do": "إذن $\\overrightarrow{AM} = 2\\overrightarrow{AI}$.", "why": "العبارتان تساويان $\\overrightarrow{AB} + \\overrightarrow{AC}$." },
+          { "do": "$\\overrightarrow{AM} = 2\\overrightarrow{AI}$ تعني أن $I$ منتصف $[AM]$.", "why": "هذا تمييز للمنتصف." }
+        ],
+        "answer": "$I$ منتصف $[AM]$: القطران $[BC]$ و $[AM]$ لمتوازي الأضلاع $ABMC$ لهما نفس المنتصف."
+      },
+      {
+        "title": "البرهنة على استقامية",
+        "problem": "$ABC$ مثلث. النقطة $E$ تحقق $\\overrightarrow{AE} = 2\\overrightarrow{AB} - \\overrightarrow{AC}$. بين أن $B$ و $C$ و $E$ نقط مستقيمية.",
+        "steps": [
+          { "do": "$\\overrightarrow{BE} = \\overrightarrow{BA} + \\overrightarrow{AE}$.", "why": "علاقة شال: أمر عبر $A$ لأنني أعرف $\\overrightarrow{AE}$." },
+          { "do": "$\\overrightarrow{BE} = -\\overrightarrow{AB} + 2\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{AB} - \\overrightarrow{AC}$.", "why": "أعوض وأجمع المتجهات $\\overrightarrow{AB}$." },
+          { "do": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$.", "why": "أحول الفرق باستعمال علاقة شال." },
+          { "do": "$\\overrightarrow{BE} = \\overrightarrow{CB}$: المتجهتان $\\overrightarrow{BE}$ و $\\overrightarrow{BC}$ مستقيميتان ($\\overrightarrow{BE} = -\\overrightarrow{BC}$).", "why": "متجهتان مستقيميتان لهما النقطة المشتركة $B$ تعطيان الاستقامية." }
+        ],
+        "answer": "$B$ و $C$ و $E$ نقط مستقيمية. بالإضافة إلى ذلك، $B$ منتصف $[CE]$."
+      },
+      {
+        "title": "البرهنة على توازي",
+        "problem": "$ABC$ مثلث. $M$ و $N$ تحققان $\\overrightarrow{AM} = \\dfrac{1}{3}\\overrightarrow{AB}$ و $\\overrightarrow{AN} = \\dfrac{1}{3}\\overrightarrow{AC}$. بين أن $(MN) \\parallel (BC)$.",
+        "steps": [
+          { "do": "$\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AN} = -\\dfrac{1}{3}\\overrightarrow{AB} + \\dfrac{1}{3}\\overrightarrow{AC}$.", "why": "علاقة شال مرورا بـ $A$." },
+          { "do": "$\\overrightarrow{MN} = \\dfrac{1}{3}(\\overrightarrow{BA} + \\overrightarrow{AC})$.", "why": "أعمل بـ $\\dfrac{1}{3}$ و $-\\overrightarrow{AB} = \\overrightarrow{BA}$." },
+          { "do": "$\\overrightarrow{MN} = \\dfrac{1}{3}\\overrightarrow{BC}$.", "why": "علاقة شال: $\\overrightarrow{BA} + \\overrightarrow{AC} = \\overrightarrow{BC}$." }
+        ],
+        "answer": "$\\overrightarrow{MN}$ و $\\overrightarrow{BC}$ مستقيميتان، إذن $(MN) \\parallel (BC)$، و $MN = \\dfrac{1}{3}BC$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$.", "right": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. و $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$ حيث $I$ منتصف $[BC]$.", "why": "علاقة شال لا تطبق إلا إذا كانت نهاية المتجهة الأولى هي بداية الثانية." },
+      { "wrong": "$\\overrightarrow{AB} = \\overrightarrow{CD}$، إذن $ABCD$ متوازي أضلاع.", "right": "$\\overrightarrow{AB} = \\overrightarrow{CD}$، إذن $ABDC$ متوازي أضلاع.", "why": "الترتيب الصحيح: $\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع. ترتيب الحروف مهم." },
+      { "wrong": "$AB = CD$، إذن $\\overrightarrow{AB} = \\overrightarrow{CD}$.", "right": "يجب أيضا نفس الاتجاه ونفس المنحى.", "why": "قطعتان لهما نفس الطول قد تكونان موجهتين بطريقتين مختلفتين." },
+      { "wrong": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{BC}$.", "right": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$.", "why": "نعوض $-\\overrightarrow{AC}$ بـ $\\overrightarrow{CA}$، ثم نطبق علاقة شال بالترتيب الصحيح." }
+    ],
+    "practice": [
+      { "level": 1, "q": "$ABCD$ متوازي أضلاع. أتمم: $\\overrightarrow{AB} = \\overrightarrow{D\\ldots}$ و $\\overrightarrow{AB} + \\overrightarrow{AD} = \\ldots$", "hints": ["في $ABCD$، الضلع $[AB]$ يوازي $[DC]$.", "قاعدة متوازي الأضلاع: المجموع يعطي القطر المنطلق من $A$."], "answer": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ و $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$." },
+      { "level": 1, "q": "بسط $\\overrightarrow{MA} + \\overrightarrow{AN} + \\overrightarrow{NP}$.", "hints": ["كل متجهة تبدأ حيث تنتهي المتجهة السابقة."], "answer": "$\\overrightarrow{MP}$." },
+      { "level": 2, "q": "بسط $\\vec{u} = 3\\overrightarrow{AB} - 2\\overrightarrow{AC} + 2\\overrightarrow{BC}$.", "hints": ["اجمع: $-2\\overrightarrow{AC} + 2\\overrightarrow{BC} = -2(\\overrightarrow{AC} - \\overrightarrow{BC})$.", "$\\overrightarrow{AC} - \\overrightarrow{BC} = \\overrightarrow{AC} + \\overrightarrow{CB} = \\overrightarrow{AB}$."], "answer": "$\\vec{u} = 3\\overrightarrow{AB} - 2\\overrightarrow{AB} = \\overrightarrow{AB}$." },
+      { "level": 2, "q": "$AB = 4$ cm. أنشئ $M$ بحيث $\\overrightarrow{AM} = -\\dfrac{1}{2}\\overrightarrow{AB}$. احسب $AM$ و $BM$.", "hints": ["المعامل سالب: $M$ في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$.", "$AM = \\dfrac{1}{2} \\times 4$."], "answer": "$M$ على المستقيم $(AB)$، في الجهة الأخرى من $A$ بالنسبة لـ $B$. $AM = 2$ cm و $BM = 4 + 2 = 6$ cm." },
+      { "level": 3, "q": "$ABC$ مثلث و $E$ تحقق $\\overrightarrow{AE} = 3\\overrightarrow{AB} - 2\\overrightarrow{AC}$. بين أن $B$ و $C$ و $E$ نقط مستقيمية.", "hints": ["احسب $\\overrightarrow{BE} = \\overrightarrow{BA} + \\overrightarrow{AE}$.", "يجب أن تجد $2\\overrightarrow{AB} - 2\\overrightarrow{AC}$."], "answer": "$\\overrightarrow{BE} = -\\overrightarrow{AB} + 3\\overrightarrow{AB} - 2\\overrightarrow{AC} = 2(\\overrightarrow{AB} - \\overrightarrow{AC}) = 2\\overrightarrow{CB}$. إذن $\\overrightarrow{BE} = -2\\overrightarrow{BC}$: النقط $B$ و $C$ و $E$ مستقيمية." },
+      { "level": 3, "q": "$ABC$ مثلث و $I$ منتصف $[BC]$. بين أن $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$.", "hints": ["اكتب $\\overrightarrow{AB} = \\overrightarrow{AI} + \\overrightarrow{IB}$ و $\\overrightarrow{AC} = \\overrightarrow{AI} + \\overrightarrow{IC}$.", "ماذا يساوي $\\overrightarrow{IB} + \\overrightarrow{IC}$؟"], "answer": "$\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI} + (\\overrightarrow{IB} + \\overrightarrow{IC}) = 2\\overrightarrow{AI} + \\vec{0} = 2\\overrightarrow{AI}$، لأن $I$ منتصف $[BC]$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "$\\overrightarrow{AB} + \\overrightarrow{BC} = $", "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{BA}$", "$\\vec{0}$"], "answer": 0, "explain": "هذه هي علاقة شال." },
+      { "level": 1, "q": "مقابلة المتجهة $\\overrightarrow{AB}$ هي:", "choices": ["$\\overrightarrow{AB}$", "$\\overrightarrow{BA}$", "$2\\overrightarrow{AB}$", "$\\vec{0}$"], "answer": 1, "explain": "$\\overrightarrow{BA}$ لها نفس الاتجاه ونفس المنظم، لكن منحاها معاكس: $\\overrightarrow{AB} + \\overrightarrow{BA} = \\vec{0}$." },
+      { "level": 1, "q": "$ABCD$ متوازي أضلاع إذا وفقط إذا كان:", "choices": ["$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{AB} = \\overrightarrow{DC}$", "$\\overrightarrow{AC} = \\overrightarrow{BD}$", "$\\overrightarrow{AD} = \\overrightarrow{CB}$"], "answer": 1, "explain": "في $ABCD$، ننتقل من $A$ إلى $B$ كما ننتقل من $D$ إلى $C$." },
+      { "level": 1, "q": "المتجهة $\\overrightarrow{AA}$ تساوي:", "choices": ["$0$", "$\\overrightarrow{AB}$", "النقطة $A$", "$\\vec{0}$"], "answer": 3, "explain": "$\\overrightarrow{AA}$ هي المتجهة المنعدمة $\\vec{0}$. إنها متجهة، وليست العدد 0." },
+      { "level": 2, "q": "$I$ منتصف $[AB]$ إذا وفقط إذا كان:", "choices": ["$\\overrightarrow{IA} = \\overrightarrow{IB}$", "$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$", "$\\overrightarrow{AI} = 2\\overrightarrow{AB}$", "$\\overrightarrow{AB} = \\overrightarrow{IB}$"], "answer": 1, "explain": "$\\overrightarrow{IA}$ و $\\overrightarrow{IB}$ متقابلتان عندما تكون $I$ في المنتصف. أما $\\overrightarrow{IA} = \\overrightarrow{IB}$ فتعني $A = B$." },
+      { "level": 2, "q": "$\\overrightarrow{AB} - \\overrightarrow{AC} = $", "choices": ["$\\overrightarrow{BC}$", "$\\overrightarrow{CB}$", "$\\overrightarrow{CA}$", "$\\overrightarrow{BA}$"], "answer": 1, "explain": "$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$." },
+      { "level": 2, "q": "$AB = 2$ و $\\overrightarrow{AM} = -3\\overrightarrow{AB}$. إذن $AM = $", "choices": ["$-6$", "$6$", "$3$", "$5$"], "answer": 1, "explain": "الطول هو $|-3| \\times 2 = 6$. الطول لا يكون سالبا أبدا." },
+      { "level": 2, "q": "المتجهتان $\\vec{u}$ (غير منعدمة) و $\\vec{v} = -\\dfrac{1}{2}\\vec{u}$:", "choices": ["مستقيميتان ولهما نفس المنحى", "مستقيميتان ومنحياهما متعاكسان", "غير مستقيميتين", "متساويتان"], "answer": 1, "explain": "$\\vec{v} = k\\vec{u}$ مع $k = -\\dfrac{1}{2} \\lt 0$: نفس الاتجاه، ومنحى معاكس." },
+      { "level": 2, "q": "$\\overrightarrow{AB} + \\overrightarrow{CA} + \\overrightarrow{BC} = $", "choices": ["$\\overrightarrow{AC}$", "$2\\overrightarrow{AC}$", "$\\vec{0}$", "$\\overrightarrow{BA}$"], "answer": 2, "explain": "نعيد الترتيب: $\\overrightarrow{CA} + \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CC} = \\vec{0}$." },
+      { "level": 3, "q": "إذا كان $\\overrightarrow{AC} = -2\\overrightarrow{AB}$، فإن:", "choices": ["$A$ و $B$ و $C$ نقط مستقيمية", "$ABC$ مثلث حقيقي", "$A$ منتصف $[BC]$", "$B$ منتصف $[AC]$"], "answer": 0, "explain": "$\\overrightarrow{AC}$ و $\\overrightarrow{AB}$ مستقيميتان، إذن النقط مستقيمية. $A$ ليست المنتصف، لأن $AC = 2AB$ وليس $AC = AB$." },
+      { "level": 3, "q": "$M$ لا تنتمي إلى $(BC)$ و $\\overrightarrow{MN} = \\dfrac{1}{2}\\overrightarrow{BC}$. إذن:", "choices": ["$(MN) \\perp (BC)$", "$(MN) \\parallel (BC)$", "$MN = BC$", "$M = B$"], "answer": 1, "explain": "$\\overrightarrow{MN}$ و $\\overrightarrow{BC}$ مستقيميتان، إذن المستقيمان متوازيان. و $MN = \\dfrac{1}{2}BC$." },
+      { "level": 3, "q": "إذا كان لكل نقطة $M$: $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$، فإن $I$ هي:", "choices": ["مماثلة $A$ بالنسبة لـ $B$", "النقطة $A$", "النقطة التي تحقق $\\overrightarrow{AI} = 2\\overrightarrow{AB}$", "منتصف $[AB]$"], "answer": 3, "explain": "مع $M = I$: $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$، إذن $I$ منتصف $[AB]$." }
+    ],
+    "cards": [
+      { "front": "المميزات الثلاث لمتجهة غير منعدمة", "back": "الاتجاه، المنحى، المنظم." },
+      { "front": "مقابلة المتجهة $\\overrightarrow{AB}$", "back": "$\\overrightarrow{BA} = -\\overrightarrow{AB}$" },
+      { "front": "علاقة شال", "back": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$" },
+      { "front": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ تكافئ…", "back": "$ABCD$ متوازي أضلاع." },
+      { "front": "قاعدة متوازي الأضلاع", "back": "$ABCD$ متوازي أضلاع: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$" },
+      { "front": "$I$ منتصف $[AB]$ (بالمتجهات)", "back": "$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$، أو $\\overrightarrow{AB} = 2\\overrightarrow{AI}$" },
+      { "front": "منظم ومنحى $k\\vec{u}$", "back": "المنظم $|k|\\times\\|\\vec{u}\\|$ ؛ نفس المنحى إذا كان $k \\gt 0$، ومنحى معاكس إذا كان $k \\lt 0$." },
+      { "front": "متجهتان مستقيميتان", "back": "يوجد عدد حقيقي $k$ بحيث $\\vec{v} = k\\vec{u}$." },
+      { "front": "كيف نبين أن $A$ و $B$ و $C$ مستقيمية؟", "back": "نبين أن $\\overrightarrow{AB}$ و $\\overrightarrow{AC}$ مستقيميتان." },
+      { "front": "كيف نبين أن $(AB) \\parallel (CD)$؟", "back": "نبين أن $\\overrightarrow{AB}$ و $\\overrightarrow{CD}$ مستقيميتان." }
+    ],
+    "summary": [
+      "للمتجهة اتجاه ومنحى ومنظم. $\\overrightarrow{AA} = \\vec{0}$ و $\\overrightarrow{BA} = -\\overrightarrow{AB}$.",
+      "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع.",
+      "علاقة شال: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.",
+      "$k\\vec{u}$: نفس اتجاه $\\vec{u}$، نفس المنحى إذا كان $k \\gt 0$، والمنظم $|k|\\times\\|\\vec{u}\\|$.",
+      "$I$ منتصف $[AB] \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0} \\iff \\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$ لكل نقطة $M$.",
+      "مستقيميتان: $\\vec{v} = k\\vec{u}$.",
+      "الاستقامية: $\\overrightarrow{AB}$ و $\\overrightarrow{AC}$ مستقيميتان. التوازي: $\\overrightarrow{AB}$ و $\\overrightarrow{CD}$ مستقيميتان."
+    ]
+  }
+}

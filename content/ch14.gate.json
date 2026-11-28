@@ -1,0 +1,571 @@
+{
+  "id": "ch14",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Parallèles et perpendiculaires dans le plan",
+        "reminder": "<p>Dans un plan, deux droites parallèles à une même droite sont parallèles entre elles. Deux droites perpendiculaires à une même droite sont aussi parallèles entre elles. Exemple : dans un carré $ABCD$, $(AB) \\perp (BC)$ et $(DC) \\perp (BC)$, donc $(AB) \\parallel (DC)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Dans un plan, deux droites parallèles à une même troisième droite sont :",
+            "choices": ["perpendiculaires entre elles", "parallèles entre elles", "sécantes en un seul point", "perpendiculaires à la troisième droite"],
+            "answer": 1,
+            "explain": "C'est une propriété de base : si $(D) \\parallel (L)$ et $(D') \\parallel (L)$, alors $(D) \\parallel (D')$."
+          },
+          {
+            "q": "Dans un plan, on a $(D) \\perp (L)$ et $(D') \\perp (L)$. Alors :",
+            "choices": ["$(D) \\perp (D')$", "$(D)$ et $(D')$ sont sécantes", "$(D) \\parallel (D')$", "$(D') \\parallel (L)$"],
+            "answer": 2,
+            "explain": "Dans un plan, deux droites perpendiculaires à une même droite sont parallèles entre elles."
+          },
+          {
+            "q": "Dans un carré $ABCD$, la droite $(AB)$ est parallèle à la droite :",
+            "choices": ["$(DC)$", "$(BC)$", "$(AD)$", "$(AC)$"],
+            "answer": 0,
+            "explain": "Dans un carré, les côtés opposés sont parallèles : $[AB]$ et $[DC]$ sont opposés. $(BC)$ et $(AD)$ sont perpendiculaires à $(AB)$."
+          }
+        ]
+      },
+      {
+        "concept": "Théorème de Pythagore",
+        "reminder": "<p>Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. Si $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$. Exemple : $AB = 6$ et $AC = 8$ donnent $BC^2 = 36 + 64 = 100$, donc $BC = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABC$ est rectangle en $A$, avec $AB = 6$ cm et $AC = 8$ cm. Alors $BC$ est égal à :",
+            "choices": ["$14$ cm", "$\\sqrt{28}$ cm", "$48$ cm", "$10$ cm"],
+            "answer": 3,
+            "explain": "$BC^2 = 6^2 + 8^2 = 36 + 64 = 100$, donc $BC = 10$ cm. On n'ajoute pas les longueurs : $6 + 8 = 14$ est faux."
+          },
+          {
+            "q": "La diagonale d'un carré de côté $4$ cm mesure :",
+            "choices": ["$4\\sqrt{2}$ cm", "$8$ cm", "$16$ cm", "$2\\sqrt{2}$ cm"],
+            "answer": 0,
+            "explain": "La diagonale est l'hypoténuse d'un triangle rectangle isocèle : $d^2 = 4^2 + 4^2 = 32$, donc $d = \\sqrt{32} = 4\\sqrt{2}$ cm."
+          },
+          {
+            "q": "$ABC$ est rectangle en $A$, avec $BC = 13$ cm et $AB = 5$ cm. Alors $AC$ est égal à :",
+            "choices": ["$\\sqrt{194}$ cm", "$12$ cm", "$8$ cm", "$18$ cm"],
+            "answer": 1,
+            "explain": "$BC$ est l'hypoténuse : $AC^2 = 13^2 - 5^2 = 169 - 25 = 144$, donc $AC = 12$ cm. $\\sqrt{194}$ vient d'une addition à la place d'une soustraction."
+          }
+        ]
+      },
+      {
+        "concept": "Droite des milieux et Thalès",
+        "reminder": "<p>Dans un triangle $ABC$, la droite qui passe par les milieux $I$ de $[AB]$ et $J$ de $[AC]$ est parallèle à $(BC)$, et $IJ = \\frac{BC}{2}$. Plus généralement (Thalès), si $M \\in [AB]$, $N \\in [AC]$ et $(MN) \\parallel (BC)$, alors $\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$. Exemple : $AM = 2$, $AB = 6$ et $BC = 9$ donnent $MN = 9 \\times \\frac{2}{6} = 3$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Dans un triangle $ABC$, $I$ est le milieu de $[AB]$, $J$ est le milieu de $[AC]$ et $BC = 10$ cm. Alors :",
+            "choices": ["$(IJ) \\parallel (BC)$ et $IJ = 10$ cm", "$(IJ) \\perp (BC)$ et $IJ = 5$ cm", "$(IJ) \\parallel (AB)$ et $IJ = 5$ cm", "$(IJ) \\parallel (BC)$ et $IJ = 5$ cm"],
+            "answer": 3,
+            "explain": "D'après le théorème de la droite des milieux, $(IJ) \\parallel (BC)$ et $IJ = \\frac{BC}{2} = 5$ cm."
+          },
+          {
+            "q": "Dans un triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) \\parallel (BC)$. On a $AM = 2$, $AB = 6$ et $BC = 9$. Alors $MN$ est égal à :",
+            "choices": ["$3$", "$6$", "$27$", "$4{,}5$"],
+            "answer": 0,
+            "explain": "Thalès : $\\frac{MN}{BC} = \\frac{AM}{AB} = \\frac{2}{6} = \\frac{1}{3}$, donc $MN = \\frac{9}{3} = 3$. La valeur $4{,}5$ suppose à tort que $M$ est le milieu."
+          }
+        ]
+      },
+      {
+        "concept": "Aires des figures planes",
+        "reminder": "<p>Aire du carré de côté $c$ : $c^2$. Aire du rectangle : $L \\times \\ell$. Aire du triangle : $\\frac{\\text{base} \\times \\text{hauteur}}{2}$. Aire du disque de rayon $r$ : $\\pi r^2$ (à ne pas confondre avec le périmètre $2\\pi r$). Exemple : un disque de rayon $3$ cm a une aire de $9\\pi$ cm².</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "L'aire d'un disque de rayon $3$ cm est :",
+            "choices": ["$6\\pi$ cm²", "$9\\pi$ cm²", "$3\\pi$ cm²", "$18\\pi$ cm²"],
+            "answer": 1,
+            "explain": "$\\pi r^2 = \\pi \\times 3^2 = 9\\pi$ cm². La valeur $6\\pi$ est le périmètre $2\\pi r$."
+          },
+          {
+            "q": "L'aire d'un triangle de base $6$ cm et de hauteur $4$ cm est :",
+            "choices": ["$24$ cm²", "$10$ cm²", "$12$ cm²", "$20$ cm²"],
+            "answer": 2,
+            "explain": "$\\frac{6 \\times 4}{2} = 12$ cm². Sans la division par $2$, on obtient l'aire du rectangle, $24$ cm²."
+          },
+          {
+            "q": "L'aire d'un carré de côté $5$ cm est :",
+            "choices": ["$25$ cm²", "$20$ cm²", "$10$ cm²", "$50$ cm²"],
+            "answer": 0,
+            "explain": "$5^2 = 25$ cm². La valeur $20$ est le périmètre $4 \\times 5$, en cm."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "Par deux points distincts de l'espace passe :",
+          "choices": ["une infinité de droites", "deux droites", "une seule droite", "un seul plan"],
+          "answer": 2,
+          "explain": "Par deux points distincts $A$ et $B$ passe une seule droite, $(AB)$. Par contre, une infinité de plans contiennent cette droite."
+        },
+        {
+          "q": "Lequel de ces ensembles détermine un plan unique ?",
+          "choices": ["trois points alignés", "deux droites sécantes", "deux points distincts", "une droite seule"],
+          "answer": 1,
+          "explain": "Deux droites sécantes déterminent un seul plan. Trois points alignés, deux points ou une droite sont contenus dans une infinité de plans."
+        }
+      ],
+      [
+        {
+          "q": "Dans le cube $ABCDEFGH$, quel sommet est juste au-dessus de $B$ ?",
+          "choices": ["$E$", "$G$", "$C$", "$F$"],
+          "answer": 3,
+          "explain": "$E$ est au-dessus de $A$, $F$ au-dessus de $B$, $G$ au-dessus de $C$ et $H$ au-dessus de $D$."
+        },
+        {
+          "q": "Combien d'arêtes a un cube ?",
+          "choices": ["$12$", "$8$", "$6$", "$24$"],
+          "answer": 0,
+          "explain": "Le cube a $4$ arêtes en bas, $4$ en haut et $4$ verticales : $12$ arêtes. Il a $8$ sommets et $6$ faces."
+        }
+      ],
+      [
+        {
+          "q": "Dans le cube $ABCDEFGH$, les droites $(EH)$ et $(BC)$ sont :",
+          "choices": ["sécantes", "non coplanaires", "parallèles", "confondues"],
+          "answer": 2,
+          "explain": "$(EH) \\parallel (AD)$ (face $ADHE$) et $(AD) \\parallel (BC)$ (face $ABCD$). Deux droites parallèles à une même droite sont parallèles."
+        },
+        {
+          "q": "Dans le cube $ABCDEFGH$, les droites $(EF)$ et $(CG)$ sont :",
+          "choices": ["non coplanaires", "sécantes en $F$", "parallèles", "sécantes en $G$"],
+          "answer": 0,
+          "explain": "$(EF)$ est une arête du haut et $(CG)$ une arête verticale. Elles n'ont aucun point commun ($G$ n'est pas sur $(EF)$) et n'ont pas la même direction."
+        }
+      ],
+      [
+        {
+          "q": "Dans le cube $ABCDEFGH$, l'intersection des plans $(ABC)$ et $(BCG)$ est :",
+          "choices": ["le point $B$", "la droite $(BG)$", "vide, car les plans sont parallèles", "la droite $(BC)$"],
+          "answer": 3,
+          "explain": "$B$ et $C$ sont dans les deux plans (face du bas et face $BCGF$). Deux plans sécants se coupent suivant une droite : ici $(BC)$."
+        },
+        {
+          "q": "Dans le cube $ABCDEFGH$, la droite $(DH)$ et le plan $(ABC)$ sont :",
+          "choices": ["sécants en $H$", "sécants en $D$", "strictement parallèles", "tels que $(DH)$ est contenue dans $(ABC)$"],
+          "answer": 1,
+          "explain": "$D$ est dans la face du bas, mais $H$ est au-dessus : la droite traverse le plan en un seul point, $D$."
+        }
+      ],
+      [
+        {
+          "q": "Dans le cube $ABCDEFGH$, la droite $(HG)$ est parallèle au plan $(ABC)$ car :",
+          "choices": ["$(HG) \\parallel (EF)$ et $(EF)$ est contenue dans $(EFG)$", "$(HG)$ est orthogonale à $(CG)$", "$(HG) \\parallel (DC)$ et $(DC)$ est contenue dans $(ABC)$", "$(HG)$ coupe $(DH)$ en $H$"],
+          "answer": 2,
+          "explain": "Une droite parallèle à une droite d'un plan est parallèle à ce plan. $(DC)$ est dans $(ABC)$. Le choix avec $(EF)$ prouve un parallélisme au plan $(EFG)$, pas à $(ABC)$."
+        },
+        {
+          "q": "Un plan $(R)$ coupe deux plans parallèles $(P)$ et $(Q)$ suivant les droites $(d)$ et $(d')$. Alors :",
+          "choices": ["$(d) \\parallel (d')$", "$(d)$ et $(d')$ sont sécantes", "$(d) \\perp (d')$", "$(d)$ et $(d')$ sont non coplanaires"],
+          "answer": 0,
+          "explain": "$(d)$ et $(d')$ sont dans le même plan $(R)$ et n'ont aucun point commun (les plans $(P)$ et $(Q)$ sont parallèles). Donc elles sont parallèles."
+        }
+      ],
+      [
+        {
+          "q": "$SABCD$ est une pyramide de sommet $S$ et de base le rectangle $ABCD$, donc $(AD) \\parallel (BC)$. L'intersection des plans $(SAD)$ et $(SBC)$ est :",
+          "choices": ["la droite $(SA)$", "la droite qui passe par $S$ et qui est parallèle à $(AD)$", "le point $S$ seulement", "la droite qui passe par $S$ et qui est perpendiculaire à $(AD)$"],
+          "answer": 1,
+          "explain": "$S$ est commun aux deux plans. $(AD) \\subset (SAD)$, $(BC) \\subset (SBC)$ et $(AD) \\parallel (BC)$ : d'après le théorème du toit, l'intersection est parallèle à $(AD)$."
+        },
+        {
+          "q": "Pour appliquer le théorème du toit aux plans $(P)$ et $(Q)$ qui contiennent deux droites parallèles, les plans $(P)$ et $(Q)$ doivent être :",
+          "choices": ["strictement parallèles", "confondus", "sécants", "parallèles à ces deux droites"],
+          "answer": 2,
+          "explain": "Le théorème parle de la droite d'intersection $(\\Delta)$ de $(P)$ et $(Q)$ : il faut donc que les deux plans soient sécants."
+        }
+      ],
+      [
+        {
+          "q": "Dans le cube $ABCDEFGH$, les droites $(AE)$ et $(HG)$ sont :",
+          "choices": ["perpendiculaires et sécantes en $E$", "parallèles", "ni parallèles ni orthogonales", "orthogonales sans être sécantes"],
+          "answer": 3,
+          "explain": "$(HG) \\parallel (EF)$ et $(EF) \\perp (AE)$ en $E$. Donc $(AE)$ et $(HG)$ sont orthogonales. Elles n'ont aucun point commun : elles ne sont pas perpendiculaires."
+        },
+        {
+          "q": "Pour montrer qu'une droite $(D)$ est perpendiculaire à un plan $(P)$, il suffit de montrer que $(D)$ est orthogonale à :",
+          "choices": ["deux droites sécantes de $(P)$", "une droite de $(P)$", "deux droites parallèles de $(P)$", "une droite qui coupe $(P)$"],
+          "answer": 0,
+          "explain": "Il faut deux droites sécantes du plan. Une seule droite, ou deux droites parallèles, ne suffisent pas : la droite pourrait être dans le plan."
+        }
+      ],
+      [
+        {
+          "q": "Le volume d'une sphère de rayon $3$ cm est :",
+          "choices": ["$108\\pi$ cm³", "$12\\pi$ cm³", "$27\\pi$ cm³", "$36\\pi$ cm³"],
+          "answer": 3,
+          "explain": "$V = \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi \\times 27 = 36\\pi$ cm³. La valeur $12\\pi$ vient de $r^2$ à la place de $r^3$."
+        },
+        {
+          "q": "Le volume d'un pavé droit de dimensions $2$ cm, $3$ cm et $5$ cm est :",
+          "choices": ["$62$ cm³", "$30$ cm³", "$10$ cm³", "$60$ cm³"],
+          "answer": 1,
+          "explain": "$V = 2 \\times 3 \\times 5 = 30$ cm³. La valeur $62$ est l'aire totale $2(6 + 15 + 10)$, en cm²."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "Combien de faces a un tétraèdre ?",
+        "choices": ["$3$", "$4$", "$6$", "$5$"],
+        "answer": 1,
+        "explain": "Un tétraèdre est une pyramide à base triangulaire : la base et $3$ faces latérales, donc $4$ faces triangulaires."
+      },
+      {
+        "level": 1,
+        "q": "Dans le cube $ABCDEFGH$, les droites $(BF)$ et $(DH)$ sont :",
+        "choices": ["sécantes", "non coplanaires", "parallèles", "orthogonales"],
+        "answer": 2,
+        "explain": "$(BF)$ et $(DH)$ sont deux arêtes verticales : elles ont la même direction, donc elles sont parallèles."
+      },
+      {
+        "level": 1,
+        "q": "Le volume d'un prisme droit de base d'aire $6$ cm² et de hauteur $5$ cm est :",
+        "choices": ["$30$ cm³", "$10$ cm³", "$11$ cm³", "$15$ cm³"],
+        "answer": 0,
+        "explain": "Volume du prisme : $B \\times h = 6 \\times 5 = 30$ cm³. Le facteur $\\frac{1}{3}$ est pour la pyramide, pas pour le prisme."
+      },
+      {
+        "level": 2,
+        "q": "Dans le cube $ABCDEFGH$, l'intersection des plans $(ABF)$ et $(ADH)$ est :",
+        "choices": ["le point $A$", "la droite $(AB)$", "la droite $(AD)$", "la droite $(AE)$"],
+        "answer": 3,
+        "explain": "Le plan $(ABF)$ est la face $ABFE$ et le plan $(ADH)$ est la face $ADHE$. Ces deux faces ont en commun l'arête $[AE]$ : l'intersection est la droite $(AE)$."
+      },
+      {
+        "level": 2,
+        "q": "Deux droites de l'espace qui n'ont aucun point commun sont :",
+        "choices": ["toujours strictement parallèles", "strictement parallèles ou non coplanaires", "toujours non coplanaires", "toujours orthogonales"],
+        "answer": 1,
+        "explain": "Dans l'espace, deux droites sans point commun peuvent être dans un même plan (strictement parallèles) ou non coplanaires, comme $(AB)$ et $(CG)$ dans le cube."
+      },
+      {
+        "level": 2,
+        "q": "Dans le cube $ABCDEFGH$, la droite $(AE)$ est orthogonale à la droite $(BD)$ car :",
+        "choices": ["$(AE)$ est perpendiculaire au plan $(ABC)$, qui contient $(BD)$", "$(AE)$ et $(BD)$ sont sécantes", "$(AE) \\parallel (BD)$", "$(BD)$ est une grande diagonale du cube"],
+        "answer": 0,
+        "explain": "$(AE) \\perp (AB)$ et $(AE) \\perp (AD)$, donc $(AE) \\perp (ABC)$. Une droite perpendiculaire à un plan est orthogonale à toutes les droites de ce plan, dont $(BD)$."
+      },
+      {
+        "level": 2,
+        "q": "L'aire totale d'un cube d'arête $4$ cm est :",
+        "choices": ["$64$ cm²", "$16$ cm²", "$96$ cm²", "$48$ cm²"],
+        "answer": 2,
+        "explain": "Le cube a $6$ faces carrées d'aire $4^2 = 16$ cm² : $6 \\times 16 = 96$ cm². La valeur $64$ est le volume $4^3$, en cm³."
+      },
+      {
+        "level": 3,
+        "q": "Un cube $ABCDEFGH$ a pour arête $2$ cm. La longueur de la grande diagonale $AG$ est :",
+        "choices": ["$2\\sqrt{2}$ cm", "$4$ cm", "$\\sqrt{6}$ cm", "$2\\sqrt{3}$ cm"],
+        "answer": 3,
+        "explain": "Dans la face du bas, $AC^2 = 2^2 + 2^2 = 8$. $(CG) \\perp (ABC)$, donc $ACG$ est rectangle en $C$ : $AG^2 = 8 + 4 = 12$ et $AG = 2\\sqrt{3}$ cm. $2\\sqrt{2}$ est la diagonale d'une face."
+      },
+      {
+        "level": 3,
+        "q": "Un cube $ABCDEFGH$ a pour arête $6$ cm. Le volume de la pyramide de sommet $E$ et de base le triangle $ABD$ est :",
+        "choices": ["$36$ cm³", "$108$ cm³", "$72$ cm³", "$216$ cm³"],
+        "answer": 0,
+        "explain": "Aire de la base $ABD$ : $\\frac{6 \\times 6}{2} = 18$ cm². La hauteur est $AE = 6$ cm car $(AE) \\perp (ABC)$. $V = \\frac{1}{3} \\times 18 \\times 6 = 36$ cm³. Sans le $\\frac{1}{3}$, on obtient $108$."
+      },
+      {
+        "level": 3,
+        "q": "Dans le cube $ABCDEFGH$, le plan $(ACG)$ coupe les plans parallèles $(ABC)$ et $(EFG)$ suivant $(AC)$ et $(EG)$. Les droites $(AC)$ et $(EG)$ sont :",
+        "choices": ["sécantes", "parallèles", "non coplanaires", "orthogonales"],
+        "answer": 1,
+        "explain": "Un plan qui coupe deux plans parallèles les coupe suivant deux droites parallèles. Donc $(AC) \\parallel (EG)$ : $ACGE$ est un rectangle."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "التوازي والتعامد في المستوى",
+        "reminder": "<p>في المستوى، مستقيمان موازيان لنفس المستقيم متوازيان فيما بينهما. ومستقيمان عموديان على نفس المستقيم متوازيان أيضا. مثال: في مربع $ABCD$، $(AB) \\perp (BC)$ و $(DC) \\perp (BC)$، إذن $(AB) \\parallel (DC)$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "في المستوى، مستقيمان موازيان لمستقيم ثالث هما:",
+            "choices": ["متعامدان فيما بينهما", "متوازيان فيما بينهما", "متقاطعان في نقطة واحدة", "عموديان على المستقيم الثالث"],
+            "answer": 1,
+            "explain": "هذه خاصية أساسية: إذا كان $(D) \\parallel (L)$ و $(D') \\parallel (L)$، فإن $(D) \\parallel (D')$."
+          },
+          {
+            "q": "في المستوى، لدينا $(D) \\perp (L)$ و $(D') \\perp (L)$. إذن:",
+            "choices": ["$(D) \\perp (D')$", "$(D)$ و $(D')$ متقاطعان", "$(D) \\parallel (D')$", "$(D') \\parallel (L)$"],
+            "answer": 2,
+            "explain": "في المستوى، مستقيمان عموديان على نفس المستقيم متوازيان فيما بينهما."
+          },
+          {
+            "q": "في مربع $ABCD$، المستقيم $(AB)$ يوازي المستقيم:",
+            "choices": ["$(DC)$", "$(BC)$", "$(AD)$", "$(AC)$"],
+            "answer": 0,
+            "explain": "في المربع، الأضلاع المتقابلة متوازية: $[AB]$ و $[DC]$ متقابلان. أما $(BC)$ و $(AD)$ فهما عموديان على $(AB)$."
+          }
+        ]
+      },
+      {
+        "concept": "مبرهنة فيثاغورس",
+        "reminder": "<p>في مثلث قائم الزاوية، مربع الوتر يساوي مجموع مربعي الضلعين الآخرين. إذا كان $ABC$ قائم الزاوية في $A$، فإن $BC^2 = AB^2 + AC^2$. مثال: $AB = 6$ و $AC = 8$ تعطيان $BC^2 = 36 + 64 = 100$، إذن $BC = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABC$ مثلث قائم الزاوية في $A$، مع $AB = 6$ cm و $AC = 8$ cm. إذن $BC$ يساوي:",
+            "choices": ["$14$ cm", "$\\sqrt{28}$ cm", "$48$ cm", "$10$ cm"],
+            "answer": 3,
+            "explain": "$BC^2 = 6^2 + 8^2 = 36 + 64 = 100$، إذن $BC = 10$ cm. لا نجمع الأطوال: $6 + 8 = 14$ خطأ."
+          },
+          {
+            "q": "قطر مربع طول ضلعه $4$ cm يساوي:",
+            "choices": ["$4\\sqrt{2}$ cm", "$8$ cm", "$16$ cm", "$2\\sqrt{2}$ cm"],
+            "answer": 0,
+            "explain": "القطر هو وتر مثلث قائم الزاوية ومتساوي الساقين: $d^2 = 4^2 + 4^2 = 32$، إذن $d = \\sqrt{32} = 4\\sqrt{2}$ cm."
+          },
+          {
+            "q": "$ABC$ مثلث قائم الزاوية في $A$، مع $BC = 13$ cm و $AB = 5$ cm. إذن $AC$ يساوي:",
+            "choices": ["$\\sqrt{194}$ cm", "$12$ cm", "$8$ cm", "$18$ cm"],
+            "answer": 1,
+            "explain": "$BC$ هو الوتر: $AC^2 = 13^2 - 5^2 = 169 - 25 = 144$، إذن $AC = 12$ cm. العدد $\\sqrt{194}$ يأتي من الجمع بدل الطرح."
+          }
+        ]
+      },
+      {
+        "concept": "مستقيم المنتصفين ومبرهنة طاليس",
+        "reminder": "<p>في مثلث $ABC$، المستقيم المار من المنتصف $I$ للقطعة $[AB]$ والمنتصف $J$ للقطعة $[AC]$ يوازي $(BC)$، و $IJ = \\frac{BC}{2}$. وبصفة عامة (طاليس)، إذا كان $M \\in [AB]$ و $N \\in [AC]$ و $(MN) \\parallel (BC)$، فإن $\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$. مثال: $AM = 2$ و $AB = 6$ و $BC = 9$ تعطي $MN = 9 \\times \\frac{2}{6} = 3$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "في مثلث $ABC$، $I$ منتصف $[AB]$ و $J$ منتصف $[AC]$ و $BC = 10$ cm. إذن:",
+            "choices": ["$(IJ) \\parallel (BC)$ و $IJ = 10$ cm", "$(IJ) \\perp (BC)$ و $IJ = 5$ cm", "$(IJ) \\parallel (AB)$ و $IJ = 5$ cm", "$(IJ) \\parallel (BC)$ و $IJ = 5$ cm"],
+            "answer": 3,
+            "explain": "حسب مبرهنة مستقيم المنتصفين، $(IJ) \\parallel (BC)$ و $IJ = \\frac{BC}{2} = 5$ cm."
+          },
+          {
+            "q": "في مثلث $ABC$، $M \\in [AB]$ و $N \\in [AC]$ و $(MN) \\parallel (BC)$. لدينا $AM = 2$ و $AB = 6$ و $BC = 9$. إذن $MN$ يساوي:",
+            "choices": ["$3$", "$6$", "$27$", "$4{,}5$"],
+            "answer": 0,
+            "explain": "طاليس: $\\frac{MN}{BC} = \\frac{AM}{AB} = \\frac{2}{6} = \\frac{1}{3}$، إذن $MN = \\frac{9}{3} = 3$. القيمة $4{,}5$ تفترض خطأ أن $M$ منتصف $[AB]$."
+          }
+        ]
+      },
+      {
+        "concept": "مساحات الأشكال المستوية",
+        "reminder": "<p>مساحة المربع الذي طول ضلعه $c$: $c^2$. مساحة المستطيل: $L \\times \\ell$. مساحة المثلث: $\\frac{\\text{القاعدة} \\times \\text{الارتفاع}}{2}$. مساحة القرص الذي شعاعه $r$: $\\pi r^2$ (لا نخلطها مع المحيط $2\\pi r$). مثال: قرص شعاعه $3$ cm مساحته $9\\pi$ cm².</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "مساحة قرص شعاعه $3$ cm هي:",
+            "choices": ["$6\\pi$ cm²", "$9\\pi$ cm²", "$3\\pi$ cm²", "$18\\pi$ cm²"],
+            "answer": 1,
+            "explain": "$\\pi r^2 = \\pi \\times 3^2 = 9\\pi$ cm². القيمة $6\\pi$ هي المحيط $2\\pi r$."
+          },
+          {
+            "q": "مساحة مثلث قاعدته $6$ cm وارتفاعه $4$ cm هي:",
+            "choices": ["$24$ cm²", "$10$ cm²", "$12$ cm²", "$20$ cm²"],
+            "answer": 2,
+            "explain": "$\\frac{6 \\times 4}{2} = 12$ cm². بدون القسمة على $2$ نحصل على مساحة المستطيل، $24$ cm²."
+          },
+          {
+            "q": "مساحة مربع طول ضلعه $5$ cm هي:",
+            "choices": ["$25$ cm²", "$20$ cm²", "$10$ cm²", "$50$ cm²"],
+            "answer": 0,
+            "explain": "$5^2 = 25$ cm². القيمة $20$ هي المحيط $4 \\times 5$، بالسنتيمتر."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "من نقطتين مختلفتين في الفضاء يمر:",
+          "choices": ["ما لا نهاية من المستقيمات", "مستقيمان", "مستقيم واحد فقط", "مستوى واحد فقط"],
+          "answer": 2,
+          "explain": "من نقطتين مختلفتين $A$ و $B$ يمر مستقيم واحد فقط، هو $(AB)$. لكن ما لا نهاية من المستويات تتضمن هذا المستقيم."
+        },
+        {
+          "q": "أي من هذه المجموعات يحدد مستوى وحيدا؟",
+          "choices": ["ثلاث نقط مستقيمية", "مستقيمان متقاطعان", "نقطتان مختلفتان", "مستقيم وحده"],
+          "answer": 1,
+          "explain": "مستقيمان متقاطعان يحددان مستوى واحدا فقط. أما ثلاث نقط مستقيمية أو نقطتان أو مستقيم فتتضمنها ما لا نهاية من المستويات."
+        }
+      ],
+      [
+        {
+          "q": "في المكعب $ABCDEFGH$، ما الرأس الموجود مباشرة فوق $B$؟",
+          "choices": ["$E$", "$G$", "$C$", "$F$"],
+          "answer": 3,
+          "explain": "$E$ فوق $A$، و $F$ فوق $B$، و $G$ فوق $C$، و $H$ فوق $D$."
+        },
+        {
+          "q": "كم عدد أحرف المكعب؟",
+          "choices": ["$12$", "$8$", "$6$", "$24$"],
+          "answer": 0,
+          "explain": "للمكعب $4$ أحرف في الأسفل و $4$ في الأعلى و $4$ رأسية: $12$ حرفا. وله $8$ رؤوس و $6$ أوجه."
+        }
+      ],
+      [
+        {
+          "q": "في المكعب $ABCDEFGH$، المستقيمان $(EH)$ و $(BC)$ هما:",
+          "choices": ["متقاطعان", "غير مستوائيين", "متوازيان", "منطبقان"],
+          "answer": 2,
+          "explain": "$(EH) \\parallel (AD)$ (الوجه $ADHE$) و $(AD) \\parallel (BC)$ (الوجه $ABCD$). مستقيمان موازيان لنفس المستقيم متوازيان."
+        },
+        {
+          "q": "في المكعب $ABCDEFGH$، المستقيمان $(EF)$ و $(CG)$ هما:",
+          "choices": ["غير مستوائيين", "متقاطعان في $F$", "متوازيان", "متقاطعان في $G$"],
+          "answer": 0,
+          "explain": "$(EF)$ حرف علوي و $(CG)$ حرف رأسي. ليس لهما أي نقطة مشتركة ($G$ لا تنتمي إلى $(EF)$) وليس لهما نفس الاتجاه."
+        }
+      ],
+      [
+        {
+          "q": "في المكعب $ABCDEFGH$، تقاطع المستويين $(ABC)$ و $(BCG)$ هو:",
+          "choices": ["النقطة $B$", "المستقيم $(BG)$", "فارغ، لأن المستويين متوازيان", "المستقيم $(BC)$"],
+          "answer": 3,
+          "explain": "$B$ و $C$ تنتميان إلى المستويين (الوجه السفلي والوجه $BCGF$). مستويان متقاطعان يتقاطعان وفق مستقيم: هنا $(BC)$."
+        },
+        {
+          "q": "في المكعب $ABCDEFGH$، المستقيم $(DH)$ والمستوى $(ABC)$:",
+          "choices": ["متقاطعان في $H$", "متقاطعان في $D$", "متوازيان قطعا", "بحيث $(DH)$ ضمن $(ABC)$"],
+          "answer": 1,
+          "explain": "$D$ توجد في الوجه السفلي، لكن $H$ توجد فوقها: المستقيم يخترق المستوى في نقطة واحدة هي $D$."
+        }
+      ],
+      [
+        {
+          "q": "في المكعب $ABCDEFGH$، المستقيم $(HG)$ يوازي المستوى $(ABC)$ لأن:",
+          "choices": ["$(HG) \\parallel (EF)$ و $(EF)$ ضمن $(EFG)$", "$(HG)$ عمودي على $(CG)$", "$(HG) \\parallel (DC)$ و $(DC)$ ضمن $(ABC)$", "$(HG)$ يقطع $(DH)$ في $H$"],
+          "answer": 2,
+          "explain": "مستقيم يوازي مستقيما من مستوى يوازي هذا المستوى. $(DC)$ ضمن $(ABC)$. الاختيار الذي فيه $(EF)$ يثبت التوازي مع المستوى $(EFG)$، وليس مع $(ABC)$."
+        },
+        {
+          "q": "مستوى $(R)$ يقطع مستويين متوازيين $(P)$ و $(Q)$ وفق المستقيمين $(d)$ و $(d')$. إذن:",
+          "choices": ["$(d) \\parallel (d')$", "$(d)$ و $(d')$ متقاطعان", "$(d) \\perp (d')$", "$(d)$ و $(d')$ غير مستوائيين"],
+          "answer": 0,
+          "explain": "$(d)$ و $(d')$ ضمن نفس المستوى $(R)$ وليس لهما أي نقطة مشتركة (لأن $(P)$ و $(Q)$ متوازيان). إذن هما متوازيان."
+        }
+      ],
+      [
+        {
+          "q": "$SABCD$ هرم رأسه $S$ وقاعدته المستطيل $ABCD$، إذن $(AD) \\parallel (BC)$. تقاطع المستويين $(SAD)$ و $(SBC)$ هو:",
+          "choices": ["المستقيم $(SA)$", "المستقيم المار من $S$ والموازي لـ $(AD)$", "النقطة $S$ فقط", "المستقيم المار من $S$ والعمودي على $(AD)$"],
+          "answer": 1,
+          "explain": "$S$ نقطة مشتركة بين المستويين. $(AD) \\subset (SAD)$ و $(BC) \\subset (SBC)$ و $(AD) \\parallel (BC)$: حسب مبرهنة السقف، التقاطع يوازي $(AD)$."
+        },
+        {
+          "q": "لتطبيق مبرهنة السقف على المستويين $(P)$ و $(Q)$ اللذين يتضمنان مستقيمين متوازيين، يجب أن يكون $(P)$ و $(Q)$:",
+          "choices": ["متوازيين قطعا", "منطبقين", "متقاطعين", "موازيين لهذين المستقيمين"],
+          "answer": 2,
+          "explain": "المبرهنة تتحدث عن مستقيم التقاطع $(\\Delta)$ للمستويين $(P)$ و $(Q)$: يجب إذن أن يكون المستويان متقاطعين."
+        }
+      ],
+      [
+        {
+          "q": "في المكعب $ABCDEFGH$، المستقيمان $(AE)$ و $(HG)$ هما:",
+          "choices": ["متعامدان ومتقاطعان في $E$", "متوازيان", "غير متوازيين وغير متعامدين", "متعامدان دون أن يتقاطعا"],
+          "answer": 3,
+          "explain": "$(HG) \\parallel (EF)$ و $(EF) \\perp (AE)$ في $E$. إذن $(AE)$ و $(HG)$ متعامدان. وليس لهما أي نقطة مشتركة."
+        },
+        {
+          "q": "لإثبات أن مستقيما $(D)$ عمودي على مستوى $(P)$، يكفي إثبات أن $(D)$ عمودي على:",
+          "choices": ["مستقيمين متقاطعين من $(P)$", "مستقيم واحد من $(P)$", "مستقيمين متوازيين من $(P)$", "مستقيم يقطع $(P)$"],
+          "answer": 0,
+          "explain": "يلزم مستقيمان متقاطعان من المستوى. مستقيم واحد، أو مستقيمان متوازيان، لا يكفيان: قد يكون المستقيم ضمن المستوى."
+        }
+      ],
+      [
+        {
+          "q": "حجم فلكة شعاعها $3$ cm هو:",
+          "choices": ["$108\\pi$ cm³", "$12\\pi$ cm³", "$27\\pi$ cm³", "$36\\pi$ cm³"],
+          "answer": 3,
+          "explain": "$V = \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi \\times 27 = 36\\pi$ cm³. القيمة $12\\pi$ تأتي من $r^2$ بدل $r^3$."
+        },
+        {
+          "q": "حجم متوازي مستطيلات أبعاده $2$ cm و $3$ cm و $5$ cm هو:",
+          "choices": ["$62$ cm³", "$30$ cm³", "$10$ cm³", "$60$ cm³"],
+          "answer": 1,
+          "explain": "$V = 2 \\times 3 \\times 5 = 30$ cm³. القيمة $62$ هي المساحة الكلية $2(6 + 15 + 10)$، بـ cm²."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "كم عدد أوجه رباعي الأوجه؟",
+        "choices": ["$3$", "$4$", "$6$", "$5$"],
+        "answer": 1,
+        "explain": "رباعي الأوجه هرم قاعدته مثلث: القاعدة و $3$ أوجه جانبية، إذن $4$ أوجه مثلثية."
+      },
+      {
+        "level": 1,
+        "q": "في المكعب $ABCDEFGH$، المستقيمان $(BF)$ و $(DH)$ هما:",
+        "choices": ["متقاطعان", "غير مستوائيين", "متوازيان", "متعامدان"],
+        "answer": 2,
+        "explain": "$(BF)$ و $(DH)$ حرفان رأسيان: لهما نفس الاتجاه، إذن هما متوازيان."
+      },
+      {
+        "level": 1,
+        "q": "حجم موشور قائم مساحة قاعدته $6$ cm² وارتفاعه $5$ cm هو:",
+        "choices": ["$30$ cm³", "$10$ cm³", "$11$ cm³", "$15$ cm³"],
+        "answer": 0,
+        "explain": "حجم الموشور: $B \\times h = 6 \\times 5 = 30$ cm³. المعامل $\\frac{1}{3}$ خاص بالهرم، وليس بالموشور."
+      },
+      {
+        "level": 2,
+        "q": "في المكعب $ABCDEFGH$، تقاطع المستويين $(ABF)$ و $(ADH)$ هو:",
+        "choices": ["النقطة $A$", "المستقيم $(AB)$", "المستقيم $(AD)$", "المستقيم $(AE)$"],
+        "answer": 3,
+        "explain": "المستوى $(ABF)$ هو الوجه $ABFE$ والمستوى $(ADH)$ هو الوجه $ADHE$. يشترك الوجهان في الحرف $[AE]$: التقاطع هو المستقيم $(AE)$."
+      },
+      {
+        "level": 2,
+        "q": "مستقيمان في الفضاء ليس لهما أي نقطة مشتركة هما:",
+        "choices": ["دائما متوازيان قطعا", "متوازيان قطعا أو غير مستوائيين", "دائما غير مستوائيين", "دائما متعامدان"],
+        "answer": 1,
+        "explain": "في الفضاء، مستقيمان بدون نقطة مشتركة يمكن أن يكونا ضمن نفس المستوى (متوازيين قطعا) أو غير مستوائيين، مثل $(AB)$ و $(CG)$ في المكعب."
+      },
+      {
+        "level": 2,
+        "q": "في المكعب $ABCDEFGH$، المستقيم $(AE)$ عمودي على المستقيم $(BD)$ لأن:",
+        "choices": ["$(AE)$ عمودي على المستوى $(ABC)$ الذي يتضمن $(BD)$", "$(AE)$ و $(BD)$ متقاطعان", "$(AE) \\parallel (BD)$", "$(BD)$ قطر كبير للمكعب"],
+        "answer": 0,
+        "explain": "$(AE) \\perp (AB)$ و $(AE) \\perp (AD)$، إذن $(AE) \\perp (ABC)$. المستقيم العمودي على مستوى عمودي على جميع مستقيماته، ومنها $(BD)$."
+      },
+      {
+        "level": 2,
+        "q": "المساحة الكلية لمكعب طول حرفه $4$ cm هي:",
+        "choices": ["$64$ cm²", "$16$ cm²", "$96$ cm²", "$48$ cm²"],
+        "answer": 2,
+        "explain": "للمكعب $6$ أوجه مربعة مساحة كل منها $4^2 = 16$ cm²: $6 \\times 16 = 96$ cm². القيمة $64$ هي الحجم $4^3$، بـ cm³."
+      },
+      {
+        "level": 3,
+        "q": "مكعب $ABCDEFGH$ طول حرفه $2$ cm. طول القطر الكبير $AG$ هو:",
+        "choices": ["$2\\sqrt{2}$ cm", "$4$ cm", "$\\sqrt{6}$ cm", "$2\\sqrt{3}$ cm"],
+        "answer": 3,
+        "explain": "في الوجه السفلي، $AC^2 = 2^2 + 2^2 = 8$. $(CG) \\perp (ABC)$، إذن $ACG$ قائم الزاوية في $C$: $AG^2 = 8 + 4 = 12$ و $AG = 2\\sqrt{3}$ cm. العدد $2\\sqrt{2}$ هو قطر وجه."
+      },
+      {
+        "level": 3,
+        "q": "مكعب $ABCDEFGH$ طول حرفه $6$ cm. حجم الهرم الذي رأسه $E$ وقاعدته المثلث $ABD$ هو:",
+        "choices": ["$36$ cm³", "$108$ cm³", "$72$ cm³", "$216$ cm³"],
+        "answer": 0,
+        "explain": "مساحة القاعدة $ABD$: $\\frac{6 \\times 6}{2} = 18$ cm². الارتفاع هو $AE = 6$ cm لأن $(AE) \\perp (ABC)$. $V = \\frac{1}{3} \\times 18 \\times 6 = 36$ cm³. بدون $\\frac{1}{3}$ نحصل على $108$."
+      },
+      {
+        "level": 3,
+        "q": "في المكعب $ABCDEFGH$، المستوى $(ACG)$ يقطع المستويين المتوازيين $(ABC)$ و $(EFG)$ وفق $(AC)$ و $(EG)$. المستقيمان $(AC)$ و $(EG)$ هما:",
+        "choices": ["متقاطعان", "متوازيان", "غير مستوائيين", "متعامدان"],
+        "answer": 1,
+        "explain": "مستوى يقطع مستويين متوازيين يقطعهما وفق مستقيمين متوازيين. إذن $(AC) \\parallel (EG)$: $ACGE$ مستطيل."
+      }
+    ]
+  }
+}

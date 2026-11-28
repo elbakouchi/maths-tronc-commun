@@ -1,0 +1,339 @@
+{
+  "id": "ch05",
+  "section": 6,
+  "semester": 1,
+  "weeks": 3,
+  "icon": "⚖️",
+  "fr": {
+    "title": "Équations, inéquations et systèmes",
+    "hook": "Un forfait téléphone coûte 50 DH par mois plus 0,5 DH par minute. Un autre coûte 100 DH sans limite. À partir de combien de minutes le second devient-il plus intéressant ? Pour répondre, il suffit d'écrire et de résoudre une inéquation : $50 + 0{,}5x \\gt 100$, donc $x \\gt 100$ minutes.",
+    "objectives": [
+      "Résoudre une équation et une inéquation du premier degré.",
+      "Résoudre une équation produit nul et une équation avec valeur absolue.",
+      "Résoudre une équation du second degré avec le discriminant $\\Delta$.",
+      "Factoriser un trinôme et étudier son signe avec un tableau de signes.",
+      "Résoudre un système de deux équations à deux inconnues (substitution, combinaison, déterminant).",
+      "Mettre un problème en équation."
+    ],
+    "prerequisites": [
+      "Développer et factoriser : $(a-b)^2 = a^2 - 2ab + b^2$.",
+      "Les intervalles : $[2;5]$, $]-\\infty;3[$.",
+      "La valeur absolue : $|-4| = 4$ et $|x-a|$ est la distance entre $x$ et $a$.",
+      "Les racines carrées : $\\sqrt{49} = 7$."
+    ],
+    "lesson": [
+      {
+        "title": "Premier degré : équations, inéquations et signe de ax + b",
+        "body": "<p>L'équation $ax + b = 0$ avec $a \\neq 0$ a une seule solution : $x = -\\dfrac{b}{a}$.</p><p>Exemple : $3x - 7 = 5$ donne $3x = 12$, donc $x = 4$. On écrit $S = \\{4\\}$.</p><p>Pour une <b>inéquation</b>, on fait les mêmes opérations. Une seule règle change : si on multiplie ou divise par un nombre <b>négatif</b>, on <b>change le sens</b> de l'inégalité.</p><p>Exemple : $-2x + 6 \\gt 0$ donne $-2x \\gt -6$, puis $x \\lt 3$ (on a divisé par $-2$). Donc $S = ]-\\infty;3[$.</p><p><b>Signe de $ax+b$</b> : il est nul en $x = -\\dfrac{b}{a}$. À droite de ce nombre, il a le signe de $a$. À gauche, il a le signe contraire.</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$-\\dfrac{b}{a}$</td><td></td><td>$+\\infty$</td></tr><tr><td>$ax+b$</td><td></td><td>signe de $-a$</td><td>$0$</td><td>signe de $a$</td><td></td></tr></table>",
+        "key": "Diviser par un négatif change le sens : $-2x \\gt -6 \\iff x \\lt 3$.",
+        "check": { "q": "Résous $5 - 2x \\ge 1$.", "a": "$-2x \\ge -4$, donc $x \\le 2$. $S = ]-\\infty;2]$." }
+      },
+      {
+        "title": "Équation produit nul",
+        "body": "<p>Un produit est nul si et seulement si l'un de ses facteurs est nul :</p><p>$A \\times B = 0 \\iff A = 0$ ou $B = 0$.</p><p>Exemple : $(x-2)(3x+6) = 0$. Donc $x - 2 = 0$ ou $3x + 6 = 0$. On trouve $x = 2$ ou $x = -2$. $S = \\{-2;2\\}$.</p><p>Astuce : quand l'équation n'est pas un produit, on met tout dans un membre, puis on <b>factorise</b>. Exemple : $x^2 = 5x \\iff x^2 - 5x = 0 \\iff x(x-5) = 0$.</p>",
+        "key": "$A \\times B = 0 \\iff A = 0$ ou $B = 0$",
+        "check": { "q": "Résous $x^2 = 5x$.", "a": "$x(x-5) = 0$, donc $x = 0$ ou $x = 5$. $S = \\{0;5\\}$." }
+      },
+      {
+        "title": "Équations et inéquations avec valeur absolue",
+        "body": "<p>$|X|$ est toujours positif ou nul. Soit $r$ un réel.</p><ul><li>Si $r \\gt 0$ : $|X| = r \\iff X = r$ ou $X = -r$.</li><li>Si $r = 0$ : $|X| = 0 \\iff X = 0$.</li><li>Si $r \\lt 0$ : $|X| = r$ n'a <b>aucune solution</b>.</li></ul><p>Exemple : $|x - 3| = 5$ donne $x - 3 = 5$ ou $x - 3 = -5$, donc $x = 8$ ou $x = -2$.</p><p>Pour les inéquations, pense à la distance : $|x - a| \\le r$ veut dire que $x$ est à une distance au plus $r$ de $a$.</p><ul><li>$|x - a| \\le r \\iff a - r \\le x \\le a + r$.</li><li>$|x - a| \\ge r \\iff x \\le a - r$ ou $x \\ge a + r$.</li></ul><p>Exemple : $|x - 1| \\le 4 \\iff -3 \\le x \\le 5$. $S = [-3;5]$.</p>",
+        "key": "$|x-a| \\le r \\iff a-r \\le x \\le a+r$",
+        "check": { "q": "Résous $|x + 1| \\le 2$.", "a": "$|x - (-1)| \\le 2$, donc $-3 \\le x \\le 1$. $S = [-3;1]$." }
+      },
+      {
+        "title": "Équation du second degré et discriminant",
+        "body": "<p>Une équation du second degré s'écrit $ax^2 + bx + c = 0$ avec $a \\neq 0$.</p><p>On calcule le <b>discriminant</b> : $\\Delta = b^2 - 4ac$.</p><ul><li>Si $\\Delta \\gt 0$ : deux solutions $x_1 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}$ et $x_2 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}$.</li><li>Si $\\Delta = 0$ : une seule solution (double) $x_0 = -\\dfrac{b}{2a}$.</li><li>Si $\\Delta \\lt 0$ : aucune solution réelle.</li></ul><p>Exemple : $x^2 - 5x + 6 = 0$. Ici $a = 1$, $b = -5$, $c = 6$. $\\Delta = 25 - 24 = 1$. Donc $x_1 = \\dfrac{5-1}{2} = 2$ et $x_2 = \\dfrac{5+1}{2} = 3$.</p><p>Exemple : $x^2 + x + 1 = 0$. $\\Delta = 1 - 4 = -3 \\lt 0$ : pas de solution.</p>",
+        "key": "$\\Delta = b^2 - 4ac$ ; si $\\Delta \\gt 0$ : $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$",
+        "check": { "q": "Résous $2x^2 - 3x + 1 = 0$.", "a": "$\\Delta = 9 - 8 = 1$. $x_1 = \\dfrac{3-1}{4} = \\dfrac{1}{2}$ et $x_2 = \\dfrac{3+1}{4} = 1$." }
+      },
+      {
+        "title": "Factorisation, somme et produit des racines",
+        "body": "<p>Le trinôme $ax^2 + bx + c$ se factorise grâce à ses racines :</p><ul><li>Si $\\Delta \\gt 0$ : $ax^2 + bx + c = a(x - x_1)(x - x_2)$.</li><li>Si $\\Delta = 0$ : $ax^2 + bx + c = a(x - x_0)^2$.</li><li>Si $\\Delta \\lt 0$ : on ne peut pas le factoriser en produit de facteurs du premier degré.</li></ul><p>Exemple : $2x^2 - 3x + 1$ a pour racines $\\dfrac{1}{2}$ et $1$. Donc $2x^2 - 3x + 1 = 2\\left(x - \\dfrac{1}{2}\\right)(x - 1) = (2x - 1)(x - 1)$.</p><p>Si $\\Delta \\ge 0$ : $x_1 + x_2 = -\\dfrac{b}{a}$ et $x_1 \\times x_2 = \\dfrac{c}{a}$. Pour $x^2 - 5x + 6$ : $2 + 3 = 5$ et $2 \\times 3 = 6$.</p>",
+        "key": "$ax^2+bx+c = a(x-x_1)(x-x_2)$ si $\\Delta \\gt 0$",
+        "check": { "q": "Factorise $x^2 - 5x + 6$.", "a": "Les racines sont 2 et 3, et $a = 1$. Donc $x^2 - 5x + 6 = (x-2)(x-3)$." }
+      },
+      {
+        "title": "Signe du trinôme et inéquations du second degré",
+        "body": "<p>Règle d'or : le trinôme $ax^2 + bx + c$ a <b>le signe de $a$</b>, sauf <b>entre les racines</b>.</p><ul><li>Si $\\Delta \\gt 0$ : signe de $a$ à l'extérieur des racines, signe contraire entre $x_1$ et $x_2$.</li><li>Si $\\Delta = 0$ : signe de $a$ partout, et nul en $x_0$.</li><li>Si $\\Delta \\lt 0$ : signe de $a$ pour tout réel $x$.</li></ul><p>Exemple : $x^2 - 5x + 6$ ($a = 1 \\gt 0$, racines 2 et 3).</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$3$</td><td></td><td>$+\\infty$</td></tr><tr><td>$x^2-5x+6$</td><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr></table><p>Donc $x^2 - 5x + 6 \\lt 0 \\iff x \\in ]2;3[$.</p>",
+        "key": "Signe de $a$ à l'extérieur des racines, signe contraire entre elles.",
+        "check": { "q": "Résous $-x^2 + 4 \\ge 0$.", "a": "Racines $-2$ et $2$, $a = -1 \\lt 0$. Le trinôme est positif entre les racines : $S = [-2;2]$." }
+      },
+      {
+        "title": "Systèmes de deux équations à deux inconnues",
+        "body": "<p>On cherche les couples $(x;y)$ qui vérifient les deux équations à la fois. Exemple : $\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}$</p><ul><li><b>Substitution</b> : on exprime $y = 5 - x$ et on remplace dans l'autre équation : $2x - (5 - x) = 1$, donc $3x = 6$, $x = 2$, puis $y = 3$.</li><li><b>Combinaison</b> : on additionne les deux équations pour éliminer $y$ : $3x = 6$, donc $x = 2$, puis $y = 3$.</li><li><b>Déterminant</b> : pour $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$, on calcule $\\Delta = \\begin{vmatrix} a & b \\\\ a' & b' \\end{vmatrix} = ab' - a'b$.</li></ul><p>Si $\\Delta \\neq 0$, le système a une seule solution : $x = \\dfrac{\\Delta_x}{\\Delta}$ et $y = \\dfrac{\\Delta_y}{\\Delta}$, avec $\\Delta_x = \\begin{vmatrix} c & b \\\\ c' & b' \\end{vmatrix} = cb' - c'b$ et $\\Delta_y = \\begin{vmatrix} a & c \\\\ a' & c' \\end{vmatrix} = ac' - a'c$.</p><p>Sur l'exemple : $\\Delta = 1 \\times (-1) - 2 \\times 1 = -3$, $\\Delta_x = 5 \\times (-1) - 1 \\times 1 = -6$, $\\Delta_y = 1 \\times 1 - 2 \\times 5 = -9$. Donc $x = 2$ et $y = 3$. $S = \\{(2;3)\\}$.</p><p>Si $\\Delta = 0$ : le système n'a aucune solution ou une infinité de solutions.</p>",
+        "key": "$\\Delta = ab' - a'b$ ; si $\\Delta \\neq 0$ : $x = \\dfrac{\\Delta_x}{\\Delta}$, $y = \\dfrac{\\Delta_y}{\\Delta}$",
+        "check": { "q": "Calcule le déterminant du système $\\begin{cases} 2x + 3y = 1 \\\\ 4x + 6y = 5 \\end{cases}$. Que peux-tu dire ?", "a": "$\\Delta = 2 \\times 6 - 4 \\times 3 = 0$. Le système n'a pas une solution unique. Ici il n'en a aucune, car $2x + 3y = 1$ donne $4x + 6y = 2 \\neq 5$." }
+      },
+      {
+        "title": "Mettre un problème en équation",
+        "body": "<p>Méthode en 5 étapes :</p><ul><li>Choisir l'inconnue (ou les inconnues) et dire ce qu'elle représente.</li><li>Traduire l'énoncé par une équation, une inéquation ou un système.</li><li>Résoudre.</li><li>Vérifier que la solution a un sens (une longueur est positive, un nombre de personnes est entier…).</li><li>Conclure par une phrase.</li></ul><p>Exemple : un rectangle a un périmètre de 30 cm. Sa longueur dépasse sa largeur de 3 cm. Soit $\\ell$ la largeur. La longueur est $\\ell + 3$. Donc $2(\\ell + \\ell + 3) = 30$, soit $4\\ell + 6 = 30$, donc $\\ell = 6$. Le rectangle mesure 6 cm sur 9 cm.</p>",
+        "key": "Inconnue → équation → résolution → vérification → phrase.",
+        "check": { "q": "La somme de deux entiers consécutifs est 41. Quels sont ces entiers ?", "a": "$n + (n+1) = 41$, donc $2n = 40$ et $n = 20$. Ce sont 20 et 21." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Inéquation produit avec un tableau de signes",
+        "problem": "Résous $(x - 1)(2x + 4) \\le 0$.",
+        "steps": [
+          { "do": "$x - 1 = 0$ pour $x = 1$, et $2x + 4 = 0$ pour $x = -2$.", "why": "Je cherche où chaque facteur s'annule." },
+          { "do": "$x - 1$ est négatif avant 1 et positif après. $2x + 4$ est négatif avant $-2$ et positif après.", "why": "Les deux coefficients de $x$ sont positifs, donc le signe est $+$ à droite de la racine." },
+          { "do": "Tableau : pour $x \\lt -2$ : $(-)\\times(-) = +$. Entre $-2$ et $1$ : $(-)\\times(+) = -$. Pour $x \\gt 1$ : $(+)\\times(+) = +$.", "why": "J'applique la règle des signes dans chaque intervalle." },
+          { "do": "Le produit est négatif ou nul pour $-2 \\le x \\le 1$.", "why": "Je garde les bornes car l'inégalité est large ($\\le$)." }
+        ],
+        "answer": "$S = [-2;1]$"
+      },
+      {
+        "title": "Équation avec valeur absolue",
+        "problem": "Résous $|2x - 4| = 6$.",
+        "steps": [
+          { "do": "$6 \\gt 0$, donc $2x - 4 = 6$ ou $2x - 4 = -6$.", "why": "Deux nombres ont une valeur absolue égale à 6 : 6 et $-6$." },
+          { "do": "$2x - 4 = 6$ donne $2x = 10$, donc $x = 5$.", "why": "Je résous la première équation du premier degré." },
+          { "do": "$2x - 4 = -6$ donne $2x = -2$, donc $x = -1$.", "why": "Je résous la seconde équation." },
+          { "do": "Vérification : $|10 - 4| = 6$ et $|-2 - 4| = |-6| = 6$.", "why": "Je remplace pour être sûr." }
+        ],
+        "answer": "$S = \\{-1;5\\}$"
+      },
+      {
+        "title": "Second degré : résoudre, factoriser, étudier le signe",
+        "problem": "Soit $P(x) = 2x^2 + x - 6$. Résous $P(x) = 0$, factorise $P(x)$, puis résous $P(x) \\gt 0$.",
+        "steps": [
+          { "do": "$a = 2$, $b = 1$, $c = -6$. $\\Delta = 1^2 - 4 \\times 2 \\times (-6) = 1 + 48 = 49$.", "why": "J'identifie les coefficients et je calcule le discriminant." },
+          { "do": "$\\sqrt{49} = 7$. $x_1 = \\dfrac{-1-7}{4} = -2$ et $x_2 = \\dfrac{-1+7}{4} = \\dfrac{3}{2}$.", "why": "$\\Delta \\gt 0$, donc il y a deux racines." },
+          { "do": "$P(x) = 2(x + 2)\\left(x - \\dfrac{3}{2}\\right) = (x + 2)(2x - 3)$.", "why": "J'utilise $a(x - x_1)(x - x_2)$ et je fais entrer le 2 dans la seconde parenthèse." },
+          { "do": "$a = 2 \\gt 0$ : $P(x)$ est positif à l'extérieur des racines.", "why": "Le trinôme a le signe de $a$ sauf entre les racines." }
+        ],
+        "answer": "Racines $-2$ et $\\dfrac{3}{2}$ ; $P(x) = (x+2)(2x-3)$ ; $P(x) \\gt 0 \\iff x \\in ]-\\infty;-2[ \\cup ]\\dfrac{3}{2};+\\infty[$."
+      },
+      {
+        "title": "Problème résolu par un système",
+        "problem": "À la librairie, 2 cahiers et 3 stylos coûtent 19 DH. 1 cahier et 2 stylos coûtent 11 DH. Quel est le prix d'un cahier et celui d'un stylo ?",
+        "steps": [
+          { "do": "Soit $x$ le prix d'un cahier et $y$ le prix d'un stylo (en DH). On obtient $\\begin{cases} 2x + 3y = 19 \\\\ x + 2y = 11 \\end{cases}$", "why": "Je traduis chaque phrase par une équation." },
+          { "do": "$\\Delta = 2 \\times 2 - 1 \\times 3 = 1$.", "why": "$\\Delta = ab' - a'b$ et $\\Delta \\neq 0$, donc il y a une seule solution." },
+          { "do": "$\\Delta_x = 19 \\times 2 - 11 \\times 3 = 5$ et $\\Delta_y = 2 \\times 11 - 1 \\times 19 = 3$.", "why": "Je remplace la colonne de l'inconnue par la colonne des seconds membres." },
+          { "do": "$x = \\dfrac{5}{1} = 5$ et $y = \\dfrac{3}{1} = 3$. Vérification : $10 + 9 = 19$ et $5 + 6 = 11$.", "why": "Je vérifie dans les deux équations." }
+        ],
+        "answer": "Un cahier coûte 5 DH et un stylo coûte 3 DH."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$-2x \\lt 6$, donc $x \\lt -3$.", "right": "$-2x \\lt 6$, donc $x \\gt -3$.", "why": "On a divisé par $-2$, un nombre négatif : le sens de l'inégalité change." },
+      { "wrong": "$x^2 = 4x$ : je divise par $x$, donc $x = 4$.", "right": "$x^2 - 4x = 0 \\iff x(x-4) = 0$, donc $x = 0$ ou $x = 4$.", "why": "Diviser par $x$ fait perdre la solution $x = 0$. On factorise au lieu de diviser." },
+      { "wrong": "$|x - 2| = -3$ donne $x = -1$ ou $x = 5$.", "right": "$|x - 2| = -3$ n'a aucune solution.", "why": "Une valeur absolue est toujours positive ou nulle. Elle ne peut pas valoir $-3$." },
+      { "wrong": "Pour $x^2 - 5x + 6$ : $\\Delta = -5^2 - 24 = -49$.", "right": "$\\Delta = (-5)^2 - 4 \\times 1 \\times 6 = 25 - 24 = 1$.", "why": "$b^2$ est le carré de $b$ avec son signe : $(-5)^2 = 25$. Un carré n'est jamais négatif." },
+      { "wrong": "Le déterminant de $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$ est $ab' + a'b$.", "right": "$\\Delta = ab' - a'b$.", "why": "On fait le produit de la diagonale principale <b>moins</b> le produit de l'autre diagonale." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Résous $4x - 3 = 2x + 9$.", "hints": ["Regroupe les $x$ à gauche et les nombres à droite.", "$4x - 2x = 9 + 3$."], "answer": "$2x = 12$, donc $x = 6$. $S = \\{6\\}$." },
+      { "level": 1, "q": "Résous $(x + 5)(3 - x) = 0$.", "hints": ["Un produit est nul si l'un des facteurs est nul."], "answer": "$x + 5 = 0$ ou $3 - x = 0$, donc $S = \\{-5;3\\}$." },
+      { "level": 1, "q": "Résous $|x - 4| \\lt 3$.", "hints": ["$x$ est à une distance de 4 plus petite que 3.", "$4 - 3 \\lt x \\lt 4 + 3$."], "answer": "$1 \\lt x \\lt 7$, donc $S = ]1;7[$." },
+      { "level": 2, "q": "Résous $x^2 - 2x - 8 = 0$, puis factorise $x^2 - 2x - 8$.", "hints": ["$a = 1$, $b = -2$, $c = -8$.", "$\\Delta = 4 + 32 = 36$."], "answer": "$x_1 = \\dfrac{2-6}{2} = -2$ et $x_2 = \\dfrac{2+6}{2} = 4$. Donc $x^2 - 2x - 8 = (x+2)(x-4)$." },
+      { "level": 2, "q": "Résous le système $\\begin{cases} 3x - 2y = 4 \\\\ 5x + 3y = 13 \\end{cases}$ par la méthode du déterminant.", "hints": ["$\\Delta = 3 \\times 3 - 5 \\times (-2)$.", "$\\Delta_x = 4 \\times 3 - 13 \\times (-2)$ et $\\Delta_y = 3 \\times 13 - 5 \\times 4$."], "answer": "$\\Delta = 19$, $\\Delta_x = 38$, $\\Delta_y = 19$. Donc $x = 2$ et $y = 1$. $S = \\{(2;1)\\}$." },
+      { "level": 3, "q": "Résous $-x^2 + x + 6 \\ge 0$.", "hints": ["$\\Delta = 1 + 24 = 25$.", "Les racines sont $-2$ et $3$. Ici $a = -1 \\lt 0$."], "answer": "Le trinôme a le signe de $a$ (négatif) à l'extérieur des racines, donc il est positif entre elles. $S = [-2;3]$." },
+      { "level": 3, "q": "Un père a 3 fois l'âge de son fils. Dans 12 ans, il aura 2 fois l'âge de son fils. Quels sont leurs âges ?", "hints": ["Soit $x$ l'âge du père et $y$ l'âge du fils : $x = 3y$.", "Dans 12 ans : $x + 12 = 2(y + 12)$."], "answer": "$3y + 12 = 2y + 24$, donc $y = 12$ et $x = 36$. Le fils a 12 ans et le père 36 ans. Vérification : $48 = 2 \\times 24$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "La solution de $3x + 12 = 0$ est :", "choices": ["$4$", "$-4$", "$12$", "$-12$"], "answer": 1, "explain": "$3x = -12$, donc $x = -\\dfrac{12}{3} = -4$." },
+      { "level": 1, "q": "Les solutions de $(x - 3)(x + 7) = 0$ sont :", "choices": ["$3$ et $7$", "$-3$ et $7$", "$3$ et $-7$", "$-3$ et $-7$"], "answer": 2, "explain": "$x - 3 = 0$ donne $x = 3$ et $x + 7 = 0$ donne $x = -7$." },
+      { "level": 1, "q": "L'ensemble des solutions de $-3x \\ge 6$ est :", "choices": ["$]-\\infty;-2]$", "$[-2;+\\infty[$", "$]-\\infty;2]$", "$[2;+\\infty[$"], "answer": 0, "explain": "On divise par $-3 \\lt 0$, donc le sens change : $x \\le -2$." },
+      { "level": 1, "q": "Combien de solutions a l'équation $|x + 1| = -2$ ?", "choices": ["1", "2", "0", "Une infinité"], "answer": 2, "explain": "Une valeur absolue est toujours positive ou nulle. Elle ne vaut jamais $-2$." },
+      { "level": 2, "q": "Le discriminant de $x^2 - 4x + 5$ est :", "choices": ["$4$", "$36$", "$-4$", "$-6$"], "answer": 2, "explain": "$\\Delta = (-4)^2 - 4 \\times 1 \\times 5 = 16 - 20 = -4$." },
+      { "level": 2, "q": "Les solutions de $x^2 - 7x + 10 = 0$ sont :", "choices": ["$2$ et $5$", "$-2$ et $-5$", "$1$ et $10$", "$-2$ et $5$"], "answer": 0, "explain": "$\\Delta = 49 - 40 = 9$. $x = \\dfrac{7 - 3}{2} = 2$ ou $x = \\dfrac{7 + 3}{2} = 5$." },
+      { "level": 2, "q": "$|x - 2| \\le 3$ équivaut à :", "choices": ["$x \\le 5$", "$-5 \\le x \\le 1$", "$1 \\le x \\le 5$", "$-1 \\le x \\le 5$"], "answer": 3, "explain": "$2 - 3 \\le x \\le 2 + 3$, donc $-1 \\le x \\le 5$." },
+      { "level": 2, "q": "Le déterminant du système $\\begin{cases} 2x + y = 3 \\\\ x - y = 0 \\end{cases}$ est :", "choices": ["$-1$", "$1$", "$-3$", "$3$"], "answer": 2, "explain": "$\\Delta = ab' - a'b = 2 \\times (-1) - 1 \\times 1 = -3$." },
+      { "level": 2, "q": "La factorisation de $x^2 - x - 6$ est :", "choices": ["$(x+3)(x-2)$", "$(x-3)(x+2)$", "$(x-3)(x-2)$", "$(x+3)(x+2)$"], "answer": 1, "explain": "$\\Delta = 1 + 24 = 25$, racines $\\dfrac{1+5}{2} = 3$ et $\\dfrac{1-5}{2} = -2$. Donc $(x-3)(x+2)$." },
+      { "level": 3, "q": "L'ensemble des solutions de $x^2 - 9 \\lt 0$ est :", "choices": ["$]-3;3[$", "$]-\\infty;-3[ \\cup ]3;+\\infty[$", "$]-\\infty;3[$", "$\\emptyset$"], "answer": 0, "explain": "Racines $-3$ et $3$, $a = 1 \\gt 0$. Le trinôme est négatif entre les racines." },
+      { "level": 3, "q": "Si $\\Delta \\lt 0$ et $a \\gt 0$, alors $ax^2 + bx + c$ est :", "choices": ["strictement positif pour tout $x$", "strictement négatif pour tout $x$", "nul en deux points", "positif puis négatif"], "answer": 0, "explain": "Sans racine, le trinôme garde le signe de $a$ partout. Ici $a \\gt 0$." },
+      { "level": 3, "q": "La solution du système $\\begin{cases} x + y = 10 \\\\ x - y = 4 \\end{cases}$ est :", "choices": ["$(3;7)$", "$(6;4)$", "$(5;5)$", "$(7;3)$"], "answer": 3, "explain": "En additionnant : $2x = 14$, donc $x = 7$. Puis $y = 10 - 7 = 3$." }
+    ],
+    "cards": [
+      { "front": "Solution de $ax + b = 0$ (avec $a \\neq 0$)", "back": "$x = -\\dfrac{b}{a}$" },
+      { "front": "Équation produit nul", "back": "$A \\times B = 0 \\iff A = 0$ ou $B = 0$" },
+      { "front": "Que se passe-t-il quand on divise une inégalité par un négatif ?", "back": "Le sens de l'inégalité change." },
+      { "front": "$|X| = r$ avec $r \\gt 0$", "back": "$X = r$ ou $X = -r$" },
+      { "front": "$|x - a| \\le r$ équivaut à…", "back": "$a - r \\le x \\le a + r$" },
+      { "front": "Discriminant de $ax^2 + bx + c$", "back": "$\\Delta = b^2 - 4ac$" },
+      { "front": "Racines si $\\Delta \\gt 0$", "back": "$x_1 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}$ et $x_2 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}$" },
+      { "front": "Signe du trinôme", "back": "Signe de $a$, sauf entre les racines." },
+      { "front": "Déterminant du système $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$", "back": "$\\Delta = ab' - a'b$" },
+      { "front": "Solution du système si $\\Delta \\neq 0$", "back": "$x = \\dfrac{\\Delta_x}{\\Delta}$ et $y = \\dfrac{\\Delta_y}{\\Delta}$" }
+    ],
+    "summary": [
+      "$ax + b = 0$ avec $a \\neq 0$ : $x = -\\dfrac{b}{a}$. Diviser par un négatif change le sens d'une inégalité.",
+      "$A \\times B = 0 \\iff A = 0$ ou $B = 0$. On factorise au lieu de diviser par $x$.",
+      "$|X| = r$ : deux solutions si $r \\gt 0$, aucune si $r \\lt 0$. $|x-a| \\le r \\iff a-r \\le x \\le a+r$.",
+      "$\\Delta = b^2 - 4ac$ : deux racines si $\\Delta \\gt 0$, une si $\\Delta = 0$, aucune si $\\Delta \\lt 0$.",
+      "Si $\\Delta \\gt 0$ : $ax^2 + bx + c = a(x - x_1)(x - x_2)$.",
+      "Le trinôme a le signe de $a$, sauf entre ses racines.",
+      "Système : $\\Delta = ab' - a'b$. Si $\\Delta \\neq 0$ : $x = \\dfrac{\\Delta_x}{\\Delta}$ et $y = \\dfrac{\\Delta_y}{\\Delta}$.",
+      "Problème : inconnue, équation, résolution, vérification, phrase de conclusion."
+    ]
+  },
+  "ar": {
+    "title": "المعادلات والمتراجحات والنظمات",
+    "hook": "عرض هاتفي ثمنه 50 درهما في الشهر زائد 0,5 درهم لكل دقيقة. وعرض آخر ثمنه 100 درهم بدون حد. ابتداء من كم دقيقة يصبح العرض الثاني أفضل؟ للجواب، يكفي أن نكتب متراجحة ونحلها: $50 + 0{,}5x \\gt 100$، إذن $x \\gt 100$ دقيقة.",
+    "objectives": [
+      "حل معادلة ومتراجحة من الدرجة الأولى بمجهول واحد.",
+      "حل معادلة جداء منعدم ومعادلة تتضمن القيمة المطلقة.",
+      "حل معادلة من الدرجة الثانية باستعمال المميز $\\Delta$.",
+      "تعميل ثلاثية حدود ودراسة إشارتها بجدول الإشارات.",
+      "حل نظمة معادلتين من الدرجة الأولى بمجهولين (التعويض، التأليفة الخطية، المحددة).",
+      "ترييض مسألة (وضعها في معادلة)."
+    ],
+    "prerequisites": [
+      "النشر والتعميل: $(a-b)^2 = a^2 - 2ab + b^2$.",
+      "المجالات: $[2;5]$، $]-\\infty;3[$.",
+      "القيمة المطلقة: $|-4| = 4$ و $|x-a|$ هي المسافة بين $x$ و $a$.",
+      "الجذور المربعة: $\\sqrt{49} = 7$."
+    ],
+    "lesson": [
+      {
+        "title": "الدرجة الأولى: المعادلات والمتراجحات وإشارة ax + b",
+        "body": "<p>المعادلة $ax + b = 0$ مع $a \\neq 0$ لها حل وحيد: $x = -\\dfrac{b}{a}$.</p><p>مثال: $3x - 7 = 5$ تعطي $3x = 12$، إذن $x = 4$. نكتب $S = \\{4\\}$.</p><p>في <b>المتراجحة</b> نقوم بنفس العمليات. قاعدة واحدة فقط تتغير: إذا ضربنا أو قسمنا على عدد <b>سالب</b>، <b>نغير منحى</b> المتفاوتة.</p><p>مثال: $-2x + 6 \\gt 0$ تعطي $-2x \\gt -6$، ثم $x \\lt 3$ (قسمنا على $-2$). إذن $S = ]-\\infty;3[$.</p><p><b>إشارة $ax+b$</b>: تنعدم عند $x = -\\dfrac{b}{a}$. على يمين هذا العدد، لها إشارة $a$. وعلى يساره، لها الإشارة المخالفة.</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$-\\dfrac{b}{a}$</td><td></td><td>$+\\infty$</td></tr><tr><td>$ax+b$</td><td></td><td>إشارة $-a$</td><td>$0$</td><td>إشارة $a$</td><td></td></tr></table>",
+        "key": "القسمة على عدد سالب تغير المنحى: $-2x \\gt -6 \\iff x \\lt 3$.",
+        "check": { "q": "حل المتراجحة $5 - 2x \\ge 1$.", "a": "$-2x \\ge -4$، إذن $x \\le 2$. $S = ]-\\infty;2]$." }
+      },
+      {
+        "title": "معادلة الجداء المنعدم",
+        "body": "<p>يكون جداء منعدما إذا وفقط إذا كان أحد عوامله منعدما:</p><p>$A \\times B = 0 \\iff A = 0$ أو $B = 0$.</p><p>مثال: $(x-2)(3x+6) = 0$. إذن $x - 2 = 0$ أو $3x + 6 = 0$. نجد $x = 2$ أو $x = -2$. $S = \\{-2;2\\}$.</p><p>نصيحة: إذا لم تكن المعادلة جداء، ننقل كل الحدود إلى طرف واحد، ثم <b>نعمل</b>. مثال: $x^2 = 5x \\iff x^2 - 5x = 0 \\iff x(x-5) = 0$.</p>",
+        "key": "$A \\times B = 0 \\iff A = 0$ أو $B = 0$",
+        "check": { "q": "حل المعادلة $x^2 = 5x$.", "a": "$x(x-5) = 0$، إذن $x = 0$ أو $x = 5$. $S = \\{0;5\\}$." }
+      },
+      {
+        "title": "معادلات ومتراجحات تتضمن القيمة المطلقة",
+        "body": "<p>$|X|$ دائما موجب أو منعدم. ليكن $r$ عددا حقيقيا.</p><ul><li>إذا كان $r \\gt 0$: $|X| = r \\iff X = r$ أو $X = -r$.</li><li>إذا كان $r = 0$: $|X| = 0 \\iff X = 0$.</li><li>إذا كان $r \\lt 0$: المعادلة $|X| = r$ <b>ليس لها أي حل</b>.</li></ul><p>مثال: $|x - 3| = 5$ تعطي $x - 3 = 5$ أو $x - 3 = -5$، إذن $x = 8$ أو $x = -2$.</p><p>بالنسبة للمتراجحات، فكر في المسافة: $|x - a| \\le r$ تعني أن المسافة بين $x$ و $a$ لا تتجاوز $r$.</p><ul><li>$|x - a| \\le r \\iff a - r \\le x \\le a + r$.</li><li>$|x - a| \\ge r \\iff x \\le a - r$ أو $x \\ge a + r$.</li></ul><p>مثال: $|x - 1| \\le 4 \\iff -3 \\le x \\le 5$. $S = [-3;5]$.</p>",
+        "key": "$|x-a| \\le r \\iff a-r \\le x \\le a+r$",
+        "check": { "q": "حل المتراجحة $|x + 1| \\le 2$.", "a": "$|x - (-1)| \\le 2$، إذن $-3 \\le x \\le 1$. $S = [-3;1]$." }
+      },
+      {
+        "title": "معادلة من الدرجة الثانية والمميز",
+        "body": "<p>معادلة من الدرجة الثانية تكتب على الشكل $ax^2 + bx + c = 0$ مع $a \\neq 0$.</p><p>نحسب <b>المميز</b>: $\\Delta = b^2 - 4ac$.</p><ul><li>إذا كان $\\Delta \\gt 0$: للمعادلة حلان $x_1 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}$ و $x_2 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}$.</li><li>إذا كان $\\Delta = 0$: للمعادلة حل وحيد (مزدوج) $x_0 = -\\dfrac{b}{2a}$.</li><li>إذا كان $\\Delta \\lt 0$: ليس للمعادلة أي حل حقيقي.</li></ul><p>مثال: $x^2 - 5x + 6 = 0$. هنا $a = 1$ و $b = -5$ و $c = 6$. $\\Delta = 25 - 24 = 1$. إذن $x_1 = \\dfrac{5-1}{2} = 2$ و $x_2 = \\dfrac{5+1}{2} = 3$.</p><p>مثال: $x^2 + x + 1 = 0$. $\\Delta = 1 - 4 = -3 \\lt 0$: لا يوجد حل.</p>",
+        "key": "$\\Delta = b^2 - 4ac$ ؛ إذا كان $\\Delta \\gt 0$: $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$",
+        "check": { "q": "حل المعادلة $2x^2 - 3x + 1 = 0$.", "a": "$\\Delta = 9 - 8 = 1$. $x_1 = \\dfrac{3-1}{4} = \\dfrac{1}{2}$ و $x_2 = \\dfrac{3+1}{4} = 1$." }
+      },
+      {
+        "title": "التعميل، مجموع الجذرين وجداؤهما",
+        "body": "<p>نعمل ثلاثية الحدود $ax^2 + bx + c$ باستعمال جذورها:</p><ul><li>إذا كان $\\Delta \\gt 0$: $ax^2 + bx + c = a(x - x_1)(x - x_2)$.</li><li>إذا كان $\\Delta = 0$: $ax^2 + bx + c = a(x - x_0)^2$.</li><li>إذا كان $\\Delta \\lt 0$: لا يمكن تعميلها إلى جداء عاملين من الدرجة الأولى.</li></ul><p>مثال: جذرا $2x^2 - 3x + 1$ هما $\\dfrac{1}{2}$ و $1$. إذن $2x^2 - 3x + 1 = 2\\left(x - \\dfrac{1}{2}\\right)(x - 1) = (2x - 1)(x - 1)$.</p><p>إذا كان $\\Delta \\ge 0$: $x_1 + x_2 = -\\dfrac{b}{a}$ و $x_1 \\times x_2 = \\dfrac{c}{a}$. بالنسبة لـ $x^2 - 5x + 6$: $2 + 3 = 5$ و $2 \\times 3 = 6$.</p>",
+        "key": "$ax^2+bx+c = a(x-x_1)(x-x_2)$ إذا كان $\\Delta \\gt 0$",
+        "check": { "q": "عمل $x^2 - 5x + 6$.", "a": "الجذران هما 2 و 3، و $a = 1$. إذن $x^2 - 5x + 6 = (x-2)(x-3)$." }
+      },
+      {
+        "title": "إشارة ثلاثية الحدود والمتراجحات من الدرجة الثانية",
+        "body": "<p>القاعدة الذهبية: ثلاثية الحدود $ax^2 + bx + c$ لها <b>إشارة $a$</b>، إلا <b>بين الجذرين</b>.</p><ul><li>إذا كان $\\Delta \\gt 0$: إشارة $a$ خارج الجذرين، والإشارة المخالفة بين $x_1$ و $x_2$.</li><li>إذا كان $\\Delta = 0$: إشارة $a$ في كل مكان، وتنعدم عند $x_0$.</li><li>إذا كان $\\Delta \\lt 0$: إشارة $a$ لكل عدد حقيقي $x$.</li></ul><p>مثال: $x^2 - 5x + 6$ ($a = 1 \\gt 0$، الجذران 2 و 3).</p><table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$2$</td><td></td><td>$3$</td><td></td><td>$+\\infty$</td></tr><tr><td>$x^2-5x+6$</td><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr></table><p>إذن $x^2 - 5x + 6 \\lt 0 \\iff x \\in ]2;3[$.</p>",
+        "key": "إشارة $a$ خارج الجذرين، والإشارة المخالفة بينهما.",
+        "check": { "q": "حل المتراجحة $-x^2 + 4 \\ge 0$.", "a": "الجذران $-2$ و $2$، و $a = -1 \\lt 0$. ثلاثية الحدود موجبة بين الجذرين: $S = [-2;2]$." }
+      },
+      {
+        "title": "نظمة معادلتين من الدرجة الأولى بمجهولين",
+        "body": "<p>نبحث عن الأزواج $(x;y)$ التي تحقق المعادلتين معا. مثال: $\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}$</p><ul><li><b>التعويض</b>: نعبر عن $y = 5 - x$ ونعوض في المعادلة الأخرى: $2x - (5 - x) = 1$، إذن $3x = 6$، $x = 2$، ثم $y = 3$.</li><li><b>التأليفة الخطية</b>: نجمع المعادلتين طرفا بطرف لحذف $y$: $3x = 6$، إذن $x = 2$، ثم $y = 3$.</li><li><b>المحددة</b>: بالنسبة للنظمة $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$، نحسب $\\Delta = \\begin{vmatrix} a & b \\\\ a' & b' \\end{vmatrix} = ab' - a'b$.</li></ul><p>إذا كان $\\Delta \\neq 0$، فللنظمة حل وحيد: $x = \\dfrac{\\Delta_x}{\\Delta}$ و $y = \\dfrac{\\Delta_y}{\\Delta}$، مع $\\Delta_x = \\begin{vmatrix} c & b \\\\ c' & b' \\end{vmatrix} = cb' - c'b$ و $\\Delta_y = \\begin{vmatrix} a & c \\\\ a' & c' \\end{vmatrix} = ac' - a'c$.</p><p>في المثال: $\\Delta = 1 \\times (-1) - 2 \\times 1 = -3$، $\\Delta_x = 5 \\times (-1) - 1 \\times 1 = -6$، $\\Delta_y = 1 \\times 1 - 2 \\times 5 = -9$. إذن $x = 2$ و $y = 3$. $S = \\{(2;3)\\}$.</p><p>إذا كان $\\Delta = 0$: النظمة ليس لها أي حل أو لها ما لا نهاية من الحلول.</p>",
+        "key": "$\\Delta = ab' - a'b$ ؛ إذا كان $\\Delta \\neq 0$: $x = \\dfrac{\\Delta_x}{\\Delta}$، $y = \\dfrac{\\Delta_y}{\\Delta}$",
+        "check": { "q": "احسب محددة النظمة $\\begin{cases} 2x + 3y = 1 \\\\ 4x + 6y = 5 \\end{cases}$. ماذا تستنتج؟", "a": "$\\Delta = 2 \\times 6 - 4 \\times 3 = 0$. ليس للنظمة حل وحيد. هنا ليس لها أي حل، لأن $2x + 3y = 1$ تعطي $4x + 6y = 2 \\neq 5$." }
+      },
+      {
+        "title": "ترييض مسألة",
+        "body": "<p>الطريقة في 5 مراحل:</p><ul><li>نختار المجهول (أو المجهولين) ونحدد ما يمثله.</li><li>نترجم نص المسألة إلى معادلة أو متراجحة أو نظمة.</li><li>نحل.</li><li>نتحقق من أن الحل منطقي (الطول موجب، عدد الأشخاص عدد صحيح…).</li><li>نختم بجملة.</li></ul><p>مثال: محيط مستطيل هو 30 cm. طوله يفوق عرضه بـ 3 cm. ليكن $\\ell$ العرض. الطول هو $\\ell + 3$. إذن $2(\\ell + \\ell + 3) = 30$، أي $4\\ell + 6 = 30$، إذن $\\ell = 6$. أبعاد المستطيل هي 6 cm و 9 cm.</p>",
+        "key": "المجهول ← المعادلة ← الحل ← التحقق ← الجملة.",
+        "check": { "q": "مجموع عددين صحيحين متتابعين هو 41. ما هما هذان العددان؟", "a": "$n + (n+1) = 41$، إذن $2n = 40$ و $n = 20$. العددان هما 20 و 21." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "متراجحة جداء باستعمال جدول الإشارات",
+        "problem": "حل المتراجحة $(x - 1)(2x + 4) \\le 0$.",
+        "steps": [
+          { "do": "$x - 1 = 0$ من أجل $x = 1$، و $2x + 4 = 0$ من أجل $x = -2$.", "why": "أبحث عن القيمة التي ينعدم فيها كل عامل." },
+          { "do": "$x - 1$ سالب قبل 1 وموجب بعده. $2x + 4$ سالب قبل $-2$ وموجب بعده.", "why": "معاملا $x$ موجبان، إذن الإشارة $+$ على يمين الجذر." },
+          { "do": "الجدول: من أجل $x \\lt -2$: $(-)\\times(-) = +$. بين $-2$ و $1$: $(-)\\times(+) = -$. من أجل $x \\gt 1$: $(+)\\times(+) = +$.", "why": "أطبق قاعدة الإشارات في كل مجال." },
+          { "do": "الجداء سالب أو منعدم من أجل $-2 \\le x \\le 1$.", "why": "أحتفظ بالطرفين لأن المتفاوتة واسعة ($\\le$)." }
+        ],
+        "answer": "$S = [-2;1]$"
+      },
+      {
+        "title": "معادلة تتضمن القيمة المطلقة",
+        "problem": "حل المعادلة $|2x - 4| = 6$.",
+        "steps": [
+          { "do": "$6 \\gt 0$، إذن $2x - 4 = 6$ أو $2x - 4 = -6$.", "why": "يوجد عددان قيمتهما المطلقة 6: هما 6 و $-6$." },
+          { "do": "$2x - 4 = 6$ تعطي $2x = 10$، إذن $x = 5$.", "why": "أحل المعادلة الأولى من الدرجة الأولى." },
+          { "do": "$2x - 4 = -6$ تعطي $2x = -2$، إذن $x = -1$.", "why": "أحل المعادلة الثانية." },
+          { "do": "تحقق: $|10 - 4| = 6$ و $|-2 - 4| = |-6| = 6$.", "why": "أعوض لأتأكد من النتيجة." }
+        ],
+        "answer": "$S = \\{-1;5\\}$"
+      },
+      {
+        "title": "الدرجة الثانية: الحل والتعميل ودراسة الإشارة",
+        "problem": "ليكن $P(x) = 2x^2 + x - 6$. حل المعادلة $P(x) = 0$، ثم عمل $P(x)$، ثم حل المتراجحة $P(x) \\gt 0$.",
+        "steps": [
+          { "do": "$a = 2$ و $b = 1$ و $c = -6$. $\\Delta = 1^2 - 4 \\times 2 \\times (-6) = 1 + 48 = 49$.", "why": "أحدد المعاملات وأحسب المميز." },
+          { "do": "$\\sqrt{49} = 7$. $x_1 = \\dfrac{-1-7}{4} = -2$ و $x_2 = \\dfrac{-1+7}{4} = \\dfrac{3}{2}$.", "why": "$\\Delta \\gt 0$، إذن يوجد جذران." },
+          { "do": "$P(x) = 2(x + 2)\\left(x - \\dfrac{3}{2}\\right) = (x + 2)(2x - 3)$.", "why": "أستعمل $a(x - x_1)(x - x_2)$ وأدخل العدد 2 في القوس الثاني." },
+          { "do": "$a = 2 \\gt 0$: $P(x)$ موجب خارج الجذرين.", "why": "ثلاثية الحدود لها إشارة $a$ إلا بين الجذرين." }
+        ],
+        "answer": "الجذران $-2$ و $\\dfrac{3}{2}$ ؛ $P(x) = (x+2)(2x-3)$ ؛ $P(x) \\gt 0 \\iff x \\in ]-\\infty;-2[ \\cup ]\\dfrac{3}{2};+\\infty[$."
+      },
+      {
+        "title": "مسألة تحل بنظمة",
+        "problem": "في المكتبة، ثمن دفترين و 3 أقلام هو 19 درهما. وثمن دفتر واحد وقلمين هو 11 درهما. ما ثمن الدفتر الواحد وما ثمن القلم الواحد؟",
+        "steps": [
+          { "do": "ليكن $x$ ثمن الدفتر و $y$ ثمن القلم (بالدرهم). نحصل على $\\begin{cases} 2x + 3y = 19 \\\\ x + 2y = 11 \\end{cases}$", "why": "أترجم كل جملة إلى معادلة." },
+          { "do": "$\\Delta = 2 \\times 2 - 1 \\times 3 = 1$.", "why": "$\\Delta = ab' - a'b$ و $\\Delta \\neq 0$، إذن يوجد حل وحيد." },
+          { "do": "$\\Delta_x = 19 \\times 2 - 11 \\times 3 = 5$ و $\\Delta_y = 2 \\times 11 - 1 \\times 19 = 3$.", "why": "أعوض عمود المجهول بعمود الطرف الثاني." },
+          { "do": "$x = \\dfrac{5}{1} = 5$ و $y = \\dfrac{3}{1} = 3$. تحقق: $10 + 9 = 19$ و $5 + 6 = 11$.", "why": "أتحقق في المعادلتين." }
+        ],
+        "answer": "ثمن الدفتر 5 دراهم وثمن القلم 3 دراهم."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$-2x \\lt 6$، إذن $x \\lt -3$.", "right": "$-2x \\lt 6$، إذن $x \\gt -3$.", "why": "قسمنا على $-2$، وهو عدد سالب: منحى المتفاوتة يتغير." },
+      { "wrong": "$x^2 = 4x$: أقسم على $x$، إذن $x = 4$.", "right": "$x^2 - 4x = 0 \\iff x(x-4) = 0$، إذن $x = 0$ أو $x = 4$.", "why": "القسمة على $x$ تضيع الحل $x = 0$. نعمل بدل أن نقسم." },
+      { "wrong": "$|x - 2| = -3$ تعطي $x = -1$ أو $x = 5$.", "right": "المعادلة $|x - 2| = -3$ ليس لها أي حل.", "why": "القيمة المطلقة دائما موجبة أو منعدمة. لا يمكن أن تساوي $-3$." },
+      { "wrong": "بالنسبة لـ $x^2 - 5x + 6$: $\\Delta = -5^2 - 24 = -49$.", "right": "$\\Delta = (-5)^2 - 4 \\times 1 \\times 6 = 25 - 24 = 1$.", "why": "$b^2$ هو مربع $b$ بإشارته: $(-5)^2 = 25$. المربع لا يكون سالبا أبدا." },
+      { "wrong": "محددة النظمة $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$ هي $ab' + a'b$.", "right": "$\\Delta = ab' - a'b$.", "why": "نحسب جداء القطر الرئيسي <b>ناقص</b> جداء القطر الآخر." }
+    ],
+    "practice": [
+      { "level": 1, "q": "حل المعادلة $4x - 3 = 2x + 9$.", "hints": ["اجمع الحدود التي تحتوي على $x$ في اليسار والأعداد في اليمين.", "$4x - 2x = 9 + 3$."], "answer": "$2x = 12$، إذن $x = 6$. $S = \\{6\\}$." },
+      { "level": 1, "q": "حل المعادلة $(x + 5)(3 - x) = 0$.", "hints": ["يكون الجداء منعدما إذا كان أحد عوامله منعدما."], "answer": "$x + 5 = 0$ أو $3 - x = 0$، إذن $S = \\{-5;3\\}$." },
+      { "level": 1, "q": "حل المتراجحة $|x - 4| \\lt 3$.", "hints": ["المسافة بين $x$ و 4 أصغر من 3.", "$4 - 3 \\lt x \\lt 4 + 3$."], "answer": "$1 \\lt x \\lt 7$، إذن $S = ]1;7[$." },
+      { "level": 2, "q": "حل المعادلة $x^2 - 2x - 8 = 0$، ثم عمل $x^2 - 2x - 8$.", "hints": ["$a = 1$ و $b = -2$ و $c = -8$.", "$\\Delta = 4 + 32 = 36$."], "answer": "$x_1 = \\dfrac{2-6}{2} = -2$ و $x_2 = \\dfrac{2+6}{2} = 4$. إذن $x^2 - 2x - 8 = (x+2)(x-4)$." },
+      { "level": 2, "q": "حل النظمة $\\begin{cases} 3x - 2y = 4 \\\\ 5x + 3y = 13 \\end{cases}$ بطريقة المحددة.", "hints": ["$\\Delta = 3 \\times 3 - 5 \\times (-2)$.", "$\\Delta_x = 4 \\times 3 - 13 \\times (-2)$ و $\\Delta_y = 3 \\times 13 - 5 \\times 4$."], "answer": "$\\Delta = 19$ و $\\Delta_x = 38$ و $\\Delta_y = 19$. إذن $x = 2$ و $y = 1$. $S = \\{(2;1)\\}$." },
+      { "level": 3, "q": "حل المتراجحة $-x^2 + x + 6 \\ge 0$.", "hints": ["$\\Delta = 1 + 24 = 25$.", "الجذران هما $-2$ و $3$. هنا $a = -1 \\lt 0$."], "answer": "ثلاثية الحدود لها إشارة $a$ (سالبة) خارج الجذرين، إذن هي موجبة بينهما. $S = [-2;3]$." },
+      { "level": 3, "q": "عمر أب يساوي 3 أضعاف عمر ابنه. بعد 12 سنة، سيصبح عمر الأب ضعف عمر ابنه. ما عمر كل منهما؟", "hints": ["ليكن $x$ عمر الأب و $y$ عمر الابن: $x = 3y$.", "بعد 12 سنة: $x + 12 = 2(y + 12)$."], "answer": "$3y + 12 = 2y + 24$، إذن $y = 12$ و $x = 36$. عمر الابن 12 سنة وعمر الأب 36 سنة. تحقق: $48 = 2 \\times 24$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "حل المعادلة $3x + 12 = 0$ هو:", "choices": ["$4$", "$-4$", "$12$", "$-12$"], "answer": 1, "explain": "$3x = -12$، إذن $x = -\\dfrac{12}{3} = -4$." },
+      { "level": 1, "q": "حلا المعادلة $(x - 3)(x + 7) = 0$ هما:", "choices": ["$3$ و $7$", "$-3$ و $7$", "$3$ و $-7$", "$-3$ و $-7$"], "answer": 2, "explain": "$x - 3 = 0$ تعطي $x = 3$ و $x + 7 = 0$ تعطي $x = -7$." },
+      { "level": 1, "q": "مجموعة حلول المتراجحة $-3x \\ge 6$ هي:", "choices": ["$]-\\infty;-2]$", "$[-2;+\\infty[$", "$]-\\infty;2]$", "$[2;+\\infty[$"], "answer": 0, "explain": "نقسم على $-3 \\lt 0$، إذن يتغير المنحى: $x \\le -2$." },
+      { "level": 1, "q": "كم عدد حلول المعادلة $|x + 1| = -2$؟", "choices": ["1", "2", "0", "ما لا نهاية"], "answer": 2, "explain": "القيمة المطلقة دائما موجبة أو منعدمة. لا تساوي أبدا $-2$." },
+      { "level": 2, "q": "مميز ثلاثية الحدود $x^2 - 4x + 5$ هو:", "choices": ["$4$", "$36$", "$-4$", "$-6$"], "answer": 2, "explain": "$\\Delta = (-4)^2 - 4 \\times 1 \\times 5 = 16 - 20 = -4$." },
+      { "level": 2, "q": "حلا المعادلة $x^2 - 7x + 10 = 0$ هما:", "choices": ["$2$ و $5$", "$-2$ و $-5$", "$1$ و $10$", "$-2$ و $5$"], "answer": 0, "explain": "$\\Delta = 49 - 40 = 9$. $x = \\dfrac{7 - 3}{2} = 2$ أو $x = \\dfrac{7 + 3}{2} = 5$." },
+      { "level": 2, "q": "$|x - 2| \\le 3$ تكافئ:", "choices": ["$x \\le 5$", "$-5 \\le x \\le 1$", "$1 \\le x \\le 5$", "$-1 \\le x \\le 5$"], "answer": 3, "explain": "$2 - 3 \\le x \\le 2 + 3$، إذن $-1 \\le x \\le 5$." },
+      { "level": 2, "q": "محددة النظمة $\\begin{cases} 2x + y = 3 \\\\ x - y = 0 \\end{cases}$ هي:", "choices": ["$-1$", "$1$", "$-3$", "$3$"], "answer": 2, "explain": "$\\Delta = ab' - a'b = 2 \\times (-1) - 1 \\times 1 = -3$." },
+      { "level": 2, "q": "تعميل $x^2 - x - 6$ هو:", "choices": ["$(x+3)(x-2)$", "$(x-3)(x+2)$", "$(x-3)(x-2)$", "$(x+3)(x+2)$"], "answer": 1, "explain": "$\\Delta = 1 + 24 = 25$، الجذران $\\dfrac{1+5}{2} = 3$ و $\\dfrac{1-5}{2} = -2$. إذن $(x-3)(x+2)$." },
+      { "level": 3, "q": "مجموعة حلول المتراجحة $x^2 - 9 \\lt 0$ هي:", "choices": ["$]-3;3[$", "$]-\\infty;-3[ \\cup ]3;+\\infty[$", "$]-\\infty;3[$", "$\\emptyset$"], "answer": 0, "explain": "الجذران $-3$ و $3$، و $a = 1 \\gt 0$. ثلاثية الحدود سالبة بين الجذرين." },
+      { "level": 3, "q": "إذا كان $\\Delta \\lt 0$ و $a \\gt 0$، فإن $ax^2 + bx + c$:", "choices": ["موجبة قطعا لكل $x$", "سالبة قطعا لكل $x$", "تنعدم في نقطتين", "موجبة ثم سالبة"], "answer": 0, "explain": "بدون جذور، تحافظ ثلاثية الحدود على إشارة $a$ في كل مكان. هنا $a \\gt 0$." },
+      { "level": 3, "q": "حل النظمة $\\begin{cases} x + y = 10 \\\\ x - y = 4 \\end{cases}$ هو:", "choices": ["$(3;7)$", "$(6;4)$", "$(5;5)$", "$(7;3)$"], "answer": 3, "explain": "بجمع المعادلتين: $2x = 14$، إذن $x = 7$. ثم $y = 10 - 7 = 3$." }
+    ],
+    "cards": [
+      { "front": "حل $ax + b = 0$ (مع $a \\neq 0$)", "back": "$x = -\\dfrac{b}{a}$" },
+      { "front": "معادلة الجداء المنعدم", "back": "$A \\times B = 0 \\iff A = 0$ أو $B = 0$" },
+      { "front": "ماذا يحدث عندما نقسم طرفي متفاوتة على عدد سالب؟", "back": "يتغير منحى المتفاوتة." },
+      { "front": "$|X| = r$ مع $r \\gt 0$", "back": "$X = r$ أو $X = -r$" },
+      { "front": "$|x - a| \\le r$ تكافئ…", "back": "$a - r \\le x \\le a + r$" },
+      { "front": "مميز ثلاثية الحدود $ax^2 + bx + c$", "back": "$\\Delta = b^2 - 4ac$" },
+      { "front": "الجذران إذا كان $\\Delta \\gt 0$", "back": "$x_1 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}$ و $x_2 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}$" },
+      { "front": "إشارة ثلاثية الحدود", "back": "إشارة $a$، إلا بين الجذرين." },
+      { "front": "محددة النظمة $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$", "back": "$\\Delta = ab' - a'b$" },
+      { "front": "حل النظمة إذا كان $\\Delta \\neq 0$", "back": "$x = \\dfrac{\\Delta_x}{\\Delta}$ و $y = \\dfrac{\\Delta_y}{\\Delta}$" }
+    ],
+    "summary": [
+      "$ax + b = 0$ مع $a \\neq 0$: $x = -\\dfrac{b}{a}$. القسمة على عدد سالب تغير منحى المتفاوتة.",
+      "$A \\times B = 0 \\iff A = 0$ أو $B = 0$. نعمل بدل القسمة على $x$.",
+      "$|X| = r$: حلان إذا كان $r \\gt 0$، ولا حل إذا كان $r \\lt 0$. $|x-a| \\le r \\iff a-r \\le x \\le a+r$.",
+      "$\\Delta = b^2 - 4ac$: جذران إذا كان $\\Delta \\gt 0$، جذر واحد إذا كان $\\Delta = 0$، ولا جذر إذا كان $\\Delta \\lt 0$.",
+      "إذا كان $\\Delta \\gt 0$: $ax^2 + bx + c = a(x - x_1)(x - x_2)$.",
+      "ثلاثية الحدود لها إشارة $a$، إلا بين جذريها.",
+      "النظمة: $\\Delta = ab' - a'b$. إذا كان $\\Delta \\neq 0$: $x = \\dfrac{\\Delta_x}{\\Delta}$ و $y = \\dfrac{\\Delta_y}{\\Delta}$.",
+      "المسألة: المجهول، المعادلة، الحل، التحقق، جملة الاستنتاج."
+    ]
+  }
+}

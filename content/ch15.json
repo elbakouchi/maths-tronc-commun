@@ -1,0 +1,313 @@
+{
+  "id": "ch15",
+  "section": 17,
+  "semester": 2,
+  "weeks": 1,
+  "icon": "📊",
+  "fr": {
+    "title": "Statistiques",
+    "hook": "Ton professeur annonce : « La moyenne de la classe est 12,1 ». Mais est-ce que la plupart des élèves ont 12 ? Les notes sont-elles serrées ou très dispersées ? Les statistiques donnent des outils simples pour résumer une liste de nombres et la comprendre d'un coup d'œil.",
+    "objectives": [
+      "Utiliser le vocabulaire : population, individu, caractère qualitatif ou quantitatif (discret ou continu).",
+      "Construire un tableau d'effectifs, de fréquences et d'effectifs cumulés.",
+      "Regrouper des données en classes et représenter une série par un diagramme en bâtons, un histogramme ou un diagramme circulaire.",
+      "Calculer le mode, la moyenne et la médiane d'une série.",
+      "Calculer l'étendue, la variance et l'écart-type d'une série."
+    ],
+    "prerequisites": [
+      "Calculer avec des fractions et des pourcentages.",
+      "Ranger des nombres dans l'ordre croissant.",
+      "Calculer une racine carrée avec la calculatrice."
+    ],
+    "lesson": [
+      {
+        "title": "Le vocabulaire de base",
+        "body": "<p>La <b>population</b> est l'ensemble étudié. Chaque élément est un <b>individu</b>. Le nombre total d'individus est l'<b>effectif total</b>, noté $N$.</p><p>Le <b>caractère</b> (ou variable statistique) est ce qu'on observe sur chaque individu. Il peut être :</p><ul><li><b>qualitatif</b> : ce n'est pas un nombre. Exemple : la couleur des yeux, le sport préféré.</li><li><b>quantitatif discret</b> : un nombre qui prend des valeurs isolées (souvent entières). Exemple : le nombre de frères, une note entière.</li><li><b>quantitatif continu</b> : un nombre qui peut prendre toutes les valeurs d'un intervalle. Exemple : la taille, le poids, un temps.</li></ul><p>Exemple : on interroge les 20 élèves d'une classe sur leur note. La population est la classe, un individu est un élève, $N = 20$, et le caractère « note » est quantitatif discret.</p>",
+        "key": "Qualitatif / quantitatif discret / quantitatif continu",
+        "check": { "q": "Le temps mis pour venir au lycée est-il un caractère discret ou continu ?", "a": "Continu : un temps peut prendre toutes les valeurs d'un intervalle (12,5 min, 12,53 min, …)." }
+      },
+      {
+        "title": "Effectifs et fréquences",
+        "body": "<p>L'<b>effectif</b> $n_i$ d'une valeur $x_i$ est le nombre d'individus qui ont cette valeur. La somme des effectifs est $N$.</p><p>La <b>fréquence</b> de $x_i$ est $f_i = \\frac{n_i}{N}$. C'est un nombre entre 0 et 1, souvent donné en pourcentage. La somme des fréquences vaut 1 (ou 100 %).</p><p>Exemple : notes de 20 élèves.</p><table><tr><th>Note $x_i$</th><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>Total</td></tr><tr><th>Effectif $n_i$</th><td>2</td><td>5</td><td>6</td><td>4</td><td>3</td><td>20</td></tr><tr><th>Fréquence $f_i$</th><td>0,10</td><td>0,25</td><td>0,30</td><td>0,20</td><td>0,15</td><td>1</td></tr><tr><th>En %</th><td>10 %</td><td>25 %</td><td>30 %</td><td>20 %</td><td>15 %</td><td>100 %</td></tr></table><p>Par exemple, $f = \\frac{5}{20} = 0{,}25$ : 25 % des élèves ont 10.</p>",
+        "key": "$f_i = \\frac{n_i}{N}$ et $f_1 + f_2 + \\dots + f_p = 1$",
+        "check": { "q": "Dans une classe de 25 élèves, 7 font du football. Quelle est la fréquence ?", "a": "$f = \\frac{7}{25} = 0{,}28$, soit 28 %." }
+      },
+      {
+        "title": "Effectifs cumulés",
+        "body": "<p>L'<b>effectif cumulé croissant</b> (ECC) d'une valeur $x_i$ est le nombre d'individus qui ont une valeur <b>inférieure ou égale</b> à $x_i$. On l'obtient en additionnant les effectifs de gauche à droite.</p><p>L'<b>effectif cumulé décroissant</b> (ECD) est le nombre d'individus qui ont une valeur <b>supérieure ou égale</b> à $x_i$.</p><table><tr><th>Note $x_i$</th><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr><tr><th>Effectif $n_i$</th><td>2</td><td>5</td><td>6</td><td>4</td><td>3</td></tr><tr><th>ECC</th><td>2</td><td>7</td><td>13</td><td>17</td><td>20</td></tr><tr><th>ECD</th><td>20</td><td>18</td><td>13</td><td>7</td><td>3</td></tr></table><p>Lecture : 13 élèves ont une note inférieure ou égale à 12. On définit de la même façon les <b>fréquences cumulées</b>.</p>",
+        "key": "Le dernier effectif cumulé croissant est toujours $N$.",
+        "check": { "q": "Avec ce tableau, combien d'élèves ont au moins 14 ?", "a": "L'ECD de 14 est 7 : 7 élèves ont au moins 14 ($4 + 3 = 7$)." }
+      },
+      {
+        "title": "Regroupement en classes",
+        "body": "<p>Pour un caractère continu (ou avec beaucoup de valeurs), on regroupe les valeurs en <b>classes</b> de la forme $[a, b[$.</p><ul><li>L'<b>amplitude</b> de la classe est $b - a$.</li><li>Le <b>centre</b> de la classe est $\\frac{a + b}{2}$.</li></ul><p>Exemple : tailles (en cm) de 40 élèves.</p><table><tr><th>Classe</th><td>$[150, 160[$</td><td>$[160, 170[$</td><td>$[170, 180[$</td><td>$[180, 190[$</td></tr><tr><th>Effectif</th><td>6</td><td>14</td><td>15</td><td>5</td></tr><tr><th>Centre</th><td>155</td><td>165</td><td>175</td><td>185</td></tr></table><p>Ici, chaque classe a une amplitude de 10 cm. Un élève de 170 cm est dans la classe $[170, 180[$, pas dans $[160, 170[$.</p>",
+        "key": "Centre de $[a, b[$ : $\\frac{a + b}{2}$ ; amplitude : $b - a$",
+        "check": { "q": "Quel est le centre de la classe $[40, 60[$ ?", "a": "$\\frac{40 + 60}{2} = 50$." }
+      },
+      {
+        "title": "Les diagrammes",
+        "body": "<ul><li><b>Diagramme en bâtons</b> (caractère discret) : sur l'axe horizontal, on place les valeurs $x_i$. Pour chaque valeur, on trace un trait vertical de hauteur $n_i$.</li><li><b>Histogramme</b> (caractère continu, en classes) : on trace des rectangles collés les uns aux autres. La base de chaque rectangle est la classe. Quand les classes ont la même amplitude, la hauteur est l'effectif.</li><li><b>Diagramme circulaire</b> (souvent qualitatif) : on partage un disque en secteurs. L'angle d'un secteur est $f_i \\times 360°$.</li><li><b>Polygone des effectifs cumulés</b> : on relie les points (borne droite de la classe, ECC). Il sert à estimer la médiane.</li></ul><p>Exemple : pour les notes, l'angle du secteur « 12 » est $0{,}30 \\times 360° = 108°$. Les angles sont 36°, 90°, 108°, 72°, 54° ; leur somme est bien 360°.</p>",
+        "key": "Angle d'un secteur $= f_i \\times 360°$",
+        "check": { "q": "Une valeur a une fréquence de 20 %. Quel est l'angle de son secteur ?", "a": "$0{,}20 \\times 360° = 72°$." }
+      },
+      {
+        "title": "Le mode et la moyenne",
+        "body": "<p>Le <b>mode</b> est la valeur qui a le plus grand effectif. Pour des classes, on parle de <b>classe modale</b>.</p><p>La <b>moyenne</b> d'une série $(x_i, n_i)$ est :</p><p>$\\bar{x} = \\frac{n_1 x_1 + n_2 x_2 + \\dots + n_p x_p}{N}$</p><p>Pour des classes, on remplace chaque $x_i$ par le <b>centre</b> de la classe.</p><p>Exemple (notes) : $\\bar{x} = \\frac{2\\times8 + 5\\times10 + 6\\times12 + 4\\times14 + 3\\times16}{20} = \\frac{16 + 50 + 72 + 56 + 48}{20} = \\frac{242}{20} = 12{,}1$.</p><p>Le mode est 12 (effectif 6).</p><p>On peut aussi utiliser les fréquences : $\\bar{x} = f_1 x_1 + f_2 x_2 + \\dots + f_p x_p$.</p>",
+        "key": "$\\bar{x} = \\frac{1}{N}\\sum n_i x_i$",
+        "check": { "q": "Calcule la moyenne de 6, 9, 9, 12.", "a": "$\\bar{x} = \\frac{6 + 9 + 9 + 12}{4} = \\frac{36}{4} = 9$." }
+      },
+      {
+        "title": "La médiane",
+        "body": "<p>La <b>médiane</b> $Me$ partage la série rangée dans l'ordre croissant en <b>deux parties de même effectif</b> : au moins la moitié des valeurs sont $\\le Me$ et au moins la moitié sont $\\ge Me$.</p><p>Méthode pour une série de $N$ valeurs rangées :</p><ul><li>Si $N$ est <b>impair</b>, $Me$ est la valeur de rang $\\frac{N + 1}{2}$.</li><li>Si $N$ est <b>pair</b>, $Me$ est la moyenne des valeurs de rangs $\\frac{N}{2}$ et $\\frac{N}{2} + 1$.</li></ul><p>Exemple 1 : 3, 5, 8, 11, 20 ($N = 5$). Rang 3 : $Me = 8$.</p><p>Exemple 2 (notes, $N = 20$) : on cherche les rangs 10 et 11. Avec les ECC (2, 7, 13, …), les rangs 8 à 13 ont la note 12. Donc $Me = \\frac{12 + 12}{2} = 12$.</p><p>Pour des classes, la <b>classe médiane</b> est la première classe dont l'ECC atteint $\\frac{N}{2}$.</p>",
+        "key": "On range d'abord les valeurs, puis on prend celle du milieu.",
+        "check": { "q": "Quelle est la médiane de 4, 7, 10, 15 ?", "a": "$N = 4$ est pair : $Me = \\frac{7 + 10}{2} = 8{,}5$." }
+      },
+      {
+        "title": "Étendue, variance et écart-type",
+        "body": "<p>Ces nombres mesurent la <b>dispersion</b> : les valeurs sont-elles proches de la moyenne ou éloignées ?</p><ul><li><b>Étendue</b> : $e = x_{max} - x_{min}$.</li><li><b>Variance</b> : $V = \\frac{1}{N}\\sum n_i (x_i - \\bar{x})^2$. Autre formule plus rapide : $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$.</li><li><b>Écart-type</b> : $\\sigma = \\sqrt{V}$. Il a la même unité que les valeurs.</li></ul><p>Exemple : série 4, 6, 8, 10, 12. Moyenne : $\\bar{x} = 8$. Écarts au carré : 16, 4, 0, 4, 16. $V = \\frac{40}{5} = 8$ et $\\sigma = \\sqrt{8} = 2\\sqrt{2} \\approx 2{,}83$. Étendue : $12 - 4 = 8$.</p><p>Plus $\\sigma$ est petit, plus les valeurs sont regroupées autour de la moyenne.</p>",
+        "key": "$V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$ et $\\sigma = \\sqrt{V}$",
+        "check": { "q": "Calcule l'écart-type de la série 5, 5, 5, 5.", "a": "Toutes les valeurs sont égales à la moyenne 5 : $V = 0$ et $\\sigma = 0$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Mode, moyenne et médiane d'un tableau",
+        "problem": "On reprend les notes de 20 élèves : 8 (2 élèves), 10 (5), 12 (6), 14 (4), 16 (3). Calcule le mode, la moyenne, la médiane et l'étendue.",
+        "steps": [
+          { "do": "Mode : le plus grand effectif est 6, pour la note 12. Donc le mode est 12.", "why": "Le mode est la valeur la plus fréquente." },
+          { "do": "Moyenne : $\\bar{x} = \\frac{16 + 50 + 72 + 56 + 48}{20} = \\frac{242}{20} = 12{,}1$.", "why": "On multiplie chaque note par son effectif, puis on divise par $N = 20$." },
+          { "do": "ECC : 2, 7, 13, 17, 20.", "why": "On cumule les effectifs pour repérer les rangs." },
+          { "do": "$N = 20$ est pair : on cherche les rangs 10 et 11. Ils sont entre les rangs 8 et 13, donc ont la note 12. $Me = 12$.", "why": "Le rang 7 a la note 10 et le rang 13 la note 12." },
+          { "do": "Étendue : $16 - 8 = 8$.", "why": "Plus grande valeur moins plus petite valeur." }
+        ],
+        "answer": "Mode $= 12$, $\\bar{x} = 12{,}1$, $Me = 12$, étendue $= 8$."
+      },
+      {
+        "title": "Variance et écart-type",
+        "problem": "Pour la même série de notes ($\\bar{x} = 12{,}1$), calcule la variance et l'écart-type.",
+        "steps": [
+          { "do": "On calcule $\\sum n_i x_i^2 = 2\\times64 + 5\\times100 + 6\\times144 + 4\\times196 + 3\\times256$.", "why": "On utilise la formule rapide $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$." },
+          { "do": "$\\sum n_i x_i^2 = 128 + 500 + 864 + 784 + 768 = 3044$.", "why": "On additionne les cinq produits." },
+          { "do": "$V = \\frac{3044}{20} - 12{,}1^2 = 152{,}2 - 146{,}41 = 5{,}79$.", "why": "On divise par $N$ et on retire le carré de la moyenne." },
+          { "do": "$\\sigma = \\sqrt{5{,}79} \\approx 2{,}41$.", "why": "L'écart-type est la racine carrée de la variance." },
+          { "do": "Vérification avec l'autre formule : $\\sum n_i (x_i - 12{,}1)^2 = 33{,}62 + 22{,}05 + 0{,}06 + 14{,}44 + 45{,}63 = 115{,}8$ et $\\frac{115{,}8}{20} = 5{,}79$.", "why": "Les deux formules donnent le même résultat." }
+        ],
+        "answer": "$V = 5{,}79$ et $\\sigma \\approx 2{,}41$ points."
+      },
+      {
+        "title": "Une série en classes",
+        "problem": "Tailles de 40 élèves : $[150, 160[$ : 6 ; $[160, 170[$ : 14 ; $[170, 180[$ : 15 ; $[180, 190[$ : 5. Trouve la classe modale, la moyenne et la médiane. Décris l'histogramme.",
+        "steps": [
+          { "do": "Classe modale : $[170, 180[$ (effectif 15).", "why": "C'est la classe qui a le plus grand effectif." },
+          { "do": "Centres : 155, 165, 175, 185.", "why": "Pour la moyenne d'une série en classes, on utilise les centres." },
+          { "do": "$\\bar{x} = \\frac{6\\times155 + 14\\times165 + 15\\times175 + 5\\times185}{40} = \\frac{930 + 2310 + 2625 + 925}{40} = \\frac{6790}{40} = 169{,}75$ cm.", "why": "Même formule que pour une série discrète." },
+          { "do": "ECC : 6, 20, 35, 40. Or $\\frac{N}{2} = 20$ : exactement 20 élèves mesurent moins de 170 cm. Donc $Me = 170$ cm.", "why": "La médiane partage la population en deux groupes de 20." },
+          { "do": "Histogramme : 4 rectangles collés, de largeur 10 cm, de hauteurs 6, 14, 15 et 5.", "why": "Les classes ont la même amplitude, donc la hauteur est l'effectif." }
+        ],
+        "answer": "Classe modale $[170, 180[$, $\\bar{x} = 169{,}75$ cm, $Me = 170$ cm."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "La moyenne des notes 8, 10, 12, 14, 16 du tableau est $\\frac{8 + 10 + 12 + 14 + 16}{5} = 12$.", "right": "Il faut tenir compte des effectifs : $\\bar{x} = \\frac{242}{20} = 12{,}1$.", "why": "Chaque note compte autant de fois qu'il y a d'élèves qui l'ont." },
+      { "wrong": "La médiane de 7, 3, 9, 1, 5 est 9 (la valeur du milieu).", "right": "On range d'abord : 1, 3, 5, 7, 9. La médiane est 5.", "why": "La médiane se lit sur la série rangée dans l'ordre croissant." },
+      { "wrong": "Le mode du tableau des notes est 6.", "right": "Le mode est 12.", "why": "6 est l'effectif. Le mode est la valeur qui a cet effectif." },
+      { "wrong": "$V = \\frac{1}{N}\\sum n_i x_i^2 = 152{,}2$.", "right": "$V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2 = 152{,}2 - 146{,}41 = 5{,}79$.", "why": "Il ne faut pas oublier de retirer le carré de la moyenne." },
+      { "wrong": "Le nombre d'enfants d'une famille est un caractère continu.", "right": "C'est un caractère quantitatif discret.", "why": "On ne peut pas avoir 2,5 enfants : les valeurs sont isolées." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Donne la nature de chaque caractère : a) la couleur des yeux ; b) le nombre de frères ; c) la taille en cm.", "hints": ["Est-ce un nombre ?", "Si oui, peut-il prendre toutes les valeurs d'un intervalle ?"], "answer": "a) Qualitatif. b) Quantitatif discret. c) Quantitatif continu." },
+      { "level": 1, "q": "Pour la série 5, 7, 7, 9, 12, calcule la moyenne, le mode, la médiane et l'étendue.", "hints": ["La série est déjà rangée et $N = 5$.", "La médiane est la valeur de rang 3."], "answer": "$\\bar{x} = \\frac{40}{5} = 8$ ; mode $= 7$ ; $Me = 7$ ; étendue $= 12 - 5 = 7$." },
+      { "level": 2, "q": "Nombre d'enfants dans 25 familles : 0 (3 familles), 1 (7), 2 (8), 3 (5), 4 (2). Calcule les fréquences, les ECC, la moyenne et la médiane.", "hints": ["$f_i = \\frac{n_i}{25}$.", "$N = 25$ est impair : la médiane est la valeur de rang 13."], "answer": "Fréquences : 0,12 ; 0,28 ; 0,32 ; 0,20 ; 0,08. ECC : 3, 10, 18, 23, 25. $\\bar{x} = \\frac{0 + 7 + 16 + 15 + 8}{25} = \\frac{46}{25} = 1{,}84$. $Me = 2$." },
+      { "level": 2, "q": "Sport préféré de 40 élèves : football 18, basket 10, handball 8, tennis 4. Calcule les angles du diagramme circulaire.", "hints": ["Angle $= \\frac{n_i}{40}\\times360°$.", "Vérifie que la somme fait 360°."], "answer": "Football 162°, basket 90°, handball 72°, tennis 36° (total 360°)." },
+      { "level": 3, "q": "Calcule la variance et l'écart-type de la série 5, 7, 7, 9, 12 (moyenne 8).", "hints": ["Écarts à la moyenne : $-3$, $-1$, $-1$, $1$, $4$.", "Leurs carrés : 9, 1, 1, 1, 16."], "answer": "$V = \\frac{28}{5} = 5{,}6$ et $\\sigma = \\sqrt{5{,}6} \\approx 2{,}37$." },
+      { "level": 3, "q": "Temps de travail (en min) de 30 élèves : $[0, 20[$ : 4 ; $[20, 40[$ : 10 ; $[40, 60[$ : 12 ; $[60, 80[$ : 4. Donne la classe modale, la moyenne et la classe médiane.", "hints": ["Centres : 10, 30, 50, 70.", "ECC : 4, 14, 26, 30 et $\\frac{N}{2} = 15$."], "answer": "Classe modale $[40, 60[$. $\\bar{x} = \\frac{40 + 300 + 600 + 280}{30} = \\frac{1220}{30} \\approx 40{,}67$ min. Classe médiane $[40, 60[$ (premier ECC $\\ge 15$)." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Le nombre de frères et sœurs est un caractère :", "choices": ["qualitatif", "quantitatif discret", "quantitatif continu", "ni qualitatif ni quantitatif"], "answer": 1, "explain": "C'est un nombre entier qui prend des valeurs isolées : 0, 1, 2, …" },
+      { "level": 1, "q": "La moyenne de 4, 8 et 9 est :", "choices": ["7", "8", "21", "6"], "answer": 0, "explain": "$\\frac{4 + 8 + 9}{3} = \\frac{21}{3} = 7$." },
+      { "level": 1, "q": "Le mode de la série 3, 5, 5, 6, 5, 8, 6 est :", "choices": ["6", "3", "5", "8"], "answer": 2, "explain": "5 apparaît 3 fois, plus que toutes les autres valeurs." },
+      { "level": 1, "q": "L'étendue de la série 12, 4, 17, 9 est :", "choices": ["4", "8", "17", "13"], "answer": 3, "explain": "$e = 17 - 4 = 13$." },
+      { "level": 2, "q": "Une valeur a un effectif de 6 sur un effectif total de 30. Sa fréquence est :", "choices": ["0,6", "0,2", "0,18", "5"], "answer": 1, "explain": "$f = \\frac{6}{30} = 0{,}2$, soit 20 %." },
+      { "level": 2, "q": "La médiane de 2, 3, 7, 8, 10, 15 est :", "choices": ["7", "8", "7,5", "7,8"], "answer": 2, "explain": "$N = 6$ est pair : $Me = \\frac{7 + 8}{2} = 7{,}5$." },
+      { "level": 2, "q": "Dans un diagramme circulaire, l'angle d'un secteur de fréquence 25 % est :", "choices": ["90°", "25°", "45°", "100°"], "answer": 0, "explain": "$0{,}25 \\times 360° = 90°$." },
+      { "level": 2, "q": "Le centre de la classe $[20, 30[$ est :", "choices": ["20", "25", "30", "10"], "answer": 1, "explain": "$\\frac{20 + 30}{2} = 25$. (10 est l'amplitude.)" },
+      { "level": 2, "q": "Valeurs 1, 2, 3 avec les effectifs 2, 3, 5. La moyenne est :", "choices": ["2", "2,5", "3", "2,3"], "answer": 3, "explain": "$\\bar{x} = \\frac{1\\times2 + 2\\times3 + 3\\times5}{10} = \\frac{23}{10} = 2{,}3$." },
+      { "level": 3, "q": "La variance de la série 2, 4, 6 est :", "choices": ["$\\frac{8}{3}$", "$8$", "$4$", "$\\sqrt{8}$"], "answer": 0, "explain": "$\\bar{x} = 4$. Écarts au carré : 4, 0, 4. $V = \\frac{8}{3}$." },
+      { "level": 3, "q": "On ajoute 3 à chaque valeur d'une série. L'écart-type :", "choices": ["augmente de 3", "est multiplié par 3", "ne change pas", "diminue de 3"], "answer": 2, "explain": "La moyenne augmente aussi de 3, donc les écarts $x_i - \\bar{x}$ ne changent pas. La variance et l'écart-type restent les mêmes." },
+      { "level": 3, "q": "Une série a une variance $V = 16$. Son écart-type est :", "choices": ["8", "4", "16", "256"], "answer": 1, "explain": "$\\sigma = \\sqrt{16} = 4$." }
+    ],
+    "cards": [
+      { "front": "Les trois types de caractères", "back": "Qualitatif ; quantitatif discret ; quantitatif continu." },
+      { "front": "Formule de la fréquence", "back": "$f_i = \\frac{n_i}{N}$ (la somme des fréquences vaut 1)." },
+      { "front": "Effectif cumulé croissant", "back": "Nombre d'individus dont la valeur est inférieure ou égale à $x_i$." },
+      { "front": "Centre et amplitude de $[a, b[$", "back": "Centre $\\frac{a + b}{2}$ ; amplitude $b - a$." },
+      { "front": "Angle d'un secteur du diagramme circulaire", "back": "$f_i \\times 360°$" },
+      { "front": "Formule de la moyenne", "back": "$\\bar{x} = \\frac{n_1 x_1 + \\dots + n_p x_p}{N}$ (centres des classes pour une série en classes)." },
+      { "front": "Comment trouver la médiane ?", "back": "On range la série. $N$ impair : rang $\\frac{N + 1}{2}$. $N$ pair : moyenne des rangs $\\frac{N}{2}$ et $\\frac{N}{2} + 1$." },
+      { "front": "Qu'est-ce que le mode ?", "back": "La valeur (ou la classe) qui a le plus grand effectif." },
+      { "front": "Formule de la variance", "back": "$V = \\frac{1}{N}\\sum n_i (x_i - \\bar{x})^2 = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$" },
+      { "front": "Écart-type", "back": "$\\sigma = \\sqrt{V}$ ; plus il est petit, plus les valeurs sont regroupées." }
+    ],
+    "summary": [
+      "Un caractère est qualitatif, quantitatif discret ou quantitatif continu.",
+      "Fréquence : $f_i = \\frac{n_i}{N}$ ; les effectifs cumulés croissants finissent à $N$.",
+      "Diagramme en bâtons (discret), histogramme (classes), diagramme circulaire (angle $f_i \\times 360°$).",
+      "Mode : valeur la plus fréquente. Moyenne : $\\bar{x} = \\frac{1}{N}\\sum n_i x_i$.",
+      "Médiane : valeur du milieu de la série rangée.",
+      "Dispersion : étendue $x_{max} - x_{min}$, variance $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$, écart-type $\\sigma = \\sqrt{V}$."
+    ]
+  },
+  "ar": {
+    "title": "الإحصاء",
+    "hook": "يعلن أستاذك: «معدل القسم هو 12,1». لكن هل حصل أغلب التلاميذ على 12؟ هل النقط متقاربة أم متباعدة جدا؟ يعطي الإحصاء أدوات بسيطة لتلخيص لائحة من الأعداد وفهمها بنظرة واحدة.",
+    "objectives": [
+      "استعمال المفردات: الساكنة، الفرد، الميزة النوعية أو الكمية (المتقطعة أو المتصلة).",
+      "إنشاء جدول الحصيصات والترددات والحصيصات المتراكمة.",
+      "تجميع المعطيات في فئات وتمثيل متسلسلة بمخطط بالعصي أو بمدراج أو بمخطط دائري.",
+      "حساب المنوال والمعدل الحسابي والوسيط لمتسلسلة.",
+      "حساب المدى والمغايرة والانحراف الطرازي لمتسلسلة."
+    ],
+    "prerequisites": [
+      "الحساب بالكسور والنسب المئوية.",
+      "ترتيب أعداد ترتيبا تزايديا.",
+      "حساب جذر مربع بالآلة الحاسبة."
+    ],
+    "lesson": [
+      {
+        "title": "المفردات الأساسية",
+        "body": "<p><b>الساكنة</b> هي المجموعة المدروسة. كل عنصر منها <b>فرد</b>. العدد الإجمالي للأفراد هو <b>الحصيص الإجمالي</b>، ونرمز له بـ $N$.</p><p><b>الميزة الإحصائية</b> هي ما نلاحظه عند كل فرد. يمكن أن تكون:</p><ul><li><b>نوعية</b>: ليست عددا. مثال: لون العينين، الرياضة المفضلة.</li><li><b>كمية متقطعة</b>: عدد يأخذ قيما منفصلة (غالبا صحيحة). مثال: عدد الإخوة، نقطة صحيحة.</li><li><b>كمية متصلة</b>: عدد يمكن أن يأخذ جميع قيم مجال. مثال: القامة، الوزن، مدة زمنية.</li></ul><p>مثال: نسأل 20 تلميذا من قسم عن نقطهم. الساكنة هي القسم، والفرد هو التلميذ، و $N = 20$، والميزة «النقطة» كمية متقطعة.</p>",
+        "key": "نوعية / كمية متقطعة / كمية متصلة",
+        "check": { "q": "هل المدة المستغرقة للوصول إلى الثانوية ميزة متقطعة أم متصلة؟", "a": "متصلة: يمكن للمدة أن تأخذ جميع قيم مجال (12,5 دقيقة، 12,53 دقيقة، …)." }
+      },
+      {
+        "title": "الحصيصات والترددات",
+        "body": "<p><b>حصيص</b> القيمة $x_i$، ونرمز له بـ $n_i$، هو عدد الأفراد الذين لهم هذه القيمة. مجموع الحصيصات هو $N$.</p><p><b>تردد</b> القيمة $x_i$ هو $f_i = \\frac{n_i}{N}$. إنه عدد بين 0 و 1، ويُعطى غالبا بنسبة مئوية. مجموع الترددات يساوي 1 (أو 100 %).</p><p>مثال: نقط 20 تلميذا.</p><table><tr><th>النقطة $x_i$</th><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>المجموع</td></tr><tr><th>الحصيص $n_i$</th><td>2</td><td>5</td><td>6</td><td>4</td><td>3</td><td>20</td></tr><tr><th>التردد $f_i$</th><td>0,10</td><td>0,25</td><td>0,30</td><td>0,20</td><td>0,15</td><td>1</td></tr><tr><th>بالنسبة المئوية</th><td>10 %</td><td>25 %</td><td>30 %</td><td>20 %</td><td>15 %</td><td>100 %</td></tr></table><p>مثلا، $f = \\frac{5}{20} = 0{,}25$: أي 25 % من التلاميذ حصلوا على 10.</p>",
+        "key": "$f_i = \\frac{n_i}{N}$ و $f_1 + f_2 + \\dots + f_p = 1$",
+        "check": { "q": "في قسم من 25 تلميذا، 7 يمارسون كرة القدم. ما هو التردد؟", "a": "$f = \\frac{7}{25} = 0{,}28$، أي 28 %." }
+      },
+      {
+        "title": "الحصيصات المتراكمة",
+        "body": "<p><b>الحصيص المتراكم التزايدي</b> لقيمة $x_i$ هو عدد الأفراد الذين لهم قيمة <b>أصغر من أو تساوي</b> $x_i$. نحصل عليه بجمع الحصيصات من اليسار إلى اليمين.</p><p><b>الحصيص المتراكم التناقصي</b> هو عدد الأفراد الذين لهم قيمة <b>أكبر من أو تساوي</b> $x_i$.</p><table><tr><th>النقطة $x_i$</th><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr><tr><th>الحصيص $n_i$</th><td>2</td><td>5</td><td>6</td><td>4</td><td>3</td></tr><tr><th>الحصيص المتراكم التزايدي</th><td>2</td><td>7</td><td>13</td><td>17</td><td>20</td></tr><tr><th>الحصيص المتراكم التناقصي</th><td>20</td><td>18</td><td>13</td><td>7</td><td>3</td></tr></table><p>قراءة: 13 تلميذا لهم نقطة أصغر من أو تساوي 12. ونعرف بنفس الطريقة <b>الترددات المتراكمة</b>.</p>",
+        "key": "آخر حصيص متراكم تزايدي يساوي دائما $N$.",
+        "check": { "q": "باستعمال هذا الجدول، كم تلميذا حصل على 14 على الأقل؟", "a": "الحصيص المتراكم التناقصي للقيمة 14 هو 7: إذن 7 تلاميذ حصلوا على 14 على الأقل ($4 + 3 = 7$)." }
+      },
+      {
+        "title": "التجميع في فئات",
+        "body": "<p>بالنسبة لميزة متصلة (أو عند وجود قيم كثيرة)، نجمع القيم في <b>فئات</b> على شكل $[a, b[$.</p><ul><li><b>سعة</b> الفئة هي $b - a$.</li><li><b>مركز</b> الفئة هو $\\frac{a + b}{2}$.</li></ul><p>مثال: قامات 40 تلميذا (بـ cm).</p><table><tr><th>الفئة</th><td>$[150, 160[$</td><td>$[160, 170[$</td><td>$[170, 180[$</td><td>$[180, 190[$</td></tr><tr><th>الحصيص</th><td>6</td><td>14</td><td>15</td><td>5</td></tr><tr><th>المركز</th><td>155</td><td>165</td><td>175</td><td>185</td></tr></table><p>هنا لكل فئة سعة 10 cm. التلميذ الذي قامته 170 cm ينتمي إلى الفئة $[170, 180[$، وليس إلى $[160, 170[$.</p>",
+        "key": "مركز $[a, b[$: $\\frac{a + b}{2}$ ؛ السعة: $b - a$",
+        "check": { "q": "ما هو مركز الفئة $[40, 60[$؟", "a": "$\\frac{40 + 60}{2} = 50$." }
+      },
+      {
+        "title": "المخططات",
+        "body": "<ul><li><b>المخطط بالعصي</b> (ميزة متقطعة): على المحور الأفقي نضع القيم $x_i$. لكل قيمة نرسم قطعة رأسية طولها $n_i$.</li><li><b>المدراج</b> (ميزة متصلة، في فئات): نرسم مستطيلات متلاصقة. قاعدة كل مستطيل هي الفئة. عندما يكون للفئات نفس السعة، يكون الارتفاع هو الحصيص.</li><li><b>المخطط الدائري</b> (غالبا لميزة نوعية): نقسم قرصا إلى قطاعات. زاوية القطاع هي $f_i \\times 360°$.</li><li><b>مضلع الحصيصات المتراكمة</b>: نربط النقط (الحد الأيمن للفئة، الحصيص المتراكم التزايدي). يفيد في تقدير الوسيط.</li></ul><p>مثال: بالنسبة للنقط، زاوية القطاع «12» هي $0{,}30 \\times 360° = 108°$. الزوايا هي 36° و 90° و 108° و 72° و 54°؛ ومجموعها فعلا 360°.</p>",
+        "key": "زاوية القطاع $= f_i \\times 360°$",
+        "check": { "q": "قيمة ترددها 20 %. ما هي زاوية قطاعها؟", "a": "$0{,}20 \\times 360° = 72°$." }
+      },
+      {
+        "title": "المنوال والمعدل الحسابي",
+        "body": "<p><b>المنوال</b> هو القيمة التي لها أكبر حصيص. بالنسبة للفئات نتحدث عن <b>الفئة المنوالية</b>.</p><p><b>المعدل الحسابي</b> لمتسلسلة $(x_i, n_i)$ هو:</p><p>$\\bar{x} = \\frac{n_1 x_1 + n_2 x_2 + \\dots + n_p x_p}{N}$</p><p>بالنسبة للفئات، نعوض كل $x_i$ بـ <b>مركز</b> الفئة.</p><p>مثال (النقط): $\\bar{x} = \\frac{2\\times8 + 5\\times10 + 6\\times12 + 4\\times14 + 3\\times16}{20} = \\frac{16 + 50 + 72 + 56 + 48}{20} = \\frac{242}{20} = 12{,}1$.</p><p>المنوال هو 12 (الحصيص 6).</p><p>يمكن أيضا استعمال الترددات: $\\bar{x} = f_1 x_1 + f_2 x_2 + \\dots + f_p x_p$.</p>",
+        "key": "$\\bar{x} = \\frac{1}{N}\\sum n_i x_i$",
+        "check": { "q": "احسب معدل الأعداد 6 و 9 و 9 و 12.", "a": "$\\bar{x} = \\frac{6 + 9 + 9 + 12}{4} = \\frac{36}{4} = 9$." }
+      },
+      {
+        "title": "الوسيط",
+        "body": "<p><b>الوسيط</b> $Me$ يقسم المتسلسلة المرتبة ترتيبا تزايديا إلى <b>جزأين لهما نفس الحصيص</b>: نصف القيم على الأقل $\\le Me$ ونصفها على الأقل $\\ge Me$.</p><p>طريقة لمتسلسلة من $N$ قيمة مرتبة:</p><ul><li>إذا كان $N$ <b>فرديا</b>، فإن $Me$ هو القيمة ذات الرتبة $\\frac{N + 1}{2}$.</li><li>إذا كان $N$ <b>زوجيا</b>، فإن $Me$ هو معدل القيمتين ذواتي الرتبتين $\\frac{N}{2}$ و $\\frac{N}{2} + 1$.</li></ul><p>مثال 1: 3، 5، 8، 11، 20 ($N = 5$). الرتبة 3: $Me = 8$.</p><p>مثال 2 (النقط، $N = 20$): نبحث عن الرتبتين 10 و 11. باستعمال الحصيصات المتراكمة التزايدية (2، 7، 13، …)، الرتب من 8 إلى 13 لها النقطة 12. إذن $Me = \\frac{12 + 12}{2} = 12$.</p><p>بالنسبة للفئات، <b>الفئة الوسيطية</b> هي أول فئة يبلغ حصيصها المتراكم التزايدي $\\frac{N}{2}$.</p>",
+        "key": "نرتب القيم أولا، ثم نأخذ القيمة التي في الوسط.",
+        "check": { "q": "ما هو وسيط الأعداد 4 و 7 و 10 و 15؟", "a": "$N = 4$ زوجي: $Me = \\frac{7 + 10}{2} = 8{,}5$." }
+      },
+      {
+        "title": "المدى والمغايرة والانحراف الطرازي",
+        "body": "<p>هذه الأعداد تقيس <b>التشتت</b>: هل القيم قريبة من المعدل أم بعيدة عنه؟</p><ul><li><b>المدى</b>: $e = x_{max} - x_{min}$.</li><li><b>المغايرة</b>: $V = \\frac{1}{N}\\sum n_i (x_i - \\bar{x})^2$. صيغة أخرى أسرع: $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$.</li><li><b>الانحراف الطرازي</b>: $\\sigma = \\sqrt{V}$. له نفس وحدة القيم.</li></ul><p>مثال: المتسلسلة 4، 6، 8، 10، 12. المعدل: $\\bar{x} = 8$. مربعات الفروق: 16، 4، 0، 4، 16. $V = \\frac{40}{5} = 8$ و $\\sigma = \\sqrt{8} = 2\\sqrt{2} \\approx 2{,}83$. المدى: $12 - 4 = 8$.</p><p>كلما كان $\\sigma$ صغيرا، كانت القيم متجمعة حول المعدل.</p>",
+        "key": "$V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$ و $\\sigma = \\sqrt{V}$",
+        "check": { "q": "احسب الانحراف الطرازي للمتسلسلة 5، 5، 5، 5.", "a": "جميع القيم تساوي المعدل 5: $V = 0$ و $\\sigma = 0$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "منوال ومعدل ووسيط جدول",
+        "problem": "نعود إلى نقط 20 تلميذا: 8 (تلميذان)، 10 (5)، 12 (6)، 14 (4)، 16 (3). احسب المنوال والمعدل الحسابي والوسيط والمدى.",
+        "steps": [
+          { "do": "المنوال: أكبر حصيص هو 6، للنقطة 12. إذن المنوال هو 12.", "why": "المنوال هو القيمة الأكثر تكرارا." },
+          { "do": "المعدل: $\\bar{x} = \\frac{16 + 50 + 72 + 56 + 48}{20} = \\frac{242}{20} = 12{,}1$.", "why": "نضرب كل نقطة في حصيصها، ثم نقسم على $N = 20$." },
+          { "do": "الحصيصات المتراكمة التزايدية: 2، 7، 13، 17، 20.", "why": "نراكم الحصيصات لتحديد الرتب." },
+          { "do": "$N = 20$ زوجي: نبحث عن الرتبتين 10 و 11. توجدان بين الرتبتين 8 و 13، إذن لهما النقطة 12. $Me = 12$.", "why": "الرتبة 7 لها النقطة 10 والرتبة 13 لها النقطة 12." },
+          { "do": "المدى: $16 - 8 = 8$.", "why": "أكبر قيمة ناقص أصغر قيمة." }
+        ],
+        "answer": "المنوال $= 12$، $\\bar{x} = 12{,}1$، $Me = 12$، المدى $= 8$."
+      },
+      {
+        "title": "المغايرة والانحراف الطرازي",
+        "problem": "بالنسبة لنفس متسلسلة النقط ($\\bar{x} = 12{,}1$)، احسب المغايرة والانحراف الطرازي.",
+        "steps": [
+          { "do": "نحسب $\\sum n_i x_i^2 = 2\\times64 + 5\\times100 + 6\\times144 + 4\\times196 + 3\\times256$.", "why": "نستعمل الصيغة السريعة $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$." },
+          { "do": "$\\sum n_i x_i^2 = 128 + 500 + 864 + 784 + 768 = 3044$.", "why": "نجمع الجداءات الخمسة." },
+          { "do": "$V = \\frac{3044}{20} - 12{,}1^2 = 152{,}2 - 146{,}41 = 5{,}79$.", "why": "نقسم على $N$ ونطرح مربع المعدل." },
+          { "do": "$\\sigma = \\sqrt{5{,}79} \\approx 2{,}41$.", "why": "الانحراف الطرازي هو الجذر المربع للمغايرة." },
+          { "do": "تحقق بالصيغة الأخرى: $\\sum n_i (x_i - 12{,}1)^2 = 33{,}62 + 22{,}05 + 0{,}06 + 14{,}44 + 45{,}63 = 115{,}8$ و $\\frac{115{,}8}{20} = 5{,}79$.", "why": "الصيغتان تعطيان نفس النتيجة." }
+        ],
+        "answer": "$V = 5{,}79$ و $\\sigma \\approx 2{,}41$ نقطة."
+      },
+      {
+        "title": "متسلسلة في فئات",
+        "problem": "قامات 40 تلميذا: $[150, 160[$: 6 ؛ $[160, 170[$: 14 ؛ $[170, 180[$: 15 ؛ $[180, 190[$: 5. حدد الفئة المنوالية والمعدل الحسابي والوسيط. صف المدراج.",
+        "steps": [
+          { "do": "الفئة المنوالية: $[170, 180[$ (الحصيص 15).", "why": "إنها الفئة التي لها أكبر حصيص." },
+          { "do": "المراكز: 155، 165، 175، 185.", "why": "لحساب معدل متسلسلة في فئات، نستعمل المراكز." },
+          { "do": "$\\bar{x} = \\frac{6\\times155 + 14\\times165 + 15\\times175 + 5\\times185}{40} = \\frac{930 + 2310 + 2625 + 925}{40} = \\frac{6790}{40} = 169{,}75$ cm.", "why": "نفس الصيغة كما في المتسلسلة المتقطعة." },
+          { "do": "الحصيصات المتراكمة التزايدية: 6، 20، 35، 40. و $\\frac{N}{2} = 20$: بالضبط 20 تلميذا قامتهم أقل من 170 cm. إذن $Me = 170$ cm.", "why": "الوسيط يقسم الساكنة إلى مجموعتين من 20." },
+          { "do": "المدراج: 4 مستطيلات متلاصقة، عرضها 10 cm، وارتفاعاتها 6 و 14 و 15 و 5.", "why": "للفئات نفس السعة، إذن الارتفاع هو الحصيص." }
+        ],
+        "answer": "الفئة المنوالية $[170, 180[$، $\\bar{x} = 169{,}75$ cm، $Me = 170$ cm."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "معدل النقط 8 و 10 و 12 و 14 و 16 في الجدول هو $\\frac{8 + 10 + 12 + 14 + 16}{5} = 12$.", "right": "يجب أخذ الحصيصات بعين الاعتبار: $\\bar{x} = \\frac{242}{20} = 12{,}1$.", "why": "كل نقطة تُحسب بعدد التلاميذ الذين حصلوا عليها." },
+      { "wrong": "وسيط الأعداد 7، 3، 9، 1، 5 هو 9 (القيمة التي في الوسط).", "right": "نرتب أولا: 1، 3، 5، 7، 9. الوسيط هو 5.", "why": "الوسيط يُقرأ على المتسلسلة المرتبة ترتيبا تزايديا." },
+      { "wrong": "منوال جدول النقط هو 6.", "right": "المنوال هو 12.", "why": "6 هو الحصيص. المنوال هو القيمة التي لها هذا الحصيص." },
+      { "wrong": "$V = \\frac{1}{N}\\sum n_i x_i^2 = 152{,}2$.", "right": "$V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2 = 152{,}2 - 146{,}41 = 5{,}79$.", "why": "يجب عدم نسيان طرح مربع المعدل." },
+      { "wrong": "عدد أطفال أسرة ميزة متصلة.", "right": "إنها ميزة كمية متقطعة.", "why": "لا يمكن أن يكون لأسرة 2,5 طفل: القيم منفصلة." }
+    ],
+    "practice": [
+      { "level": 1, "q": "أعط طبيعة كل ميزة: أ) لون العينين ؛ ب) عدد الإخوة ؛ ج) القامة بـ cm.", "hints": ["هل هي عدد؟", "إذا كانت عددا، هل يمكن أن تأخذ جميع قيم مجال؟"], "answer": "أ) نوعية. ب) كمية متقطعة. ج) كمية متصلة." },
+      { "level": 1, "q": "بالنسبة للمتسلسلة 5، 7، 7، 9، 12، احسب المعدل والمنوال والوسيط والمدى.", "hints": ["المتسلسلة مرتبة و $N = 5$.", "الوسيط هو القيمة ذات الرتبة 3."], "answer": "$\\bar{x} = \\frac{40}{5} = 8$ ؛ المنوال $= 7$ ؛ $Me = 7$ ؛ المدى $= 12 - 5 = 7$." },
+      { "level": 2, "q": "عدد الأطفال في 25 أسرة: 0 (3 أسر)، 1 (7)، 2 (8)، 3 (5)، 4 (2). احسب الترددات والحصيصات المتراكمة التزايدية والمعدل والوسيط.", "hints": ["$f_i = \\frac{n_i}{25}$.", "$N = 25$ فردي: الوسيط هو القيمة ذات الرتبة 13."], "answer": "الترددات: 0,12 ؛ 0,28 ؛ 0,32 ؛ 0,20 ؛ 0,08. الحصيصات المتراكمة التزايدية: 3، 10، 18، 23، 25. $\\bar{x} = \\frac{0 + 7 + 16 + 15 + 8}{25} = \\frac{46}{25} = 1{,}84$. $Me = 2$." },
+      { "level": 2, "q": "الرياضة المفضلة لـ 40 تلميذا: كرة القدم 18، كرة السلة 10، كرة اليد 8، التنس 4. احسب زوايا المخطط الدائري.", "hints": ["الزاوية $= \\frac{n_i}{40}\\times360°$.", "تحقق أن المجموع يساوي 360°."], "answer": "كرة القدم 162°، كرة السلة 90°، كرة اليد 72°، التنس 36° (المجموع 360°)." },
+      { "level": 3, "q": "احسب المغايرة والانحراف الطرازي للمتسلسلة 5، 7، 7، 9، 12 (المعدل 8).", "hints": ["الفروق عن المعدل: $-3$، $-1$، $-1$، $1$، $4$.", "مربعاتها: 9، 1، 1، 1، 16."], "answer": "$V = \\frac{28}{5} = 5{,}6$ و $\\sigma = \\sqrt{5{,}6} \\approx 2{,}37$." },
+      { "level": 3, "q": "مدة العمل (بالدقائق) لـ 30 تلميذا: $[0, 20[$: 4 ؛ $[20, 40[$: 10 ؛ $[40, 60[$: 12 ؛ $[60, 80[$: 4. أعط الفئة المنوالية والمعدل الحسابي والفئة الوسيطية.", "hints": ["المراكز: 10، 30، 50، 70.", "الحصيصات المتراكمة التزايدية: 4، 14، 26، 30 و $\\frac{N}{2} = 15$."], "answer": "الفئة المنوالية $[40, 60[$. $\\bar{x} = \\frac{40 + 300 + 600 + 280}{30} = \\frac{1220}{30} \\approx 40{,}67$ دقيقة. الفئة الوسيطية $[40, 60[$ (أول حصيص متراكم $\\ge 15$)." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "عدد الإخوة والأخوات ميزة:", "choices": ["نوعية", "كمية متقطعة", "كمية متصلة", "لا نوعية ولا كمية"], "answer": 1, "explain": "إنه عدد صحيح يأخذ قيما منفصلة: 0، 1، 2، …" },
+      { "level": 1, "q": "معدل الأعداد 4 و 8 و 9 هو:", "choices": ["7", "8", "21", "6"], "answer": 0, "explain": "$\\frac{4 + 8 + 9}{3} = \\frac{21}{3} = 7$." },
+      { "level": 1, "q": "منوال المتسلسلة 3، 5، 5، 6، 5، 8، 6 هو:", "choices": ["6", "3", "5", "8"], "answer": 2, "explain": "العدد 5 يظهر 3 مرات، أكثر من جميع القيم الأخرى." },
+      { "level": 1, "q": "مدى المتسلسلة 12، 4، 17، 9 هو:", "choices": ["4", "8", "17", "13"], "answer": 3, "explain": "$e = 17 - 4 = 13$." },
+      { "level": 2, "q": "قيمة حصيصها 6 من حصيص إجمالي 30. ترددها هو:", "choices": ["0,6", "0,2", "0,18", "5"], "answer": 1, "explain": "$f = \\frac{6}{30} = 0{,}2$، أي 20 %." },
+      { "level": 2, "q": "وسيط الأعداد 2، 3، 7، 8، 10، 15 هو:", "choices": ["7", "8", "7,5", "7,8"], "answer": 2, "explain": "$N = 6$ زوجي: $Me = \\frac{7 + 8}{2} = 7{,}5$." },
+      { "level": 2, "q": "في مخطط دائري، زاوية قطاع تردده 25 % هي:", "choices": ["90°", "25°", "45°", "100°"], "answer": 0, "explain": "$0{,}25 \\times 360° = 90°$." },
+      { "level": 2, "q": "مركز الفئة $[20, 30[$ هو:", "choices": ["20", "25", "30", "10"], "answer": 1, "explain": "$\\frac{20 + 30}{2} = 25$. (10 هي السعة.)" },
+      { "level": 2, "q": "القيم 1 و 2 و 3 بالحصيصات 2 و 3 و 5. المعدل هو:", "choices": ["2", "2,5", "3", "2,3"], "answer": 3, "explain": "$\\bar{x} = \\frac{1\\times2 + 2\\times3 + 3\\times5}{10} = \\frac{23}{10} = 2{,}3$." },
+      { "level": 3, "q": "مغايرة المتسلسلة 2، 4، 6 هي:", "choices": ["$\\frac{8}{3}$", "$8$", "$4$", "$\\sqrt{8}$"], "answer": 0, "explain": "$\\bar{x} = 4$. مربعات الفروق: 4، 0، 4. $V = \\frac{8}{3}$." },
+      { "level": 3, "q": "نضيف 3 إلى كل قيمة من متسلسلة. الانحراف الطرازي:", "choices": ["يزداد بـ 3", "يُضرب في 3", "لا يتغير", "ينقص بـ 3"], "answer": 2, "explain": "المعدل يزداد أيضا بـ 3، إذن الفروق $x_i - \\bar{x}$ لا تتغير. تبقى المغايرة والانحراف الطرازي كما هما." },
+      { "level": 3, "q": "متسلسلة مغايرتها $V = 16$. انحرافها الطرازي هو:", "choices": ["8", "4", "16", "256"], "answer": 1, "explain": "$\\sigma = \\sqrt{16} = 4$." }
+    ],
+    "cards": [
+      { "front": "الأنواع الثلاثة للميزات", "back": "نوعية ؛ كمية متقطعة ؛ كمية متصلة." },
+      { "front": "صيغة التردد", "back": "$f_i = \\frac{n_i}{N}$ (مجموع الترددات يساوي 1)." },
+      { "front": "الحصيص المتراكم التزايدي", "back": "عدد الأفراد الذين قيمتهم أصغر من أو تساوي $x_i$." },
+      { "front": "مركز وسعة $[a, b[$", "back": "المركز $\\frac{a + b}{2}$ ؛ السعة $b - a$." },
+      { "front": "زاوية قطاع في المخطط الدائري", "back": "$f_i \\times 360°$" },
+      { "front": "صيغة المعدل الحسابي", "back": "$\\bar{x} = \\frac{n_1 x_1 + \\dots + n_p x_p}{N}$ (مراكز الفئات بالنسبة لمتسلسلة في فئات)." },
+      { "front": "كيف نجد الوسيط؟", "back": "نرتب المتسلسلة. $N$ فردي: الرتبة $\\frac{N + 1}{2}$. $N$ زوجي: معدل الرتبتين $\\frac{N}{2}$ و $\\frac{N}{2} + 1$." },
+      { "front": "ما هو المنوال؟", "back": "القيمة (أو الفئة) التي لها أكبر حصيص." },
+      { "front": "صيغة المغايرة", "back": "$V = \\frac{1}{N}\\sum n_i (x_i - \\bar{x})^2 = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$" },
+      { "front": "الانحراف الطرازي", "back": "$\\sigma = \\sqrt{V}$ ؛ كلما كان صغيرا، كانت القيم متجمعة." }
+    ],
+    "summary": [
+      "الميزة إما نوعية، أو كمية متقطعة، أو كمية متصلة.",
+      "التردد: $f_i = \\frac{n_i}{N}$ ؛ آخر حصيص متراكم تزايدي يساوي $N$.",
+      "المخطط بالعصي (متقطعة)، المدراج (فئات)، المخطط الدائري (الزاوية $f_i \\times 360°$).",
+      "المنوال: القيمة الأكثر تكرارا. المعدل: $\\bar{x} = \\frac{1}{N}\\sum n_i x_i$.",
+      "الوسيط: القيمة التي في وسط المتسلسلة المرتبة.",
+      "التشتت: المدى $x_{max} - x_{min}$، المغايرة $V = \\frac{1}{N}\\sum n_i x_i^2 - \\bar{x}^2$، الانحراف الطرازي $\\sigma = \\sqrt{V}$."
+    ]
+  }
+}

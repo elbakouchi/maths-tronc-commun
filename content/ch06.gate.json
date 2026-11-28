@@ -1,0 +1,555 @@
+{
+  "id": "ch06",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Le parallélogramme",
+        "reminder": "<p>Un quadrilatère $ABCD$ (sommets pris dans l'ordre) est un parallélogramme si ses côtés opposés sont parallèles.</p><p>Propriétés : ses côtés opposés ont la même longueur, et ses diagonales $[AC]$ et $[BD]$ ont le même milieu.</p><p>Réciproque : un quadrilatère dont les diagonales ont le même milieu est un parallélogramme. Exemple : si $ABCD$ est un parallélogramme de centre $O$ et $AC = 10$ cm, alors $AO = 5$ cm.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABCD$ est un parallélogramme. Ses diagonales sont :",
+            "choices": ["$[AC]$ et $[BD]$", "$[AB]$ et $[CD]$", "$[AD]$ et $[BC]$", "$[AB]$ et $[BC]$"],
+            "answer": 0,
+            "explain": "Les diagonales relient deux sommets opposés : $A$ et $C$, puis $B$ et $D$. Les autres segments sont des côtés."
+          },
+          {
+            "q": "$ABCD$ est un parallélogramme de centre $O$, et $AC = 8$ cm. Alors $AO = $",
+            "choices": ["$8$ cm", "$4$ cm", "$16$ cm", "$2$ cm"],
+            "answer": 1,
+            "explain": "Le centre $O$ est le milieu de la diagonale $[AC]$, donc $AO = \\dfrac{8}{2} = 4$ cm."
+          },
+          {
+            "q": "Un quadrilatère dont les diagonales ont le même milieu est toujours :",
+            "choices": ["un rectangle", "un losange", "un parallélogramme", "un carré"],
+            "answer": 2,
+            "explain": "Diagonales de même milieu : c'est la caractérisation du parallélogramme. Pour un rectangle, il faut en plus des diagonales de même longueur."
+          }
+        ]
+      },
+      {
+        "concept": "Points alignés et droites parallèles",
+        "reminder": "<p>Trois points sont alignés s'ils sont sur une même droite.</p><p>Deux droites parallèles à une même troisième droite sont parallèles entre elles.</p><p>Si les droites $(AB)$ et $(AC)$ sont parallèles, elles ont le point $A$ en commun, donc elles sont confondues : $A$, $B$ et $C$ sont alignés.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Les droites $(AB)$ et $(AC)$ sont parallèles. Alors :",
+            "choices": ["$A$, $B$, $C$ sont alignés", "$ABC$ est un triangle", "$B = C$", "$(AB) \\perp (AC)$"],
+            "answer": 0,
+            "explain": "Deux droites parallèles avec un point commun $A$ sont confondues. Donc $B$ et $C$ sont sur la même droite que $A$."
+          },
+          {
+            "q": "On a $(d_1) \\parallel (d)$ et $(d_2) \\parallel (d)$. Alors :",
+            "choices": ["$(d_1) \\perp (d_2)$", "$(d_1) \\parallel (d_2)$", "$(d_1) \\perp (d)$", "$(d_1)$ et $(d_2)$ sont sécantes"],
+            "answer": 1,
+            "explain": "Deux droites parallèles à une même droite sont parallèles entre elles."
+          },
+          {
+            "q": "Le point $C$ appartient à la droite $(AB)$. Alors :",
+            "choices": ["$C$ est le milieu de $[AB]$", "$C$ est entre $A$ et $B$", "$A$, $B$, $C$ sont alignés", "$AC = BC$"],
+            "answer": 2,
+            "explain": "$C$ est sur la droite $(AB)$, donc les trois points sont alignés. Mais $C$ peut être en dehors du segment $[AB]$."
+          }
+        ]
+      },
+      {
+        "concept": "Calcul avec les fractions",
+        "reminder": "<p>Pour additionner deux fractions, on les met au même dénominateur : $\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$.</p><p>Pour multiplier, on multiplie les numérateurs et les dénominateurs : $\\dfrac{a}{b}\\times\\dfrac{c}{d} = \\dfrac{a\\times c}{b\\times d}$.</p><p>Exemple : $2\\times\\dfrac{3}{4} = \\dfrac{6}{4} = \\dfrac{3}{2}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$\\dfrac{1}{2} + \\dfrac{1}{4} = $",
+            "choices": ["$\\dfrac{2}{6}$", "$\\dfrac{3}{4}$", "$\\dfrac{1}{6}$", "$\\dfrac{2}{4}$"],
+            "answer": 1,
+            "explain": "$\\dfrac{1}{2} = \\dfrac{2}{4}$, donc $\\dfrac{2}{4} + \\dfrac{1}{4} = \\dfrac{3}{4}$. On n'additionne pas les dénominateurs."
+          },
+          {
+            "q": "$3\\times\\dfrac{2}{3} = $",
+            "choices": ["$2$", "$\\dfrac{6}{9}$", "$\\dfrac{2}{9}$", "$\\dfrac{11}{3}$"],
+            "answer": 0,
+            "explain": "$3\\times\\dfrac{2}{3} = \\dfrac{6}{3} = 2$. On multiplie seulement le numérateur par 3."
+          },
+          {
+            "q": "$1 - \\dfrac{2}{5} = $",
+            "choices": ["$\\dfrac{1}{5}$", "$-\\dfrac{1}{5}$", "$\\dfrac{3}{5}$", "$\\dfrac{7}{5}$"],
+            "answer": 2,
+            "explain": "$1 = \\dfrac{5}{5}$, donc $\\dfrac{5}{5} - \\dfrac{2}{5} = \\dfrac{3}{5}$."
+          }
+        ]
+      },
+      {
+        "concept": "Valeur absolue",
+        "reminder": "<p>La valeur absolue d'un nombre est sa distance à 0 : elle est toujours positive ou nulle. Exemples : $|-3| = 3$ ; $|5| = 5$.</p><p>On l'utilise pour les longueurs : une longueur n'est jamais négative. Exemple : $|-2|\\times5 = 2\\times5 = 10$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$|-3|\\times4 = $",
+            "choices": ["$-12$", "$12$", "$7$", "$1$"],
+            "answer": 1,
+            "explain": "$|-3| = 3$, donc $3\\times4 = 12$."
+          },
+          {
+            "q": "$\\left|-\\dfrac{1}{2}\\right| = $",
+            "choices": ["$-\\dfrac{1}{2}$", "$2$", "$-2$", "$\\dfrac{1}{2}$"],
+            "answer": 3,
+            "explain": "La valeur absolue enlève le signe moins : $\\left|-\\dfrac{1}{2}\\right| = \\dfrac{1}{2}$. Elle ne donne pas l'inverse."
+          },
+          {
+            "q": "$|2 - 5| = $",
+            "choices": ["$3$", "$-3$", "$7$", "$-7$"],
+            "answer": 0,
+            "explain": "$|2 - 5| = |-3| = 3$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "Les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont :",
+          "choices": ["la même direction, le même sens et la même longueur", "la même direction et la même longueur, mais des sens contraires", "la même longueur, mais des directions différentes", "le même sens, mais des longueurs différentes"],
+          "answer": 1,
+          "explain": "$\\overrightarrow{BA}$ est l'opposé de $\\overrightarrow{AB}$ : même droite $(AB)$, même longueur $AB$, seul le sens change."
+        },
+        {
+          "q": "$-\\overrightarrow{CD} = $",
+          "choices": ["$\\overrightarrow{CD}$", "$\\overrightarrow{DC}$", "$2\\overrightarrow{CD}$", "$\\vec{0}$"],
+          "answer": 1,
+          "explain": "L'opposé d'un vecteur s'obtient en échangeant ses deux lettres : $-\\overrightarrow{CD} = \\overrightarrow{DC}$."
+        }
+      ],
+      [
+        {
+          "q": "On a $\\overrightarrow{MN} = \\overrightarrow{QP}$. Alors :",
+          "choices": ["$MNPQ$ est un parallélogramme (éventuellement aplati)", "$MNQP$ est un parallélogramme (éventuellement aplati)", "$MPNQ$ est un parallélogramme (éventuellement aplati)", "$MQNP$ est un parallélogramme (éventuellement aplati)"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ est un parallélogramme. Ici $A = M$, $B = N$, $D = Q$, $C = P$ : on obtient $MNPQ$."
+        },
+        {
+          "q": "$ABCD$ est un parallélogramme. Quelle égalité est vraie ?",
+          "choices": ["$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{BC} = \\overrightarrow{AD}$", "$\\overrightarrow{AC} = \\overrightarrow{BD}$", "$\\overrightarrow{BA} = \\overrightarrow{DC}$"],
+          "answer": 1,
+          "explain": "Dans $ABCD$ : $\\overrightarrow{AD} = \\overrightarrow{BC}$. Par contre $\\overrightarrow{AB} = \\overrightarrow{DC}$, pas $\\overrightarrow{CD}$ : le sens compte."
+        }
+      ],
+      [
+        {
+          "q": "$\\overrightarrow{AB} - \\overrightarrow{DB} = $",
+          "choices": ["$\\overrightarrow{DA}$", "$\\overrightarrow{AD}$", "$\\overrightarrow{BD}$", "$\\vec{0}$"],
+          "answer": 1,
+          "explain": "Soustraire $\\overrightarrow{DB}$, c'est ajouter $\\overrightarrow{BD}$ : $\\overrightarrow{AB} + \\overrightarrow{BD} = \\overrightarrow{AD}$ (relation de Chasles)."
+        },
+        {
+          "q": "$ABCD$ est un parallélogramme. $\\overrightarrow{AB} + \\overrightarrow{AD} = $",
+          "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{BD}$", "$\\overrightarrow{DB}$", "$\\overrightarrow{CA}$"],
+          "answer": 0,
+          "explain": "Règle du parallélogramme : la somme est la diagonale issue de $A$. En effet $\\overrightarrow{AD} = \\overrightarrow{BC}$, donc $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."
+        }
+      ],
+      [
+        {
+          "q": "$AB = 6$ cm et $\\overrightarrow{AM} = -\\dfrac{1}{2}\\overrightarrow{AB}$. Alors :",
+          "choices": ["$AM = 3$ cm, et $M$ est sur le segment $[AB]$", "$AM = 3$ cm, et $M$ est du côté opposé à $B$ par rapport à $A$", "$AM = -3$ cm", "$AM = 12$ cm, et $M$ est du côté opposé à $B$ par rapport à $A$"],
+          "answer": 1,
+          "explain": "La longueur est $\\left|-\\dfrac{1}{2}\\right|\\times6 = 3$ cm. Comme $k \\lt 0$, le sens est contraire : $M$ est de l'autre côté de $A$."
+        },
+        {
+          "q": "$2(\\vec{u} - \\vec{v}) + 3\\vec{v} = $",
+          "choices": ["$2\\vec{u} - \\vec{v}$", "$2\\vec{u} + 5\\vec{v}$", "$2\\vec{u} + \\vec{v}$", "$2\\vec{u} + 3\\vec{v}$"],
+          "answer": 2,
+          "explain": "$2(\\vec{u} - \\vec{v}) = 2\\vec{u} - 2\\vec{v}$, puis $-2\\vec{v} + 3\\vec{v} = \\vec{v}$. Donc $2\\vec{u} + \\vec{v}$."
+        }
+      ],
+      [
+        {
+          "q": "$I$ est le milieu de $[AB]$. Quelle égalité est vraie ?",
+          "choices": ["$\\overrightarrow{IA} = \\overrightarrow{IB}$", "$\\overrightarrow{AB} = 2\\overrightarrow{IA}$", "$\\overrightarrow{AI} = \\overrightarrow{IB}$", "$\\overrightarrow{AI} = 2\\overrightarrow{AB}$"],
+          "answer": 2,
+          "explain": "On va de $A$ à $I$ comme de $I$ à $B$ : $\\overrightarrow{AI} = \\overrightarrow{IB}$. Attention : $\\overrightarrow{AB} = 2\\overrightarrow{AI} = -2\\overrightarrow{IA}$."
+        },
+        {
+          "q": "$ABC$ est un triangle et $I$ est le milieu de $[BC]$. $\\overrightarrow{AB} + \\overrightarrow{AC} = $",
+          "choices": ["$2\\overrightarrow{AI}$", "$\\overrightarrow{AI}$", "$\\overrightarrow{BC}$", "$2\\overrightarrow{IA}$"],
+          "answer": 0,
+          "explain": "Pour tout point $M$, $\\overrightarrow{MB} + \\overrightarrow{MC} = 2\\overrightarrow{MI}$. Avec $M = A$ : $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$."
+        }
+      ],
+      [
+        {
+          "q": "$A$, $B$, $C$ ne sont pas alignés. Quel vecteur est colinéaire à $\\vec{u} = \\overrightarrow{AB} - 2\\overrightarrow{AC}$ ?",
+          "choices": ["$2\\overrightarrow{AB} - 2\\overrightarrow{AC}$", "$-\\overrightarrow{AB} - 2\\overrightarrow{AC}$", "$2\\overrightarrow{AB} - \\overrightarrow{AC}$", "$-3\\overrightarrow{AB} + 6\\overrightarrow{AC}$"],
+          "answer": 3,
+          "explain": "$-3\\overrightarrow{AB} + 6\\overrightarrow{AC} = -3(\\overrightarrow{AB} - 2\\overrightarrow{AC}) = -3\\vec{u}$. Pour les autres, on ne multiplie pas les deux coefficients par le même réel."
+        },
+        {
+          "q": "Le vecteur nul $\\vec{0}$ et un vecteur $\\vec{u}$ quelconque sont-ils colinéaires ?",
+          "choices": ["Oui, le vecteur nul est colinéaire à tous les vecteurs.", "Non, le vecteur nul n'a pas de direction.", "Seulement si $\\vec{u} = \\vec{0}$.", "Seulement si $\\vec{u}$ a pour longueur 1."],
+          "answer": 0,
+          "explain": "$\\vec{0} = 0\\times\\vec{u}$ : il existe bien un réel $k$ (ici $k = 0$). Le vecteur nul est colinéaire à tous les vecteurs."
+        }
+      ],
+      [
+        {
+          "q": "On a $\\overrightarrow{BC} = 2\\overrightarrow{AB}$. Alors :",
+          "choices": ["$ABC$ est un vrai triangle", "$A$, $B$, $C$ sont alignés", "$B$ est le milieu de $[AC]$", "$C$ est le milieu de $[AB]$"],
+          "answer": 1,
+          "explain": "$\\overrightarrow{BC}$ et $\\overrightarrow{AB}$ sont colinéaires et ont le point $B$ en commun, donc les points sont alignés. $B$ n'est pas le milieu, car $BC = 2AB$."
+        },
+        {
+          "q": "$A$, $B$, $C$ ne sont pas alignés. On a $\\overrightarrow{AM} = \\overrightarrow{AB} + 2\\overrightarrow{AC}$ et $\\overrightarrow{AN} = 2\\overrightarrow{AB} + 4\\overrightarrow{AC}$. Alors :",
+          "choices": ["$A$, $M$, $N$ sont alignés", "$(MN) \\parallel (BC)$", "$(AM) \\parallel (AB)$", "$AMN$ est un vrai triangle"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AN} = 2\\overrightarrow{AM}$ : les vecteurs sont colinéaires, avec le point $A$ en commun. Donc $A$, $M$, $N$ sont alignés."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "$\\overrightarrow{CA} + \\overrightarrow{AB} = $",
+        "choices": ["$\\overrightarrow{CB}$", "$\\overrightarrow{BC}$", "$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$"],
+        "answer": 0,
+        "explain": "Relation de Chasles : la fin du premier vecteur ($A$) est le début du second, donc $\\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$."
+      },
+      {
+        "level": 1,
+        "q": "Soit $\\vec{u}$ un vecteur non nul. Le vecteur $3\\vec{u}$ a :",
+        "choices": ["la même direction et le même sens que $\\vec{u}$", "la même direction que $\\vec{u}$, mais le sens contraire", "une direction différente de celle de $\\vec{u}$", "la même longueur que $\\vec{u}$"],
+        "answer": 0,
+        "explain": "$k = 3 \\gt 0$ : même direction, même sens, et une longueur 3 fois plus grande."
+      },
+      {
+        "level": 1,
+        "q": "$\\overrightarrow{AB} + \\overrightarrow{BA} = $",
+        "choices": ["$2\\overrightarrow{AB}$", "$\\vec{0}$", "$0$", "$2\\overrightarrow{BA}$"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA} = \\vec{0}$. Le résultat est le vecteur nul, pas le nombre 0."
+      },
+      {
+        "level": 2,
+        "q": "On a $\\overrightarrow{AB} = \\overrightarrow{CD}$. Alors :",
+        "choices": ["$ABCD$ est un parallélogramme", "$ABDC$ est un parallélogramme", "$ACBD$ est un parallélogramme", "$ADBC$ est un parallélogramme"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ parallélogramme. Ici le second vecteur va de $C$ vers $D$ : le quadrilatère est $ABDC$ (éventuellement aplati)."
+      },
+      {
+        "level": 2,
+        "q": "$\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} = $",
+        "choices": ["$\\overrightarrow{DA}$", "$\\overrightarrow{AC}$", "$\\overrightarrow{AD}$", "$\\vec{0}$"],
+        "answer": 2,
+        "explain": "On range les vecteurs : $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$."
+      },
+      {
+        "level": 2,
+        "q": "$I$ est le milieu de $[AB]$ et $\\overrightarrow{AB} = k\\overrightarrow{IA}$. Alors $k = $",
+        "choices": ["$2$", "$-2$", "$\\dfrac{1}{2}$", "$-\\dfrac{1}{2}$"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} = 2\\overrightarrow{AI} = -2\\overrightarrow{IA}$. Le vecteur $\\overrightarrow{IA}$ va dans le sens contraire de $\\overrightarrow{AB}$, donc $k \\lt 0$."
+      },
+      {
+        "level": 2,
+        "q": "$\\overrightarrow{MA} - \\overrightarrow{MB} = $",
+        "choices": ["$\\overrightarrow{AB}$", "$2\\overrightarrow{MA}$", "$\\vec{0}$", "$\\overrightarrow{BA}$"],
+        "answer": 3,
+        "explain": "$\\overrightarrow{MA} - \\overrightarrow{MB} = \\overrightarrow{MA} + \\overrightarrow{BM} = \\overrightarrow{BM} + \\overrightarrow{MA} = \\overrightarrow{BA}$."
+      },
+      {
+        "level": 3,
+        "q": "$ABC$ est un triangle. On a $\\overrightarrow{AM} = 2\\overrightarrow{AB}$ et $\\overrightarrow{AN} = 2\\overrightarrow{AC}$. Alors :",
+        "choices": ["$(MN) \\parallel (BC)$ et $MN = 2BC$", "$(MN) \\parallel (BC)$ et $MN = BC$", "$A$, $M$, $N$ sont alignés", "$(MN) \\parallel (AB)$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AN} = -2\\overrightarrow{AB} + 2\\overrightarrow{AC} = 2(\\overrightarrow{BA} + \\overrightarrow{AC}) = 2\\overrightarrow{BC}$. Donc les droites sont parallèles et $MN = 2BC$."
+      },
+      {
+        "level": 3,
+        "q": "$A$, $B$, $C$ ne sont pas alignés. Pour quelle valeur de $k$ les vecteurs $\\vec{u} = 2\\overrightarrow{AB} + 3\\overrightarrow{AC}$ et $\\vec{v} = k\\overrightarrow{AB} - 6\\overrightarrow{AC}$ sont-ils colinéaires ?",
+        "choices": ["$k = 4$", "$k = -4$", "$k = -9$", "$k = -3$"],
+        "answer": 1,
+        "explain": "Le coefficient de $\\overrightarrow{AC}$ passe de 3 à $-6$ : on multiplie par $-2$. Donc $\\vec{v} = -2\\vec{u}$ et $k = -2\\times2 = -4$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ est un parallélogramme. $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{CA} = $",
+        "choices": ["$2\\overrightarrow{AC}$", "$\\overrightarrow{BD}$", "$\\vec{0}$", "$\\overrightarrow{AC}$"],
+        "answer": 2,
+        "explain": "Règle du parallélogramme : $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. Puis $\\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{AA} = \\vec{0}$."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "متوازي الأضلاع",
+        "reminder": "<p>يكون الرباعي $ABCD$ (رؤوسه مأخوذة بالترتيب) متوازي أضلاع إذا كان كل ضلعين متقابلين فيه متوازيين.</p><p>خاصيات: كل ضلعين متقابلين لهما نفس الطول، وقطراه $[AC]$ و $[BD]$ لهما نفس المنتصف.</p><p>عكسيا: الرباعي الذي قطراه لهما نفس المنتصف متوازي أضلاع. مثال: إذا كان $ABCD$ متوازي أضلاع مركزه $O$ و $AC = 10$ cm، فإن $AO = 5$ cm.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$ABCD$ متوازي أضلاع. قطراه هما:",
+            "choices": ["$[AC]$ و $[BD]$", "$[AB]$ و $[CD]$", "$[AD]$ و $[BC]$", "$[AB]$ و $[BC]$"],
+            "answer": 0,
+            "explain": "القطر يربط بين رأسين متقابلين: $A$ و $C$، ثم $B$ و $D$. القطع الأخرى أضلاع."
+          },
+          {
+            "q": "$ABCD$ متوازي أضلاع مركزه $O$، و $AC = 8$ cm. إذن $AO = $",
+            "choices": ["$8$ cm", "$4$ cm", "$16$ cm", "$2$ cm"],
+            "answer": 1,
+            "explain": "المركز $O$ هو منتصف القطر $[AC]$، إذن $AO = \\dfrac{8}{2} = 4$ cm."
+          },
+          {
+            "q": "الرباعي الذي قطراه لهما نفس المنتصف هو دائما:",
+            "choices": ["مستطيل", "معين", "متوازي أضلاع", "مربع"],
+            "answer": 2,
+            "explain": "قطران لهما نفس المنتصف: هذه خاصية مميزة لمتوازي الأضلاع. بالنسبة للمستطيل، يجب أيضا أن يكون للقطرين نفس الطول."
+          }
+        ]
+      },
+      {
+        "concept": "النقط المستقيمية والمستقيمات المتوازية",
+        "reminder": "<p>تكون ثلاث نقط مستقيمية إذا كانت تنتمي إلى نفس المستقيم.</p><p>مستقيمان موازيان لنفس المستقيم يكونان متوازيين.</p><p>إذا كان المستقيمان $(AB)$ و $(AC)$ متوازيين، فلهما النقطة $A$ مشتركة، إذن هما منطبقان: $A$ و $B$ و $C$ نقط مستقيمية.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "المستقيمان $(AB)$ و $(AC)$ متوازيان. إذن:",
+            "choices": ["$A$ و $B$ و $C$ نقط مستقيمية", "$ABC$ مثلث", "$B = C$", "$(AB) \\perp (AC)$"],
+            "answer": 0,
+            "explain": "مستقيمان متوازيان لهما نقطة مشتركة $A$ يكونان منطبقين. إذن $B$ و $C$ على نفس المستقيم مع $A$."
+          },
+          {
+            "q": "لدينا $(d_1) \\parallel (d)$ و $(d_2) \\parallel (d)$. إذن:",
+            "choices": ["$(d_1) \\perp (d_2)$", "$(d_1) \\parallel (d_2)$", "$(d_1) \\perp (d)$", "$(d_1)$ و $(d_2)$ متقاطعان"],
+            "answer": 1,
+            "explain": "مستقيمان موازيان لنفس المستقيم يكونان متوازيين."
+          },
+          {
+            "q": "النقطة $C$ تنتمي إلى المستقيم $(AB)$. إذن:",
+            "choices": ["$C$ منتصف $[AB]$", "$C$ بين $A$ و $B$", "$A$ و $B$ و $C$ نقط مستقيمية", "$AC = BC$"],
+            "answer": 2,
+            "explain": "$C$ على المستقيم $(AB)$، إذن النقط الثلاث مستقيمية. لكن يمكن أن تكون $C$ خارج القطعة $[AB]$."
+          }
+        ]
+      },
+      {
+        "concept": "الحساب على الكسور",
+        "reminder": "<p>لجمع كسرين، نوحد المقامين: $\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$.</p><p>للضرب، نضرب البسطين ونضرب المقامين: $\\dfrac{a}{b}\\times\\dfrac{c}{d} = \\dfrac{a\\times c}{b\\times d}$.</p><p>مثال: $2\\times\\dfrac{3}{4} = \\dfrac{6}{4} = \\dfrac{3}{2}$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "$\\dfrac{1}{2} + \\dfrac{1}{4} = $",
+            "choices": ["$\\dfrac{2}{6}$", "$\\dfrac{3}{4}$", "$\\dfrac{1}{6}$", "$\\dfrac{2}{4}$"],
+            "answer": 1,
+            "explain": "$\\dfrac{1}{2} = \\dfrac{2}{4}$، إذن $\\dfrac{2}{4} + \\dfrac{1}{4} = \\dfrac{3}{4}$. لا نجمع المقامات."
+          },
+          {
+            "q": "$3\\times\\dfrac{2}{3} = $",
+            "choices": ["$2$", "$\\dfrac{6}{9}$", "$\\dfrac{2}{9}$", "$\\dfrac{11}{3}$"],
+            "answer": 0,
+            "explain": "$3\\times\\dfrac{2}{3} = \\dfrac{6}{3} = 2$. نضرب البسط فقط في 3."
+          },
+          {
+            "q": "$1 - \\dfrac{2}{5} = $",
+            "choices": ["$\\dfrac{1}{5}$", "$-\\dfrac{1}{5}$", "$\\dfrac{3}{5}$", "$\\dfrac{7}{5}$"],
+            "answer": 2,
+            "explain": "$1 = \\dfrac{5}{5}$، إذن $\\dfrac{5}{5} - \\dfrac{2}{5} = \\dfrac{3}{5}$."
+          }
+        ]
+      },
+      {
+        "concept": "القيمة المطلقة",
+        "reminder": "<p>القيمة المطلقة لعدد هي مسافته عن 0: وهي دائما موجبة أو منعدمة. أمثلة: $|-3| = 3$ ؛ $|5| = 5$.</p><p>نستعملها في الأطوال: الطول لا يكون سالبا أبدا. مثال: $|-2|\\times5 = 2\\times5 = 10$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$|-3|\\times4 = $",
+            "choices": ["$-12$", "$12$", "$7$", "$1$"],
+            "answer": 1,
+            "explain": "$|-3| = 3$، إذن $3\\times4 = 12$."
+          },
+          {
+            "q": "$\\left|-\\dfrac{1}{2}\\right| = $",
+            "choices": ["$-\\dfrac{1}{2}$", "$2$", "$-2$", "$\\dfrac{1}{2}$"],
+            "answer": 3,
+            "explain": "القيمة المطلقة تحذف علامة الناقص: $\\left|-\\dfrac{1}{2}\\right| = \\dfrac{1}{2}$. وهي لا تعطي المقلوب."
+          },
+          {
+            "q": "$|2 - 5| = $",
+            "choices": ["$3$", "$-3$", "$7$", "$-7$"],
+            "answer": 0,
+            "explain": "$|2 - 5| = |-3| = 3$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "المتجهتان $\\overrightarrow{AB}$ و $\\overrightarrow{BA}$ لهما:",
+          "choices": ["نفس الاتجاه ونفس المنحى ونفس المنظم", "نفس الاتجاه ونفس المنظم، لكن منحياهما متعاكسان", "نفس المنظم، لكن اتجاهاهما مختلفان", "نفس المنحى، لكن منظماهما مختلفان"],
+          "answer": 1,
+          "explain": "$\\overrightarrow{BA}$ هي مقابلة $\\overrightarrow{AB}$: نفس المستقيم $(AB)$، نفس الطول $AB$، والمنحى وحده يتغير."
+        },
+        {
+          "q": "$-\\overrightarrow{CD} = $",
+          "choices": ["$\\overrightarrow{CD}$", "$\\overrightarrow{DC}$", "$2\\overrightarrow{CD}$", "$\\vec{0}$"],
+          "answer": 1,
+          "explain": "نحصل على مقابلة متجهة بتبديل حرفيها: $-\\overrightarrow{CD} = \\overrightarrow{DC}$."
+        }
+      ],
+      [
+        {
+          "q": "لدينا $\\overrightarrow{MN} = \\overrightarrow{QP}$. إذن:",
+          "choices": ["$MNPQ$ متوازي أضلاع (قد يكون مفلطحا)", "$MNQP$ متوازي أضلاع (قد يكون مفلطحا)", "$MPNQ$ متوازي أضلاع (قد يكون مفلطحا)", "$MQNP$ متوازي أضلاع (قد يكون مفلطحا)"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع. هنا $A = M$ و $B = N$ و $D = Q$ و $C = P$: نحصل على $MNPQ$."
+        },
+        {
+          "q": "$ABCD$ متوازي أضلاع. أي متساوية صحيحة؟",
+          "choices": ["$\\overrightarrow{AB} = \\overrightarrow{CD}$", "$\\overrightarrow{BC} = \\overrightarrow{AD}$", "$\\overrightarrow{AC} = \\overrightarrow{BD}$", "$\\overrightarrow{BA} = \\overrightarrow{DC}$"],
+          "answer": 1,
+          "explain": "في $ABCD$: $\\overrightarrow{AD} = \\overrightarrow{BC}$. أما $\\overrightarrow{AB}$ فتساوي $\\overrightarrow{DC}$ وليس $\\overrightarrow{CD}$: المنحى مهم."
+        }
+      ],
+      [
+        {
+          "q": "$\\overrightarrow{AB} - \\overrightarrow{DB} = $",
+          "choices": ["$\\overrightarrow{DA}$", "$\\overrightarrow{AD}$", "$\\overrightarrow{BD}$", "$\\vec{0}$"],
+          "answer": 1,
+          "explain": "طرح $\\overrightarrow{DB}$ يعني إضافة $\\overrightarrow{BD}$: $\\overrightarrow{AB} + \\overrightarrow{BD} = \\overrightarrow{AD}$ (علاقة شال)."
+        },
+        {
+          "q": "$ABCD$ متوازي أضلاع. $\\overrightarrow{AB} + \\overrightarrow{AD} = $",
+          "choices": ["$\\overrightarrow{AC}$", "$\\overrightarrow{BD}$", "$\\overrightarrow{DB}$", "$\\overrightarrow{CA}$"],
+          "answer": 0,
+          "explain": "قاعدة متوازي الأضلاع: المجموع هو القطر المنطلق من $A$. فعلا $\\overrightarrow{AD} = \\overrightarrow{BC}$، إذن $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."
+        }
+      ],
+      [
+        {
+          "q": "$AB = 6$ cm و $\\overrightarrow{AM} = -\\dfrac{1}{2}\\overrightarrow{AB}$. إذن:",
+          "choices": ["$AM = 3$ cm، و $M$ تنتمي إلى القطعة $[AB]$", "$AM = 3$ cm، و $M$ في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$", "$AM = -3$ cm", "$AM = 12$ cm، و $M$ في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$"],
+          "answer": 1,
+          "explain": "الطول هو $\\left|-\\dfrac{1}{2}\\right|\\times6 = 3$ cm. بما أن $k \\lt 0$، فالمنحى معاكس: $M$ في الجهة الأخرى من $A$."
+        },
+        {
+          "q": "$2(\\vec{u} - \\vec{v}) + 3\\vec{v} = $",
+          "choices": ["$2\\vec{u} - \\vec{v}$", "$2\\vec{u} + 5\\vec{v}$", "$2\\vec{u} + \\vec{v}$", "$2\\vec{u} + 3\\vec{v}$"],
+          "answer": 2,
+          "explain": "$2(\\vec{u} - \\vec{v}) = 2\\vec{u} - 2\\vec{v}$، ثم $-2\\vec{v} + 3\\vec{v} = \\vec{v}$. إذن $2\\vec{u} + \\vec{v}$."
+        }
+      ],
+      [
+        {
+          "q": "$I$ منتصف $[AB]$. أي متساوية صحيحة؟",
+          "choices": ["$\\overrightarrow{IA} = \\overrightarrow{IB}$", "$\\overrightarrow{AB} = 2\\overrightarrow{IA}$", "$\\overrightarrow{AI} = \\overrightarrow{IB}$", "$\\overrightarrow{AI} = 2\\overrightarrow{AB}$"],
+          "answer": 2,
+          "explain": "ننتقل من $A$ إلى $I$ كما ننتقل من $I$ إلى $B$: $\\overrightarrow{AI} = \\overrightarrow{IB}$. انتبه: $\\overrightarrow{AB} = 2\\overrightarrow{AI} = -2\\overrightarrow{IA}$."
+        },
+        {
+          "q": "$ABC$ مثلث و $I$ منتصف $[BC]$. $\\overrightarrow{AB} + \\overrightarrow{AC} = $",
+          "choices": ["$2\\overrightarrow{AI}$", "$\\overrightarrow{AI}$", "$\\overrightarrow{BC}$", "$2\\overrightarrow{IA}$"],
+          "answer": 0,
+          "explain": "لكل نقطة $M$: $\\overrightarrow{MB} + \\overrightarrow{MC} = 2\\overrightarrow{MI}$. مع $M = A$: $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$."
+        }
+      ],
+      [
+        {
+          "q": "$A$ و $B$ و $C$ نقط غير مستقيمية. أي متجهة مستقيمية مع $\\vec{u} = \\overrightarrow{AB} - 2\\overrightarrow{AC}$؟",
+          "choices": ["$2\\overrightarrow{AB} - 2\\overrightarrow{AC}$", "$-\\overrightarrow{AB} - 2\\overrightarrow{AC}$", "$2\\overrightarrow{AB} - \\overrightarrow{AC}$", "$-3\\overrightarrow{AB} + 6\\overrightarrow{AC}$"],
+          "answer": 3,
+          "explain": "$-3\\overrightarrow{AB} + 6\\overrightarrow{AC} = -3(\\overrightarrow{AB} - 2\\overrightarrow{AC}) = -3\\vec{u}$. في الاختيارات الأخرى، لا نضرب المعاملين في نفس العدد."
+        },
+        {
+          "q": "هل المتجهة المنعدمة $\\vec{0}$ ومتجهة ما $\\vec{u}$ مستقيميتان؟",
+          "choices": ["نعم، المتجهة المنعدمة مستقيمية مع جميع المتجهات.", "لا، المتجهة المنعدمة ليس لها اتجاه.", "فقط إذا كانت $\\vec{u} = \\vec{0}$.", "فقط إذا كان منظم $\\vec{u}$ يساوي 1."],
+          "answer": 0,
+          "explain": "$\\vec{0} = 0\\times\\vec{u}$: يوجد فعلا عدد حقيقي $k$ (هنا $k = 0$). المتجهة المنعدمة مستقيمية مع جميع المتجهات."
+        }
+      ],
+      [
+        {
+          "q": "لدينا $\\overrightarrow{BC} = 2\\overrightarrow{AB}$. إذن:",
+          "choices": ["$ABC$ مثلث حقيقي", "$A$ و $B$ و $C$ نقط مستقيمية", "$B$ منتصف $[AC]$", "$C$ منتصف $[AB]$"],
+          "answer": 1,
+          "explain": "$\\overrightarrow{BC}$ و $\\overrightarrow{AB}$ مستقيميتان ولهما النقطة $B$ مشتركة، إذن النقط مستقيمية. $B$ ليست المنتصف، لأن $BC = 2AB$."
+        },
+        {
+          "q": "$A$ و $B$ و $C$ نقط غير مستقيمية. لدينا $\\overrightarrow{AM} = \\overrightarrow{AB} + 2\\overrightarrow{AC}$ و $\\overrightarrow{AN} = 2\\overrightarrow{AB} + 4\\overrightarrow{AC}$. إذن:",
+          "choices": ["$A$ و $M$ و $N$ نقط مستقيمية", "$(MN) \\parallel (BC)$", "$(AM) \\parallel (AB)$", "$AMN$ مثلث حقيقي"],
+          "answer": 0,
+          "explain": "$\\overrightarrow{AN} = 2\\overrightarrow{AM}$: المتجهتان مستقيميتان، ولهما النقطة $A$ مشتركة. إذن $A$ و $M$ و $N$ نقط مستقيمية."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "$\\overrightarrow{CA} + \\overrightarrow{AB} = $",
+        "choices": ["$\\overrightarrow{CB}$", "$\\overrightarrow{BC}$", "$\\overrightarrow{AC}$", "$\\overrightarrow{CA}$"],
+        "answer": 0,
+        "explain": "علاقة شال: نهاية المتجهة الأولى ($A$) هي بداية الثانية، إذن $\\overrightarrow{CA} + \\overrightarrow{AB} = \\overrightarrow{CB}$."
+      },
+      {
+        "level": 1,
+        "q": "لتكن $\\vec{u}$ متجهة غير منعدمة. المتجهة $3\\vec{u}$ لها:",
+        "choices": ["نفس اتجاه ونفس منحى $\\vec{u}$", "نفس اتجاه $\\vec{u}$، لكن منحى معاكس", "اتجاه مختلف عن اتجاه $\\vec{u}$", "نفس منظم $\\vec{u}$"],
+        "answer": 0,
+        "explain": "$k = 3 \\gt 0$: نفس الاتجاه، نفس المنحى، ومنظم أكبر 3 مرات."
+      },
+      {
+        "level": 1,
+        "q": "$\\overrightarrow{AB} + \\overrightarrow{BA} = $",
+        "choices": ["$2\\overrightarrow{AB}$", "$\\vec{0}$", "$0$", "$2\\overrightarrow{BA}$"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA} = \\vec{0}$. النتيجة هي المتجهة المنعدمة، وليست العدد 0."
+      },
+      {
+        "level": 2,
+        "q": "لدينا $\\overrightarrow{AB} = \\overrightarrow{CD}$. إذن:",
+        "choices": ["$ABCD$ متوازي أضلاع", "$ABDC$ متوازي أضلاع", "$ACBD$ متوازي أضلاع", "$ADBC$ متوازي أضلاع"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ متوازي أضلاع. هنا المتجهة الثانية تنطلق من $C$ نحو $D$: الرباعي هو $ABDC$ (قد يكون مفلطحا)."
+      },
+      {
+        "level": 2,
+        "q": "$\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} = $",
+        "choices": ["$\\overrightarrow{DA}$", "$\\overrightarrow{AC}$", "$\\overrightarrow{AD}$", "$\\vec{0}$"],
+        "answer": 2,
+        "explain": "نرتب المتجهات: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$."
+      },
+      {
+        "level": 2,
+        "q": "$I$ منتصف $[AB]$ و $\\overrightarrow{AB} = k\\overrightarrow{IA}$. إذن $k = $",
+        "choices": ["$2$", "$-2$", "$\\dfrac{1}{2}$", "$-\\dfrac{1}{2}$"],
+        "answer": 1,
+        "explain": "$\\overrightarrow{AB} = 2\\overrightarrow{AI} = -2\\overrightarrow{IA}$. المتجهة $\\overrightarrow{IA}$ منحاها معاكس لمنحى $\\overrightarrow{AB}$، إذن $k \\lt 0$."
+      },
+      {
+        "level": 2,
+        "q": "$\\overrightarrow{MA} - \\overrightarrow{MB} = $",
+        "choices": ["$\\overrightarrow{AB}$", "$2\\overrightarrow{MA}$", "$\\vec{0}$", "$\\overrightarrow{BA}$"],
+        "answer": 3,
+        "explain": "$\\overrightarrow{MA} - \\overrightarrow{MB} = \\overrightarrow{MA} + \\overrightarrow{BM} = \\overrightarrow{BM} + \\overrightarrow{MA} = \\overrightarrow{BA}$."
+      },
+      {
+        "level": 3,
+        "q": "$ABC$ مثلث. لدينا $\\overrightarrow{AM} = 2\\overrightarrow{AB}$ و $\\overrightarrow{AN} = 2\\overrightarrow{AC}$. إذن:",
+        "choices": ["$(MN) \\parallel (BC)$ و $MN = 2BC$", "$(MN) \\parallel (BC)$ و $MN = BC$", "$A$ و $M$ و $N$ نقط مستقيمية", "$(MN) \\parallel (AB)$"],
+        "answer": 0,
+        "explain": "$\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AN} = -2\\overrightarrow{AB} + 2\\overrightarrow{AC} = 2(\\overrightarrow{BA} + \\overrightarrow{AC}) = 2\\overrightarrow{BC}$. إذن المستقيمان متوازيان و $MN = 2BC$."
+      },
+      {
+        "level": 3,
+        "q": "$A$ و $B$ و $C$ نقط غير مستقيمية. من أجل أي قيمة لـ $k$ تكون المتجهتان $\\vec{u} = 2\\overrightarrow{AB} + 3\\overrightarrow{AC}$ و $\\vec{v} = k\\overrightarrow{AB} - 6\\overrightarrow{AC}$ مستقيميتين؟",
+        "choices": ["$k = 4$", "$k = -4$", "$k = -9$", "$k = -3$"],
+        "answer": 1,
+        "explain": "معامل $\\overrightarrow{AC}$ ينتقل من 3 إلى $-6$: نضرب في $-2$. إذن $\\vec{v} = -2\\vec{u}$ و $k = -2\\times2 = -4$."
+      },
+      {
+        "level": 3,
+        "q": "$ABCD$ متوازي أضلاع. $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{CA} = $",
+        "choices": ["$2\\overrightarrow{AC}$", "$\\overrightarrow{BD}$", "$\\vec{0}$", "$\\overrightarrow{AC}$"],
+        "answer": 2,
+        "explain": "قاعدة متوازي الأضلاع: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. ثم $\\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{AA} = \\vec{0}$."
+      }
+    ]
+  }
+}

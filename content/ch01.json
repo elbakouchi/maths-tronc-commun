@@ -1,0 +1,293 @@
+{
+  "id": "ch01",
+  "section": 2,
+  "semester": 1,
+  "weeks": 2,
+  "icon": "🔢",
+  "fr": {
+    "title": "Nombres entiers naturels et arithmétique",
+    "hook": "Pourquoi les paquets de 12 œufs se partagent bien entre 2, 3, 4 ou 6 personnes ? Parce que 12 a beaucoup de diviseurs. Ce chapitre t'apprend à manipuler les diviseurs, les multiples et les nombres premiers.",
+    "objectives": [
+      "Reconnaître un nombre pair ou impair et le prouver.",
+      "Trouver les multiples et les diviseurs d'un nombre.",
+      "Utiliser les critères de divisibilité par 2, 3, 4, 5, 9 et 10.",
+      "Reconnaître un nombre premier.",
+      "Décomposer un nombre en produit de facteurs premiers.",
+      "Calculer le PGCD et le PPCM de deux nombres."
+    ],
+    "prerequisites": [
+      "Les tables de multiplication.",
+      "La division euclidienne (quotient et reste).",
+      "Les puissances : $2^3 = 2\\times2\\times2 = 8$."
+    ],
+    "lesson": [
+      {
+        "title": "L'ensemble ℕ",
+        "body": "<p>L'ensemble des <b>entiers naturels</b> est $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$. Ce sont les nombres qui servent à compter.</p><p>La somme et le produit de deux entiers naturels sont encore des entiers naturels. Mais la différence ne l'est pas toujours : $3 - 5 \\notin \\mathbb{N}$.</p>",
+        "key": "$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$",
+        "check": { "q": "Est-ce que $7 - 9$ appartient à $\\mathbb{N}$ ?", "a": "Non, car $7 - 9 = -2$ est négatif." }
+      },
+      {
+        "title": "Nombres pairs et impairs",
+        "body": "<p>Un entier $n$ est <b>pair</b> s'il existe un entier $k$ tel que $n = 2k$. Exemple : $14 = 2\\times7$.</p><p>Un entier $n$ est <b>impair</b> s'il existe un entier $k$ tel que $n = 2k+1$. Exemple : $15 = 2\\times7+1$.</p><p>Règles utiles : pair + pair = pair ; impair + impair = pair ; pair + impair = impair ; un produit est pair dès qu'un des facteurs est pair.</p>",
+        "key": "$n$ pair $\\iff n = 2k$ ; $n$ impair $\\iff n = 2k+1$ (avec $k \\in \\mathbb{N}$)",
+        "check": { "q": "Si $n$ est un entier, $n(n+1)$ est-il pair ?", "a": "Oui. $n$ et $n+1$ sont consécutifs, donc l'un des deux est pair, et le produit est pair." }
+      },
+      {
+        "title": "Multiples et diviseurs",
+        "body": "<p>On dit que $a$ est un <b>multiple</b> de $b$ (ou que $b$ <b>divise</b> $a$) s'il existe un entier $k$ tel que $a = k\\times b$. On écrit $b \\mid a$.</p><p>Exemple : $36 = 4\\times9$, donc 4 divise 36 et 36 est un multiple de 4.</p><p>Pour trouver tous les diviseurs d'un nombre, on cherche les produits qui donnent ce nombre : $36 = 1\\times36 = 2\\times18 = 3\\times12 = 4\\times9 = 6\\times6$. Les diviseurs de 36 sont : 1, 2, 3, 4, 6, 9, 12, 18, 36.</p>",
+        "key": "$b \\mid a \\iff a = k\\times b$ avec $k \\in \\mathbb{N}$",
+        "check": { "q": "Donne tous les diviseurs de 20.", "a": "1, 2, 4, 5, 10, 20." }
+      },
+      {
+        "title": "Critères de divisibilité",
+        "body": "<ul><li>Par <b>2</b> : le chiffre des unités est 0, 2, 4, 6 ou 8.</li><li>Par <b>5</b> : le chiffre des unités est 0 ou 5.</li><li>Par <b>10</b> : le chiffre des unités est 0.</li><li>Par <b>4</b> : le nombre formé par les deux derniers chiffres est divisible par 4.</li><li>Par <b>3</b> : la somme des chiffres est divisible par 3.</li><li>Par <b>9</b> : la somme des chiffres est divisible par 9.</li></ul><p>Exemple : pour 4 518, la somme des chiffres est $4+5+1+8 = 18$. Donc 4 518 est divisible par 3 et par 9.</p>",
+        "key": "Par 3 ou 9 : somme des chiffres. Par 4 : les deux derniers chiffres.",
+        "check": { "q": "Est-ce que 1 236 est divisible par 4 ?", "a": "Oui, car 36 est divisible par 4." }
+      },
+      {
+        "title": "Nombres premiers",
+        "body": "<p>Un nombre <b>premier</b> est un entier qui a <b>exactement deux diviseurs</b> : 1 et lui-même.</p><p>Les premiers nombres premiers sont : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, …</p><p>Attention : 1 n'est pas premier (il a un seul diviseur). 2 est le seul nombre premier pair.</p><p>Pour savoir si $n$ est premier, on teste la division par les nombres premiers $p$ tels que $p^2 \\le n$. Si aucun ne divise $n$, alors $n$ est premier.</p>",
+        "key": "$p$ premier $\\iff$ ses seuls diviseurs sont 1 et $p$ (et $p \\ne 1$)",
+        "check": { "q": "Est-ce que 91 est premier ?", "a": "Non : $91 = 7\\times13$." }
+      },
+      {
+        "title": "Décomposition en facteurs premiers",
+        "body": "<p>Tout entier $n \\ge 2$ s'écrit d'une seule façon comme un produit de nombres premiers.</p><p>Méthode : on divise par 2 tant que c'est possible, puis par 3, puis par 5, etc.</p><p>Exemple : $360 = 2\\times180 = 2\\times2\\times90 = 2\\times2\\times2\\times45 = 2^3\\times45 = 2^3\\times3^2\\times5$.</p>",
+        "key": "$360 = 2^3\\times3^2\\times5$",
+        "check": { "q": "Décompose 84.", "a": "$84 = 2^2\\times3\\times7$." }
+      },
+      {
+        "title": "PGCD et PPCM",
+        "body": "<p>Le <b>PGCD</b> de $a$ et $b$ est le plus grand diviseur commun. Le <b>PPCM</b> est le plus petit multiple commun non nul.</p><p>Avec les décompositions :</p><ul><li>PGCD : on prend les facteurs <b>communs</b> avec le <b>plus petit</b> exposant.</li><li>PPCM : on prend <b>tous</b> les facteurs avec le <b>plus grand</b> exposant.</li></ul><p>Exemple : $60 = 2^2\\times3\\times5$ et $72 = 2^3\\times3^2$. Donc $\\text{PGCD}(60,72) = 2^2\\times3 = 12$ et $\\text{PPCM}(60,72) = 2^3\\times3^2\\times5 = 360$.</p><p>Propriété : $\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$. Vérification : $12\\times360 = 4320 = 60\\times72$.</p><p>Si $\\text{PGCD}(a,b) = 1$, on dit que $a$ et $b$ sont <b>premiers entre eux</b>.</p>",
+        "key": "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$",
+        "check": { "q": "Calcule $\\text{PGCD}(18, 24)$.", "a": "$18 = 2\\times3^2$, $24 = 2^3\\times3$, donc PGCD $= 2\\times3 = 6$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Prouver qu'une somme est paire",
+        "problem": "Montre que la somme de deux nombres impairs est paire.",
+        "steps": [
+          { "do": "On écrit les deux nombres impairs : $a = 2k+1$ et $b = 2m+1$, avec $k, m \\in \\mathbb{N}$.", "why": "C'est la définition d'un nombre impair." },
+          { "do": "On calcule : $a + b = 2k+1+2m+1 = 2k+2m+2$.", "why": "On regroupe les termes." },
+          { "do": "On factorise par 2 : $a + b = 2(k+m+1)$.", "why": "On veut la forme $2\\times$(entier)." },
+          { "do": "$k+m+1$ est un entier, donc $a+b$ est pair.", "why": "C'est la définition d'un nombre pair." }
+        ],
+        "answer": "$a+b = 2(k+m+1)$ est pair."
+      },
+      {
+        "title": "Décomposer et trouver le PGCD",
+        "problem": "Calcule $\\text{PGCD}(84, 126)$ et $\\text{PPCM}(84, 126)$.",
+        "steps": [
+          { "do": "$84 = 2^2\\times3\\times7$.", "why": "On divise par 2, 2, 3, puis il reste 7 qui est premier." },
+          { "do": "$126 = 2\\times3^2\\times7$.", "why": "On divise par 2, 3, 3, puis il reste 7." },
+          { "do": "PGCD : facteurs communs, plus petit exposant : $2\\times3\\times7 = 42$.", "why": "2, 3 et 7 sont dans les deux décompositions." },
+          { "do": "PPCM : tous les facteurs, plus grand exposant : $2^2\\times3^2\\times7 = 252$.", "why": "On garde le plus grand exposant de chaque facteur." },
+          { "do": "Vérification : $42\\times252 = 10584 = 84\\times126$.", "why": "On utilise PGCD × PPCM = $a\\times b$." }
+        ],
+        "answer": "$\\text{PGCD} = 42$ et $\\text{PPCM} = 252$."
+      },
+      {
+        "title": "Tester si un nombre est premier",
+        "problem": "Est-ce que 127 est un nombre premier ?",
+        "steps": [
+          { "do": "On cherche les premiers $p$ avec $p^2 \\le 127$ : 2, 3, 5, 7, 11 (car $11^2 = 121$ et $13^2 = 169$).", "why": "Si 127 avait un diviseur, il en aurait un plus petit que $\\sqrt{127}$." },
+          { "do": "127 est impair, donc pas divisible par 2. Somme des chiffres $= 10$, donc pas par 3. Il ne finit pas par 0 ou 5, donc pas par 5.", "why": "On utilise les critères de divisibilité." },
+          { "do": "$127 = 7\\times18 + 1$ et $127 = 11\\times11 + 6$.", "why": "Les restes ne sont pas nuls." },
+          { "do": "Aucun nombre premier testé ne divise 127.", "why": "On a testé tous les candidats." }
+        ],
+        "answer": "127 est premier."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "1 est un nombre premier.", "right": "1 n'est pas premier.", "why": "Un nombre premier a exactement deux diviseurs. 1 n'en a qu'un." },
+      { "wrong": "Pour le PGCD, on prend tous les facteurs.", "right": "Pour le PGCD, on prend seulement les facteurs communs, avec le plus petit exposant.", "why": "Tous les facteurs avec le plus grand exposant, c'est le PPCM." },
+      { "wrong": "21 est premier car il est impair.", "right": "$21 = 3\\times7$, il n'est pas premier.", "why": "Impair ne veut pas dire premier." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Donne tous les diviseurs de 48.", "hints": ["Cherche les produits : $1\\times48$, $2\\times24$, …"], "answer": "1, 2, 3, 4, 6, 8, 12, 16, 24, 48." },
+      { "level": 1, "q": "Parmi 135, 246, 1 020, 3 333, lesquels sont divisibles par 3 ? par 5 ?", "hints": ["Pour 3 : additionne les chiffres.", "Pour 5 : regarde le dernier chiffre."], "answer": "Par 3 : 135, 246, 1 020, 3 333. Par 5 : 135 et 1 020." },
+      { "level": 2, "q": "Décompose 540 en produit de facteurs premiers.", "hints": ["Commence par diviser par 2 autant de fois que possible.", "$540 = 2\\times270 = 2^2\\times135$."], "answer": "$540 = 2^2\\times3^3\\times5$." },
+      { "level": 2, "q": "Calcule $\\text{PGCD}(150, 210)$ et $\\text{PPCM}(150, 210)$.", "hints": ["$150 = 2\\times3\\times5^2$.", "$210 = 2\\times3\\times5\\times7$."], "answer": "PGCD $= 30$ et PPCM $= 1050$." },
+      { "level": 3, "q": "Montre que pour tout entier $n$, le nombre $n^2 + n$ est pair.", "hints": ["Factorise : $n^2 + n = n(n+1)$.", "Deux entiers consécutifs : l'un est pair."], "answer": "$n^2+n = n(n+1)$ est le produit de deux entiers consécutifs. L'un des deux est pair, donc le produit est pair." },
+      { "level": 3, "q": "On veut faire des bouquets identiques avec 84 roses et 126 tulipes, en utilisant toutes les fleurs. Combien de bouquets au maximum ?", "hints": ["Le nombre de bouquets doit diviser 84 et 126.", "On cherche le plus grand diviseur commun."], "answer": "$\\text{PGCD}(84,126) = 42$ bouquets, chacun avec 2 roses et 3 tulipes." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Lequel de ces nombres est premier ?", "choices": ["21", "27", "29", "33"], "answer": 2, "explain": "29 n'a que deux diviseurs : 1 et 29. Les autres : $21 = 3\\times7$, $27 = 3^3$, $33 = 3\\times11$." },
+      { "level": 1, "q": "Le nombre 2 358 est divisible par :", "choices": ["5", "9", "10", "4"], "answer": 1, "explain": "La somme des chiffres est $2+3+5+8 = 18$, divisible par 9." },
+      { "level": 1, "q": "Si $n$ est impair, alors $n$ s'écrit :", "choices": ["$2k$", "$2k+1$", "$k+2$", "$k^2$"], "answer": 1, "explain": "Par définition, un nombre impair s'écrit $2k+1$ avec $k$ entier." },
+      { "level": 1, "q": "Combien de diviseurs a le nombre 12 ?", "choices": ["4", "5", "6", "12"], "answer": 2, "explain": "Les diviseurs de 12 sont 1, 2, 3, 4, 6, 12 : il y en a 6." },
+      { "level": 2, "q": "La décomposition de 72 en facteurs premiers est :", "choices": ["$2^2\\times3^3$", "$2^3\\times3^2$", "$8\\times9$", "$2\\times36$"], "answer": 1, "explain": "$72 = 8\\times9 = 2^3\\times3^2$. $8\\times9$ n'est pas une décomposition en facteurs premiers." },
+      { "level": 2, "q": "$\\text{PGCD}(24, 36) = $", "choices": ["6", "12", "72", "4"], "answer": 1, "explain": "$24 = 2^3\\times3$ et $36 = 2^2\\times3^2$. PGCD $= 2^2\\times3 = 12$." },
+      { "level": 2, "q": "$\\text{PPCM}(6, 8) = $", "choices": ["48", "2", "24", "14"], "answer": 2, "explain": "$6 = 2\\times3$, $8 = 2^3$. PPCM $= 2^3\\times3 = 24$." },
+      { "level": 2, "q": "La somme d'un nombre pair et d'un nombre impair est :", "choices": ["toujours paire", "toujours impaire", "parfois paire", "toujours premier"], "answer": 1, "explain": "$2k + (2m+1) = 2(k+m)+1$ : c'est un nombre impair." },
+      { "level": 3, "q": "Si $\\text{PGCD}(a,b) = 6$ et $a\\times b = 432$, alors $\\text{PPCM}(a,b) = $", "choices": ["72", "426", "2592", "36"], "answer": 0, "explain": "PGCD × PPCM $= a\\times b$, donc PPCM $= 432 \\div 6 = 72$." },
+      { "level": 3, "q": "Quels nombres sont premiers entre eux ?", "choices": ["12 et 18", "15 et 28", "14 et 21", "9 et 6"], "answer": 1, "explain": "$15 = 3\\times5$ et $28 = 2^2\\times7$ n'ont aucun facteur commun : PGCD $= 1$." }
+    ],
+    "cards": [
+      { "front": "Définition d'un nombre pair", "back": "$n = 2k$ avec $k$ entier." },
+      { "front": "Définition d'un nombre impair", "back": "$n = 2k+1$ avec $k$ entier." },
+      { "front": "Critère de divisibilité par 3", "back": "La somme des chiffres est divisible par 3." },
+      { "front": "Critère de divisibilité par 4", "back": "Le nombre formé par les deux derniers chiffres est divisible par 4." },
+      { "front": "Qu'est-ce qu'un nombre premier ?", "back": "Un entier qui a exactement deux diviseurs : 1 et lui-même." },
+      { "front": "Les nombres premiers inférieurs à 30", "back": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29" },
+      { "front": "Comment calculer le PGCD avec les décompositions ?", "back": "Facteurs communs, avec le plus petit exposant." },
+      { "front": "Comment calculer le PPCM avec les décompositions ?", "back": "Tous les facteurs, avec le plus grand exposant." },
+      { "front": "Lien entre PGCD et PPCM", "back": "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$" },
+      { "front": "Que veut dire « premiers entre eux » ?", "back": "$\\text{PGCD}(a,b) = 1$" }
+    ],
+    "summary": [
+      "Pair : $n = 2k$. Impair : $n = 2k+1$.",
+      "$b \\mid a \\iff a = k\\times b$.",
+      "Divisibilité : par 2, 5, 10 → dernier chiffre ; par 4 → deux derniers chiffres ; par 3, 9 → somme des chiffres.",
+      "Premier : exactement deux diviseurs (1 n'est pas premier).",
+      "Tout entier $\\ge 2$ = produit unique de nombres premiers.",
+      "PGCD : facteurs communs, plus petit exposant. PPCM : tous les facteurs, plus grand exposant.",
+      "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$."
+    ]
+  },
+  "ar": {
+    "title": "الأعداد الصحيحة الطبيعية ومبادئ في الحسابيات",
+    "hook": "لماذا يمكن تقسيم علبة من 12 بيضة بالتساوي على 2 أو 3 أو 4 أو 6 أشخاص؟ لأن للعدد 12 قواسم كثيرة. في هذا الدرس ستتعلم القواسم والمضاعفات والأعداد الأولية.",
+    "objectives": [
+      "التعرف على عدد زوجي أو فردي والبرهنة على ذلك.",
+      "إيجاد مضاعفات وقواسم عدد.",
+      "استعمال مصاديق القابلية للقسمة على 2 و3 و4 و5 و9 و10.",
+      "التعرف على عدد أولي.",
+      "تفكيك عدد إلى جداء عوامل أولية.",
+      "حساب PGCD و PPCM لعددين."
+    ],
+    "prerequisites": [
+      "جداول الضرب.",
+      "القسمة الإقليدية (الخارج والباقي).",
+      "القوى: $2^3 = 2\\times2\\times2 = 8$."
+    ],
+    "lesson": [
+      {
+        "title": "المجموعة ℕ",
+        "body": "<p>مجموعة <b>الأعداد الصحيحة الطبيعية</b> هي $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$. إنها الأعداد التي نستعملها للعد.</p><p>مجموع وجداء عددين صحيحين طبيعيين هو عدد صحيح طبيعي. لكن الفرق ليس دائما كذلك: $3 - 5 \\notin \\mathbb{N}$.</p>",
+        "key": "$\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$",
+        "check": { "q": "هل العدد $7 - 9$ ينتمي إلى $\\mathbb{N}$؟", "a": "لا، لأن $7 - 9 = -2$ عدد سالب." }
+      },
+      {
+        "title": "الأعداد الزوجية والأعداد الفردية",
+        "body": "<p>نقول إن العدد $n$ <b>زوجي</b> إذا وُجد عدد صحيح طبيعي $k$ بحيث $n = 2k$. مثال: $14 = 2\\times7$.</p><p>نقول إن العدد $n$ <b>فردي</b> إذا وُجد عدد صحيح طبيعي $k$ بحيث $n = 2k+1$. مثال: $15 = 2\\times7+1$.</p><p>قواعد مفيدة: زوجي + زوجي = زوجي؛ فردي + فردي = زوجي؛ زوجي + فردي = فردي؛ يكون الجداء زوجيا إذا كان أحد عوامله زوجيا.</p>",
+        "key": "$n$ زوجي $\\iff n = 2k$ ؛ $n$ فردي $\\iff n = 2k+1$ (مع $k \\in \\mathbb{N}$)",
+        "check": { "q": "إذا كان $n$ عددا صحيحا طبيعيا، هل $n(n+1)$ زوجي؟", "a": "نعم. $n$ و $n+1$ عددان متتابعان، إذن أحدهما زوجي، والجداء زوجي." }
+      },
+      {
+        "title": "المضاعفات والقواسم",
+        "body": "<p>نقول إن $a$ <b>مضاعف</b> للعدد $b$ (أو إن $b$ <b>يقسم</b> $a$) إذا وُجد عدد صحيح طبيعي $k$ بحيث $a = k\\times b$. نكتب $b \\mid a$.</p><p>مثال: $36 = 4\\times9$، إذن 4 يقسم 36، و 36 مضاعف للعدد 4.</p><p>لإيجاد جميع قواسم عدد، نبحث عن الجداءات التي تعطي هذا العدد: $36 = 1\\times36 = 2\\times18 = 3\\times12 = 4\\times9 = 6\\times6$. قواسم 36 هي: 1، 2، 3، 4، 6، 9، 12، 18، 36.</p>",
+        "key": "$b \\mid a \\iff a = k\\times b$ مع $k \\in \\mathbb{N}$",
+        "check": { "q": "أعط جميع قواسم العدد 20.", "a": "1، 2، 4، 5، 10، 20." }
+      },
+      {
+        "title": "مصاديق القابلية للقسمة",
+        "body": "<ul><li>على <b>2</b>: رقم الوحدات هو 0 أو 2 أو 4 أو 6 أو 8.</li><li>على <b>5</b>: رقم الوحدات هو 0 أو 5.</li><li>على <b>10</b>: رقم الوحدات هو 0.</li><li>على <b>4</b>: العدد المكون من الرقمين الأخيرين يقبل القسمة على 4.</li><li>على <b>3</b>: مجموع الأرقام يقبل القسمة على 3.</li><li>على <b>9</b>: مجموع الأرقام يقبل القسمة على 9.</li></ul><p>مثال: بالنسبة للعدد 4518، مجموع الأرقام هو $4+5+1+8 = 18$. إذن 4518 يقبل القسمة على 3 وعلى 9.</p>",
+        "key": "على 3 أو 9: مجموع الأرقام. على 4: الرقمان الأخيران.",
+        "check": { "q": "هل العدد 1236 يقبل القسمة على 4؟", "a": "نعم، لأن 36 يقبل القسمة على 4." }
+      },
+      {
+        "title": "الأعداد الأولية",
+        "body": "<p>العدد <b>الأولي</b> هو عدد صحيح طبيعي له <b>قاسمان فقط</b>: 1 والعدد نفسه.</p><p>أول الأعداد الأولية: 2، 3، 5، 7، 11، 13، 17، 19، 23، 29، …</p><p>انتبه: العدد 1 ليس أوليا (له قاسم واحد فقط). العدد 2 هو العدد الأولي الزوجي الوحيد.</p><p>لمعرفة هل $n$ أولي، نجرب القسمة على الأعداد الأولية $p$ التي تحقق $p^2 \\le n$. إذا لم يقسم أي منها $n$، فإن $n$ أولي.</p>",
+        "key": "$p$ أولي $\\iff$ قاسماه الوحيدان هما 1 و $p$ (مع $p \\ne 1$)",
+        "check": { "q": "هل العدد 91 أولي؟", "a": "لا: $91 = 7\\times13$." }
+      },
+      {
+        "title": "التفكيك إلى جداء عوامل أولية",
+        "body": "<p>كل عدد صحيح طبيعي $n \\ge 2$ يُكتب بطريقة وحيدة على شكل جداء أعداد أولية.</p><p>الطريقة: نقسم على 2 ما دام ذلك ممكنا، ثم على 3، ثم على 5، وهكذا.</p><p>مثال: $360 = 2\\times180 = 2\\times2\\times90 = 2\\times2\\times2\\times45 = 2^3\\times45 = 2^3\\times3^2\\times5$.</p>",
+        "key": "$360 = 2^3\\times3^2\\times5$",
+        "check": { "q": "فكك العدد 84.", "a": "$84 = 2^2\\times3\\times7$." }
+      },
+      {
+        "title": "PGCD و PPCM",
+        "body": "<p><b>PGCD</b> للعددين $a$ و $b$ هو أكبر قاسم مشترك لهما. <b>PPCM</b> هو أصغر مضاعف مشترك غير منعدم.</p><p>باستعمال التفكيك:</p><ul><li>PGCD: نأخذ العوامل <b>المشتركة</b> بأصغر أُس.</li><li>PPCM: نأخذ <b>جميع</b> العوامل بأكبر أُس.</li></ul><p>مثال: $60 = 2^2\\times3\\times5$ و $72 = 2^3\\times3^2$. إذن $\\text{PGCD}(60,72) = 2^2\\times3 = 12$ و $\\text{PPCM}(60,72) = 2^3\\times3^2\\times5 = 360$.</p><p>خاصية: $\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$. تحقق: $12\\times360 = 4320 = 60\\times72$.</p><p>إذا كان $\\text{PGCD}(a,b) = 1$، نقول إن $a$ و $b$ <b>أوليان فيما بينهما</b>.</p>",
+        "key": "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$",
+        "check": { "q": "احسب $\\text{PGCD}(18, 24)$.", "a": "$18 = 2\\times3^2$ و $24 = 2^3\\times3$، إذن PGCD $= 2\\times3 = 6$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "البرهنة على أن مجموعا زوجي",
+        "problem": "بيّن أن مجموع عددين فرديين هو عدد زوجي.",
+        "steps": [
+          { "do": "نكتب العددين الفرديين: $a = 2k+1$ و $b = 2m+1$، مع $k, m \\in \\mathbb{N}$.", "why": "هذا هو تعريف العدد الفردي." },
+          { "do": "نحسب: $a + b = 2k+1+2m+1 = 2k+2m+2$.", "why": "نجمع الحدود." },
+          { "do": "نعمل العدد 2: $a + b = 2(k+m+1)$.", "why": "نريد الشكل $2\\times$(عدد صحيح)." },
+          { "do": "$k+m+1$ عدد صحيح طبيعي، إذن $a+b$ زوجي.", "why": "هذا هو تعريف العدد الزوجي." }
+        ],
+        "answer": "$a+b = 2(k+m+1)$ عدد زوجي."
+      },
+      {
+        "title": "التفكيك وحساب PGCD",
+        "problem": "احسب $\\text{PGCD}(84, 126)$ و $\\text{PPCM}(84, 126)$.",
+        "steps": [
+          { "do": "$84 = 2^2\\times3\\times7$.", "why": "نقسم على 2 ثم 2 ثم 3، ويبقى 7 وهو أولي." },
+          { "do": "$126 = 2\\times3^2\\times7$.", "why": "نقسم على 2 ثم 3 ثم 3، ويبقى 7." },
+          { "do": "PGCD: العوامل المشتركة بأصغر أس: $2\\times3\\times7 = 42$.", "why": "العوامل 2 و 3 و 7 موجودة في التفكيكين." },
+          { "do": "PPCM: جميع العوامل بأكبر أس: $2^2\\times3^2\\times7 = 252$.", "why": "نحتفظ بأكبر أس لكل عامل." },
+          { "do": "تحقق: $42\\times252 = 10584 = 84\\times126$.", "why": "نستعمل الخاصية PGCD × PPCM $= a\\times b$." }
+        ],
+        "answer": "$\\text{PGCD} = 42$ و $\\text{PPCM} = 252$."
+      },
+      {
+        "title": "هل العدد أولي؟",
+        "problem": "هل العدد 127 أولي؟",
+        "steps": [
+          { "do": "نبحث عن الأعداد الأولية $p$ التي تحقق $p^2 \\le 127$: 2، 3، 5، 7، 11 (لأن $11^2 = 121$ و $13^2 = 169$).", "why": "لو كان للعدد 127 قاسم، لكان له قاسم أصغر من $\\sqrt{127}$." },
+          { "do": "127 فردي، إذن لا يقبل القسمة على 2. مجموع أرقامه $= 10$، إذن لا يقبل القسمة على 3. لا ينتهي بـ 0 أو 5، إذن لا يقبل القسمة على 5.", "why": "نستعمل مصاديق القابلية للقسمة." },
+          { "do": "$127 = 7\\times18 + 1$ و $127 = 11\\times11 + 6$.", "why": "البواقي غير منعدمة." },
+          { "do": "لا يوجد عدد أولي مُجرَّب يقسم 127.", "why": "جربنا جميع الأعداد الممكنة." }
+        ],
+        "answer": "العدد 127 أولي."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "العدد 1 أولي.", "right": "العدد 1 ليس أوليا.", "why": "العدد الأولي له قاسمان بالضبط، و 1 له قاسم واحد فقط." },
+      { "wrong": "لحساب PGCD نأخذ جميع العوامل.", "right": "لحساب PGCD نأخذ العوامل المشتركة فقط بأصغر أس.", "why": "جميع العوامل بأكبر أس تعطي PPCM." },
+      { "wrong": "21 أولي لأنه فردي.", "right": "$21 = 3\\times7$، إذن ليس أوليا.", "why": "كون العدد فرديا لا يعني أنه أولي." }
+    ],
+    "practice": [
+      { "level": 1, "q": "أعط جميع قواسم العدد 48.", "hints": ["ابحث عن الجداءات: $1\\times48$، $2\\times24$، …"], "answer": "1، 2، 3، 4، 6، 8، 12، 16، 24، 48." },
+      { "level": 1, "q": "من بين الأعداد 135 و 246 و 1020 و 3333، أيها يقبل القسمة على 3؟ وأيها على 5؟", "hints": ["بالنسبة لـ 3: اجمع الأرقام.", "بالنسبة لـ 5: انظر إلى الرقم الأخير."], "answer": "على 3: 135 و 246 و 1020 و 3333. على 5: 135 و 1020." },
+      { "level": 2, "q": "فكك العدد 540 إلى جداء عوامل أولية.", "hints": ["ابدأ بالقسمة على 2 أكبر عدد ممكن من المرات.", "$540 = 2\\times270 = 2^2\\times135$."], "answer": "$540 = 2^2\\times3^3\\times5$." },
+      { "level": 2, "q": "احسب $\\text{PGCD}(150, 210)$ و $\\text{PPCM}(150, 210)$.", "hints": ["$150 = 2\\times3\\times5^2$.", "$210 = 2\\times3\\times5\\times7$."], "answer": "PGCD $= 30$ و PPCM $= 1050$." },
+      { "level": 3, "q": "بيّن أنه لكل عدد صحيح طبيعي $n$، العدد $n^2 + n$ زوجي.", "hints": ["عمّل: $n^2 + n = n(n+1)$.", "من بين عددين متتابعين، أحدهما زوجي."], "answer": "$n^2+n = n(n+1)$ جداء عددين متتابعين. أحدهما زوجي، إذن الجداء زوجي." },
+      { "level": 3, "q": "نريد صنع باقات متماثلة بـ 84 وردة و 126 زهرة توليب، باستعمال جميع الأزهار. ما أكبر عدد ممكن من الباقات؟", "hints": ["عدد الباقات يجب أن يقسم 84 و 126.", "نبحث عن أكبر قاسم مشترك."], "answer": "$\\text{PGCD}(84,126) = 42$ باقة، في كل واحدة 2 وردتان و 3 زهرات توليب." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "أي من هذه الأعداد أولي؟", "choices": ["21", "27", "29", "33"], "answer": 2, "explain": "للعدد 29 قاسمان فقط: 1 و 29. أما الباقي: $21 = 3\\times7$، $27 = 3^3$، $33 = 3\\times11$." },
+      { "level": 1, "q": "العدد 2358 يقبل القسمة على:", "choices": ["5", "9", "10", "4"], "answer": 1, "explain": "مجموع الأرقام هو $2+3+5+8 = 18$، وهو يقبل القسمة على 9." },
+      { "level": 1, "q": "إذا كان $n$ فرديا، فإنه يُكتب:", "choices": ["$2k$", "$2k+1$", "$k+2$", "$k^2$"], "answer": 1, "explain": "حسب التعريف، العدد الفردي يُكتب $2k+1$ مع $k$ عدد صحيح." },
+      { "level": 1, "q": "كم عدد قواسم العدد 12؟", "choices": ["4", "5", "6", "12"], "answer": 2, "explain": "قواسم 12 هي 1، 2، 3، 4، 6، 12: عددها 6." },
+      { "level": 2, "q": "تفكيك العدد 72 إلى جداء عوامل أولية هو:", "choices": ["$2^2\\times3^3$", "$2^3\\times3^2$", "$8\\times9$", "$2\\times36$"], "answer": 1, "explain": "$72 = 8\\times9 = 2^3\\times3^2$. الكتابة $8\\times9$ ليست تفكيكا إلى عوامل أولية." },
+      { "level": 2, "q": "$\\text{PGCD}(24, 36) = $", "choices": ["6", "12", "72", "4"], "answer": 1, "explain": "$24 = 2^3\\times3$ و $36 = 2^2\\times3^2$. إذن PGCD $= 2^2\\times3 = 12$." },
+      { "level": 2, "q": "$\\text{PPCM}(6, 8) = $", "choices": ["48", "2", "24", "14"], "answer": 2, "explain": "$6 = 2\\times3$ و $8 = 2^3$. إذن PPCM $= 2^3\\times3 = 24$." },
+      { "level": 2, "q": "مجموع عدد زوجي وعدد فردي هو:", "choices": ["زوجي دائما", "فردي دائما", "زوجي أحيانا", "أولي دائما"], "answer": 1, "explain": "$2k + (2m+1) = 2(k+m)+1$: إنه عدد فردي." },
+      { "level": 3, "q": "إذا كان $\\text{PGCD}(a,b) = 6$ و $a\\times b = 432$، فإن $\\text{PPCM}(a,b) = $", "choices": ["72", "426", "2592", "36"], "answer": 0, "explain": "PGCD × PPCM $= a\\times b$، إذن PPCM $= 432 \\div 6 = 72$." },
+      { "level": 3, "q": "أي عددين أوليان فيما بينهما؟", "choices": ["12 و 18", "15 و 28", "14 و 21", "9 و 6"], "answer": 1, "explain": "$15 = 3\\times5$ و $28 = 2^2\\times7$ ليس لهما أي عامل مشترك: PGCD $= 1$." }
+    ],
+    "cards": [
+      { "front": "تعريف العدد الزوجي", "back": "$n = 2k$ مع $k$ عدد صحيح." },
+      { "front": "تعريف العدد الفردي", "back": "$n = 2k+1$ مع $k$ عدد صحيح." },
+      { "front": "مصداق القابلية للقسمة على 3", "back": "مجموع الأرقام يقبل القسمة على 3." },
+      { "front": "مصداق القابلية للقسمة على 4", "back": "العدد المكون من الرقمين الأخيرين يقبل القسمة على 4." },
+      { "front": "ما هو العدد الأولي؟", "back": "عدد صحيح طبيعي له قاسمان بالضبط: 1 والعدد نفسه." },
+      { "front": "الأعداد الأولية الأصغر من 30", "back": "2، 3، 5، 7، 11، 13، 17، 19، 23، 29" },
+      { "front": "كيف نحسب PGCD باستعمال التفكيك؟", "back": "العوامل المشتركة بأصغر أس." },
+      { "front": "كيف نحسب PPCM باستعمال التفكيك؟", "back": "جميع العوامل بأكبر أس." },
+      { "front": "العلاقة بين PGCD و PPCM", "back": "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$" },
+      { "front": "ماذا يعني «أوليان فيما بينهما»؟", "back": "$\\text{PGCD}(a,b) = 1$" }
+    ],
+    "summary": [
+      "زوجي: $n = 2k$. فردي: $n = 2k+1$.",
+      "$b \\mid a \\iff a = k\\times b$.",
+      "القابلية للقسمة: على 2 و 5 و 10 ← الرقم الأخير؛ على 4 ← الرقمان الأخيران؛ على 3 و 9 ← مجموع الأرقام.",
+      "الأولي: له قاسمان بالضبط (1 ليس أوليا).",
+      "كل عدد $\\ge 2$ = جداء وحيد لأعداد أولية.",
+      "PGCD: العوامل المشتركة بأصغر أس. PPCM: جميع العوامل بأكبر أس.",
+      "$\\text{PGCD}(a,b)\\times\\text{PPCM}(a,b) = a\\times b$."
+    ]
+  }
+}

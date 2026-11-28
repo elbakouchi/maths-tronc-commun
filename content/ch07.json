@@ -1,0 +1,299 @@
+{
+  "id": "ch07",
+  "section": 8,
+  "semester": 1,
+  "weeks": 1,
+  "icon": "📐",
+  "fr": {
+    "title": "Projection dans le plan",
+    "hook": "En fin d'après-midi, le soleil envoie des rayons parallèles. Un bâton planté dans le sol fait une ombre. L'ombre d'un objet sur le sol, c'est sa projection sur le sol, parallèlement aux rayons du soleil. Ce chapitre étudie ce que l'ombre garde et ce qu'elle perd.",
+    "objectives": [
+      "Construire le projeté d'un point sur une droite parallèlement à une direction donnée.",
+      "Reconnaître et construire une projection orthogonale.",
+      "Utiliser la conservation du milieu par projection.",
+      "Utiliser la conservation des rapports et le théorème de Thalès.",
+      "Projeter des vecteurs : si $\\overrightarrow{CD} = k\\overrightarrow{AB}$, alors $\\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$."
+    ],
+    "prerequisites": [
+      "Les droites parallèles et les droites perpendiculaires.",
+      "Le milieu d'un segment et la relation de Chasles.",
+      "Les vecteurs colinéaires : $\\overrightarrow{AC} = k\\overrightarrow{AB}$.",
+      "La règle de trois : si $\\dfrac{x}{6} = \\dfrac{2}{3}$, alors $x = 4$."
+    ],
+    "lesson": [
+      {
+        "title": "Projection sur une droite parallèlement à une autre",
+        "body": "<p>Soit $(D)$ et $(\\Delta)$ deux droites <b>sécantes</b> du plan, et $M$ un point.</p><p>On trace la droite qui passe par $M$ et qui est <b>parallèle à $(\\Delta)$</b>. Elle coupe $(D)$ en un point $M'$.</p><p>Le point $M'$ s'appelle le <b>projeté</b> de $M$ sur $(D)$ parallèlement à $(\\Delta)$.</p><ul><li>$(D)$ est la droite sur laquelle on projette (comme le sol).</li><li>$(\\Delta)$ donne la direction de projection (comme les rayons du soleil).</li></ul><p>Cas particulier : si $M$ est déjà sur $(D)$, alors $M' = M$.</p><p>Attention : si $(D)$ et $(\\Delta)$ étaient parallèles, la parallèle à $(\\Delta)$ passant par $M$ ne couperait pas $(D)$. C'est pour cela qu'on les veut sécantes.</p>",
+        "key": "$M'$ = intersection de $(D)$ avec la parallèle à $(\\Delta)$ passant par $M$.",
+        "check": { "q": "Quel est le projeté d'un point $A$ qui appartient à $(D)$ ?", "a": "C'est $A$ lui-même." }
+      },
+      {
+        "title": "Projection orthogonale",
+        "body": "<p>Quand la direction $(\\Delta)$ est <b>perpendiculaire</b> à $(D)$, on parle de <b>projection orthogonale</b> sur $(D)$.</p><p>Le projeté orthogonal $H$ de $M$ sur $(D)$ est le pied de la perpendiculaire à $(D)$ passant par $M$. On a $(MH) \\perp (D)$.</p><p>La distance $MH$ est la <b>distance du point $M$ à la droite $(D)$</b>. C'est la plus petite distance entre $M$ et un point de $(D)$.</p><p>Exemple : $ABCD$ est un rectangle. Le côté $[BC]$ est perpendiculaire à $(AB)$. Donc le projeté orthogonal de $C$ sur $(AB)$ est $B$.</p>",
+        "key": "Projection orthogonale : $(\\Delta) \\perp (D)$ ; $MH$ = distance de $M$ à $(D)$.",
+        "check": { "q": "$ABCD$ est un rectangle. Quel est le projeté orthogonal de $D$ sur $(AB)$ ?", "a": "$A$, car $(AD) \\perp (AB)$." }
+      },
+      {
+        "title": "La projection conserve le milieu",
+        "body": "<p>Soit $A'$, $B'$ et $I'$ les projetés de $A$, $B$ et $I$ (sur la même droite et selon la même direction).</p><p><b>Propriété</b> : si $I$ est le milieu de $[AB]$, alors $I'$ est le milieu de $[A'B']$.</p><p>Exemple : sur une droite $(D)$ graduée, $A'$ a pour abscisse $1$ et $B'$ a pour abscisse $7$. Le projeté du milieu de $[AB]$ a pour abscisse $\\dfrac{1 + 7}{2} = 4$.</p>",
+        "key": "$I$ milieu de $[AB] \\Rightarrow I'$ milieu de $[A'B']$",
+        "check": { "q": "$A'$ et $B'$ ont pour abscisses $-3$ et $5$. Quelle est l'abscisse de $I'$, projeté du milieu $I$ de $[AB]$ ?", "a": "$\\dfrac{-3 + 5}{2} = 1$." }
+      },
+      {
+        "title": "Conservation des rapports et théorème de Thalès",
+        "body": "<p><b>Propriété</b> : si $A$, $B$, $C$ sont alignés et $\\overrightarrow{AC} = k\\overrightarrow{AB}$, alors $\\overrightarrow{A'C'} = k\\overrightarrow{A'B'}$.</p><p>La projection garde donc le rapport des longueurs sur une même droite : $\\dfrac{A'C'}{A'B'} = \\dfrac{AC}{AB}$ (quand $A' \\neq B'$).</p><p><b>Théorème de Thalès</b> : $ABC$ est un triangle, $M \\in (AB)$ et $N \\in (AC)$. Si $(MN) \\parallel (BC)$, alors $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$.</p><p>Pourquoi ? On projette sur $(AC)$ parallèlement à $(BC)$ : $A$ va en $A$, $B$ va en $C$, et $M$ va en $N$ (car $(MN) \\parallel (BC)$). Le rapport $\\dfrac{AM}{AB}$ est conservé, donc il est égal à $\\dfrac{AN}{AC}$.</p><p><b>Réciproque</b> : si $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ et si les points $A, M, B$ et $A, N, C$ sont dans le même ordre, alors $(MN) \\parallel (BC)$.</p>",
+        "key": "$\\overrightarrow{AC} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{A'C'} = k\\overrightarrow{A'B'}$",
+        "check": { "q": "Dans le triangle $ABC$, $(MN) \\parallel (BC)$ avec $M \\in [AB]$, $N \\in [AC]$. $AB = 6$, $AM = 2$ et $AC = 9$. Calcule $AN$.", "a": "$\\dfrac{AN}{9} = \\dfrac{2}{6}$, donc $AN = 3$." }
+      },
+      {
+        "title": "Projection des vecteurs",
+        "body": "<p>La projection agit aussi sur les vecteurs. On note $A'$, $B'$, $C'$, $D'$ les projetés de $A$, $B$, $C$, $D$.</p><ul><li>Si $\\overrightarrow{AB} = \\overrightarrow{CD}$, alors $\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$.</li><li>Si $\\overrightarrow{CD} = k\\overrightarrow{AB}$, alors $\\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ (même si les quatre points ne sont pas alignés).</li><li>Le projeté de $\\overrightarrow{AB} + \\overrightarrow{BC}$ est $\\overrightarrow{A'B'} + \\overrightarrow{B'C'} = \\overrightarrow{A'C'}$.</li></ul><p>Exemple : $ABCD$ est un parallélogramme, donc $\\overrightarrow{AB} = \\overrightarrow{DC}$. Après projection : $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$.</p>",
+        "key": "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$",
+        "check": { "q": "On sait que $\\overrightarrow{EF} = -2\\overrightarrow{AB}$ et $A'B' = 3$. Que vaut $E'F'$ ?", "a": "$\\overrightarrow{E'F'} = -2\\overrightarrow{A'B'}$, donc $E'F' = 2 \\times 3 = 6$." }
+      },
+      {
+        "title": "Ce que la projection ne conserve pas",
+        "body": "<p>La projection garde les milieux, les rapports et l'égalité des vecteurs. Mais elle ne garde pas tout :</p><ul><li>Elle ne conserve pas les <b>longueurs</b> : en général $A'B' \\neq AB$.</li><li>Elle ne conserve pas les <b>angles</b>.</li><li>Si $(AB) \\parallel (\\Delta)$, alors $A' = B'$ : le segment est « écrasé » en un seul point.</li></ul><p>Pour une projection orthogonale, on a toujours $A'B' \\le AB$. Quand le soleil est juste au-dessus de nous (rayons verticaux), l'ombre d'un bâton penché est plus courte que le bâton.</p>",
+        "key": "Conservés : milieu, rapports, vecteurs égaux. Non conservés : longueurs, angles.",
+        "check": { "q": "Est-ce qu'on a toujours $A'B' = AB$ ?", "a": "Non. Les longueurs ne sont pas conservées en général. Seuls les rapports de longueurs sur une même droite (ou sur des droites parallèles) sont conservés." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Milieu et rapport sur une droite graduée",
+        "problem": "$(D)$ est une droite graduée. $A$, $B$, $C$ sont alignés, $I$ est le milieu de $[AB]$ et $\\overrightarrow{AC} = 3\\overrightarrow{AB}$. Les projetés $A'$ et $B'$ ont pour abscisses $1$ et $3$. Trouve les abscisses de $I'$ et $C'$.",
+        "steps": [
+          { "do": "$I'$ est le milieu de $[A'B']$, donc son abscisse est $\\dfrac{1 + 3}{2} = 2$.", "why": "La projection conserve le milieu." },
+          { "do": "$\\overrightarrow{A'C'} = 3\\overrightarrow{A'B'}$.", "why": "La projection conserve le coefficient $k = 3$." },
+          { "do": "$\\overrightarrow{A'B'}$ correspond à $3 - 1 = 2$, donc $\\overrightarrow{A'C'}$ correspond à $3 \\times 2 = 6$.", "why": "Sur une droite graduée, un vecteur se lit par la différence des abscisses." },
+          { "do": "L'abscisse de $C'$ est $1 + 6 = 7$.", "why": "Je pars de $A'$ et j'avance de 6." }
+        ],
+        "answer": "$I'$ a pour abscisse $2$ et $C'$ a pour abscisse $7$."
+      },
+      {
+        "title": "Calculer des longueurs avec Thalès",
+        "problem": "$ABC$ est un triangle avec $AB = 8$, $AC = 6$, $BC = 10$. $M$ est sur $[AB]$ avec $AM = 2$. La parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$. Calcule $AN$ et $MN$.",
+        "steps": [
+          { "do": "On projette sur $(AC)$ parallèlement à $(BC)$ : $A \\mapsto A$, $B \\mapsto C$, $M \\mapsto N$.", "why": "$(MN) \\parallel (BC)$, donc $N$ est le projeté de $M$." },
+          { "do": "$\\dfrac{AN}{AC} = \\dfrac{AM}{AB} = \\dfrac{2}{8} = \\dfrac{1}{4}$.", "why": "La projection conserve le rapport (théorème de Thalès)." },
+          { "do": "$AN = \\dfrac{1}{4} \\times 6 = 1{,}5$.", "why": "Je multiplie $AC$ par le rapport." },
+          { "do": "$\\dfrac{MN}{BC} = \\dfrac{1}{4}$, donc $MN = \\dfrac{1}{4} \\times 10 = 2{,}5$.", "why": "Thalès donne aussi le rapport des côtés parallèles." }
+        ],
+        "answer": "$AN = 1{,}5$ et $MN = 2{,}5$."
+      },
+      {
+        "title": "Montrer un parallélisme avec la réciproque de Thalès",
+        "problem": "$ABC$ est un triangle. $E \\in [AB]$ et $F \\in [AC]$, avec $AB = 5$, $AE = 3$, $AC = 8$ et $AF = 4{,}8$. Les droites $(EF)$ et $(BC)$ sont-elles parallèles ?",
+        "steps": [
+          { "do": "$\\dfrac{AE}{AB} = \\dfrac{3}{5} = 0{,}6$.", "why": "Je calcule le premier rapport." },
+          { "do": "$\\dfrac{AF}{AC} = \\dfrac{4{,}8}{8} = 0{,}6$.", "why": "Je calcule le second rapport." },
+          { "do": "Les rapports sont égaux, et $E$, $F$ sont sur les segments $[AB]$ et $[AC]$ : les points sont dans le même ordre.", "why": "Ce sont les deux conditions de la réciproque." }
+        ],
+        "answer": "Oui, $(EF) \\parallel (BC)$ d'après la réciproque du théorème de Thalès."
+      },
+      {
+        "title": "Projection orthogonale dans un rectangle",
+        "problem": "$ABCD$ est un rectangle : $A$ en bas à gauche, $B$ en bas à droite, $C$ en haut à droite, $D$ en haut à gauche. $AB = 6$ et $AD = 4$. $I$ est le milieu de $[CD]$. Trouve le projeté orthogonal $I'$ de $I$ sur $(AB)$ et la distance de $I$ à $(AB)$.",
+        "steps": [
+          { "do": "Le projeté orthogonal de $D$ sur $(AB)$ est $A$, et celui de $C$ est $B$.", "why": "Dans un rectangle, $(AD)$ et $(BC)$ sont perpendiculaires à $(AB)$." },
+          { "do": "$I$ est le milieu de $[CD]$, donc $I'$ est le milieu de $[BA]$.", "why": "La projection conserve le milieu." },
+          { "do": "$II' = AD = 4$.", "why": "$(II')$ est parallèle à $(AD)$, entre les deux côtés $[AB]$ et $[CD]$ du rectangle." }
+        ],
+        "answer": "$I'$ est le milieu de $[AB]$ (à 3 de $A$), et la distance de $I$ à $(AB)$ est $4$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "La projection conserve les longueurs : $A'B' = AB$.", "right": "En général $A'B' \\neq AB$. La projection conserve seulement les milieux et les rapports.", "why": "Une ombre peut être plus longue ou plus courte que l'objet." },
+      { "wrong": "On peut projeter sur $(D)$ parallèlement à une droite $(\\Delta)$ parallèle à $(D)$.", "right": "$(D)$ et $(\\Delta)$ doivent être sécantes.", "why": "Sinon la parallèle à $(\\Delta)$ passant par $M$ ne coupe jamais $(D)$." },
+      { "wrong": "Avec Thalès : $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$.", "right": "$\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ (ou bien $\\dfrac{AM}{MB} = \\dfrac{AN}{NC}$).", "why": "On doit comparer les mêmes morceaux sur les deux côtés : partie sur tout, ou partie sur partie." },
+      { "wrong": "Le projeté de $M$ sur $(D)$ parallèlement à $(\\Delta)$ est le point de $(D)$ le plus proche de $M$.", "right": "C'est vrai seulement pour la projection orthogonale.", "why": "Si $(\\Delta)$ n'est pas perpendiculaire à $(D)$, le chemin de $M$ à $M'$ est oblique, donc plus long que la perpendiculaire." }
+    ],
+    "practice": [
+      { "level": 1, "q": "$ABCD$ est un rectangle. Donne les projetés orthogonaux de $C$ et de $D$ sur la droite $(AB)$.", "hints": ["Dans un rectangle, $(BC) \\perp (AB)$ et $(AD) \\perp (AB)$."], "answer": "Le projeté de $C$ est $B$ et celui de $D$ est $A$." },
+      { "level": 1, "q": "Sur une droite graduée, $A'$ et $B'$ ont pour abscisses $2$ et $10$. $I$ est le milieu de $[AB]$. Donne l'abscisse de $I'$.", "hints": ["La projection conserve le milieu."], "answer": "$\\dfrac{2 + 10}{2} = 6$." },
+      { "level": 2, "q": "$A$, $B$, $C$ sont alignés et $\\overrightarrow{AC} = -2\\overrightarrow{AB}$. Sur une droite graduée, $A'$ a pour abscisse $1$ et $B'$ pour abscisse $4$. Trouve l'abscisse de $C'$.", "hints": ["$\\overrightarrow{A'C'} = -2\\overrightarrow{A'B'}$.", "$\\overrightarrow{A'B'}$ correspond à $4 - 1 = 3$."], "answer": "$\\overrightarrow{A'C'}$ correspond à $-2 \\times 3 = -6$. L'abscisse de $C'$ est $1 - 6 = -5$." },
+      { "level": 2, "q": "$ABC$ est un triangle, $AB = 10$ et $AC = 15$. $M \\in [AB]$ avec $AM = 4$. La parallèle à $(BC)$ passant par $M$ coupe $[AC]$ en $N$. Calcule $AN$ et $NC$.", "hints": ["Thalès : $\\dfrac{AN}{AC} = \\dfrac{AM}{AB}$.", "$\\dfrac{AM}{AB} = \\dfrac{4}{10} = 0{,}4$."], "answer": "$AN = 0{,}4 \\times 15 = 6$ et $NC = 15 - 6 = 9$." },
+      { "level": 3, "q": "$ABCD$ est un parallélogramme. On projette $A$, $B$, $C$, $D$ en $A'$, $B'$, $C'$, $D'$ sur une droite $(D)$ parallèlement à $(\\Delta)$. Montre que $\\overrightarrow{A'B'} + \\overrightarrow{A'D'} = \\overrightarrow{A'C'}$.", "hints": ["$ABCD$ parallélogramme donne $\\overrightarrow{AB} = \\overrightarrow{DC}$.", "Projette cette égalité, puis utilise Chasles."], "answer": "$\\overrightarrow{AB} = \\overrightarrow{DC}$, donc $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$. Alors $\\overrightarrow{A'B'} + \\overrightarrow{A'D'} = \\overrightarrow{A'D'} + \\overrightarrow{D'C'} = \\overrightarrow{A'C'}$." },
+      { "level": 3, "q": "$ABC$ est un triangle avec $AB = 9$, $AC = 12$ et $BC = 15$. $E \\in [AB]$ avec $AE = 3$, et $F \\in [AC]$ avec $AF = 4$. Montre que $(EF) \\parallel (BC)$, puis calcule $EF$.", "hints": ["Compare $\\dfrac{AE}{AB}$ et $\\dfrac{AF}{AC}$.", "Une fois le parallélisme prouvé, utilise Thalès : $\\dfrac{EF}{BC} = \\dfrac{AE}{AB}$."], "answer": "$\\dfrac{3}{9} = \\dfrac{4}{12} = \\dfrac{1}{3}$ et les points sont dans le même ordre, donc $(EF) \\parallel (BC)$. Puis $EF = \\dfrac{1}{3} \\times 15 = 5$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Le projeté d'un point $M$ de $(D)$ sur $(D)$ parallèlement à $(\\Delta)$ est :", "choices": ["$M$ lui-même", "un point de $(\\Delta)$", "il n'existe pas", "le point d'intersection de $(D)$ et $(\\Delta)$"], "answer": 0, "explain": "La parallèle à $(\\Delta)$ passant par $M$ coupe $(D)$ en $M$. Donc $M' = M$." },
+      { "level": 1, "q": "Pour projeter sur $(D)$ parallèlement à $(\\Delta)$, les droites $(D)$ et $(\\Delta)$ doivent être :", "choices": ["parallèles", "sécantes", "confondues", "parallèles et distinctes"], "answer": 1, "explain": "Il faut que la parallèle à $(\\Delta)$ coupe $(D)$, donc $(D)$ et $(\\Delta)$ sont sécantes." },
+      { "level": 1, "q": "Une projection est orthogonale quand $(\\Delta)$ est :", "choices": ["parallèle à $(D)$", "perpendiculaire à $(D)$", "quelconque", "confondue avec $(D)$"], "answer": 1, "explain": "« Orthogonal » veut dire « perpendiculaire »." },
+      { "level": 1, "q": "$I$ est le milieu de $[AB]$. $A'$ et $B'$ ont pour abscisses $0$ et $8$. L'abscisse de $I'$ est :", "choices": ["$8$", "$4$", "$0$", "$16$"], "answer": 1, "explain": "La projection conserve le milieu : $\\dfrac{0 + 8}{2} = 4$." },
+      { "level": 2, "q": "$ABCD$ est un rectangle. Le projeté orthogonal de $C$ sur la droite $(AD)$ est :", "choices": ["$A$", "$B$", "$C$", "$D$"], "answer": 3, "explain": "Dans un rectangle, $(CD) \\perp (AD)$. Donc le pied de la perpendiculaire issue de $C$ est $D$." },
+      { "level": 2, "q": "Si $A$, $B$, $C$ sont alignés et $\\overrightarrow{AC} = 3\\overrightarrow{AB}$, alors :", "choices": ["$\\overrightarrow{A'C'} = 3\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\dfrac{1}{3}\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = -3\\overrightarrow{A'B'}$"], "answer": 0, "explain": "La projection conserve le coefficient de colinéarité." },
+      { "level": 2, "q": "Si la droite $(AB)$ est parallèle à $(\\Delta)$, alors :", "choices": ["$A'B' = AB$", "$A'B' = 2AB$", "$A' = B'$", "$A'$ et $B'$ sont symétriques par rapport à $A$"], "answer": 2, "explain": "$A$ et $B$ sont sur la même parallèle à $(\\Delta)$. Cette droite coupe $(D)$ en un seul point." },
+      { "level": 2, "q": "Dans le triangle $ABC$, $(MN) \\parallel (BC)$, $M \\in [AB]$, $N \\in [AC]$, $AM = 3$, $AB = 12$, $AC = 8$. Alors $AN = $", "choices": ["$4$", "$32$", "$2$", "$6$"], "answer": 2, "explain": "$\\dfrac{AN}{8} = \\dfrac{3}{12} = \\dfrac{1}{4}$, donc $AN = 2$." },
+      { "level": 3, "q": "Quelle propriété n'est PAS conservée par une projection ?", "choices": ["le milieu", "la longueur", "le rapport de longueurs sur une même droite", "l'égalité de deux vecteurs"], "answer": 1, "explain": "En général $A'B' \\neq AB$. Les trois autres propriétés sont conservées." },
+      { "level": 3, "q": "$E \\in [AB]$, $F \\in [AC]$, $\\dfrac{AE}{AB} = \\dfrac{2}{5}$ et $\\dfrac{AF}{AC} = \\dfrac{4}{10}$. Alors :", "choices": ["$(EF) \\perp (BC)$", "$(EF)$ et $(BC)$ sont sécantes", "$EF = BC$", "$(EF) \\parallel (BC)$"], "answer": 3, "explain": "$\\dfrac{4}{10} = \\dfrac{2}{5}$ et les points sont dans le même ordre. La réciproque de Thalès donne $(EF) \\parallel (BC)$." },
+      { "level": 3, "q": "Si $\\overrightarrow{AB} = \\overrightarrow{CD}$, alors après projection :", "choices": ["$\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$", "$\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$", "$A'B' = AB$", "$A' = C'$"], "answer": 1, "explain": "La projection conserve l'égalité des vecteurs, dans le même ordre des lettres." },
+      { "level": 3, "q": "Pour une projection orthogonale sur $(D)$, on a toujours :", "choices": ["$A'B' \\le AB$", "$A'B' \\ge AB$", "$A'B' = AB$", "$A'B' = 2AB$"], "answer": 0, "explain": "Le projeté orthogonal ne peut pas allonger un segment. On a l'égalité seulement si $(AB) \\parallel (D)$." }
+    ],
+    "cards": [
+      { "front": "Projeté de $M$ sur $(D)$ parallèlement à $(\\Delta)$", "back": "Intersection de $(D)$ avec la parallèle à $(\\Delta)$ passant par $M$." },
+      { "front": "Condition sur $(D)$ et $(\\Delta)$", "back": "Elles doivent être sécantes." },
+      { "front": "Projeté d'un point de $(D)$", "back": "Le point lui-même." },
+      { "front": "Projection orthogonale", "back": "$(\\Delta) \\perp (D)$ ; le projeté est le pied de la perpendiculaire." },
+      { "front": "Projection et milieu", "back": "Le projeté du milieu de $[AB]$ est le milieu de $[A'B']$." },
+      { "front": "Projection et colinéarité", "back": "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$" },
+      { "front": "Théorème de Thalès", "back": "$(MN) \\parallel (BC) \\Rightarrow \\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$" },
+      { "front": "Réciproque de Thalès", "back": "$\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ et même ordre des points $\\Rightarrow (MN) \\parallel (BC)$" },
+      { "front": "Ce que la projection ne conserve pas", "back": "Les longueurs et les angles." }
+    ],
+    "summary": [
+      "Projeté de $M$ : intersection de $(D)$ avec la parallèle à $(\\Delta)$ passant par $M$ ; $(D)$ et $(\\Delta)$ sécantes.",
+      "Projection orthogonale : $(\\Delta) \\perp (D)$ ; $MH$ est la distance de $M$ à $(D)$.",
+      "La projection conserve le milieu.",
+      "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ ; en particulier les vecteurs égaux restent égaux.",
+      "Thalès est une conséquence de la conservation des rapports par projection.",
+      "La projection ne conserve ni les longueurs ni les angles."
+    ]
+  },
+  "ar": {
+    "title": "الإسقاط في المستوى",
+    "hook": "في آخر النهار، ترسل الشمس أشعة متوازية. عصا مغروسة في الأرض تعطي ظلا. ظل جسم على الأرض هو مسقطه على الأرض بتواز مع أشعة الشمس. يدرس هذا الدرس ما يحتفظ به الظل وما يضيعه.",
+    "objectives": [
+      "إنشاء مسقط نقطة على مستقيم بتواز مع اتجاه معلوم.",
+      "التعرف على الإسقاط العمودي وإنشاؤه.",
+      "استعمال الحفاظ على المنتصف بالإسقاط.",
+      "استعمال الحفاظ على النسب ومبرهنة طاليس.",
+      "إسقاط المتجهات: إذا كان $\\overrightarrow{CD} = k\\overrightarrow{AB}$، فإن $\\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$."
+    ],
+    "prerequisites": [
+      "المستقيمات المتوازية والمستقيمات المتعامدة.",
+      "منتصف قطعة وعلاقة شال.",
+      "المتجهتان المستقيميتان: $\\overrightarrow{AC} = k\\overrightarrow{AB}$.",
+      "التناسب: إذا كان $\\dfrac{x}{6} = \\dfrac{2}{3}$، فإن $x = 4$."
+    ],
+    "lesson": [
+      {
+        "title": "الإسقاط على مستقيم بتواز مع مستقيم آخر",
+        "body": "<p>ليكن $(D)$ و $(\\Delta)$ مستقيمين <b>متقاطعين</b> في المستوى، و $M$ نقطة.</p><p>نرسم المستقيم المار من $M$ و<b>الموازي لـ $(\\Delta)$</b>. إنه يقطع $(D)$ في نقطة $M'$.</p><p>النقطة $M'$ تسمى <b>مسقط</b> $M$ على $(D)$ بتواز مع $(\\Delta)$.</p><ul><li>$(D)$ هو المستقيم الذي نسقط عليه (مثل الأرض).</li><li>$(\\Delta)$ يعطي اتجاه الإسقاط (مثل أشعة الشمس).</li></ul><p>حالة خاصة: إذا كانت $M$ تنتمي إلى $(D)$، فإن $M' = M$.</p><p>انتبه: لو كان $(D)$ و $(\\Delta)$ متوازيين، فإن الموازي لـ $(\\Delta)$ المار من $M$ لن يقطع $(D)$. لهذا نريدهما متقاطعين.</p>",
+        "key": "$M'$ = تقاطع $(D)$ مع الموازي لـ $(\\Delta)$ المار من $M$.",
+        "check": { "q": "ما مسقط نقطة $A$ تنتمي إلى $(D)$؟", "a": "إنها النقطة $A$ نفسها." }
+      },
+      {
+        "title": "الإسقاط العمودي",
+        "body": "<p>عندما يكون الاتجاه $(\\Delta)$ <b>عموديا</b> على $(D)$، نتحدث عن <b>الإسقاط العمودي</b> على $(D)$.</p><p>المسقط العمودي $H$ للنقطة $M$ على $(D)$ هو موقع العمود على $(D)$ المار من $M$. لدينا $(MH) \\perp (D)$.</p><p>المسافة $MH$ هي <b>المسافة بين النقطة $M$ والمستقيم $(D)$</b>. إنها أصغر مسافة بين $M$ ونقطة من $(D)$.</p><p>مثال: $ABCD$ مستطيل. الضلع $[BC]$ عمودي على $(AB)$. إذن المسقط العمودي لـ $C$ على $(AB)$ هو $B$.</p>",
+        "key": "الإسقاط العمودي: $(\\Delta) \\perp (D)$ ؛ $MH$ = المسافة بين $M$ و $(D)$.",
+        "check": { "q": "$ABCD$ مستطيل. ما المسقط العمودي لـ $D$ على $(AB)$؟", "a": "$A$، لأن $(AD) \\perp (AB)$." }
+      },
+      {
+        "title": "الإسقاط يحافظ على المنتصف",
+        "body": "<p>لتكن $A'$ و $B'$ و $I'$ مساقط $A$ و $B$ و $I$ (على نفس المستقيم وحسب نفس الاتجاه).</p><p><b>خاصية</b>: إذا كانت $I$ منتصف $[AB]$، فإن $I'$ منتصف $[A'B']$.</p><p>مثال: على مستقيم مدرج $(D)$، أفصول $A'$ هو $1$ وأفصول $B'$ هو $7$. أفصول مسقط منتصف $[AB]$ هو $\\dfrac{1 + 7}{2} = 4$.</p>",
+        "key": "$I$ منتصف $[AB] \\Rightarrow I'$ منتصف $[A'B']$",
+        "check": { "q": "أفصولا $A'$ و $B'$ هما $-3$ و $5$. ما أفصول $I'$، مسقط منتصف $[AB]$؟", "a": "$\\dfrac{-3 + 5}{2} = 1$." }
+      },
+      {
+        "title": "الحفاظ على النسب ومبرهنة طاليس",
+        "body": "<p><b>خاصية</b>: إذا كانت $A$ و $B$ و $C$ مستقيمية و $\\overrightarrow{AC} = k\\overrightarrow{AB}$، فإن $\\overrightarrow{A'C'} = k\\overrightarrow{A'B'}$.</p><p>إذن الإسقاط يحافظ على نسبة الأطوال على نفس المستقيم: $\\dfrac{A'C'}{A'B'} = \\dfrac{AC}{AB}$ (عندما $A' \\neq B'$).</p><p><b>مبرهنة طاليس</b>: $ABC$ مثلث، $M \\in (AB)$ و $N \\in (AC)$. إذا كان $(MN) \\parallel (BC)$، فإن $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$.</p><p>لماذا؟ نسقط على $(AC)$ بتواز مع $(BC)$: مسقط $A$ هو $A$، ومسقط $B$ هو $C$، ومسقط $M$ هو $N$ (لأن $(MN) \\parallel (BC)$). النسبة $\\dfrac{AM}{AB}$ محفوظة، إذن تساوي $\\dfrac{AN}{AC}$.</p><p><b>المبرهنة العكسية</b>: إذا كان $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ وكانت النقط $A, M, B$ و $A, N, C$ بنفس الترتيب، فإن $(MN) \\parallel (BC)$.</p>",
+        "key": "$\\overrightarrow{AC} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{A'C'} = k\\overrightarrow{A'B'}$",
+        "check": { "q": "في المثلث $ABC$، $(MN) \\parallel (BC)$ مع $M \\in [AB]$ و $N \\in [AC]$. $AB = 6$ و $AM = 2$ و $AC = 9$. احسب $AN$.", "a": "$\\dfrac{AN}{9} = \\dfrac{2}{6}$، إذن $AN = 3$." }
+      },
+      {
+        "title": "إسقاط المتجهات",
+        "body": "<p>الإسقاط يؤثر أيضا على المتجهات. نرمز بـ $A'$ و $B'$ و $C'$ و $D'$ لمساقط $A$ و $B$ و $C$ و $D$.</p><ul><li>إذا كان $\\overrightarrow{AB} = \\overrightarrow{CD}$، فإن $\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$.</li><li>إذا كان $\\overrightarrow{CD} = k\\overrightarrow{AB}$، فإن $\\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ (حتى لو لم تكن النقط الأربع مستقيمية).</li><li>مسقط $\\overrightarrow{AB} + \\overrightarrow{BC}$ هو $\\overrightarrow{A'B'} + \\overrightarrow{B'C'} = \\overrightarrow{A'C'}$.</li></ul><p>مثال: $ABCD$ متوازي أضلاع، إذن $\\overrightarrow{AB} = \\overrightarrow{DC}$. بعد الإسقاط: $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$.</p>",
+        "key": "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$",
+        "check": { "q": "نعلم أن $\\overrightarrow{EF} = -2\\overrightarrow{AB}$ و $A'B' = 3$. كم يساوي $E'F'$؟", "a": "$\\overrightarrow{E'F'} = -2\\overrightarrow{A'B'}$، إذن $E'F' = 2 \\times 3 = 6$." }
+      },
+      {
+        "title": "ما لا يحافظ عليه الإسقاط",
+        "body": "<p>الإسقاط يحافظ على المنتصفات والنسب وتساوي المتجهات. لكنه لا يحافظ على كل شيء:</p><ul><li>لا يحافظ على <b>الأطوال</b>: بصفة عامة $A'B' \\neq AB$.</li><li>لا يحافظ على <b>الزوايا</b>.</li><li>إذا كان $(AB) \\parallel (\\Delta)$، فإن $A' = B'$: القطعة « تُسحق » في نقطة واحدة.</li></ul><p>في الإسقاط العمودي، لدينا دائما $A'B' \\le AB$. عندما تكون الشمس فوقنا تماما (أشعة عمودية على الأرض)، يكون ظل عصا مائلة أقصر من العصا.</p>",
+        "key": "ما يحفظ: المنتصف، النسب، المتجهات المتساوية. ما لا يحفظ: الأطوال، الزوايا.",
+        "check": { "q": "هل لدينا دائما $A'B' = AB$؟", "a": "لا. الأطوال لا تحفظ بصفة عامة. فقط نسب الأطوال على نفس المستقيم (أو على مستقيمات متوازية) هي التي تحفظ." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "المنتصف والنسبة على مستقيم مدرج",
+        "problem": "$(D)$ مستقيم مدرج. $A$ و $B$ و $C$ نقط مستقيمية، $I$ منتصف $[AB]$ و $\\overrightarrow{AC} = 3\\overrightarrow{AB}$. أفصولا المسقطين $A'$ و $B'$ هما $1$ و $3$. أوجد أفصولي $I'$ و $C'$.",
+        "steps": [
+          { "do": "$I'$ منتصف $[A'B']$، إذن أفصوله هو $\\dfrac{1 + 3}{2} = 2$.", "why": "الإسقاط يحافظ على المنتصف." },
+          { "do": "$\\overrightarrow{A'C'} = 3\\overrightarrow{A'B'}$.", "why": "الإسقاط يحافظ على المعامل $k = 3$." },
+          { "do": "$\\overrightarrow{A'B'}$ يوافق $3 - 1 = 2$، إذن $\\overrightarrow{A'C'}$ يوافق $3 \\times 2 = 6$.", "why": "على مستقيم مدرج، نقرأ المتجهة بفرق الأفاصيل." },
+          { "do": "أفصول $C'$ هو $1 + 6 = 7$.", "why": "أنطلق من $A'$ وأتقدم بـ 6." }
+        ],
+        "answer": "أفصول $I'$ هو $2$ وأفصول $C'$ هو $7$."
+      },
+      {
+        "title": "حساب أطوال باستعمال طاليس",
+        "problem": "$ABC$ مثلث بحيث $AB = 8$ و $AC = 6$ و $BC = 10$. $M$ نقطة من $[AB]$ بحيث $AM = 2$. الموازي لـ $(BC)$ المار من $M$ يقطع $[AC]$ في $N$. احسب $AN$ و $MN$.",
+        "steps": [
+          { "do": "نسقط على $(AC)$ بتواز مع $(BC)$: $A \\mapsto A$ و $B \\mapsto C$ و $M \\mapsto N$.", "why": "$(MN) \\parallel (BC)$، إذن $N$ هي مسقط $M$." },
+          { "do": "$\\dfrac{AN}{AC} = \\dfrac{AM}{AB} = \\dfrac{2}{8} = \\dfrac{1}{4}$.", "why": "الإسقاط يحافظ على النسبة (مبرهنة طاليس)." },
+          { "do": "$AN = \\dfrac{1}{4} \\times 6 = 1{,}5$.", "why": "أضرب $AC$ في النسبة." },
+          { "do": "$\\dfrac{MN}{BC} = \\dfrac{1}{4}$، إذن $MN = \\dfrac{1}{4} \\times 10 = 2{,}5$.", "why": "طاليس يعطي أيضا نسبة الضلعين المتوازيين." }
+        ],
+        "answer": "$AN = 1{,}5$ و $MN = 2{,}5$."
+      },
+      {
+        "title": "البرهنة على التوازي بالمبرهنة العكسية لطاليس",
+        "problem": "$ABC$ مثلث. $E \\in [AB]$ و $F \\in [AC]$، مع $AB = 5$ و $AE = 3$ و $AC = 8$ و $AF = 4{,}8$. هل المستقيمان $(EF)$ و $(BC)$ متوازيان؟",
+        "steps": [
+          { "do": "$\\dfrac{AE}{AB} = \\dfrac{3}{5} = 0{,}6$.", "why": "أحسب النسبة الأولى." },
+          { "do": "$\\dfrac{AF}{AC} = \\dfrac{4{,}8}{8} = 0{,}6$.", "why": "أحسب النسبة الثانية." },
+          { "do": "النسبتان متساويتان، و $E$ و $F$ على القطعتين $[AB]$ و $[AC]$: النقط بنفس الترتيب.", "why": "هذان هما شرطا المبرهنة العكسية." }
+        ],
+        "answer": "نعم، $(EF) \\parallel (BC)$ حسب المبرهنة العكسية لمبرهنة طاليس."
+      },
+      {
+        "title": "الإسقاط العمودي في مستطيل",
+        "problem": "$ABCD$ مستطيل: $A$ في الأسفل يسارا، $B$ في الأسفل يمينا، $C$ في الأعلى يمينا، $D$ في الأعلى يسارا. $AB = 6$ و $AD = 4$. $I$ منتصف $[CD]$. أوجد المسقط العمودي $I'$ للنقطة $I$ على $(AB)$، والمسافة بين $I$ و $(AB)$.",
+        "steps": [
+          { "do": "المسقط العمودي لـ $D$ على $(AB)$ هو $A$، ومسقط $C$ هو $B$.", "why": "في المستطيل، $(AD)$ و $(BC)$ عموديان على $(AB)$." },
+          { "do": "$I$ منتصف $[CD]$، إذن $I'$ منتصف $[BA]$.", "why": "الإسقاط يحافظ على المنتصف." },
+          { "do": "$II' = AD = 4$.", "why": "$(II')$ يوازي $(AD)$، بين الضلعين $[AB]$ و $[CD]$ للمستطيل." }
+        ],
+        "answer": "$I'$ منتصف $[AB]$ (على بعد 3 من $A$)، والمسافة بين $I$ و $(AB)$ هي $4$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "الإسقاط يحافظ على الأطوال: $A'B' = AB$.", "right": "بصفة عامة $A'B' \\neq AB$. الإسقاط يحافظ فقط على المنتصفات والنسب.", "why": "الظل قد يكون أطول أو أقصر من الجسم." },
+      { "wrong": "يمكن الإسقاط على $(D)$ بتواز مع مستقيم $(\\Delta)$ يوازي $(D)$.", "right": "يجب أن يكون $(D)$ و $(\\Delta)$ متقاطعين.", "why": "وإلا فإن الموازي لـ $(\\Delta)$ المار من $M$ لن يقطع $(D)$ أبدا." },
+      { "wrong": "في طاليس: $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$.", "right": "$\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ (أو $\\dfrac{AM}{MB} = \\dfrac{AN}{NC}$).", "why": "يجب مقارنة نفس الأجزاء على الضلعين: جزء على الكل، أو جزء على جزء." },
+      { "wrong": "مسقط $M$ على $(D)$ بتواز مع $(\\Delta)$ هو أقرب نقطة من $(D)$ إلى $M$.", "right": "هذا صحيح فقط في الإسقاط العمودي.", "why": "إذا لم يكن $(\\Delta)$ عموديا على $(D)$، فالطريق من $M$ إلى $M'$ مائل، إذن أطول من العمود." }
+    ],
+    "practice": [
+      { "level": 1, "q": "$ABCD$ مستطيل. أعط المسقطين العموديين لـ $C$ و $D$ على المستقيم $(AB)$.", "hints": ["في المستطيل، $(BC) \\perp (AB)$ و $(AD) \\perp (AB)$."], "answer": "مسقط $C$ هو $B$ ومسقط $D$ هو $A$." },
+      { "level": 1, "q": "على مستقيم مدرج، أفصولا $A'$ و $B'$ هما $2$ و $10$. $I$ منتصف $[AB]$. أعط أفصول $I'$.", "hints": ["الإسقاط يحافظ على المنتصف."], "answer": "$\\dfrac{2 + 10}{2} = 6$." },
+      { "level": 2, "q": "$A$ و $B$ و $C$ نقط مستقيمية و $\\overrightarrow{AC} = -2\\overrightarrow{AB}$. على مستقيم مدرج، أفصول $A'$ هو $1$ وأفصول $B'$ هو $4$. أوجد أفصول $C'$.", "hints": ["$\\overrightarrow{A'C'} = -2\\overrightarrow{A'B'}$.", "$\\overrightarrow{A'B'}$ يوافق $4 - 1 = 3$."], "answer": "$\\overrightarrow{A'C'}$ يوافق $-2 \\times 3 = -6$. أفصول $C'$ هو $1 - 6 = -5$." },
+      { "level": 2, "q": "$ABC$ مثلث، $AB = 10$ و $AC = 15$. $M \\in [AB]$ مع $AM = 4$. الموازي لـ $(BC)$ المار من $M$ يقطع $[AC]$ في $N$. احسب $AN$ و $NC$.", "hints": ["طاليس: $\\dfrac{AN}{AC} = \\dfrac{AM}{AB}$.", "$\\dfrac{AM}{AB} = \\dfrac{4}{10} = 0{,}4$."], "answer": "$AN = 0{,}4 \\times 15 = 6$ و $NC = 15 - 6 = 9$." },
+      { "level": 3, "q": "$ABCD$ متوازي أضلاع. نسقط $A$ و $B$ و $C$ و $D$ في $A'$ و $B'$ و $C'$ و $D'$ على مستقيم $(D)$ بتواز مع $(\\Delta)$. بين أن $\\overrightarrow{A'B'} + \\overrightarrow{A'D'} = \\overrightarrow{A'C'}$.", "hints": ["$ABCD$ متوازي أضلاع يعطي $\\overrightarrow{AB} = \\overrightarrow{DC}$.", "أسقط هذه المتساوية، ثم استعمل علاقة شال."], "answer": "$\\overrightarrow{AB} = \\overrightarrow{DC}$، إذن $\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$. ومنه $\\overrightarrow{A'B'} + \\overrightarrow{A'D'} = \\overrightarrow{A'D'} + \\overrightarrow{D'C'} = \\overrightarrow{A'C'}$." },
+      { "level": 3, "q": "$ABC$ مثلث بحيث $AB = 9$ و $AC = 12$ و $BC = 15$. $E \\in [AB]$ مع $AE = 3$، و $F \\in [AC]$ مع $AF = 4$. بين أن $(EF) \\parallel (BC)$، ثم احسب $EF$.", "hints": ["قارن $\\dfrac{AE}{AB}$ و $\\dfrac{AF}{AC}$.", "بعد إثبات التوازي، استعمل طاليس: $\\dfrac{EF}{BC} = \\dfrac{AE}{AB}$."], "answer": "$\\dfrac{3}{9} = \\dfrac{4}{12} = \\dfrac{1}{3}$ والنقط بنفس الترتيب، إذن $(EF) \\parallel (BC)$. ثم $EF = \\dfrac{1}{3} \\times 15 = 5$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "مسقط نقطة $M$ من $(D)$ على $(D)$ بتواز مع $(\\Delta)$ هو:", "choices": ["$M$ نفسها", "نقطة من $(\\Delta)$", "غير موجود", "نقطة تقاطع $(D)$ و $(\\Delta)$"], "answer": 0, "explain": "الموازي لـ $(\\Delta)$ المار من $M$ يقطع $(D)$ في $M$. إذن $M' = M$." },
+      { "level": 1, "q": "للإسقاط على $(D)$ بتواز مع $(\\Delta)$، يجب أن يكون $(D)$ و $(\\Delta)$:", "choices": ["متوازيين", "متقاطعين", "منطبقين", "متوازيين ومختلفين"], "answer": 1, "explain": "يجب أن يقطع الموازي لـ $(\\Delta)$ المستقيم $(D)$، إذن $(D)$ و $(\\Delta)$ متقاطعان." },
+      { "level": 1, "q": "يكون الإسقاط عموديا عندما يكون $(\\Delta)$:", "choices": ["موازيا لـ $(D)$", "عموديا على $(D)$", "كيفما كان", "منطبقا مع $(D)$"], "answer": 1, "explain": "« عمودي » يعني أن $(\\Delta) \\perp (D)$." },
+      { "level": 1, "q": "$I$ منتصف $[AB]$. أفصولا $A'$ و $B'$ هما $0$ و $8$. أفصول $I'$ هو:", "choices": ["$8$", "$4$", "$0$", "$16$"], "answer": 1, "explain": "الإسقاط يحافظ على المنتصف: $\\dfrac{0 + 8}{2} = 4$." },
+      { "level": 2, "q": "$ABCD$ مستطيل. المسقط العمودي لـ $C$ على المستقيم $(AD)$ هو:", "choices": ["$A$", "$B$", "$C$", "$D$"], "answer": 3, "explain": "في المستطيل، $(CD) \\perp (AD)$. إذن موقع العمود المار من $C$ هو $D$." },
+      { "level": 2, "q": "إذا كانت $A$ و $B$ و $C$ مستقيمية و $\\overrightarrow{AC} = 3\\overrightarrow{AB}$، فإن:", "choices": ["$\\overrightarrow{A'C'} = 3\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = \\dfrac{1}{3}\\overrightarrow{A'B'}$", "$\\overrightarrow{A'C'} = -3\\overrightarrow{A'B'}$"], "answer": 0, "explain": "الإسقاط يحافظ على معامل الاستقامية." },
+      { "level": 2, "q": "إذا كان المستقيم $(AB)$ موازيا لـ $(\\Delta)$، فإن:", "choices": ["$A'B' = AB$", "$A'B' = 2AB$", "$A' = B'$", "$A'$ و $B'$ متماثلتان بالنسبة لـ $A$"], "answer": 2, "explain": "$A$ و $B$ على نفس الموازي لـ $(\\Delta)$. هذا المستقيم يقطع $(D)$ في نقطة واحدة." },
+      { "level": 2, "q": "في المثلث $ABC$، $(MN) \\parallel (BC)$ و $M \\in [AB]$ و $N \\in [AC]$ و $AM = 3$ و $AB = 12$ و $AC = 8$. إذن $AN = $", "choices": ["$4$", "$32$", "$2$", "$6$"], "answer": 2, "explain": "$\\dfrac{AN}{8} = \\dfrac{3}{12} = \\dfrac{1}{4}$، إذن $AN = 2$." },
+      { "level": 3, "q": "أي خاصية لا يحافظ عليها الإسقاط؟", "choices": ["المنتصف", "الطول", "نسبة الأطوال على نفس المستقيم", "تساوي متجهتين"], "answer": 1, "explain": "بصفة عامة $A'B' \\neq AB$. الخاصيات الثلاث الأخرى محفوظة." },
+      { "level": 3, "q": "$E \\in [AB]$ و $F \\in [AC]$ و $\\dfrac{AE}{AB} = \\dfrac{2}{5}$ و $\\dfrac{AF}{AC} = \\dfrac{4}{10}$. إذن:", "choices": ["$(EF) \\perp (BC)$", "$(EF)$ و $(BC)$ متقاطعان", "$EF = BC$", "$(EF) \\parallel (BC)$"], "answer": 3, "explain": "$\\dfrac{4}{10} = \\dfrac{2}{5}$ والنقط بنفس الترتيب. المبرهنة العكسية لطاليس تعطي $(EF) \\parallel (BC)$." },
+      { "level": 3, "q": "إذا كان $\\overrightarrow{AB} = \\overrightarrow{CD}$، فبعد الإسقاط:", "choices": ["$\\overrightarrow{A'B'} = \\overrightarrow{D'C'}$", "$\\overrightarrow{A'B'} = \\overrightarrow{C'D'}$", "$A'B' = AB$", "$A' = C'$"], "answer": 1, "explain": "الإسقاط يحافظ على تساوي المتجهات، بنفس ترتيب الحروف." },
+      { "level": 3, "q": "في الإسقاط العمودي على $(D)$، لدينا دائما:", "choices": ["$A'B' \\le AB$", "$A'B' \\ge AB$", "$A'B' = AB$", "$A'B' = 2AB$"], "answer": 0, "explain": "المسقط العمودي لا يمكن أن يطيل قطعة. تتحقق المساواة فقط إذا كان $(AB) \\parallel (D)$." }
+    ],
+    "cards": [
+      { "front": "مسقط $M$ على $(D)$ بتواز مع $(\\Delta)$", "back": "تقاطع $(D)$ مع الموازي لـ $(\\Delta)$ المار من $M$." },
+      { "front": "شرط على $(D)$ و $(\\Delta)$", "back": "يجب أن يكونا متقاطعين." },
+      { "front": "مسقط نقطة من $(D)$", "back": "النقطة نفسها." },
+      { "front": "الإسقاط العمودي", "back": "$(\\Delta) \\perp (D)$ ؛ المسقط هو موقع العمود." },
+      { "front": "الإسقاط والمنتصف", "back": "مسقط منتصف $[AB]$ هو منتصف $[A'B']$." },
+      { "front": "الإسقاط والاستقامية", "back": "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$" },
+      { "front": "مبرهنة طاليس", "back": "$(MN) \\parallel (BC) \\Rightarrow \\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$" },
+      { "front": "المبرهنة العكسية لطاليس", "back": "$\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$ ونفس ترتيب النقط $\\Rightarrow (MN) \\parallel (BC)$" },
+      { "front": "ما لا يحافظ عليه الإسقاط", "back": "الأطوال والزوايا." }
+    ],
+    "summary": [
+      "مسقط $M$: تقاطع $(D)$ مع الموازي لـ $(\\Delta)$ المار من $M$ ؛ $(D)$ و $(\\Delta)$ متقاطعان.",
+      "الإسقاط العمودي: $(\\Delta) \\perp (D)$ ؛ $MH$ هي المسافة بين $M$ و $(D)$.",
+      "الإسقاط يحافظ على المنتصف.",
+      "$\\overrightarrow{CD} = k\\overrightarrow{AB} \\Rightarrow \\overrightarrow{C'D'} = k\\overrightarrow{A'B'}$ ؛ خاصة، المتجهات المتساوية تبقى متساوية.",
+      "مبرهنة طاليس نتيجة للحفاظ على النسب بالإسقاط.",
+      "الإسقاط لا يحافظ على الأطوال ولا على الزوايا."
+    ]
+  }
+}

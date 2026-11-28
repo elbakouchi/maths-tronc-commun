@@ -1,0 +1,597 @@
+{
+  "id": "ch05",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Développer et factoriser",
+        "reminder": "<p>Factoriser, c'est écrire une expression sous forme de produit.</p><p>Avec un facteur commun : $ka + kb = k(a + b)$. Avec les identités : $a^2 - b^2 = (a-b)(a+b)$ et $a^2 - 2ab + b^2 = (a-b)^2$.</p><p>Exemples : $x^2 - 4x = x(x - 4)$ ; $x^2 - 6x + 9 = (x - 3)^2$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "Factorise $x^2 + 3x$.",
+            "choices": ["$3x(x + 1)$", "$x(x + 3)$", "$x^2(1 + 3x)$", "$(x + 1)(x + 3)$"],
+            "answer": 1,
+            "explain": "Le facteur commun est $x$ : $x^2 + 3x = x\\times x + x\\times3 = x(x + 3)$."
+          },
+          {
+            "q": "Factorise $4x^2 - 25$.",
+            "choices": ["$(4x - 5)(4x + 5)$", "$(2x - 5)^2$", "$(2x - 5)(2x + 5)$", "$(2x - 25)(2x + 25)$"],
+            "answer": 2,
+            "explain": "$4x^2 - 25 = (2x)^2 - 5^2 = (2x - 5)(2x + 5)$."
+          },
+          {
+            "q": "Développe $(x + 5)^2$.",
+            "choices": ["$x^2 + 10x + 25$", "$x^2 + 25$", "$x^2 + 5x + 25$", "$2x + 10$"],
+            "answer": 0,
+            "explain": "$(a+b)^2 = a^2 + 2ab + b^2$, donc $(x+5)^2 = x^2 + 10x + 25$. Il ne faut pas oublier le double produit $10x$."
+          }
+        ]
+      },
+      {
+        "concept": "Les intervalles",
+        "reminder": "<p>$[a;b]$ est l'ensemble des réels $x$ tels que $a \\le x \\le b$. Un crochet tourné vers l'extérieur veut dire que la borne est exclue : $]a;b[$ correspond à $a \\lt x \\lt b$.</p><p>Du côté de $-\\infty$ ou $+\\infty$, le crochet est toujours ouvert.</p><p>Exemple : $x \\gt 2 \\iff x \\in ]2;+\\infty[$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$x \\le 3$ s'écrit :",
+            "choices": ["$x \\in ]-\\infty;3]$", "$x \\in ]-\\infty;3[$", "$x \\in [3;+\\infty[$", "$x \\in ]3;+\\infty[$"],
+            "answer": 0,
+            "explain": "Les réels inférieurs ou égaux à 3 : la borne 3 est incluse, donc le crochet est fermé en 3."
+          },
+          {
+            "q": "$-1 \\lt x \\le 4$ s'écrit :",
+            "choices": ["$x \\in [-1;4[$", "$x \\in ]-1;4[$", "$x \\in [-1;4]$", "$x \\in ]-1;4]$"],
+            "answer": 3,
+            "explain": "$-1$ est exclu (crochet ouvert) et 4 est inclus (crochet fermé)."
+          },
+          {
+            "q": "Lequel de ces nombres appartient à $]2;5]$ ?",
+            "choices": ["$2$", "$1$", "$5$", "$6$"],
+            "answer": 2,
+            "explain": "$]2;5]$ contient les $x$ tels que $2 \\lt x \\le 5$. Le nombre 5 est inclus, mais 2 est exclu."
+          }
+        ]
+      },
+      {
+        "concept": "Valeur absolue et distance",
+        "reminder": "<p>La valeur absolue d'un nombre est ce nombre sans son signe : $|a| = a$ si $a \\ge 0$ et $|a| = -a$ si $a \\le 0$. Elle est toujours positive ou nulle.</p><p>$|x - a|$ est la distance entre $x$ et $a$ sur la droite des réels.</p><p>Exemples : $|-4| = 4$ ; $|3 - 7| = |-4| = 4$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$|2 - 9| = $",
+            "choices": ["$-7$", "$7$", "$11$", "$-11$"],
+            "answer": 1,
+            "explain": "$|2 - 9| = |-7| = 7$. Une valeur absolue n'est jamais négative."
+          },
+          {
+            "q": "La distance entre $x$ et $-3$ s'écrit :",
+            "choices": ["$|x + 3|$", "$|x - 3|$", "$|x| - 3$", "$|x| + 3$"],
+            "answer": 0,
+            "explain": "La distance entre $x$ et $a$ est $|x - a|$. Ici $|x - (-3)| = |x + 3|$."
+          },
+          {
+            "q": "$|-5| - |3| = $",
+            "choices": ["$-8$", "$8$", "$2$", "$-2$"],
+            "answer": 2,
+            "explain": "$|-5| = 5$ et $|3| = 3$, donc $5 - 3 = 2$."
+          }
+        ]
+      },
+      {
+        "concept": "Les racines carrées",
+        "reminder": "<p>Pour $a \\ge 0$, $\\sqrt{a}$ est le nombre positif dont le carré est $a$. Exemple : $\\sqrt{49} = 7$. La racine carrée d'un nombre négatif n'existe pas dans $\\mathbb{R}$.</p><p>Pour $a \\ge 0$ et $b \\ge 0$ : $\\sqrt{a\\times b} = \\sqrt{a}\\times\\sqrt{b}$. Exemple : $\\sqrt{12} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$.</p><p>Attention : $\\sqrt{a + b} \\ne \\sqrt{a} + \\sqrt{b}$ en général.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{81} = $",
+            "choices": ["$-9$", "$9$", "$27$", "$3$"],
+            "answer": 1,
+            "explain": "$9^2 = 81$ et $9 \\ge 0$, donc $\\sqrt{81} = 9$. Une racine carrée n'est jamais négative."
+          },
+          {
+            "q": "$\\sqrt{12} = $",
+            "choices": ["$2\\sqrt{3}$", "$3\\sqrt{2}$", "$4\\sqrt{3}$", "$6\\sqrt{2}$"],
+            "answer": 0,
+            "explain": "$\\sqrt{12} = \\sqrt{4\\times3} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$."
+          },
+          {
+            "q": "$\\sqrt{9 + 16} = $",
+            "choices": ["$7$", "$25$", "$\\sqrt{7}$", "$5$"],
+            "answer": 3,
+            "explain": "On calcule d'abord sous la racine : $\\sqrt{25} = 5$. Le choix 7 vient de l'erreur $\\sqrt{9} + \\sqrt{16}$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "L'ensemble des solutions de $-4x + 8 \\lt 0$ est :",
+          "choices": ["$]2;+\\infty[$", "$]-\\infty;2[$", "$]-2;+\\infty[$", "$]-\\infty;-2[$"],
+          "answer": 0,
+          "explain": "$-4x \\lt -8$. On divise par $-4 \\lt 0$, donc le sens change : $x \\gt 2$."
+        },
+        {
+          "q": "Pour $x \\gt 2$, l'expression $-3x + 6$ est :",
+          "choices": ["strictement positive", "nulle", "strictement négative", "positive puis négative"],
+          "answer": 2,
+          "explain": "$-3x + 6$ est nulle en $x = 2$. À droite de 2, elle a le signe de $a = -3$ : elle est négative."
+        }
+      ],
+      [
+        {
+          "q": "L'ensemble des solutions de $(2x + 1)(x - 4) = 0$ est :",
+          "choices": ["$\\left\\{-\\dfrac{1}{2};4\\right\\}$", "$\\left\\{\\dfrac{1}{2};-4\\right\\}$", "$\\{-2;4\\}$", "$\\{-1;4\\}$"],
+          "answer": 0,
+          "explain": "$2x + 1 = 0$ donne $x = -\\dfrac{1}{2}$ ; $x - 4 = 0$ donne $x = 4$."
+        },
+        {
+          "q": "L'ensemble des solutions de $x^2 = -2x$ est :",
+          "choices": ["$\\{-2\\}$", "$\\{0;-2\\}$", "$\\{0;2\\}$", "$\\{-2;2\\}$"],
+          "answer": 1,
+          "explain": "$x^2 + 2x = 0 \\iff x(x + 2) = 0$, donc $x = 0$ ou $x = -2$. Si on divise par $x$, on perd la solution 0."
+        }
+      ],
+      [
+        {
+          "q": "L'ensemble des solutions de $|x + 2| = 3$ est :",
+          "choices": ["$\\{1\\}$", "$\\{-1;5\\}$", "$\\{-5;1\\}$", "$\\{-5;-1\\}$"],
+          "answer": 2,
+          "explain": "$x + 2 = 3$ donne $x = 1$ ; $x + 2 = -3$ donne $x = -5$."
+        },
+        {
+          "q": "L'ensemble des solutions de $|x - 2| \\ge 1$ est :",
+          "choices": ["$[1;3]$", "$]-\\infty;1] \\cup [3;+\\infty[$", "$]1;3[$", "$]-\\infty;1[ \\cup ]3;+\\infty[$"],
+          "answer": 1,
+          "explain": "$|x - a| \\ge r \\iff x \\le a - r$ ou $x \\ge a + r$. Ici $x \\le 1$ ou $x \\ge 3$, avec les bornes incluses car l'inégalité est large."
+        }
+      ],
+      [
+        {
+          "q": "Le discriminant de $2x^2 + 3x - 2$ est :",
+          "choices": ["$25$", "$-7$", "$1$", "$17$"],
+          "answer": 0,
+          "explain": "$\\Delta = b^2 - 4ac = 3^2 - 4\\times2\\times(-2) = 9 + 16 = 25$. Attention au signe de $c$."
+        },
+        {
+          "q": "L'ensemble des solutions de $x^2 + 2x - 3 = 0$ est :",
+          "choices": ["$\\{-1;3\\}$", "$\\{1;3\\}$", "$\\{-3;-1\\}$", "$\\{-3;1\\}$"],
+          "answer": 3,
+          "explain": "$\\Delta = 4 + 12 = 16$. $x_1 = \\dfrac{-2-4}{2} = -3$ et $x_2 = \\dfrac{-2+4}{2} = 1$."
+        }
+      ],
+      [
+        {
+          "q": "La factorisation de $2x^2 - 2x - 4$ est :",
+          "choices": ["$2(x - 2)(x + 1)$", "$(x - 2)(x + 1)$", "$2(x + 2)(x - 1)$", "$(2x - 2)(x + 1)$"],
+          "answer": 0,
+          "explain": "$\\Delta = 4 + 32 = 36$ ; racines $\\dfrac{2-6}{4} = -1$ et $\\dfrac{2+6}{4} = 2$. Donc $2(x - 2)(x + 1)$. Il ne faut pas oublier le facteur $a = 2$."
+        },
+        {
+          "q": "Le trinôme $x^2 - 7x + 12$ a deux racines. Leur somme et leur produit sont :",
+          "choices": ["somme $-7$, produit $12$", "somme $7$, produit $12$", "somme $12$, produit $7$", "somme $7$, produit $-12$"],
+          "answer": 1,
+          "explain": "Somme $= -\\dfrac{b}{a} = 7$ et produit $= \\dfrac{c}{a} = 12$. En effet, les racines sont 3 et 4."
+        }
+      ],
+      [
+        {
+          "q": "L'ensemble des solutions de $x^2 - 4x + 3 \\le 0$ est :",
+          "choices": ["$[1;3]$", "$]-\\infty;1] \\cup [3;+\\infty[$", "$]1;3[$", "$[-3;-1]$"],
+          "answer": 0,
+          "explain": "Les racines sont 1 et 3, et $a = 1 \\gt 0$. Le trinôme est négatif entre les racines, et nul en 1 et en 3."
+        },
+        {
+          "q": "L'ensemble des solutions de $x^2 + x + 1 \\gt 0$ est :",
+          "choices": ["$\\emptyset$", "$]0;+\\infty[$", "$\\mathbb{R}$", "$]-1;1[$"],
+          "answer": 2,
+          "explain": "$\\Delta = 1 - 4 = -3 \\lt 0$ : le trinôme a le signe de $a = 1$ pour tout réel $x$. Il est donc toujours strictement positif."
+        }
+      ],
+      [
+        {
+          "q": "Le déterminant du système $\\begin{cases} 3x + 2y = 7 \\\\ x - y = 4 \\end{cases}$ est :",
+          "choices": ["$-5$", "$-1$", "$5$", "$1$"],
+          "answer": 0,
+          "explain": "$\\Delta = ab' - a'b = 3\\times(-1) - 1\\times2 = -3 - 2 = -5$."
+        },
+        {
+          "q": "La solution du système $\\begin{cases} x + 2y = 7 \\\\ x - y = 1 \\end{cases}$ est :",
+          "choices": ["$(2;3)$", "$(3;2)$", "$(5;1)$", "$(1;3)$"],
+          "answer": 1,
+          "explain": "On soustrait : $3y = 6$, donc $y = 2$, puis $x = 1 + 2 = 3$. Vérification : $3 + 4 = 7$ et $3 - 2 = 1$."
+        }
+      ],
+      [
+        {
+          "q": "On ajoute 5 au double d'un nombre $x$ et on obtient 17. Quelle équation traduit cet énoncé ?",
+          "choices": ["$2x + 5 = 17$", "$2(x + 5) = 17$", "$x + 10 = 17$", "$5x + 2 = 17$"],
+          "answer": 0,
+          "explain": "Le double de $x$ est $2x$. On lui ajoute 5 : $2x + 5 = 17$."
+        },
+        {
+          "q": "Ahmed a 3 ans de plus que Sara. La somme de leurs âges est 27 ans. Quel est l'âge de Sara ?",
+          "choices": ["$15$ ans", "$24$ ans", "$12$ ans", "$10$ ans"],
+          "answer": 2,
+          "explain": "Soit $s$ l'âge de Sara. $s + (s + 3) = 27$, donc $2s = 24$ et $s = 12$. 15 ans est l'âge d'Ahmed."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "La solution de $5x - 3 = 2x + 9$ est :",
+        "choices": ["$4$", "$2$", "$-4$", "$\\dfrac{12}{7}$"],
+        "answer": 0,
+        "explain": "$5x - 2x = 9 + 3$, donc $3x = 12$ et $x = 4$."
+      },
+      {
+        "level": 1,
+        "q": "Combien de solutions a l'équation $|x - 4| = 0$ ?",
+        "choices": ["0", "1", "2", "une infinité"],
+        "answer": 1,
+        "explain": "$|X| = 0 \\iff X = 0$, donc $x - 4 = 0$ et $x = 4$ : une seule solution."
+      },
+      {
+        "level": 1,
+        "q": "Le discriminant de $x^2 - 6x + 9$ est :",
+        "choices": ["$72$", "$0$", "$-27$", "$45$"],
+        "answer": 1,
+        "explain": "$\\Delta = (-6)^2 - 4\\times1\\times9 = 36 - 36 = 0$. Remarque : $x^2 - 6x + 9 = (x - 3)^2$."
+      },
+      {
+        "level": 2,
+        "q": "L'ensemble des solutions de $|2x - 1| = 5$ est :",
+        "choices": ["$\\{3\\}$", "$\\{-3;2\\}$", "$\\{-2;2\\}$", "$\\{-2;3\\}$"],
+        "answer": 3,
+        "explain": "$2x - 1 = 5$ donne $x = 3$ ; $2x - 1 = -5$ donne $x = -2$."
+      },
+      {
+        "level": 2,
+        "q": "$|x + 3| \\lt 2$ équivaut à :",
+        "choices": ["$x \\in ]-5;-1[$", "$x \\in ]1;5[$", "$x \\in [-5;-1]$", "$x \\in ]-\\infty;-5[ \\cup ]-1;+\\infty[$"],
+        "answer": 0,
+        "explain": "$|x - (-3)| \\lt 2 \\iff -3 - 2 \\lt x \\lt -3 + 2$, soit $-5 \\lt x \\lt -1$. Les bornes sont exclues car l'inégalité est stricte."
+      },
+      {
+        "level": 2,
+        "q": "L'ensemble des solutions de $(x + 2)(3 - x) \\ge 0$ est :",
+        "choices": ["$]-\\infty;-2] \\cup [3;+\\infty[$", "$[-2;3]$", "$]-2;3[$", "$[-3;2]$"],
+        "answer": 1,
+        "explain": "Les racines sont $-2$ et 3. En développant, le coefficient de $x^2$ est $a = -1 \\lt 0$. Le produit est donc positif entre les racines, et nul en $-2$ et en 3."
+      },
+      {
+        "level": 2,
+        "q": "Le nombre 2 est une racine de $x^2 + x - 6$. Quelle est l'autre racine ?",
+        "choices": ["$3$", "$-3$", "$-2$", "$-6$"],
+        "answer": 1,
+        "explain": "Le produit des racines est $\\dfrac{c}{a} = -6$, donc l'autre racine est $\\dfrac{-6}{2} = -3$. Vérification : $9 - 3 - 6 = 0$."
+      },
+      {
+        "level": 3,
+        "q": "Pour quelles valeurs de $m$ l'équation $x^2 + 4x + m = 0$ a-t-elle deux solutions distinctes ?",
+        "choices": ["$m \\gt 4$", "$m = 4$", "$m \\lt 4$", "$m \\lt 16$"],
+        "answer": 2,
+        "explain": "Il faut $\\Delta = 16 - 4m \\gt 0$, donc $4m \\lt 16$ et $m \\lt 4$."
+      },
+      {
+        "level": 3,
+        "q": "L'ensemble des solutions de $2x^2 - x - 3 \\lt 0$ est :",
+        "choices": ["$\\left]-1;\\dfrac{3}{2}\\right[$", "$\\left]-\\dfrac{3}{2};1\\right[$", "$]-\\infty;-1[ \\cup \\left]\\dfrac{3}{2};+\\infty\\right[$", "$\\left[-1;\\dfrac{3}{2}\\right]$"],
+        "answer": 0,
+        "explain": "$\\Delta = 1 + 24 = 25$ ; racines $\\dfrac{1-5}{4} = -1$ et $\\dfrac{1+5}{4} = \\dfrac{3}{2}$. Comme $a = 2 \\gt 0$, le trinôme est négatif entre les racines. Les bornes sont exclues car l'inégalité est stricte."
+      },
+      {
+        "level": 3,
+        "q": "2 cahiers et 1 stylo coûtent 17 DH. 1 cahier et 3 stylos coûtent 16 DH. Quel est le prix d'un stylo ?",
+        "choices": ["$3$ DH", "$7$ DH", "$5$ DH", "$4$ DH"],
+        "answer": 0,
+        "explain": "Soit $c$ le prix d'un cahier et $s$ celui d'un stylo : $2c + s = 17$ et $c + 3s = 16$. On remplace $c = 16 - 3s$ : $32 - 6s + s = 17$, donc $s = 3$ et $c = 7$. 7 DH est le prix d'un cahier."
+      },
+      {
+        "level": 3,
+        "q": "Combien de solutions a le système $\\begin{cases} x - 2y = 3 \\\\ -2x + 4y = 1 \\end{cases}$ ?",
+        "choices": ["aucune solution", "une seule solution", "une infinité de solutions", "exactement deux solutions"],
+        "answer": 0,
+        "explain": "$\\Delta = 1\\times4 - (-2)\\times(-2) = 0$. On multiplie la première équation par $-2$ : $-2x + 4y = -6 \\ne 1$. Les deux équations sont incompatibles."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "النشر والتعميل",
+        "reminder": "<p>التعميل هو كتابة تعبير على شكل جداء.</p><p>بعامل مشترك: $ka + kb = k(a + b)$. وبالمتطابقات: $a^2 - b^2 = (a-b)(a+b)$ و $a^2 - 2ab + b^2 = (a-b)^2$.</p><p>أمثلة: $x^2 - 4x = x(x - 4)$ ؛ $x^2 - 6x + 9 = (x - 3)^2$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "عمل $x^2 + 3x$.",
+            "choices": ["$3x(x + 1)$", "$x(x + 3)$", "$x^2(1 + 3x)$", "$(x + 1)(x + 3)$"],
+            "answer": 1,
+            "explain": "العامل المشترك هو $x$: $x^2 + 3x = x\\times x + x\\times3 = x(x + 3)$."
+          },
+          {
+            "q": "عمل $4x^2 - 25$.",
+            "choices": ["$(4x - 5)(4x + 5)$", "$(2x - 5)^2$", "$(2x - 5)(2x + 5)$", "$(2x - 25)(2x + 25)$"],
+            "answer": 2,
+            "explain": "$4x^2 - 25 = (2x)^2 - 5^2 = (2x - 5)(2x + 5)$."
+          },
+          {
+            "q": "انشر $(x + 5)^2$.",
+            "choices": ["$x^2 + 10x + 25$", "$x^2 + 25$", "$x^2 + 5x + 25$", "$2x + 10$"],
+            "answer": 0,
+            "explain": "$(a+b)^2 = a^2 + 2ab + b^2$، إذن $(x+5)^2 = x^2 + 10x + 25$. لا ننسى ضعف الجداء $10x$."
+          }
+        ]
+      },
+      {
+        "concept": "المجالات",
+        "reminder": "<p>$[a;b]$ هي مجموعة الأعداد الحقيقية $x$ بحيث $a \\le x \\le b$. المعقوف المتجه نحو الخارج يعني أن الطرف غير منتم: $]a;b[$ يوافق $a \\lt x \\lt b$.</p><p>من جهة $-\\infty$ أو $+\\infty$، يكون المعقوف دائما مفتوحا.</p><p>مثال: $x \\gt 2 \\iff x \\in ]2;+\\infty[$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$x \\le 3$ تكتب:",
+            "choices": ["$x \\in ]-\\infty;3]$", "$x \\in ]-\\infty;3[$", "$x \\in [3;+\\infty[$", "$x \\in ]3;+\\infty[$"],
+            "answer": 0,
+            "explain": "الأعداد الأصغر من أو تساوي 3: الطرف 3 منتم، إذن المعقوف مغلق عند 3."
+          },
+          {
+            "q": "$-1 \\lt x \\le 4$ تكتب:",
+            "choices": ["$x \\in [-1;4[$", "$x \\in ]-1;4[$", "$x \\in [-1;4]$", "$x \\in ]-1;4]$"],
+            "answer": 3,
+            "explain": "$-1$ غير منتم (معقوف مفتوح) و 4 منتم (معقوف مغلق)."
+          },
+          {
+            "q": "أي من هذه الأعداد ينتمي إلى $]2;5]$؟",
+            "choices": ["$2$", "$1$", "$5$", "$6$"],
+            "answer": 2,
+            "explain": "$]2;5]$ تضم الأعداد $x$ بحيث $2 \\lt x \\le 5$. العدد 5 منتم، أما 2 فغير منتم."
+          }
+        ]
+      },
+      {
+        "concept": "القيمة المطلقة والمسافة",
+        "reminder": "<p>القيمة المطلقة لعدد هي هذا العدد بدون إشارته: $|a| = a$ إذا كان $a \\ge 0$ و $|a| = -a$ إذا كان $a \\le 0$. وهي دائما موجبة أو منعدمة.</p><p>$|x - a|$ هي المسافة بين $x$ و $a$ على مستقيم الأعداد الحقيقية.</p><p>أمثلة: $|-4| = 4$ ؛ $|3 - 7| = |-4| = 4$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "$|2 - 9| = $",
+            "choices": ["$-7$", "$7$", "$11$", "$-11$"],
+            "answer": 1,
+            "explain": "$|2 - 9| = |-7| = 7$. القيمة المطلقة لا تكون سالبة أبدا."
+          },
+          {
+            "q": "المسافة بين $x$ و $-3$ تكتب:",
+            "choices": ["$|x + 3|$", "$|x - 3|$", "$|x| - 3$", "$|x| + 3$"],
+            "answer": 0,
+            "explain": "المسافة بين $x$ و $a$ هي $|x - a|$. هنا $|x - (-3)| = |x + 3|$."
+          },
+          {
+            "q": "$|-5| - |3| = $",
+            "choices": ["$-8$", "$8$", "$2$", "$-2$"],
+            "answer": 2,
+            "explain": "$|-5| = 5$ و $|3| = 3$، إذن $5 - 3 = 2$."
+          }
+        ]
+      },
+      {
+        "concept": "الجذور المربعة",
+        "reminder": "<p>من أجل $a \\ge 0$، $\\sqrt{a}$ هو العدد الموجب الذي مربعه $a$. مثال: $\\sqrt{49} = 7$. الجذر المربع لعدد سالب غير موجود في $\\mathbb{R}$.</p><p>من أجل $a \\ge 0$ و $b \\ge 0$: $\\sqrt{a\\times b} = \\sqrt{a}\\times\\sqrt{b}$. مثال: $\\sqrt{12} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$.</p><p>انتبه: $\\sqrt{a + b} \\ne \\sqrt{a} + \\sqrt{b}$ بصفة عامة.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{81} = $",
+            "choices": ["$-9$", "$9$", "$27$", "$3$"],
+            "answer": 1,
+            "explain": "$9^2 = 81$ و $9 \\ge 0$، إذن $\\sqrt{81} = 9$. الجذر المربع لا يكون سالبا أبدا."
+          },
+          {
+            "q": "$\\sqrt{12} = $",
+            "choices": ["$2\\sqrt{3}$", "$3\\sqrt{2}$", "$4\\sqrt{3}$", "$6\\sqrt{2}$"],
+            "answer": 0,
+            "explain": "$\\sqrt{12} = \\sqrt{4\\times3} = \\sqrt{4}\\times\\sqrt{3} = 2\\sqrt{3}$."
+          },
+          {
+            "q": "$\\sqrt{9 + 16} = $",
+            "choices": ["$7$", "$25$", "$\\sqrt{7}$", "$5$"],
+            "answer": 3,
+            "explain": "نحسب أولا ما تحت الجذر: $\\sqrt{25} = 5$. الاختيار 7 يأتي من الخطأ $\\sqrt{9} + \\sqrt{16}$."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "مجموعة حلول المتراجحة $-4x + 8 \\lt 0$ هي:",
+          "choices": ["$]2;+\\infty[$", "$]-\\infty;2[$", "$]-2;+\\infty[$", "$]-\\infty;-2[$"],
+          "answer": 0,
+          "explain": "$-4x \\lt -8$. نقسم على $-4 \\lt 0$، إذن يتغير المنحى: $x \\gt 2$."
+        },
+        {
+          "q": "من أجل $x \\gt 2$، التعبير $-3x + 6$:",
+          "choices": ["موجب قطعا", "منعدم", "سالب قطعا", "موجب ثم سالب"],
+          "answer": 2,
+          "explain": "$-3x + 6$ ينعدم عند $x = 2$. على يمين 2، له إشارة $a = -3$: إنه سالب."
+        }
+      ],
+      [
+        {
+          "q": "مجموعة حلول المعادلة $(2x + 1)(x - 4) = 0$ هي:",
+          "choices": ["$\\left\\{-\\dfrac{1}{2};4\\right\\}$", "$\\left\\{\\dfrac{1}{2};-4\\right\\}$", "$\\{-2;4\\}$", "$\\{-1;4\\}$"],
+          "answer": 0,
+          "explain": "$2x + 1 = 0$ تعطي $x = -\\dfrac{1}{2}$ ؛ و $x - 4 = 0$ تعطي $x = 4$."
+        },
+        {
+          "q": "مجموعة حلول المعادلة $x^2 = -2x$ هي:",
+          "choices": ["$\\{-2\\}$", "$\\{0;-2\\}$", "$\\{0;2\\}$", "$\\{-2;2\\}$"],
+          "answer": 1,
+          "explain": "$x^2 + 2x = 0 \\iff x(x + 2) = 0$، إذن $x = 0$ أو $x = -2$. إذا قسمنا على $x$ نضيع الحل 0."
+        }
+      ],
+      [
+        {
+          "q": "مجموعة حلول المعادلة $|x + 2| = 3$ هي:",
+          "choices": ["$\\{1\\}$", "$\\{-1;5\\}$", "$\\{-5;1\\}$", "$\\{-5;-1\\}$"],
+          "answer": 2,
+          "explain": "$x + 2 = 3$ تعطي $x = 1$ ؛ و $x + 2 = -3$ تعطي $x = -5$."
+        },
+        {
+          "q": "مجموعة حلول المتراجحة $|x - 2| \\ge 1$ هي:",
+          "choices": ["$[1;3]$", "$]-\\infty;1] \\cup [3;+\\infty[$", "$]1;3[$", "$]-\\infty;1[ \\cup ]3;+\\infty[$"],
+          "answer": 1,
+          "explain": "$|x - a| \\ge r \\iff x \\le a - r$ أو $x \\ge a + r$. هنا $x \\le 1$ أو $x \\ge 3$، والطرفان منتميان لأن المتفاوتة واسعة."
+        }
+      ],
+      [
+        {
+          "q": "مميز ثلاثية الحدود $2x^2 + 3x - 2$ هو:",
+          "choices": ["$25$", "$-7$", "$1$", "$17$"],
+          "answer": 0,
+          "explain": "$\\Delta = b^2 - 4ac = 3^2 - 4\\times2\\times(-2) = 9 + 16 = 25$. انتبه لإشارة $c$."
+        },
+        {
+          "q": "مجموعة حلول المعادلة $x^2 + 2x - 3 = 0$ هي:",
+          "choices": ["$\\{-1;3\\}$", "$\\{1;3\\}$", "$\\{-3;-1\\}$", "$\\{-3;1\\}$"],
+          "answer": 3,
+          "explain": "$\\Delta = 4 + 12 = 16$. $x_1 = \\dfrac{-2-4}{2} = -3$ و $x_2 = \\dfrac{-2+4}{2} = 1$."
+        }
+      ],
+      [
+        {
+          "q": "تعميل $2x^2 - 2x - 4$ هو:",
+          "choices": ["$2(x - 2)(x + 1)$", "$(x - 2)(x + 1)$", "$2(x + 2)(x - 1)$", "$(2x - 2)(x + 1)$"],
+          "answer": 0,
+          "explain": "$\\Delta = 4 + 32 = 36$ ؛ الجذران $\\dfrac{2-6}{4} = -1$ و $\\dfrac{2+6}{4} = 2$. إذن $2(x - 2)(x + 1)$. لا ننسى العامل $a = 2$."
+        },
+        {
+          "q": "لثلاثية الحدود $x^2 - 7x + 12$ جذران. مجموعهما وجداؤهما هما:",
+          "choices": ["المجموع $-7$، الجداء $12$", "المجموع $7$، الجداء $12$", "المجموع $12$، الجداء $7$", "المجموع $7$، الجداء $-12$"],
+          "answer": 1,
+          "explain": "المجموع $= -\\dfrac{b}{a} = 7$ والجداء $= \\dfrac{c}{a} = 12$. فعلا، الجذران هما 3 و 4."
+        }
+      ],
+      [
+        {
+          "q": "مجموعة حلول المتراجحة $x^2 - 4x + 3 \\le 0$ هي:",
+          "choices": ["$[1;3]$", "$]-\\infty;1] \\cup [3;+\\infty[$", "$]1;3[$", "$[-3;-1]$"],
+          "answer": 0,
+          "explain": "الجذران 1 و 3، و $a = 1 \\gt 0$. ثلاثية الحدود سالبة بين الجذرين، ومنعدمة عند 1 وعند 3."
+        },
+        {
+          "q": "مجموعة حلول المتراجحة $x^2 + x + 1 \\gt 0$ هي:",
+          "choices": ["$\\emptyset$", "$]0;+\\infty[$", "$\\mathbb{R}$", "$]-1;1[$"],
+          "answer": 2,
+          "explain": "$\\Delta = 1 - 4 = -3 \\lt 0$: لثلاثية الحدود إشارة $a = 1$ لكل عدد حقيقي $x$. إذن هي دائما موجبة قطعا."
+        }
+      ],
+      [
+        {
+          "q": "محددة النظمة $\\begin{cases} 3x + 2y = 7 \\\\ x - y = 4 \\end{cases}$ هي:",
+          "choices": ["$-5$", "$-1$", "$5$", "$1$"],
+          "answer": 0,
+          "explain": "$\\Delta = ab' - a'b = 3\\times(-1) - 1\\times2 = -3 - 2 = -5$."
+        },
+        {
+          "q": "حل النظمة $\\begin{cases} x + 2y = 7 \\\\ x - y = 1 \\end{cases}$ هو:",
+          "choices": ["$(2;3)$", "$(3;2)$", "$(5;1)$", "$(1;3)$"],
+          "answer": 1,
+          "explain": "نطرح المعادلتين: $3y = 6$، إذن $y = 2$، ثم $x = 1 + 2 = 3$. تحقق: $3 + 4 = 7$ و $3 - 2 = 1$."
+        }
+      ],
+      [
+        {
+          "q": "نضيف 5 إلى ضعف عدد $x$ فنحصل على 17. أي معادلة تترجم هذا النص؟",
+          "choices": ["$2x + 5 = 17$", "$2(x + 5) = 17$", "$x + 10 = 17$", "$5x + 2 = 17$"],
+          "answer": 0,
+          "explain": "ضعف $x$ هو $2x$. نضيف إليه 5: $2x + 5 = 17$."
+        },
+        {
+          "q": "عمر أحمد يفوق عمر سارة بـ 3 سنوات. مجموع عمريهما 27 سنة. ما عمر سارة؟",
+          "choices": ["$15$ سنة", "$24$ سنة", "$12$ سنة", "$10$ سنوات"],
+          "answer": 2,
+          "explain": "ليكن $s$ عمر سارة. $s + (s + 3) = 27$، إذن $2s = 24$ و $s = 12$. 15 سنة هو عمر أحمد."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "حل المعادلة $5x - 3 = 2x + 9$ هو:",
+        "choices": ["$4$", "$2$", "$-4$", "$\\dfrac{12}{7}$"],
+        "answer": 0,
+        "explain": "$5x - 2x = 9 + 3$، إذن $3x = 12$ و $x = 4$."
+      },
+      {
+        "level": 1,
+        "q": "كم عدد حلول المعادلة $|x - 4| = 0$؟",
+        "choices": ["0", "1", "2", "ما لا نهاية"],
+        "answer": 1,
+        "explain": "$|X| = 0 \\iff X = 0$، إذن $x - 4 = 0$ و $x = 4$: حل وحيد."
+      },
+      {
+        "level": 1,
+        "q": "مميز ثلاثية الحدود $x^2 - 6x + 9$ هو:",
+        "choices": ["$72$", "$0$", "$-27$", "$45$"],
+        "answer": 1,
+        "explain": "$\\Delta = (-6)^2 - 4\\times1\\times9 = 36 - 36 = 0$. ملاحظة: $x^2 - 6x + 9 = (x - 3)^2$."
+      },
+      {
+        "level": 2,
+        "q": "مجموعة حلول المعادلة $|2x - 1| = 5$ هي:",
+        "choices": ["$\\{3\\}$", "$\\{-3;2\\}$", "$\\{-2;2\\}$", "$\\{-2;3\\}$"],
+        "answer": 3,
+        "explain": "$2x - 1 = 5$ تعطي $x = 3$ ؛ و $2x - 1 = -5$ تعطي $x = -2$."
+      },
+      {
+        "level": 2,
+        "q": "$|x + 3| \\lt 2$ تكافئ:",
+        "choices": ["$x \\in ]-5;-1[$", "$x \\in ]1;5[$", "$x \\in [-5;-1]$", "$x \\in ]-\\infty;-5[ \\cup ]-1;+\\infty[$"],
+        "answer": 0,
+        "explain": "$|x - (-3)| \\lt 2 \\iff -3 - 2 \\lt x \\lt -3 + 2$، أي $-5 \\lt x \\lt -1$. الطرفان غير منتميين لأن المتفاوتة قطعية."
+      },
+      {
+        "level": 2,
+        "q": "مجموعة حلول المتراجحة $(x + 2)(3 - x) \\ge 0$ هي:",
+        "choices": ["$]-\\infty;-2] \\cup [3;+\\infty[$", "$[-2;3]$", "$]-2;3[$", "$[-3;2]$"],
+        "answer": 1,
+        "explain": "الجذران $-2$ و 3. بعد النشر، معامل $x^2$ هو $a = -1 \\lt 0$. إذن الجداء موجب بين الجذرين، ومنعدم عند $-2$ وعند 3."
+      },
+      {
+        "level": 2,
+        "q": "العدد 2 جذر لثلاثية الحدود $x^2 + x - 6$. ما الجذر الآخر؟",
+        "choices": ["$3$", "$-3$", "$-2$", "$-6$"],
+        "answer": 1,
+        "explain": "جداء الجذرين هو $\\dfrac{c}{a} = -6$، إذن الجذر الآخر هو $\\dfrac{-6}{2} = -3$. تحقق: $9 - 3 - 6 = 0$."
+      },
+      {
+        "level": 3,
+        "q": "من أجل أي قيم لـ $m$ يكون للمعادلة $x^2 + 4x + m = 0$ حلان مختلفان؟",
+        "choices": ["$m \\gt 4$", "$m = 4$", "$m \\lt 4$", "$m \\lt 16$"],
+        "answer": 2,
+        "explain": "يجب أن يكون $\\Delta = 16 - 4m \\gt 0$، إذن $4m \\lt 16$ و $m \\lt 4$."
+      },
+      {
+        "level": 3,
+        "q": "مجموعة حلول المتراجحة $2x^2 - x - 3 \\lt 0$ هي:",
+        "choices": ["$\\left]-1;\\dfrac{3}{2}\\right[$", "$\\left]-\\dfrac{3}{2};1\\right[$", "$]-\\infty;-1[ \\cup \\left]\\dfrac{3}{2};+\\infty\\right[$", "$\\left[-1;\\dfrac{3}{2}\\right]$"],
+        "answer": 0,
+        "explain": "$\\Delta = 1 + 24 = 25$ ؛ الجذران $\\dfrac{1-5}{4} = -1$ و $\\dfrac{1+5}{4} = \\dfrac{3}{2}$. بما أن $a = 2 \\gt 0$، فثلاثية الحدود سالبة بين الجذرين. الطرفان غير منتميين لأن المتفاوتة قطعية."
+      },
+      {
+        "level": 3,
+        "q": "دفتران وقلم واحد ثمنها 17 DH. دفتر واحد و 3 أقلام ثمنها 16 DH. ما ثمن قلم واحد؟",
+        "choices": ["$3$ DH", "$7$ DH", "$5$ DH", "$4$ DH"],
+        "answer": 0,
+        "explain": "ليكن $c$ ثمن دفتر و $s$ ثمن قلم: $2c + s = 17$ و $c + 3s = 16$. نعوض $c = 16 - 3s$: $32 - 6s + s = 17$، إذن $s = 3$ و $c = 7$. 7 DH هو ثمن الدفتر."
+      },
+      {
+        "level": 3,
+        "q": "كم عدد حلول النظمة $\\begin{cases} x - 2y = 3 \\\\ -2x + 4y = 1 \\end{cases}$؟",
+        "choices": ["لا يوجد أي حل", "حل وحيد", "ما لا نهاية من الحلول", "حلان بالضبط"],
+        "answer": 0,
+        "explain": "$\\Delta = 1\\times4 - (-2)\\times(-2) = 0$. نضرب المعادلة الأولى في $-2$: $-2x + 4y = -6 \\ne 1$. المعادلتان غير متلائمتين."
+      }
+    ]
+  }
+}

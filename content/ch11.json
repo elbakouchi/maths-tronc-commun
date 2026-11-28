@@ -1,0 +1,341 @@
+{
+  "id": "ch11",
+  "section": 13,
+  "semester": 2,
+  "weeks": 2,
+  "icon": "✖️",
+  "fr": {
+    "title": "Produit scalaire",
+    "hook": "Un ingénieur veut savoir si un mur est bien perpendiculaire au sol, ou calculer la longueur d'un câble entre deux poteaux. Avec le produit scalaire, un seul calcul de nombres répond : si le résultat est 0, l'angle est droit.",
+    "objectives": [
+      "Calculer un produit scalaire avec la projection orthogonale.",
+      "Calculer un produit scalaire avec les normes et le cosinus de l'angle.",
+      "Utiliser les propriétés du produit scalaire (symétrie, bilinéarité).",
+      "Reconnaître deux vecteurs orthogonaux.",
+      "Utiliser l'expression analytique $xx' + yy'$ dans un repère orthonormé.",
+      "Calculer une norme et une distance.",
+      "Appliquer le théorème d'Al-Kashi et le théorème de la médiane.",
+      "Écrire l'équation d'un cercle."
+    ],
+    "prerequisites": [
+      "Les vecteurs et leurs coordonnées : $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$.",
+      "Le théorème de Pythagore.",
+      "Les valeurs remarquables : $\\cos 60° = \\frac{1}{2}$, $\\cos 90° = 0$, $\\cos 120° = -\\frac{1}{2}$.",
+      "La projection orthogonale d'un point sur une droite."
+    ],
+    "lesson": [
+      {
+        "title": "Définition avec la projection orthogonale",
+        "body": "<p>Soient $A$, $B$, $C$ trois points avec $A \\ne B$. Soit $H$ le <b>projeté orthogonal</b> de $C$ sur la droite $(AB)$.</p><ul><li>Si $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ ont le <b>même sens</b> : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH$.</li><li>Si $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de <b>sens contraires</b> : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -AB \\times AH$.</li></ul><p>Le produit scalaire est un <b>nombre réel</b>, pas un vecteur.</p><p>Exemple : $AB = 4$ et $AH = 3$, avec $H$ du même côté que $B$. Alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4 \\times 3 = 12$.</p>",
+        "key": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = \\pm AB \\times AH$ (signe $+$ si même sens)",
+        "check": { "q": "Si $AB = 5$, $AH = 2$ et $H$ est du côté opposé à $B$ par rapport à $A$, que vaut $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ ?", "a": "Les sens sont contraires, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -5 \\times 2 = -10$." }
+      },
+      {
+        "title": "Définition avec les normes et l'angle",
+        "body": "<p>Pour deux vecteurs non nuls $\\vec{u}$ et $\\vec{v}$, d'angle $\\theta$ :</p><p>$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos\\theta$.</p><p>Avec des points : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}$.</p><p>Exemple : $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\theta = 60°$. Alors $\\vec{u}\\cdot\\vec{v} = 3 \\times 4 \\times \\frac{1}{2} = 6$.</p><p>Cas particulier : $\\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2$. On l'appelle le <b>carré scalaire</b> et on note $\\vec{u}^2$.</p><p>Si $\\vec{u} = \\vec{0}$ ou $\\vec{v} = \\vec{0}$, alors $\\vec{u}\\cdot\\vec{v} = 0$.</p>",
+        "key": "$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos\\theta$ et $\\vec{u}^2 = \\|\\vec{u}\\|^2$",
+        "check": { "q": "Calcule $\\vec{u}\\cdot\\vec{v}$ si $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 5$ et $\\theta = 120°$.", "a": "$2 \\times 5 \\times \\left(-\\frac{1}{2}\\right) = -5$." }
+      },
+      {
+        "title": "Propriétés du produit scalaire",
+        "body": "<p>Pour tous vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ et tout réel $k$ :</p><ul><li><b>Symétrie</b> : $\\vec{u}\\cdot\\vec{v} = \\vec{v}\\cdot\\vec{u}$.</li><li><b>Bilinéarité</b> : $\\vec{u}\\cdot(\\vec{v} + \\vec{w}) = \\vec{u}\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{w}$ et $(k\\vec{u})\\cdot\\vec{v} = k(\\vec{u}\\cdot\\vec{v})$.</li></ul><p>On en déduit des identités remarquables :</p><ul><li>$(\\vec{u} + \\vec{v})^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$</li><li>$(\\vec{u} - \\vec{v})^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$</li><li>$(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2$</li></ul><p>Exemple : si $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 2$ et $\\vec{u}\\cdot\\vec{v} = 1$, alors $\\|\\vec{u} + \\vec{v}\\|^2 = 9 + 2 + 4 = 15$.</p>",
+        "key": "$(\\vec{u} + \\vec{v})^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$",
+        "check": { "q": "Si $\\vec{u}\\cdot\\vec{v} = 4$, que vaut $(3\\vec{u})\\cdot\\vec{v}$ ?", "a": "Par bilinéarité : $3 \\times 4 = 12$." }
+      },
+      {
+        "title": "Orthogonalité",
+        "body": "<p>Deux vecteurs $\\vec{u}$ et $\\vec{v}$ sont <b>orthogonaux</b> si et seulement si $\\vec{u}\\cdot\\vec{v} = 0$.</p><p>Pour des vecteurs non nuls, cela veut dire que leurs directions sont perpendiculaires (angle de $90°$, car $\\cos 90° = 0$).</p><p>Le vecteur nul est orthogonal à tous les vecteurs.</p><p>Application : $(AB) \\perp (CD) \\iff \\overrightarrow{AB}\\cdot\\overrightarrow{CD} = 0$.</p>",
+        "key": "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$",
+        "check": { "q": "Dans un rectangle $ABCD$, que vaut $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$ ?", "a": "$0$, car $(AB) \\perp (AD)$." }
+      },
+      {
+        "title": "Expression analytique, norme et distance",
+        "body": "<p>Dans un <b>repère orthonormé</b>, soient $\\vec{u}(x \\,;\\, y)$ et $\\vec{v}(x' \\,;\\, y')$. Alors :</p><p>$\\vec{u}\\cdot\\vec{v} = xx' + yy'$.</p><p>Exemple : $\\vec{u}(2 \\,;\\, 3)$ et $\\vec{v}(4 \\,;\\, -1)$ donnent $\\vec{u}\\cdot\\vec{v} = 2\\times4 + 3\\times(-1) = 8 - 3 = 5$.</p><p>Conséquences :</p><ul><li>$\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 0$.</li><li>Norme : $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.</li><li>Distance : $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</li></ul><p>Exemple : $A(1 \\,;\\, 2)$ et $B(4 \\,;\\, 6)$. Alors $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "key": "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$ et $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$",
+        "check": { "q": "Les vecteurs $\\vec{u}(6 \\,;\\, -2)$ et $\\vec{v}(1 \\,;\\, 3)$ sont-ils orthogonaux ?", "a": "Oui : $6\\times1 + (-2)\\times3 = 6 - 6 = 0$." }
+      },
+      {
+        "title": "Théorème d'Al-Kashi",
+        "body": "<p>Dans un triangle $ABC$ quelconque :</p><p>$BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos\\widehat{BAC}$.</p><p>C'est une généralisation de Pythagore. Si $\\widehat{BAC} = 90°$, alors $\\cos 90° = 0$ et on retrouve $BC^2 = AB^2 + AC^2$.</p><p>Exemple : $AB = 5$, $AC = 8$ et $\\widehat{BAC} = 60°$. Alors $BC^2 = 25 + 64 - 2\\times5\\times8\\times\\frac{1}{2} = 89 - 40 = 49$, donc $BC = 7$.</p><p>Ce théorème sert aussi à calculer un angle quand on connaît les trois côtés.</p>",
+        "key": "$BC^2 = AB^2 + AC^2 - 2\\,AB \\cdot AC \\cos\\widehat{A}$",
+        "check": { "q": "Avec $AB = 3$, $AC = 4$ et $\\widehat{A} = 90°$, que vaut $BC$ ?", "a": "$BC^2 = 9 + 16 - 0 = 25$, donc $BC = 5$." }
+      },
+      {
+        "title": "Théorème de la médiane",
+        "body": "<p>Soit $ABC$ un triangle et $I$ le <b>milieu</b> de $[BC]$. Alors :</p><p>$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$.</p><p>On a aussi : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AI^2 - \\frac{BC^2}{4}$.</p><p>Exemple : $AB = 6$, $AC = 8$ et $BC = 10$. Alors $36 + 64 = 2AI^2 + 50$, donc $2AI^2 = 50$, $AI^2 = 25$ et $AI = 5$.</p>",
+        "key": "$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$ ($I$ milieu de $[BC]$)",
+        "check": { "q": "Avec $AB = AC = 5$ et $BC = 6$, calcule $AI$.", "a": "$25 + 25 = 2AI^2 + 18$, donc $AI^2 = 16$ et $AI = 4$." }
+      },
+      {
+        "title": "Équation d'un cercle",
+        "body": "<p>Dans un repère orthonormé, le cercle de centre $\\Omega(a \\,;\\, b)$ et de rayon $r$ est l'ensemble des points $M(x \\,;\\, y)$ tels que $\\Omega M = r$.</p><p>Son équation est : $(x - a)^2 + (y - b)^2 = r^2$.</p><p>Exemple : centre $\\Omega(2 \\,;\\, -1)$ et rayon $3$ : $(x - 2)^2 + (y + 1)^2 = 9$.</p><p>Inversement, pour une équation $x^2 + y^2 - 4x + 6y - 3 = 0$, on complète les carrés pour trouver le centre et le rayon.</p><p>Cercle de diamètre $[AB]$ : $M$ est sur ce cercle si et seulement si $\\overrightarrow{MA}\\cdot\\overrightarrow{MB} = 0$.</p>",
+        "key": "$(x - a)^2 + (y - b)^2 = r^2$",
+        "check": { "q": "Donne le centre et le rayon du cercle $(x + 3)^2 + (y - 1)^2 = 16$.", "a": "Centre $\\Omega(-3 \\,;\\, 1)$ et rayon $4$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "Produit scalaire dans un rectangle",
+        "problem": "$ABCD$ est un rectangle avec $AB = 6$ et $AD = 4$. Calcule $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$.",
+        "steps": [
+          { "do": "Le projeté orthogonal de $C$ sur $(AB)$ est $B$.", "why": "Dans un rectangle, $(BC) \\perp (AB)$." },
+          { "do": "$\\overrightarrow{AB}$ et $\\overrightarrow{AB}$ ont le même sens, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AB = 36$.", "why": "On applique la définition avec la projection, avec $H = B$." },
+          { "do": "$(AB) \\perp (AD)$, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AD} = 0$.", "why": "Deux vecteurs orthogonaux ont un produit scalaire nul." }
+        ],
+        "answer": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 36$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AD} = 0$."
+      },
+      {
+        "title": "Montrer qu'un triangle est rectangle",
+        "problem": "Dans un repère orthonormé, $A(1 \\,;\\, 2)$, $B(3 \\,;\\, 5)$ et $C(4 \\,;\\, 0)$. Montre que $ABC$ est rectangle en $A$, puis calcule $BC$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(3-1 \\,;\\, 5-2) = (2 \\,;\\, 3)$ et $\\overrightarrow{AC}(4-1 \\,;\\, 0-2) = (3 \\,;\\, -2)$.", "why": "Coordonnées d'un vecteur : arrivée moins départ." },
+          { "do": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 2\\times3 + 3\\times(-2) = 6 - 6 = 0$.", "why": "On utilise l'expression analytique $xx' + yy'$." },
+          { "do": "Le produit scalaire est nul, donc $(AB) \\perp (AC)$ : le triangle est rectangle en $A$.", "why": "Produit scalaire nul signifie orthogonalité." },
+          { "do": "$BC = \\sqrt{(4-3)^2 + (0-5)^2} = \\sqrt{1 + 25} = \\sqrt{26}$.", "why": "On applique la formule de la distance." },
+          { "do": "Vérification : $AB^2 + AC^2 = 13 + 13 = 26 = BC^2$.", "why": "Pythagore confirme l'angle droit." }
+        ],
+        "answer": "$ABC$ est rectangle en $A$ et $BC = \\sqrt{26}$."
+      },
+      {
+        "title": "Utiliser Al-Kashi",
+        "problem": "Dans un triangle $ABC$, $AB = 3$, $AC = 5$ et $\\widehat{BAC} = 120°$. Calcule $BC$.",
+        "steps": [
+          { "do": "$BC^2 = AB^2 + AC^2 - 2\\times AB\\times AC\\times\\cos 120°$.", "why": "On connaît deux côtés et l'angle entre eux : c'est Al-Kashi." },
+          { "do": "$BC^2 = 9 + 25 - 2\\times3\\times5\\times\\left(-\\frac{1}{2}\\right)$.", "why": "On remplace, avec $\\cos 120° = -\\frac{1}{2}$." },
+          { "do": "$BC^2 = 34 + 15 = 49$.", "why": "Moins par moins donne plus." },
+          { "do": "$BC = \\sqrt{49} = 7$.", "why": "Une longueur est positive." }
+        ],
+        "answer": "$BC = 7$."
+      },
+      {
+        "title": "Trouver le centre et le rayon d'un cercle",
+        "problem": "Détermine l'ensemble des points $M(x \\,;\\, y)$ tels que $x^2 + y^2 - 4x + 6y - 3 = 0$.",
+        "steps": [
+          { "do": "$x^2 - 4x = (x - 2)^2 - 4$.", "why": "On complète le carré : $(x-2)^2 = x^2 - 4x + 4$." },
+          { "do": "$y^2 + 6y = (y + 3)^2 - 9$.", "why": "On complète le carré : $(y+3)^2 = y^2 + 6y + 9$." },
+          { "do": "L'équation devient $(x - 2)^2 - 4 + (y + 3)^2 - 9 - 3 = 0$.", "why": "On remplace dans l'équation de départ." },
+          { "do": "Donc $(x - 2)^2 + (y + 3)^2 = 16 = 4^2$.", "why": "On regroupe les constantes : $4 + 9 + 3 = 16$." }
+        ],
+        "answer": "C'est le cercle de centre $\\Omega(2 \\,;\\, -3)$ et de rayon $4$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\vec{u}(2 \\,;\\, 3)\\cdot\\vec{v}(4 \\,;\\, 1) = (8 \\,;\\, 3)$.", "right": "$\\vec{u}\\cdot\\vec{v} = 2\\times4 + 3\\times1 = 11$.", "why": "Le produit scalaire est un nombre, pas un vecteur. On additionne les deux produits." },
+      { "wrong": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH$ dans tous les cas.", "right": "Si $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de sens contraires, $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -AB \\times AH$.", "why": "Le produit scalaire est négatif quand l'angle est obtus." },
+      { "wrong": "$\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$.", "right": "$\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$.", "why": "Les normes ne s'additionnent pas, sauf si les vecteurs ont même direction et même sens." },
+      { "wrong": "Le cercle $(x - 2)^2 + (y + 3)^2 = 16$ a pour centre $(-2 \\,;\\, 3)$ et pour rayon $16$.", "right": "Le centre est $(2 \\,;\\, -3)$ et le rayon est $\\sqrt{16} = 4$.", "why": "Dans $(x - a)^2$, le centre a pour abscisse $a$. Le second membre est $r^2$, pas $r$." },
+      { "wrong": "$\\cos 120° = \\frac{1}{2}$.", "right": "$\\cos 120° = -\\frac{1}{2}$.", "why": "Le cosinus d'un angle obtus est négatif." }
+    ],
+    "practice": [
+      { "level": 1, "q": "Dans un repère orthonormé, calcule $\\vec{u}\\cdot\\vec{v}$ avec $\\vec{u}(3 \\,;\\, -2)$ et $\\vec{v}(4 \\,;\\, 5)$.", "hints": ["Utilise $xx' + yy'$."], "answer": "$3\\times4 + (-2)\\times5 = 12 - 10 = 2$." },
+      { "level": 1, "q": "Calcule $\\vec{u}\\cdot\\vec{v}$ si $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 5$ et l'angle entre eux est $60°$.", "hints": ["Utilise $\\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$.", "$\\cos 60° = \\frac{1}{2}$."], "answer": "$2\\times5\\times\\frac{1}{2} = 5$." },
+      { "level": 2, "q": "Soient $A(-1 \\,;\\, 2)$ et $B(3 \\,;\\, 4)$. Calcule $AB$, puis écris l'équation du cercle de centre $A$ qui passe par $B$.", "hints": ["$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.", "Le rayon est $AB$, donc $r^2 = AB^2$."], "answer": "$AB = \\sqrt{16 + 4} = \\sqrt{20} = 2\\sqrt{5}$. Équation : $(x + 1)^2 + (y - 2)^2 = 20$." },
+      { "level": 2, "q": "Trouve le réel $m$ tel que $\\vec{u}(m \\,;\\, 3)$ et $\\vec{v}(2 \\,;\\, -4)$ soient orthogonaux.", "hints": ["Orthogonaux veut dire $\\vec{u}\\cdot\\vec{v} = 0$.", "$\\vec{u}\\cdot\\vec{v} = 2m - 12$."], "answer": "$2m - 12 = 0$, donc $m = 6$." },
+      { "level": 3, "q": "Dans un triangle $ABC$, $AB = 4$, $AC = 6$ et $BC = 8$. Calcule $\\cos\\widehat{BAC}$. Puis calcule $AI$, où $I$ est le milieu de $[BC]$.", "hints": ["Al-Kashi : $BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$.", "Médiane : $AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$."], "answer": "$64 = 16 + 36 - 48\\cos\\widehat{A}$, donc $48\\cos\\widehat{A} = -12$ et $\\cos\\widehat{A} = -\\frac{1}{4}$. Puis $52 = 2AI^2 + 32$, donc $AI^2 = 10$ et $AI = \\sqrt{10}$." },
+      { "level": 3, "q": "Soient $A(1 \\,;\\, 1)$ et $B(5 \\,;\\, 3)$. Écris l'équation du cercle de diamètre $[AB]$.", "hints": ["Le centre est le milieu de $[AB]$.", "Le rayon est $\\frac{AB}{2}$."], "answer": "Centre $\\Omega(3 \\,;\\, 2)$. $AB = \\sqrt{16 + 4} = 2\\sqrt{5}$, donc $r = \\sqrt{5}$. Équation : $(x - 3)^2 + (y - 2)^2 = 5$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "Dans un repère orthonormé, $\\vec{u}(2 \\,;\\, 1)$ et $\\vec{v}(3 \\,;\\, -4)$. Alors $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$10$", "$2$", "$(6 \\,;\\, -4)$", "$-2$"], "answer": 1, "explain": "$2\\times3 + 1\\times(-4) = 6 - 4 = 2$. Le résultat est un nombre." },
+      { "level": 1, "q": "$\\vec{u}\\cdot\\vec{v} = 0$ signifie que :", "choices": ["$\\vec{u}$ et $\\vec{v}$ sont colinéaires", "$\\vec{u} = \\vec{v}$", "$\\|\\vec{u}\\| = \\|\\vec{v}\\|$", "$\\vec{u}$ et $\\vec{v}$ sont orthogonaux"], "answer": 3, "explain": "Par définition, deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul." },
+      { "level": 1, "q": "La norme de $\\vec{u}(3 \\,;\\, 4)$ est :", "choices": ["$5$", "$7$", "$25$", "$1$"], "answer": 0, "explain": "$\\|\\vec{u}\\| = \\sqrt{9 + 16} = \\sqrt{25} = 5$." },
+      { "level": 1, "q": "$\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 3$, et $\\vec{u}$, $\\vec{v}$ ont même direction et même sens. Alors $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$0$", "$7$", "$12$", "$-12$"], "answer": 2, "explain": "L'angle est $0°$ et $\\cos 0° = 1$, donc $4\\times3\\times1 = 12$." },
+      { "level": 2, "q": "$\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 6$ et l'angle entre eux est $120°$. Alors $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$6$", "$-6$", "$12$", "$-12$"], "answer": 1, "explain": "$2\\times6\\times\\cos 120° = 12\\times\\left(-\\frac{1}{2}\\right) = -6$." },
+      { "level": 2, "q": "L'équation du cercle de centre $\\Omega(1 \\,;\\, -2)$ et de rayon $3$ est :", "choices": ["$(x + 1)^2 + (y - 2)^2 = 9$", "$(x - 1)^2 + (y + 2)^2 = 9$", "$(x - 1)^2 + (y + 2)^2 = 3$", "$(x - 1)^2 + (y - 2)^2 = 9$"], "answer": 1, "explain": "On écrit $(x - a)^2 + (y - b)^2 = r^2$ avec $a = 1$, $b = -2$ et $r^2 = 9$." },
+      { "level": 2, "q": "Soient $A(2 \\,;\\, 1)$ et $B(5 \\,;\\, 5)$. La distance $AB$ vaut :", "choices": ["$7$", "$25$", "$5$", "$\\sqrt{7}$"], "answer": 2, "explain": "$AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$." },
+      { "level": 2, "q": "Pour quelle valeur de $m$ les vecteurs $\\vec{u}(m \\,;\\, 2)$ et $\\vec{v}(3 \\,;\\, -6)$ sont-ils orthogonaux ?", "choices": ["$-4$", "$1$", "$9$", "$4$"], "answer": 3, "explain": "$3m - 12 = 0$, donc $m = 4$." },
+      { "level": 3, "q": "Dans un triangle $ABC$, $AB = 2$, $AC = 3$ et $\\widehat{BAC} = 60°$. Alors $BC = $", "choices": ["$7$", "$\\sqrt{7}$", "$\\sqrt{13}$", "$\\sqrt{19}$"], "answer": 1, "explain": "Al-Kashi : $BC^2 = 4 + 9 - 2\\times2\\times3\\times\\frac{1}{2} = 13 - 6 = 7$, donc $BC = \\sqrt{7}$." },
+      { "level": 3, "q": "$H$ est le projeté orthogonal de $C$ sur $(AB)$. $AB = 5$, $AH = 2$, et $H$ est du côté opposé à $B$ par rapport à $A$. Alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = $", "choices": ["$10$", "$7$", "$-3$", "$-10$"], "answer": 3, "explain": "$\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de sens contraires, donc $-AB\\times AH = -10$." },
+      { "level": 3, "q": "Dans un triangle $ABC$, $AB = 4$, $AC = 6$, $BC = 6$ et $I$ est le milieu de $[BC]$. Alors $AI = $", "choices": ["$\\sqrt{17}$", "$17$", "$5$", "$\\sqrt{34}$"], "answer": 0, "explain": "Médiane : $16 + 36 = 2AI^2 + \\frac{36}{2}$, donc $2AI^2 = 34$, $AI^2 = 17$ et $AI = \\sqrt{17}$." },
+      { "level": 3, "q": "L'équation $x^2 + y^2 - 6x + 2y + 1 = 0$ représente le cercle :", "choices": ["de centre $(-3 \\,;\\, 1)$ et de rayon $3$", "de centre $(3 \\,;\\, -1)$ et de rayon $9$", "de centre $(3 \\,;\\, -1)$ et de rayon $3$", "de centre $(6 \\,;\\, -2)$ et de rayon $1$"], "answer": 2, "explain": "$(x - 3)^2 - 9 + (y + 1)^2 - 1 + 1 = 0$, donc $(x - 3)^2 + (y + 1)^2 = 9$ : centre $(3 \\,;\\, -1)$, rayon $3$." }
+    ],
+    "cards": [
+      { "front": "Produit scalaire avec la projection", "back": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB\\times AH$ si même sens, $-AB\\times AH$ si sens contraires ($H$ projeté de $C$ sur $(AB)$)." },
+      { "front": "Produit scalaire avec l'angle", "back": "$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$" },
+      { "front": "Carré scalaire", "back": "$\\vec{u}^2 = \\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2$" },
+      { "front": "Condition d'orthogonalité", "back": "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$" },
+      { "front": "Expression analytique (repère orthonormé)", "back": "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$" },
+      { "front": "Distance entre $A$ et $B$", "back": "$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$" },
+      { "front": "Théorème d'Al-Kashi", "back": "$BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$" },
+      { "front": "Théorème de la médiane ($I$ milieu de $[BC]$)", "back": "$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$" },
+      { "front": "Équation du cercle de centre $\\Omega(a \\,;\\, b)$ et de rayon $r$", "back": "$(x - a)^2 + (y - b)^2 = r^2$" },
+      { "front": "Identité $(\\vec{u} + \\vec{v})^2$", "back": "$\\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$" }
+    ],
+    "summary": [
+      "Projection : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = \\pm AB\\times AH$ ($+$ si même sens).",
+      "Angle : $\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$ ; le résultat est un nombre.",
+      "Le produit scalaire est symétrique et bilinéaire.",
+      "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$.",
+      "Repère orthonormé : $\\vec{u}\\cdot\\vec{v} = xx' + yy'$ et $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.",
+      "Al-Kashi : $BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$.",
+      "Médiane : $AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$.",
+      "Cercle : $(x - a)^2 + (y - b)^2 = r^2$."
+    ]
+  },
+  "ar": {
+    "title": "الجداء السلمي",
+    "hook": "يريد مهندس أن يعرف هل الجدار عمودي على الأرض، أو أن يحسب طول سلك بين عمودين. بفضل الجداء السلمي، يكفي حساب عددي واحد: إذا كانت النتيجة 0، فالزاوية قائمة.",
+    "objectives": [
+      "حساب جداء سلمي باستعمال المسقط العمودي.",
+      "حساب جداء سلمي باستعمال المنظمين وجيب تمام الزاوية.",
+      "استعمال خاصيات الجداء السلمي (التماثل، الخطية الثنائية).",
+      "التعرف على متجهتين متعامدتين.",
+      "استعمال الصيغة التحليلية $xx' + yy'$ في معلم متعامد ممنظم.",
+      "حساب منظم متجهة ومسافة بين نقطتين.",
+      "تطبيق مبرهنة الكاشي ومبرهنة المتوسط.",
+      "كتابة معادلة دائرة."
+    ],
+    "prerequisites": [
+      "المتجهات وإحداثياتها: $\\overrightarrow{AB}(x_B - x_A \\,;\\, y_B - y_A)$.",
+      "مبرهنة فيثاغورس.",
+      "القيم الاعتيادية: $\\cos 60° = \\frac{1}{2}$، $\\cos 90° = 0$، $\\cos 120° = -\\frac{1}{2}$.",
+      "المسقط العمودي لنقطة على مستقيم."
+    ],
+    "lesson": [
+      {
+        "title": "التعريف باستعمال المسقط العمودي",
+        "body": "<p>لتكن $A$ و $B$ و $C$ ثلاث نقط بحيث $A \\ne B$. ولتكن $H$ <b>المسقط العمودي</b> للنقطة $C$ على المستقيم $(AB)$.</p><ul><li>إذا كان للمتجهتين $\\overrightarrow{AB}$ و $\\overrightarrow{AH}$ <b>نفس المنحى</b>: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH$.</li><li>إذا كانت المتجهتان $\\overrightarrow{AB}$ و $\\overrightarrow{AH}$ <b>متعاكستين في المنحى</b>: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -AB \\times AH$.</li></ul><p>الجداء السلمي <b>عدد حقيقي</b> وليس متجهة.</p><p>مثال: $AB = 4$ و $AH = 3$، و $H$ في نفس جهة $B$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4 \\times 3 = 12$.</p>",
+        "key": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = \\pm AB \\times AH$ (الإشارة $+$ إذا كان لهما نفس المنحى)",
+        "check": { "q": "إذا كان $AB = 5$ و $AH = 2$ و $H$ في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$، فما قيمة $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$؟", "a": "المنحيان متعاكسان، إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -5 \\times 2 = -10$." }
+      },
+      {
+        "title": "التعريف باستعمال المنظمين والزاوية",
+        "body": "<p>من أجل متجهتين غير منعدمتين $\\vec{u}$ و $\\vec{v}$ قياس زاويتهما $\\theta$:</p><p>$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos\\theta$.</p><p>باستعمال النقط: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}$.</p><p>مثال: $\\|\\vec{u}\\| = 3$ و $\\|\\vec{v}\\| = 4$ و $\\theta = 60°$. إذن $\\vec{u}\\cdot\\vec{v} = 3 \\times 4 \\times \\frac{1}{2} = 6$.</p><p>حالة خاصة: $\\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2$. نسميه <b>المربع السلمي</b> ونرمز له بـ $\\vec{u}^2$.</p><p>إذا كان $\\vec{u} = \\vec{0}$ أو $\\vec{v} = \\vec{0}$، فإن $\\vec{u}\\cdot\\vec{v} = 0$.</p>",
+        "key": "$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos\\theta$ و $\\vec{u}^2 = \\|\\vec{u}\\|^2$",
+        "check": { "q": "احسب $\\vec{u}\\cdot\\vec{v}$ إذا كان $\\|\\vec{u}\\| = 2$ و $\\|\\vec{v}\\| = 5$ و $\\theta = 120°$.", "a": "$2 \\times 5 \\times \\left(-\\frac{1}{2}\\right) = -5$." }
+      },
+      {
+        "title": "خاصيات الجداء السلمي",
+        "body": "<p>لكل المتجهات $\\vec{u}$ و $\\vec{v}$ و $\\vec{w}$ ولكل عدد حقيقي $k$:</p><ul><li><b>التماثل</b>: $\\vec{u}\\cdot\\vec{v} = \\vec{v}\\cdot\\vec{u}$.</li><li><b>الخطية الثنائية</b>: $\\vec{u}\\cdot(\\vec{v} + \\vec{w}) = \\vec{u}\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{w}$ و $(k\\vec{u})\\cdot\\vec{v} = k(\\vec{u}\\cdot\\vec{v})$.</li></ul><p>نستنتج متطابقات هامة:</p><ul><li>$(\\vec{u} + \\vec{v})^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$</li><li>$(\\vec{u} - \\vec{v})^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$</li><li>$(\\vec{u} + \\vec{v})\\cdot(\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2$</li></ul><p>مثال: إذا كان $\\|\\vec{u}\\| = 3$ و $\\|\\vec{v}\\| = 2$ و $\\vec{u}\\cdot\\vec{v} = 1$، فإن $\\|\\vec{u} + \\vec{v}\\|^2 = 9 + 2 + 4 = 15$.</p>",
+        "key": "$(\\vec{u} + \\vec{v})^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$",
+        "check": { "q": "إذا كان $\\vec{u}\\cdot\\vec{v} = 4$، فما قيمة $(3\\vec{u})\\cdot\\vec{v}$؟", "a": "حسب الخطية الثنائية: $3 \\times 4 = 12$." }
+      },
+      {
+        "title": "التعامد",
+        "body": "<p>تكون المتجهتان $\\vec{u}$ و $\\vec{v}$ <b>متعامدتين</b> إذا وفقط إذا كان $\\vec{u}\\cdot\\vec{v} = 0$.</p><p>بالنسبة لمتجهتين غير منعدمتين، هذا يعني أن اتجاهيهما متعامدان (زاوية $90°$، لأن $\\cos 90° = 0$).</p><p>المتجهة المنعدمة عمودية على جميع المتجهات.</p><p>تطبيق: $(AB) \\perp (CD) \\iff \\overrightarrow{AB}\\cdot\\overrightarrow{CD} = 0$.</p>",
+        "key": "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$",
+        "check": { "q": "في مستطيل $ABCD$، ما قيمة $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$؟", "a": "$0$، لأن $(AB) \\perp (AD)$." }
+      },
+      {
+        "title": "الصيغة التحليلية والمنظم والمسافة",
+        "body": "<p>في <b>معلم متعامد ممنظم</b>، لتكن $\\vec{u}(x \\,;\\, y)$ و $\\vec{v}(x' \\,;\\, y')$. لدينا:</p><p>$\\vec{u}\\cdot\\vec{v} = xx' + yy'$.</p><p>مثال: $\\vec{u}(2 \\,;\\, 3)$ و $\\vec{v}(4 \\,;\\, -1)$ تعطيان $\\vec{u}\\cdot\\vec{v} = 2\\times4 + 3\\times(-1) = 8 - 3 = 5$.</p><p>نتائج:</p><ul><li>$\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 0$.</li><li>المنظم: $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.</li><li>المسافة: $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.</li></ul><p>مثال: $A(1 \\,;\\, 2)$ و $B(4 \\,;\\, 6)$. إذن $AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$.</p>",
+        "key": "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$ و $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$",
+        "check": { "q": "هل المتجهتان $\\vec{u}(6 \\,;\\, -2)$ و $\\vec{v}(1 \\,;\\, 3)$ متعامدتان؟", "a": "نعم: $6\\times1 + (-2)\\times3 = 6 - 6 = 0$." }
+      },
+      {
+        "title": "مبرهنة الكاشي",
+        "body": "<p>في كل مثلث $ABC$:</p><p>$BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos\\widehat{BAC}$.</p><p>إنها تعميم لمبرهنة فيثاغورس. إذا كان $\\widehat{BAC} = 90°$، فإن $\\cos 90° = 0$ ونجد $BC^2 = AB^2 + AC^2$.</p><p>مثال: $AB = 5$ و $AC = 8$ و $\\widehat{BAC} = 60°$. إذن $BC^2 = 25 + 64 - 2\\times5\\times8\\times\\frac{1}{2} = 89 - 40 = 49$، ومنه $BC = 7$.</p><p>تفيد هذه المبرهنة أيضا في حساب زاوية عندما نعرف الأضلاع الثلاثة.</p>",
+        "key": "$BC^2 = AB^2 + AC^2 - 2\\,AB \\cdot AC \\cos\\widehat{A}$",
+        "check": { "q": "إذا كان $AB = 3$ و $AC = 4$ و $\\widehat{A} = 90°$، فما قيمة $BC$؟", "a": "$BC^2 = 9 + 16 - 0 = 25$، إذن $BC = 5$." }
+      },
+      {
+        "title": "مبرهنة المتوسط",
+        "body": "<p>ليكن $ABC$ مثلثا و $I$ <b>منتصف</b> القطعة $[BC]$. لدينا:</p><p>$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$.</p><p>ولدينا أيضا: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AI^2 - \\frac{BC^2}{4}$.</p><p>مثال: $AB = 6$ و $AC = 8$ و $BC = 10$. إذن $36 + 64 = 2AI^2 + 50$، ومنه $2AI^2 = 50$ و $AI^2 = 25$ و $AI = 5$.</p>",
+        "key": "$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$ ($I$ منتصف $[BC]$)",
+        "check": { "q": "إذا كان $AB = AC = 5$ و $BC = 6$، احسب $AI$.", "a": "$25 + 25 = 2AI^2 + 18$، إذن $AI^2 = 16$ و $AI = 4$." }
+      },
+      {
+        "title": "معادلة دائرة",
+        "body": "<p>في معلم متعامد ممنظم، الدائرة التي مركزها $\\Omega(a \\,;\\, b)$ وشعاعها $r$ هي مجموعة النقط $M(x \\,;\\, y)$ التي تحقق $\\Omega M = r$.</p><p>معادلتها هي: $(x - a)^2 + (y - b)^2 = r^2$.</p><p>مثال: المركز $\\Omega(2 \\,;\\, -1)$ والشعاع $3$: $(x - 2)^2 + (y + 1)^2 = 9$.</p><p>وبالعكس، من أجل معادلة مثل $x^2 + y^2 - 4x + 6y - 3 = 0$، نُتمّم المربعات لإيجاد المركز والشعاع.</p><p>الدائرة التي قطرها $[AB]$: تنتمي $M$ إلى هذه الدائرة إذا وفقط إذا كان $\\overrightarrow{MA}\\cdot\\overrightarrow{MB} = 0$.</p>",
+        "key": "$(x - a)^2 + (y - b)^2 = r^2$",
+        "check": { "q": "أعط مركز وشعاع الدائرة $(x + 3)^2 + (y - 1)^2 = 16$.", "a": "المركز $\\Omega(-3 \\,;\\, 1)$ والشعاع $4$." }
+      }
+    ],
+    "examples": [
+      {
+        "title": "الجداء السلمي في مستطيل",
+        "problem": "$ABCD$ مستطيل بحيث $AB = 6$ و $AD = 4$. احسب $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ و $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}$.",
+        "steps": [
+          { "do": "المسقط العمودي للنقطة $C$ على $(AB)$ هو $B$.", "why": "في المستطيل، $(BC) \\perp (AB)$." },
+          { "do": "للمتجهة $\\overrightarrow{AB}$ ونفسها نفس المنحى، إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AB = 36$.", "why": "نطبق التعريف بالمسقط مع $H = B$." },
+          { "do": "$(AB) \\perp (AD)$، إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AD} = 0$.", "why": "الجداء السلمي لمتجهتين متعامدتين منعدم." }
+        ],
+        "answer": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 36$ و $\\overrightarrow{AB}\\cdot\\overrightarrow{AD} = 0$."
+      },
+      {
+        "title": "البرهنة على أن مثلثا قائم الزاوية",
+        "problem": "في معلم متعامد ممنظم، $A(1 \\,;\\, 2)$ و $B(3 \\,;\\, 5)$ و $C(4 \\,;\\, 0)$. بيّن أن المثلث $ABC$ قائم الزاوية في $A$، ثم احسب $BC$.",
+        "steps": [
+          { "do": "$\\overrightarrow{AB}(3-1 \\,;\\, 5-2) = (2 \\,;\\, 3)$ و $\\overrightarrow{AC}(4-1 \\,;\\, 0-2) = (3 \\,;\\, -2)$.", "why": "إحداثيات متجهة: الطرف ناقص الأصل." },
+          { "do": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 2\\times3 + 3\\times(-2) = 6 - 6 = 0$.", "why": "نستعمل الصيغة التحليلية $xx' + yy'$." },
+          { "do": "الجداء السلمي منعدم، إذن $(AB) \\perp (AC)$: المثلث قائم الزاوية في $A$.", "why": "الجداء السلمي المنعدم يعني التعامد." },
+          { "do": "$BC = \\sqrt{(4-3)^2 + (0-5)^2} = \\sqrt{1 + 25} = \\sqrt{26}$.", "why": "نطبق صيغة المسافة." },
+          { "do": "تحقق: $AB^2 + AC^2 = 13 + 13 = 26 = BC^2$.", "why": "مبرهنة فيثاغورس تؤكد الزاوية القائمة." }
+        ],
+        "answer": "المثلث $ABC$ قائم الزاوية في $A$ و $BC = \\sqrt{26}$."
+      },
+      {
+        "title": "استعمال مبرهنة الكاشي",
+        "problem": "في مثلث $ABC$، $AB = 3$ و $AC = 5$ و $\\widehat{BAC} = 120°$. احسب $BC$.",
+        "steps": [
+          { "do": "$BC^2 = AB^2 + AC^2 - 2\\times AB\\times AC\\times\\cos 120°$.", "why": "نعرف ضلعين والزاوية بينهما: إنها مبرهنة الكاشي." },
+          { "do": "$BC^2 = 9 + 25 - 2\\times3\\times5\\times\\left(-\\frac{1}{2}\\right)$.", "why": "نعوض، مع $\\cos 120° = -\\frac{1}{2}$." },
+          { "do": "$BC^2 = 34 + 15 = 49$.", "why": "ناقص في ناقص يعطي زائد." },
+          { "do": "$BC = \\sqrt{49} = 7$.", "why": "الطول عدد موجب." }
+        ],
+        "answer": "$BC = 7$."
+      },
+      {
+        "title": "إيجاد مركز وشعاع دائرة",
+        "problem": "حدد مجموعة النقط $M(x \\,;\\, y)$ التي تحقق $x^2 + y^2 - 4x + 6y - 3 = 0$.",
+        "steps": [
+          { "do": "$x^2 - 4x = (x - 2)^2 - 4$.", "why": "نتمم المربع: $(x-2)^2 = x^2 - 4x + 4$." },
+          { "do": "$y^2 + 6y = (y + 3)^2 - 9$.", "why": "نتمم المربع: $(y+3)^2 = y^2 + 6y + 9$." },
+          { "do": "تصبح المعادلة $(x - 2)^2 - 4 + (y + 3)^2 - 9 - 3 = 0$.", "why": "نعوض في المعادلة الأصلية." },
+          { "do": "إذن $(x - 2)^2 + (y + 3)^2 = 16 = 4^2$.", "why": "نجمع الثوابت: $4 + 9 + 3 = 16$." }
+        ],
+        "answer": "إنها الدائرة التي مركزها $\\Omega(2 \\,;\\, -3)$ وشعاعها $4$."
+      }
+    ],
+    "mistakes": [
+      { "wrong": "$\\vec{u}(2 \\,;\\, 3)\\cdot\\vec{v}(4 \\,;\\, 1) = (8 \\,;\\, 3)$.", "right": "$\\vec{u}\\cdot\\vec{v} = 2\\times4 + 3\\times1 = 11$.", "why": "الجداء السلمي عدد وليس متجهة. نجمع الجداءين." },
+      { "wrong": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB \\times AH$ في جميع الحالات.", "right": "إذا كانت $\\overrightarrow{AB}$ و $\\overrightarrow{AH}$ متعاكستين في المنحى، فإن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = -AB \\times AH$.", "why": "يكون الجداء السلمي سالبا عندما تكون الزاوية منفرجة." },
+      { "wrong": "$\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$.", "right": "$\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$.", "why": "المنظمات لا تُجمع، إلا إذا كان للمتجهتين نفس الاتجاه ونفس المنحى." },
+      { "wrong": "الدائرة $(x - 2)^2 + (y + 3)^2 = 16$ مركزها $(-2 \\,;\\, 3)$ وشعاعها $16$.", "right": "المركز هو $(2 \\,;\\, -3)$ والشعاع هو $\\sqrt{16} = 4$.", "why": "في $(x - a)^2$، أفصول المركز هو $a$. والطرف الثاني هو $r^2$ وليس $r$." },
+      { "wrong": "$\\cos 120° = \\frac{1}{2}$.", "right": "$\\cos 120° = -\\frac{1}{2}$.", "why": "جيب تمام زاوية منفرجة سالب." }
+    ],
+    "practice": [
+      { "level": 1, "q": "في معلم متعامد ممنظم، احسب $\\vec{u}\\cdot\\vec{v}$ حيث $\\vec{u}(3 \\,;\\, -2)$ و $\\vec{v}(4 \\,;\\, 5)$.", "hints": ["استعمل $xx' + yy'$."], "answer": "$3\\times4 + (-2)\\times5 = 12 - 10 = 2$." },
+      { "level": 1, "q": "احسب $\\vec{u}\\cdot\\vec{v}$ إذا كان $\\|\\vec{u}\\| = 2$ و $\\|\\vec{v}\\| = 5$ وقياس الزاوية بينهما $60°$.", "hints": ["استعمل $\\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$.", "$\\cos 60° = \\frac{1}{2}$."], "answer": "$2\\times5\\times\\frac{1}{2} = 5$." },
+      { "level": 2, "q": "لتكن $A(-1 \\,;\\, 2)$ و $B(3 \\,;\\, 4)$. احسب $AB$، ثم اكتب معادلة الدائرة التي مركزها $A$ وتمر من $B$.", "hints": ["$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.", "الشعاع هو $AB$، إذن $r^2 = AB^2$."], "answer": "$AB = \\sqrt{16 + 4} = \\sqrt{20} = 2\\sqrt{5}$. المعادلة: $(x + 1)^2 + (y - 2)^2 = 20$." },
+      { "level": 2, "q": "حدد العدد الحقيقي $m$ بحيث تكون المتجهتان $\\vec{u}(m \\,;\\, 3)$ و $\\vec{v}(2 \\,;\\, -4)$ متعامدتين.", "hints": ["التعامد يعني $\\vec{u}\\cdot\\vec{v} = 0$.", "$\\vec{u}\\cdot\\vec{v} = 2m - 12$."], "answer": "$2m - 12 = 0$، إذن $m = 6$." },
+      { "level": 3, "q": "في مثلث $ABC$، $AB = 4$ و $AC = 6$ و $BC = 8$. احسب $\\cos\\widehat{BAC}$. ثم احسب $AI$ حيث $I$ منتصف $[BC]$.", "hints": ["الكاشي: $BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$.", "المتوسط: $AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$."], "answer": "$64 = 16 + 36 - 48\\cos\\widehat{A}$، إذن $48\\cos\\widehat{A} = -12$ و $\\cos\\widehat{A} = -\\frac{1}{4}$. ثم $52 = 2AI^2 + 32$، إذن $AI^2 = 10$ و $AI = \\sqrt{10}$." },
+      { "level": 3, "q": "لتكن $A(1 \\,;\\, 1)$ و $B(5 \\,;\\, 3)$. اكتب معادلة الدائرة التي قطرها $[AB]$.", "hints": ["المركز هو منتصف $[AB]$.", "الشعاع هو $\\frac{AB}{2}$."], "answer": "المركز $\\Omega(3 \\,;\\, 2)$. $AB = \\sqrt{16 + 4} = 2\\sqrt{5}$، إذن $r = \\sqrt{5}$. المعادلة: $(x - 3)^2 + (y - 2)^2 = 5$." }
+    ],
+    "quiz": [
+      { "level": 1, "q": "في معلم متعامد ممنظم، $\\vec{u}(2 \\,;\\, 1)$ و $\\vec{v}(3 \\,;\\, -4)$. إذن $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$10$", "$2$", "$(6 \\,;\\, -4)$", "$-2$"], "answer": 1, "explain": "$2\\times3 + 1\\times(-4) = 6 - 4 = 2$. النتيجة عدد." },
+      { "level": 1, "q": "$\\vec{u}\\cdot\\vec{v} = 0$ يعني أن:", "choices": ["$\\vec{u}$ و $\\vec{v}$ مستقيميتان", "$\\vec{u} = \\vec{v}$", "$\\|\\vec{u}\\| = \\|\\vec{v}\\|$", "$\\vec{u}$ و $\\vec{v}$ متعامدتان"], "answer": 3, "explain": "حسب التعريف، تكون متجهتان متعامدتين إذا وفقط إذا كان جداؤهما السلمي منعدما." },
+      { "level": 1, "q": "منظم المتجهة $\\vec{u}(3 \\,;\\, 4)$ هو:", "choices": ["$5$", "$7$", "$25$", "$1$"], "answer": 0, "explain": "$\\|\\vec{u}\\| = \\sqrt{9 + 16} = \\sqrt{25} = 5$." },
+      { "level": 1, "q": "$\\|\\vec{u}\\| = 4$ و $\\|\\vec{v}\\| = 3$، و $\\vec{u}$ و $\\vec{v}$ لهما نفس الاتجاه ونفس المنحى. إذن $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$0$", "$7$", "$12$", "$-12$"], "answer": 2, "explain": "الزاوية $0°$ و $\\cos 0° = 1$، إذن $4\\times3\\times1 = 12$." },
+      { "level": 2, "q": "$\\|\\vec{u}\\| = 2$ و $\\|\\vec{v}\\| = 6$ وقياس الزاوية بينهما $120°$. إذن $\\vec{u}\\cdot\\vec{v} = $", "choices": ["$6$", "$-6$", "$12$", "$-12$"], "answer": 1, "explain": "$2\\times6\\times\\cos 120° = 12\\times\\left(-\\frac{1}{2}\\right) = -6$." },
+      { "level": 2, "q": "معادلة الدائرة التي مركزها $\\Omega(1 \\,;\\, -2)$ وشعاعها $3$ هي:", "choices": ["$(x + 1)^2 + (y - 2)^2 = 9$", "$(x - 1)^2 + (y + 2)^2 = 9$", "$(x - 1)^2 + (y + 2)^2 = 3$", "$(x - 1)^2 + (y - 2)^2 = 9$"], "answer": 1, "explain": "نكتب $(x - a)^2 + (y - b)^2 = r^2$ مع $a = 1$ و $b = -2$ و $r^2 = 9$." },
+      { "level": 2, "q": "لتكن $A(2 \\,;\\, 1)$ و $B(5 \\,;\\, 5)$. المسافة $AB$ تساوي:", "choices": ["$7$", "$25$", "$5$", "$\\sqrt{7}$"], "answer": 2, "explain": "$AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$." },
+      { "level": 2, "q": "من أجل أي قيمة لـ $m$ تكون المتجهتان $\\vec{u}(m \\,;\\, 2)$ و $\\vec{v}(3 \\,;\\, -6)$ متعامدتين؟", "choices": ["$-4$", "$1$", "$9$", "$4$"], "answer": 3, "explain": "$3m - 12 = 0$، إذن $m = 4$." },
+      { "level": 3, "q": "في مثلث $ABC$، $AB = 2$ و $AC = 3$ و $\\widehat{BAC} = 60°$. إذن $BC = $", "choices": ["$7$", "$\\sqrt{7}$", "$\\sqrt{13}$", "$\\sqrt{19}$"], "answer": 1, "explain": "الكاشي: $BC^2 = 4 + 9 - 2\\times2\\times3\\times\\frac{1}{2} = 13 - 6 = 7$، إذن $BC = \\sqrt{7}$." },
+      { "level": 3, "q": "$H$ المسقط العمودي للنقطة $C$ على $(AB)$. $AB = 5$ و $AH = 2$، و $H$ في الجهة المعاكسة لـ $B$ بالنسبة لـ $A$. إذن $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = $", "choices": ["$10$", "$7$", "$-3$", "$-10$"], "answer": 3, "explain": "المتجهتان $\\overrightarrow{AB}$ و $\\overrightarrow{AH}$ متعاكستان في المنحى، إذن $-AB\\times AH = -10$." },
+      { "level": 3, "q": "في مثلث $ABC$، $AB = 4$ و $AC = 6$ و $BC = 6$ و $I$ منتصف $[BC]$. إذن $AI = $", "choices": ["$\\sqrt{17}$", "$17$", "$5$", "$\\sqrt{34}$"], "answer": 0, "explain": "المتوسط: $16 + 36 = 2AI^2 + \\frac{36}{2}$، إذن $2AI^2 = 34$ و $AI^2 = 17$ و $AI = \\sqrt{17}$." },
+      { "level": 3, "q": "المعادلة $x^2 + y^2 - 6x + 2y + 1 = 0$ تمثل الدائرة:", "choices": ["التي مركزها $(-3 \\,;\\, 1)$ وشعاعها $3$", "التي مركزها $(3 \\,;\\, -1)$ وشعاعها $9$", "التي مركزها $(3 \\,;\\, -1)$ وشعاعها $3$", "التي مركزها $(6 \\,;\\, -2)$ وشعاعها $1$"], "answer": 2, "explain": "$(x - 3)^2 - 9 + (y + 1)^2 - 1 + 1 = 0$، إذن $(x - 3)^2 + (y + 1)^2 = 9$: المركز $(3 \\,;\\, -1)$ والشعاع $3$." }
+    ],
+    "cards": [
+      { "front": "الجداء السلمي باستعمال المسقط", "back": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = AB\\times AH$ إذا كان لهما نفس المنحى، و $-AB\\times AH$ إذا كانا متعاكسين ($H$ مسقط $C$ على $(AB)$)." },
+      { "front": "الجداء السلمي باستعمال الزاوية", "back": "$\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$" },
+      { "front": "المربع السلمي", "back": "$\\vec{u}^2 = \\vec{u}\\cdot\\vec{u} = \\|\\vec{u}\\|^2$" },
+      { "front": "شرط التعامد", "back": "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$" },
+      { "front": "الصيغة التحليلية (معلم متعامد ممنظم)", "back": "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$" },
+      { "front": "المسافة بين $A$ و $B$", "back": "$AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$" },
+      { "front": "مبرهنة الكاشي", "back": "$BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$" },
+      { "front": "مبرهنة المتوسط ($I$ منتصف $[BC]$)", "back": "$AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$" },
+      { "front": "معادلة الدائرة التي مركزها $\\Omega(a \\,;\\, b)$ وشعاعها $r$", "back": "$(x - a)^2 + (y - b)^2 = r^2$" },
+      { "front": "المتطابقة $(\\vec{u} + \\vec{v})^2$", "back": "$\\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$" }
+    ],
+    "summary": [
+      "المسقط: $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = \\pm AB\\times AH$ ($+$ إذا كان لهما نفس المنحى).",
+      "الزاوية: $\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$؛ النتيجة عدد.",
+      "الجداء السلمي تماثلي وخطي ثنائي.",
+      "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$.",
+      "معلم متعامد ممنظم: $\\vec{u}\\cdot\\vec{v} = xx' + yy'$ و $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.",
+      "الكاشي: $BC^2 = AB^2 + AC^2 - 2\\,AB\\cdot AC\\cos\\widehat{A}$.",
+      "المتوسط: $AB^2 + AC^2 = 2AI^2 + \\frac{BC^2}{2}$.",
+      "الدائرة: $(x - a)^2 + (y - b)^2 = r^2$."
+    ]
+  }
+}

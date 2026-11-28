@@ -1,0 +1,649 @@
+{
+  "id": "ch12",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Intervalles",
+        "reminder": "<p>Un crochet tourné vers le nombre l'inclut, un crochet tourné vers l'extérieur l'exclut. Du côté de l'infini, le crochet est toujours ouvert.</p><p>Exemples : les réels $x$ tels que $x \\ge -3$ forment $[-3, +\\infty[$. Les réels $x$ tels que $x \\lt 2$ forment $]-\\infty, 2[$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "L'ensemble des réels $x$ tels que $x \\ge -3$ est :",
+            "choices": ["$]-3, +\\infty[$", "$[-3, +\\infty[$", "$]-\\infty, -3]$", "$[3, +\\infty[$"],
+            "answer": 1,
+            "explain": "$-3$ est inclus (inégalité large), donc le crochet est fermé en $-3$ : $[-3, +\\infty[$."
+          },
+          {
+            "q": "L'ensemble des réels $x$ tels que $x \\lt 2$ est :",
+            "choices": ["$]-\\infty, 2]$", "$]2, +\\infty[$", "$]-\\infty, 2[$", "$[2, +\\infty[$"],
+            "answer": 2,
+            "explain": "Les réels plus petits que $2$, sans $2$ (inégalité stricte) : $]-\\infty, 2[$."
+          },
+          {
+            "q": "Lequel de ces nombres appartient à l'intervalle $]-1, 4]$ ?",
+            "choices": ["$4$", "$-1$", "$5$", "$-2$"],
+            "answer": 0,
+            "explain": "Le crochet est fermé en $4$, donc $4$ est inclus. Le crochet est ouvert en $-1$, donc $-1$ est exclu."
+          }
+        ]
+      },
+      {
+        "concept": "Inéquations du premier degré",
+        "reminder": "<p>Pour résoudre une inéquation, on isole $x$. Quand on multiplie ou divise par un nombre <b>négatif</b>, on change le sens de l'inégalité.</p><p>Exemple : $-3x + 6 \\gt 0 \\iff -3x \\gt -6 \\iff x \\lt 2$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "Les solutions de $-3x + 6 \\gt 0$ sont les réels $x$ tels que :",
+            "choices": ["$x \\gt 2$", "$x \\lt -2$", "$x \\gt -2$", "$x \\lt 2$"],
+            "answer": 3,
+            "explain": "$-3x \\gt -6$. On divise par $-3$, qui est négatif, donc le sens change : $x \\lt 2$."
+          },
+          {
+            "q": "Les solutions de $2x + 8 \\ge 0$ sont les réels $x$ tels que :",
+            "choices": ["$x \\ge -4$", "$x \\le -4$", "$x \\ge 4$", "$x \\ge -8$"],
+            "answer": 0,
+            "explain": "$2x \\ge -8$, puis on divise par $2$, qui est positif : $x \\ge -4$."
+          }
+        ]
+      },
+      {
+        "concept": "Calcul avec des nombres négatifs",
+        "reminder": "<p>On remplace $x$ par sa valeur <b>entre parenthèses</b>. Un carré n'est jamais négatif : $(-3)^2 = 9$. Mais $-3^2 = -9$, car le carré porte seulement sur $3$.</p><p>Exemple : pour $x = -2$, $x^2 - 3x = (-2)^2 - 3\\times(-2) = 4 + 6 = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "Pour $x = -2$, l'expression $x^2 - 3x$ vaut :",
+            "choices": ["$-2$", "$10$", "$-10$", "$2$"],
+            "answer": 1,
+            "explain": "$(-2)^2 - 3\\times(-2) = 4 + 6 = 10$. Le choix $-2$ oublie que $-3\\times(-2) = +6$."
+          },
+          {
+            "q": "Pour $x = 3$, l'expression $-x^2$ vaut :",
+            "choices": ["$9$", "$-6$", "$-9$", "$6$"],
+            "answer": 2,
+            "explain": "$-x^2 = -(3^2) = -9$. Le carré porte sur $x$, puis on prend l'opposé."
+          },
+          {
+            "q": "Pour $x = -1$, l'expression $2x^2 + x$ vaut :",
+            "choices": ["$1$", "$-3$", "$3$", "$-1$"],
+            "answer": 0,
+            "explain": "$2\\times(-1)^2 + (-1) = 2\\times1 - 1 = 1$."
+          }
+        ]
+      },
+      {
+        "concept": "Équation $x^2 = a$",
+        "reminder": "<p>Si $a \\gt 0$, l'équation $x^2 = a$ a deux solutions : $\\sqrt{a}$ et $-\\sqrt{a}$. Si $a = 0$, une seule solution : $0$. Si $a \\lt 0$, aucune solution, car un carré n'est jamais négatif.</p><p>Exemple : $x^2 - 9 = 0 \\iff x^2 = 9 \\iff x = 3$ ou $x = -3$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "Les solutions de l'équation $x^2 = 9$ sont :",
+            "choices": ["$3$ seulement", "$\\frac{9}{2}$", "$-3$ et $3$", "il n'y a aucune solution"],
+            "answer": 2,
+            "explain": "$3^2 = 9$ et $(-3)^2 = 9$ : il y a deux solutions. On oublie souvent la solution négative."
+          },
+          {
+            "q": "L'équation $x^2 = -4$ a :",
+            "choices": ["deux solutions, $-2$ et $2$", "une seule solution, $-2$", "une seule solution, $2$", "aucune solution"],
+            "answer": 3,
+            "explain": "Un carré est toujours positif ou nul. Il ne peut pas être égal à $-4$."
+          },
+          {
+            "q": "Les réels pour lesquels $x^2 - 16 = 0$ sont :",
+            "choices": ["$-4$ et $4$", "$4$ seulement", "$-8$ et $8$", "$16$ seulement"],
+            "answer": 0,
+            "explain": "$x^2 = 16 \\iff x = 4$ ou $x = -4$."
+          }
+        ]
+      },
+      {
+        "concept": "Ordre et opérations",
+        "reminder": "<p>Si $a \\lt b$ :</p><ul><li>on peut ajouter un même nombre : $a + c \\lt b + c$ ;</li><li>en multipliant par un nombre négatif, le sens change : $-2a \\gt -2b$ ;</li><li>si $0 \\lt a \\lt b$, alors $a^2 \\lt b^2$ et $\\frac{1}{a} \\gt \\frac{1}{b}$.</li></ul><p>Exemple : $2 \\lt 5$ donne $-6 \\gt -15$ et $\\frac{1}{2} \\gt \\frac{1}{5}$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "On sait que $a \\lt b$. Alors :",
+            "choices": ["$-3a \\lt -3b$", "$-3a \\gt -3b$", "$-3a = -3b$", "on ne peut pas comparer $-3a$ et $-3b$"],
+            "answer": 1,
+            "explain": "On multiplie par $-3$, qui est négatif : le sens de l'inégalité change."
+          },
+          {
+            "q": "On sait que $0 \\lt a \\lt b$. Alors :",
+            "choices": ["$\\frac{1}{a} \\lt \\frac{1}{b}$", "$\\frac{1}{a} = \\frac{1}{b}$", "$\\frac{1}{a} \\gt \\frac{1}{b}$", "$\\frac{1}{a} \\lt 0$"],
+            "answer": 2,
+            "explain": "Pour des nombres strictement positifs, le passage à l'inverse change l'ordre. Exemple : $2 \\lt 5$ et $\\frac{1}{2} \\gt \\frac{1}{5}$."
+          },
+          {
+            "q": "On sait que $0 \\le a \\lt b$. Alors :",
+            "choices": ["$a^2 \\lt b^2$", "$a^2 \\gt b^2$", "$a^2 = b^2$", "$a^2 \\lt 0$"],
+            "answer": 0,
+            "explain": "Pour des nombres positifs, les carrés sont rangés dans le même ordre."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "L'ensemble de définition de $f(x) = \\sqrt{4 - x}$ est :",
+          "choices": ["$[4, +\\infty[$", "$]-\\infty, 4[$", "$[-4, +\\infty[$", "$]-\\infty, 4]$"],
+          "answer": 3,
+          "explain": "Il faut $4 - x \\ge 0$, donc $x \\le 4$ : $D_f = ]-\\infty, 4]$. La valeur $4$ est permise, car $\\sqrt{0} = 0$."
+        },
+        {
+          "q": "L'ensemble de définition de $g(x) = \\frac{x + 1}{2x - 6}$ est :",
+          "choices": ["$\\mathbb{R} \\setminus \\{3\\}$", "$\\mathbb{R} \\setminus \\{-1\\}$", "$\\mathbb{R} \\setminus \\{6\\}$", "$\\mathbb{R} \\setminus \\{-3\\}$"],
+          "answer": 0,
+          "explain": "Seul le dénominateur compte : $2x - 6 \\ne 0 \\iff x \\ne 3$. Le numérateur peut être nul."
+        }
+      ],
+      [
+        {
+          "q": "Soit $f(x) = x^2 - 3x$. Quel point est sur la courbe $\\mathcal{C}_f$ ?",
+          "choices": ["$(1 \\,;\\, 2)$", "$(2 \\,;\\, -2)$", "$(-1 \\,;\\, -4)$", "$(0 \\,;\\, 3)$"],
+          "answer": 1,
+          "explain": "$f(2) = 4 - 6 = -2$, donc $(2 \\,;\\, -2) \\in \\mathcal{C}_f$. Par contre $f(1) = -2$, $f(-1) = 4$ et $f(0) = 0$."
+        },
+        {
+          "q": "Soit $f(x) = 2x + 1$. Le point $A(a \\,;\\, 7)$ est sur $\\mathcal{C}_f$. Alors $a$ vaut :",
+          "choices": ["$15$", "$4$", "$3$", "$-3$"],
+          "answer": 2,
+          "explain": "Il faut $f(a) = 7$ : $2a + 1 = 7$, donc $a = 3$. Le choix $15$ est $f(7)$, pas l'antécédent de $7$."
+        }
+      ],
+      [
+        {
+          "q": "La fonction $f(x) = x^3 - x$, définie sur $\\mathbb{R}$, est :",
+          "choices": ["paire", "ni paire ni impaire", "impaire", "sans parité, car $D_f$ n'est pas symétrique"],
+          "answer": 2,
+          "explain": "$D_f = \\mathbb{R}$ est symétrique et $f(-x) = -x^3 + x = -(x^3 - x) = -f(x)$."
+        },
+        {
+          "q": "$f$ est une fonction paire et $f(2) = 5$. Alors $f(-2)$ vaut :",
+          "choices": ["$5$", "$-5$", "$2$", "$-2$"],
+          "answer": 0,
+          "explain": "$f$ est paire, donc $f(-2) = f(2) = 5$. Le choix $-5$ correspond à une fonction impaire."
+        }
+      ],
+      [
+        {
+          "q": "Le taux de variation de $f(x) = -2x + 5$ entre deux réels distincts $x_1$ et $x_2$ est :",
+          "choices": ["$2$", "$5$", "$-2x$", "$-2$"],
+          "answer": 3,
+          "explain": "$T = \\frac{(-2x_1 + 5) - (-2x_2 + 5)}{x_1 - x_2} = \\frac{-2(x_1 - x_2)}{x_1 - x_2} = -2$. Comme $T \\lt 0$, $f$ est strictement décroissante sur $\\mathbb{R}$."
+        },
+        {
+          "q": "$f$ est strictement décroissante sur $[0, 5]$. Que peut-on dire de $f(1)$ et $f(3)$ ?",
+          "choices": ["$f(1) \\lt f(3)$", "$f(1) \\gt f(3)$", "$f(1) = f(3)$", "on ne peut pas les comparer"],
+          "answer": 1,
+          "explain": "$1 \\lt 3$ et $f$ est strictement décroissante, donc l'ordre change : $f(1) \\gt f(3)$."
+        }
+      ],
+      [
+        {
+          "q": "Sur $[-2, 5]$, $f$ décroît de $f(-2) = 4$ à $f(1) = -3$, puis croît de $f(1) = -3$ à $f(5) = 6$. Le maximum de $f$ sur $[-2, 5]$ est :",
+          "choices": ["$4$", "$6$", "$5$", "$-3$"],
+          "answer": 1,
+          "explain": "Les plus grandes valeurs sont aux bornes : $f(-2) = 4$ et $f(5) = 6$. Le maximum est $6$, atteint en $x = 5$. Le choix $5$ est l'abscisse, pas la valeur."
+        },
+        {
+          "q": "Le minimum de $f(x) = x^2 + 3$ sur $\\mathbb{R}$ est :",
+          "choices": ["$0$", "$4$", "$3$", "elle n'a pas de minimum"],
+          "answer": 2,
+          "explain": "$x^2 \\ge 0$, donc $f(x) \\ge 3$, et $f(0) = 3$. Le minimum est $3$, atteint en $x = 0$."
+        }
+      ],
+      [
+        {
+          "q": "La fonction $x \\mapsto -3x^2$ est :",
+          "choices": ["croissante sur $[0, +\\infty[$", "décroissante sur $\\mathbb{R}$", "croissante sur $\\mathbb{R}$", "décroissante sur $[0, +\\infty[$"],
+          "answer": 3,
+          "explain": "$a = -3 \\lt 0$ : elle est croissante sur $]-\\infty, 0]$ et décroissante sur $[0, +\\infty[$."
+        },
+        {
+          "q": "La courbe de la fonction $x \\mapsto \\frac{2}{x}$ est :",
+          "choices": ["une hyperbole de centre $O$", "une parabole de sommet $O$", "une droite qui passe par $O$", "une demi-droite d'origine $O$"],
+          "answer": 0,
+          "explain": "La courbe de $x \\mapsto \\frac{a}{x}$ est une hyperbole de centre $O$. La parabole correspond à $x \\mapsto ax^2$."
+        }
+      ],
+      [
+        {
+          "q": "Le sommet de la parabole de $f(x) = 2x^2 - 8x + 3$ est :",
+          "choices": ["$S(-2 \\,;\\, 27)$", "$S(4 \\,;\\, 3)$", "$S(2 \\,;\\, -5)$", "$S(2 \\,;\\, 3)$"],
+          "answer": 2,
+          "explain": "$\\alpha = -\\frac{-8}{2\\times2} = 2$ et $\\beta = f(2) = 8 - 16 + 3 = -5$. Le choix $S(4 \\,;\\, 3)$ oublie le $2$ dans $2a$."
+        },
+        {
+          "q": "Pour $f(x) = -x^2 + 6x - 4$, on a :",
+          "choices": ["un maximum $5$ en $x = 3$", "un minimum $5$ en $x = 3$", "un maximum $3$ en $x = 5$", "un maximum $-31$ en $x = -3$"],
+          "answer": 0,
+          "explain": "$a = -1 \\lt 0$, donc $f$ a un maximum. $\\alpha = -\\frac{6}{-2} = 3$ et $\\beta = -9 + 18 - 4 = 5$."
+        }
+      ],
+      [
+        {
+          "q": "La courbe de $f$ coupe l'axe des abscisses en $x = -1$ et $x = 4$. Elle est en dessous de l'axe entre ces deux valeurs et au-dessus ailleurs. Les solutions de $f(x) \\gt 0$ sont :",
+          "choices": ["$]-1, 4[$", "$]-\\infty, -1[ \\cup ]4, +\\infty[$", "$[-1, 4]$", "$]-\\infty, -1] \\cup [4, +\\infty[$"],
+          "answer": 1,
+          "explain": "$f(x) \\gt 0$ quand la courbe est strictement au-dessus de l'axe : à gauche de $-1$ et à droite de $4$. Les bornes sont exclues, car $f(-1) = f(4) = 0$."
+        },
+        {
+          "q": "Soit $f(x) = x^2 - 4$. Les antécédents de $5$ par $f$ sont :",
+          "choices": ["$3$ seulement", "$21$", "aucun", "$-3$ et $3$"],
+          "answer": 3,
+          "explain": "$x^2 - 4 = 5 \\iff x^2 = 9 \\iff x = -3$ ou $x = 3$. Le choix $21$ est l'image de $5$, pas un antécédent."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "Soit $f(x) = 3x - 2$. L'image de $4$ par $f$ est :",
+        "choices": ["$2$", "$14$", "$10$", "$12$"],
+        "answer": 2,
+        "explain": "$f(4) = 3\\times4 - 2 = 10$. Le choix $2$ est l'antécédent de $4$, car $f(2) = 4$.",
+        "level": 1
+      },
+      {
+        "q": "L'ensemble de définition de $f(x) = x^3 - 2x + 7$ est :",
+        "choices": ["$\\mathbb{R}$", "$\\mathbb{R}^*$", "$[0, +\\infty[$", "$\\mathbb{R} \\setminus \\{7\\}$"],
+        "answer": 0,
+        "explain": "C'est un polynôme : pas de dénominateur, pas de racine carrée. Donc $D_f = \\mathbb{R}$.",
+        "level": 1
+      },
+      {
+        "q": "La fonction racine carrée $x \\mapsto \\sqrt{x}$ est :",
+        "choices": ["strictement décroissante sur $[0, +\\infty[$", "définie sur $\\mathbb{R}$", "paire", "strictement croissante sur $[0, +\\infty[$"],
+        "answer": 3,
+        "explain": "Elle est définie sur $[0, +\\infty[$ et strictement croissante. Son ensemble de définition n'est pas symétrique, donc elle n'est pas paire.",
+        "level": 1
+      },
+      {
+        "q": "L'ensemble de définition de $f(x) = \\sqrt{2x + 6}$ est :",
+        "choices": ["$]-3, +\\infty[$", "$[-3, +\\infty[$", "$[3, +\\infty[$", "$]-\\infty, -3]$"],
+        "answer": 1,
+        "explain": "Il faut $2x + 6 \\ge 0$, donc $x \\ge -3$. La valeur $-3$ est permise, car $\\sqrt{0} = 0$.",
+        "level": 2
+      },
+      {
+        "q": "Soit $f(x) = x^2 - 2x$. Les antécédents de $0$ par $f$ sont :",
+        "choices": ["$0$ seulement", "$-2$ et $0$", "$0$ et $2$", "$2$ seulement"],
+        "answer": 2,
+        "explain": "$x^2 - 2x = x(x - 2) = 0 \\iff x = 0$ ou $x = 2$.",
+        "level": 2
+      },
+      {
+        "q": "La fonction $f(x) = x^4 - 3x^2$, définie sur $\\mathbb{R}$, est :",
+        "choices": ["paire", "impaire", "ni paire ni impaire", "sans parité, car $D_f$ n'est pas symétrique"],
+        "answer": 0,
+        "explain": "$D_f = \\mathbb{R}$ est symétrique et $f(-x) = (-x)^4 - 3(-x)^2 = x^4 - 3x^2 = f(x)$.",
+        "level": 2
+      },
+      {
+        "q": "Le maximum de $f(x) = 2x^2 + 1$ sur l'intervalle $[-1, 3]$ est :",
+        "choices": ["$3$", "$1$", "$7$", "$19$"],
+        "answer": 3,
+        "explain": "$f$ décroît sur $[-1, 0]$ et croît sur $[0, 3]$. On compare les bornes : $f(-1) = 3$ et $f(3) = 19$. Le maximum est $19$. La valeur $1 = f(0)$ est le minimum.",
+        "level": 2
+      },
+      {
+        "q": "$f$ est une fonction impaire définie sur $\\mathbb{R}$. Alors $f(0)$ vaut :",
+        "choices": ["$1$", "$0$", "$-1$", "on ne peut pas savoir"],
+        "answer": 1,
+        "explain": "$f(-0) = -f(0)$ donne $f(0) = -f(0)$, donc $2f(0) = 0$ et $f(0) = 0$.",
+        "level": 2
+      },
+      {
+        "q": "L'ensemble de définition de $f(x) = \\frac{\\sqrt{x - 1}}{x - 3}$ est :",
+        "choices": ["$[1, +\\infty[$", "$[1, 3[ \\cup ]3, +\\infty[$", "$]1, 3[ \\cup ]3, +\\infty[$", "$\\mathbb{R} \\setminus \\{3\\}$"],
+        "answer": 1,
+        "explain": "Il faut $x - 1 \\ge 0$ (donc $x \\ge 1$) et $x - 3 \\ne 0$ (donc $x \\ne 3$). La valeur $1$ est permise.",
+        "level": 3
+      },
+      {
+        "q": "La forme $a(x - \\alpha)^2 + \\beta$ de $f(x) = x^2 - 4x + 1$ est :",
+        "choices": ["$(x - 2)^2 + 1$", "$(x + 2)^2 - 3$", "$(x - 2)^2 - 5$", "$(x - 2)^2 - 3$"],
+        "answer": 3,
+        "explain": "$(x - 2)^2 = x^2 - 4x + 4$, donc $x^2 - 4x + 1 = (x - 2)^2 - 4 + 1 = (x - 2)^2 - 3$.",
+        "level": 3
+      },
+      {
+        "q": "Sur quel intervalle la fonction $f(x) = -(x + 1)^2 + 4$ est-elle croissante ?",
+        "choices": ["$]-\\infty, -1]$", "$[-1, +\\infty[$", "$]-\\infty, 1]$", "$[1, +\\infty[$"],
+        "answer": 0,
+        "explain": "Ici $a = -1 \\lt 0$ et $\\alpha = -1$. La fonction croît sur $]-\\infty, -1]$, puis décroît sur $[-1, +\\infty[$.",
+        "level": 3
+      },
+      {
+        "q": "Soit $f(x) = x^2 - 4x + 1$. Combien de solutions a l'équation $f(x) = -3$ ?",
+        "choices": ["$2$", "$0$", "$1$", "$3$"],
+        "answer": 2,
+        "explain": "$f(x) = (x - 2)^2 - 3$. L'équation devient $(x - 2)^2 = 0$, donc $x = 2$ est la seule solution. La droite $y = -3$ touche la parabole en son sommet.",
+        "level": 3
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "المجالات",
+        "reminder": "<p>المعقوف المتجه نحو العدد يضمه، والمعقوف المتجه نحو الخارج يقصيه. من جهة اللانهاية يكون المعقوف دائما مفتوحا.</p><p>أمثلة: الأعداد الحقيقية $x$ التي تحقق $x \\ge -3$ تكون $[-3, +\\infty[$. والأعداد الحقيقية $x$ التي تحقق $x \\lt 2$ تكون $]-\\infty, 2[$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "مجموعة الأعداد الحقيقية $x$ التي تحقق $x \\ge -3$ هي:",
+            "choices": ["$]-3, +\\infty[$", "$[-3, +\\infty[$", "$]-\\infty, -3]$", "$[3, +\\infty[$"],
+            "answer": 1,
+            "explain": "العدد $-3$ مضموم (متفاوتة واسعة)، إذن المعقوف مغلق عند $-3$: $[-3, +\\infty[$."
+          },
+          {
+            "q": "مجموعة الأعداد الحقيقية $x$ التي تحقق $x \\lt 2$ هي:",
+            "choices": ["$]-\\infty, 2]$", "$]2, +\\infty[$", "$]-\\infty, 2[$", "$[2, +\\infty[$"],
+            "answer": 2,
+            "explain": "الأعداد الأصغر من $2$، بدون $2$ (متفاوتة صارمة): $]-\\infty, 2[$."
+          },
+          {
+            "q": "أي عدد من هذه الأعداد ينتمي إلى المجال $]-1, 4]$؟",
+            "choices": ["$4$", "$-1$", "$5$", "$-2$"],
+            "answer": 0,
+            "explain": "المعقوف مغلق عند $4$، إذن $4$ مضموم. المعقوف مفتوح عند $-1$، إذن $-1$ غير مضموم."
+          }
+        ]
+      },
+      {
+        "concept": "المتراجحات من الدرجة الأولى",
+        "reminder": "<p>لحل متراجحة، نعزل $x$. عندما نضرب أو نقسم على عدد <b>سالب</b>، نغير منحى المتفاوتة.</p><p>مثال: $-3x + 6 \\gt 0 \\iff -3x \\gt -6 \\iff x \\lt 2$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "حلول المتراجحة $-3x + 6 \\gt 0$ هي الأعداد الحقيقية $x$ التي تحقق:",
+            "choices": ["$x \\gt 2$", "$x \\lt -2$", "$x \\gt -2$", "$x \\lt 2$"],
+            "answer": 3,
+            "explain": "$-3x \\gt -6$. نقسم على $-3$، وهو عدد سالب، إذن يتغير المنحى: $x \\lt 2$."
+          },
+          {
+            "q": "حلول المتراجحة $2x + 8 \\ge 0$ هي الأعداد الحقيقية $x$ التي تحقق:",
+            "choices": ["$x \\ge -4$", "$x \\le -4$", "$x \\ge 4$", "$x \\ge -8$"],
+            "answer": 0,
+            "explain": "$2x \\ge -8$، ثم نقسم على $2$، وهو عدد موجب: $x \\ge -4$."
+          }
+        ]
+      },
+      {
+        "concept": "الحساب بالأعداد السالبة",
+        "reminder": "<p>نعوض $x$ بقيمته <b>بين قوسين</b>. المربع لا يكون سالبا أبدا: $(-3)^2 = 9$. لكن $-3^2 = -9$، لأن المربع يخص $3$ فقط.</p><p>مثال: من أجل $x = -2$، $x^2 - 3x = (-2)^2 - 3\\times(-2) = 4 + 6 = 10$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "من أجل $x = -2$، التعبير $x^2 - 3x$ يساوي:",
+            "choices": ["$-2$", "$10$", "$-10$", "$2$"],
+            "answer": 1,
+            "explain": "$(-2)^2 - 3\\times(-2) = 4 + 6 = 10$. الاختيار $-2$ ينسى أن $-3\\times(-2) = +6$."
+          },
+          {
+            "q": "من أجل $x = 3$، التعبير $-x^2$ يساوي:",
+            "choices": ["$9$", "$-6$", "$-9$", "$6$"],
+            "answer": 2,
+            "explain": "$-x^2 = -(3^2) = -9$. المربع يخص $x$، ثم نأخذ المقابل."
+          },
+          {
+            "q": "من أجل $x = -1$، التعبير $2x^2 + x$ يساوي:",
+            "choices": ["$1$", "$-3$", "$3$", "$-1$"],
+            "answer": 0,
+            "explain": "$2\\times(-1)^2 + (-1) = 2\\times1 - 1 = 1$."
+          }
+        ]
+      },
+      {
+        "concept": "المعادلة $x^2 = a$",
+        "reminder": "<p>إذا كان $a \\gt 0$، فللمعادلة $x^2 = a$ حلان: $\\sqrt{a}$ و $-\\sqrt{a}$. إذا كان $a = 0$، فلها حل وحيد: $0$. إذا كان $a \\lt 0$، فليس لها أي حل، لأن المربع لا يكون سالبا أبدا.</p><p>مثال: $x^2 - 9 = 0 \\iff x^2 = 9 \\iff x = 3$ أو $x = -3$.</p>",
+        "from": "ch05",
+        "questions": [
+          {
+            "q": "حلول المعادلة $x^2 = 9$ هي:",
+            "choices": ["$3$ فقط", "$\\frac{9}{2}$", "$-3$ و $3$", "ليس لها أي حل"],
+            "answer": 2,
+            "explain": "$3^2 = 9$ و $(-3)^2 = 9$: للمعادلة حلان. غالبا ننسى الحل السالب."
+          },
+          {
+            "q": "المعادلة $x^2 = -4$ لها:",
+            "choices": ["حلان، $-2$ و $2$", "حل وحيد، $-2$", "حل وحيد، $2$", "ليس لها أي حل"],
+            "answer": 3,
+            "explain": "المربع دائما موجب أو منعدم. لا يمكن أن يساوي $-4$."
+          },
+          {
+            "q": "الأعداد الحقيقية التي تحقق $x^2 - 16 = 0$ هي:",
+            "choices": ["$-4$ و $4$", "$4$ فقط", "$-8$ و $8$", "$16$ فقط"],
+            "answer": 0,
+            "explain": "$x^2 = 16 \\iff x = 4$ أو $x = -4$."
+          }
+        ]
+      },
+      {
+        "concept": "الترتيب والعمليات",
+        "reminder": "<p>إذا كان $a \\lt b$:</p><ul><li>يمكن إضافة نفس العدد: $a + c \\lt b + c$؛</li><li>عند الضرب في عدد سالب يتغير المنحى: $-2a \\gt -2b$؛</li><li>إذا كان $0 \\lt a \\lt b$، فإن $a^2 \\lt b^2$ و $\\frac{1}{a} \\gt \\frac{1}{b}$.</li></ul><p>مثال: $2 \\lt 5$ يعطي $-6 \\gt -15$ و $\\frac{1}{2} \\gt \\frac{1}{5}$.</p>",
+        "from": "ch03",
+        "questions": [
+          {
+            "q": "نعلم أن $a \\lt b$. إذن:",
+            "choices": ["$-3a \\lt -3b$", "$-3a \\gt -3b$", "$-3a = -3b$", "لا يمكن مقارنة $-3a$ و $-3b$"],
+            "answer": 1,
+            "explain": "نضرب في $-3$، وهو عدد سالب: يتغير منحى المتفاوتة."
+          },
+          {
+            "q": "نعلم أن $0 \\lt a \\lt b$. إذن:",
+            "choices": ["$\\frac{1}{a} \\lt \\frac{1}{b}$", "$\\frac{1}{a} = \\frac{1}{b}$", "$\\frac{1}{a} \\gt \\frac{1}{b}$", "$\\frac{1}{a} \\lt 0$"],
+            "answer": 2,
+            "explain": "بالنسبة لأعداد موجبة قطعا، المرور إلى المقلوب يغير الترتيب. مثال: $2 \\lt 5$ و $\\frac{1}{2} \\gt \\frac{1}{5}$."
+          },
+          {
+            "q": "نعلم أن $0 \\le a \\lt b$. إذن:",
+            "choices": ["$a^2 \\lt b^2$", "$a^2 \\gt b^2$", "$a^2 = b^2$", "$a^2 \\lt 0$"],
+            "answer": 0,
+            "explain": "بالنسبة لأعداد موجبة، المربعات مرتبة في نفس الترتيب."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "مجموعة تعريف الدالة $f(x) = \\sqrt{4 - x}$ هي:",
+          "choices": ["$[4, +\\infty[$", "$]-\\infty, 4[$", "$[-4, +\\infty[$", "$]-\\infty, 4]$"],
+          "answer": 3,
+          "explain": "يجب أن يكون $4 - x \\ge 0$، إذن $x \\le 4$: $D_f = ]-\\infty, 4]$. القيمة $4$ مسموح بها، لأن $\\sqrt{0} = 0$."
+        },
+        {
+          "q": "مجموعة تعريف الدالة $g(x) = \\frac{x + 1}{2x - 6}$ هي:",
+          "choices": ["$\\mathbb{R} \\setminus \\{3\\}$", "$\\mathbb{R} \\setminus \\{-1\\}$", "$\\mathbb{R} \\setminus \\{6\\}$", "$\\mathbb{R} \\setminus \\{-3\\}$"],
+          "answer": 0,
+          "explain": "المقام وحده هو المهم: $2x - 6 \\ne 0 \\iff x \\ne 3$. البسط يمكن أن يكون منعدما."
+        }
+      ],
+      [
+        {
+          "q": "لتكن $f(x) = x^2 - 3x$. أي نقطة تنتمي إلى المنحنى $\\mathcal{C}_f$؟",
+          "choices": ["$(1 \\,;\\, 2)$", "$(2 \\,;\\, -2)$", "$(-1 \\,;\\, -4)$", "$(0 \\,;\\, 3)$"],
+          "answer": 1,
+          "explain": "$f(2) = 4 - 6 = -2$، إذن $(2 \\,;\\, -2) \\in \\mathcal{C}_f$. أما $f(1) = -2$ و $f(-1) = 4$ و $f(0) = 0$."
+        },
+        {
+          "q": "لتكن $f(x) = 2x + 1$. النقطة $A(a \\,;\\, 7)$ تنتمي إلى $\\mathcal{C}_f$. إذن $a$ يساوي:",
+          "choices": ["$15$", "$4$", "$3$", "$-3$"],
+          "answer": 2,
+          "explain": "يجب أن يكون $f(a) = 7$: $2a + 1 = 7$، إذن $a = 3$. الاختيار $15$ هو $f(7)$، وليس سابق $7$."
+        }
+      ],
+      [
+        {
+          "q": "الدالة $f(x) = x^3 - x$، المعرفة على $\\mathbb{R}$، هي:",
+          "choices": ["زوجية", "ليست زوجية ولا فردية", "فردية", "بدون زوجية، لأن $D_f$ غير متماثلة"],
+          "answer": 2,
+          "explain": "$D_f = \\mathbb{R}$ متماثلة و $f(-x) = -x^3 + x = -(x^3 - x) = -f(x)$."
+        },
+        {
+          "q": "$f$ دالة زوجية و $f(2) = 5$. إذن $f(-2)$ يساوي:",
+          "choices": ["$5$", "$-5$", "$2$", "$-2$"],
+          "answer": 0,
+          "explain": "$f$ زوجية، إذن $f(-2) = f(2) = 5$. الاختيار $-5$ يوافق دالة فردية."
+        }
+      ],
+      [
+        {
+          "q": "معدل تغير الدالة $f(x) = -2x + 5$ بين عددين حقيقيين مختلفين $x_1$ و $x_2$ هو:",
+          "choices": ["$2$", "$5$", "$-2x$", "$-2$"],
+          "answer": 3,
+          "explain": "$T = \\frac{(-2x_1 + 5) - (-2x_2 + 5)}{x_1 - x_2} = \\frac{-2(x_1 - x_2)}{x_1 - x_2} = -2$. بما أن $T \\lt 0$، فإن $f$ تناقصية قطعا على $\\mathbb{R}$."
+        },
+        {
+          "q": "$f$ تناقصية قطعا على $[0, 5]$. ماذا يمكن أن نقول عن $f(1)$ و $f(3)$؟",
+          "choices": ["$f(1) \\lt f(3)$", "$f(1) \\gt f(3)$", "$f(1) = f(3)$", "لا يمكن مقارنتهما"],
+          "answer": 1,
+          "explain": "$1 \\lt 3$ و $f$ تناقصية قطعا، إذن يتغير الترتيب: $f(1) \\gt f(3)$."
+        }
+      ],
+      [
+        {
+          "q": "على $[-2, 5]$، تتناقص $f$ من $f(-2) = 4$ إلى $f(1) = -3$، ثم تتزايد من $f(1) = -3$ إلى $f(5) = 6$. القيمة القصوى لـ $f$ على $[-2, 5]$ هي:",
+          "choices": ["$4$", "$6$", "$5$", "$-3$"],
+          "answer": 1,
+          "explain": "أكبر القيم توجد عند الحدين: $f(-2) = 4$ و $f(5) = 6$. القيمة القصوى هي $6$، عند $x = 5$. الاختيار $5$ هو الأفصول وليس القيمة."
+        },
+        {
+          "q": "القيمة الدنيا للدالة $f(x) = x^2 + 3$ على $\\mathbb{R}$ هي:",
+          "choices": ["$0$", "$4$", "$3$", "ليس لها قيمة دنيا"],
+          "answer": 2,
+          "explain": "$x^2 \\ge 0$، إذن $f(x) \\ge 3$، و $f(0) = 3$. القيمة الدنيا هي $3$، عند $x = 0$."
+        }
+      ],
+      [
+        {
+          "q": "الدالة $x \\mapsto -3x^2$:",
+          "choices": ["تزايدية على $[0, +\\infty[$", "تناقصية على $\\mathbb{R}$", "تزايدية على $\\mathbb{R}$", "تناقصية على $[0, +\\infty[$"],
+          "answer": 3,
+          "explain": "$a = -3 \\lt 0$: هي تزايدية على $]-\\infty, 0]$ وتناقصية على $[0, +\\infty[$."
+        },
+        {
+          "q": "منحنى الدالة $x \\mapsto \\frac{2}{x}$ هو:",
+          "choices": ["هذلول مركزه $O$", "شلجم رأسه $O$", "مستقيم يمر من $O$", "نصف مستقيم أصله $O$"],
+          "answer": 0,
+          "explain": "منحنى $x \\mapsto \\frac{a}{x}$ هذلول مركزه $O$. الشلجم يوافق $x \\mapsto ax^2$."
+        }
+      ],
+      [
+        {
+          "q": "رأس شلجم الدالة $f(x) = 2x^2 - 8x + 3$ هو:",
+          "choices": ["$S(-2 \\,;\\, 27)$", "$S(4 \\,;\\, 3)$", "$S(2 \\,;\\, -5)$", "$S(2 \\,;\\, 3)$"],
+          "answer": 2,
+          "explain": "$\\alpha = -\\frac{-8}{2\\times2} = 2$ و $\\beta = f(2) = 8 - 16 + 3 = -5$. الاختيار $S(4 \\,;\\, 3)$ ينسى العدد $2$ في $2a$."
+        },
+        {
+          "q": "بالنسبة للدالة $f(x) = -x^2 + 6x - 4$، لدينا:",
+          "choices": ["قيمة قصوى $5$ عند $x = 3$", "قيمة دنيا $5$ عند $x = 3$", "قيمة قصوى $3$ عند $x = 5$", "قيمة قصوى $-31$ عند $x = -3$"],
+          "answer": 0,
+          "explain": "$a = -1 \\lt 0$، إذن للدالة $f$ قيمة قصوى. $\\alpha = -\\frac{6}{-2} = 3$ و $\\beta = -9 + 18 - 4 = 5$."
+        }
+      ],
+      [
+        {
+          "q": "منحنى $f$ يقطع محور الأفاصيل في $x = -1$ و $x = 4$. وهو تحت المحور بين هاتين القيمتين وفوقه في باقي النقط. حلول $f(x) \\gt 0$ هي:",
+          "choices": ["$]-1, 4[$", "$]-\\infty, -1[ \\cup ]4, +\\infty[$", "$[-1, 4]$", "$]-\\infty, -1] \\cup [4, +\\infty[$"],
+          "answer": 1,
+          "explain": "$f(x) \\gt 0$ عندما يكون المنحنى فوق المحور قطعا: على يسار $-1$ وعلى يمين $4$. الحدان غير مضمومين، لأن $f(-1) = f(4) = 0$."
+        },
+        {
+          "q": "لتكن $f(x) = x^2 - 4$. سوابق $5$ بالدالة $f$ هي:",
+          "choices": ["$3$ فقط", "$21$", "لا توجد أي سابقة", "$-3$ و $3$"],
+          "answer": 3,
+          "explain": "$x^2 - 4 = 5 \\iff x^2 = 9 \\iff x = -3$ أو $x = 3$. الاختيار $21$ هو صورة $5$، وليس سابقة."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "q": "لتكن $f(x) = 3x - 2$. صورة $4$ بالدالة $f$ هي:",
+        "choices": ["$2$", "$14$", "$10$", "$12$"],
+        "answer": 2,
+        "explain": "$f(4) = 3\\times4 - 2 = 10$. الاختيار $2$ هو سابق $4$، لأن $f(2) = 4$.",
+        "level": 1
+      },
+      {
+        "q": "مجموعة تعريف الدالة $f(x) = x^3 - 2x + 7$ هي:",
+        "choices": ["$\\mathbb{R}$", "$\\mathbb{R}^*$", "$[0, +\\infty[$", "$\\mathbb{R} \\setminus \\{7\\}$"],
+        "answer": 0,
+        "explain": "إنها حدودية: لا مقام ولا جذر مربع. إذن $D_f = \\mathbb{R}$.",
+        "level": 1
+      },
+      {
+        "q": "دالة الجذر المربع $x \\mapsto \\sqrt{x}$:",
+        "choices": ["تناقصية قطعا على $[0, +\\infty[$", "معرفة على $\\mathbb{R}$", "زوجية", "تزايدية قطعا على $[0, +\\infty[$"],
+        "answer": 3,
+        "explain": "هي معرفة على $[0, +\\infty[$ وتزايدية قطعا. مجموعة تعريفها غير متماثلة، إذن ليست زوجية.",
+        "level": 1
+      },
+      {
+        "q": "مجموعة تعريف الدالة $f(x) = \\sqrt{2x + 6}$ هي:",
+        "choices": ["$]-3, +\\infty[$", "$[-3, +\\infty[$", "$[3, +\\infty[$", "$]-\\infty, -3]$"],
+        "answer": 1,
+        "explain": "يجب أن يكون $2x + 6 \\ge 0$، إذن $x \\ge -3$. القيمة $-3$ مسموح بها، لأن $\\sqrt{0} = 0$.",
+        "level": 2
+      },
+      {
+        "q": "لتكن $f(x) = x^2 - 2x$. سوابق $0$ بالدالة $f$ هي:",
+        "choices": ["$0$ فقط", "$-2$ و $0$", "$0$ و $2$", "$2$ فقط"],
+        "answer": 2,
+        "explain": "$x^2 - 2x = x(x - 2) = 0 \\iff x = 0$ أو $x = 2$.",
+        "level": 2
+      },
+      {
+        "q": "الدالة $f(x) = x^4 - 3x^2$، المعرفة على $\\mathbb{R}$، هي:",
+        "choices": ["زوجية", "فردية", "ليست زوجية ولا فردية", "بدون زوجية، لأن $D_f$ غير متماثلة"],
+        "answer": 0,
+        "explain": "$D_f = \\mathbb{R}$ متماثلة و $f(-x) = (-x)^4 - 3(-x)^2 = x^4 - 3x^2 = f(x)$.",
+        "level": 2
+      },
+      {
+        "q": "القيمة القصوى للدالة $f(x) = 2x^2 + 1$ على المجال $[-1, 3]$ هي:",
+        "choices": ["$3$", "$1$", "$7$", "$19$"],
+        "answer": 3,
+        "explain": "$f$ تناقصية على $[-1, 0]$ وتزايدية على $[0, 3]$. نقارن الحدين: $f(-1) = 3$ و $f(3) = 19$. القيمة القصوى هي $19$. القيمة $1 = f(0)$ هي القيمة الدنيا.",
+        "level": 2
+      },
+      {
+        "q": "$f$ دالة فردية معرفة على $\\mathbb{R}$. إذن $f(0)$ يساوي:",
+        "choices": ["$1$", "$0$", "$-1$", "لا يمكن أن نعرف"],
+        "answer": 1,
+        "explain": "$f(-0) = -f(0)$ يعطي $f(0) = -f(0)$، إذن $2f(0) = 0$ و $f(0) = 0$.",
+        "level": 2
+      },
+      {
+        "q": "مجموعة تعريف الدالة $f(x) = \\frac{\\sqrt{x - 1}}{x - 3}$ هي:",
+        "choices": ["$[1, +\\infty[$", "$[1, 3[ \\cup ]3, +\\infty[$", "$]1, 3[ \\cup ]3, +\\infty[$", "$\\mathbb{R} \\setminus \\{3\\}$"],
+        "answer": 1,
+        "explain": "يجب أن يكون $x - 1 \\ge 0$ (إذن $x \\ge 1$) و $x - 3 \\ne 0$ (إذن $x \\ne 3$). القيمة $1$ مسموح بها.",
+        "level": 3
+      },
+      {
+        "q": "الكتابة $a(x - \\alpha)^2 + \\beta$ للدالة $f(x) = x^2 - 4x + 1$ هي:",
+        "choices": ["$(x - 2)^2 + 1$", "$(x + 2)^2 - 3$", "$(x - 2)^2 - 5$", "$(x - 2)^2 - 3$"],
+        "answer": 3,
+        "explain": "$(x - 2)^2 = x^2 - 4x + 4$، إذن $x^2 - 4x + 1 = (x - 2)^2 - 4 + 1 = (x - 2)^2 - 3$.",
+        "level": 3
+      },
+      {
+        "q": "على أي مجال تكون الدالة $f(x) = -(x + 1)^2 + 4$ تزايدية؟",
+        "choices": ["$]-\\infty, -1]$", "$[-1, +\\infty[$", "$]-\\infty, 1]$", "$[1, +\\infty[$"],
+        "answer": 0,
+        "explain": "هنا $a = -1 \\lt 0$ و $\\alpha = -1$. الدالة تزايدية على $]-\\infty, -1]$، ثم تناقصية على $[-1, +\\infty[$.",
+        "level": 3
+      },
+      {
+        "q": "لتكن $f(x) = x^2 - 4x + 1$. كم حلا للمعادلة $f(x) = -3$؟",
+        "choices": ["$2$", "$0$", "$1$", "$3$"],
+        "answer": 2,
+        "explain": "$f(x) = (x - 2)^2 - 3$. تصبح المعادلة $(x - 2)^2 = 0$، إذن $x = 2$ هو الحل الوحيد. المستقيم $y = -3$ يمس الشلجم في رأسه.",
+        "level": 3
+      }
+    ]
+  }
+}

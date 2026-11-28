@@ -1,0 +1,183 @@
+{
+  "id": "ch02",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Opérations sur les fractions",
+        "reminder": "<p>Pour additionner deux fractions, on les met au même dénominateur. Pour multiplier, on multiplie les numérateurs entre eux et les dénominateurs entre eux. Diviser, c'est multiplier par l'inverse.</p><p>Exemple : $\\frac{1}{2}+\\frac{1}{3} = \\frac{3}{6}+\\frac{2}{6} = \\frac{5}{6}$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $\\frac{2}{3}+\\frac{1}{4}$ ?", "choices": ["$\\frac{3}{7}$", "$\\frac{11}{12}$", "$\\frac{3}{12}$", "$\\frac{9}{12}$"], "answer": 1, "explain": "$\\frac{2}{3}+\\frac{1}{4} = \\frac{8}{12}+\\frac{3}{12} = \\frac{11}{12}$. On n'additionne pas les dénominateurs : $\\frac{3}{7}$ est faux." },
+          { "q": "Combien fait $\\frac{3}{5}\\times\\frac{10}{9}$ ?", "choices": ["$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{13}{14}$", "$\\frac{1}{3}$"], "answer": 0, "explain": "$\\frac{3\\times10}{5\\times9} = \\frac{30}{45} = \\frac{2}{3}$." },
+          { "q": "Combien fait $\\frac{4}{7}\\div\\frac{2}{3}$ ?", "choices": ["$\\frac{8}{21}$", "$\\frac{7}{6}$", "$\\frac{6}{7}$", "$\\frac{12}{7}$"], "answer": 2, "explain": "Diviser par $\\frac{2}{3}$, c'est multiplier par $\\frac{3}{2}$ : $\\frac{4}{7}\\times\\frac{3}{2} = \\frac{12}{14} = \\frac{6}{7}$. Le résultat $\\frac{8}{21}$ est le produit, pas le quotient." }
+        ]
+      },
+      {
+        "concept": "Nombres relatifs",
+        "reminder": "<p>Le produit de deux nombres de même signe est positif. Le produit de deux nombres de signes contraires est négatif. Soustraire un nombre, c'est ajouter son opposé.</p><p>Exemple : $(-3)\\times(-2) = 6$ et $-3 - 7 = -10$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Combien fait $(-4)\\times(-5)$ ?", "choices": ["$-20$", "$20$", "$-9$", "$9$"], "answer": 1, "explain": "Deux facteurs négatifs : le produit est positif. $(-4)\\times(-5) = 20$." },
+          { "q": "Combien fait $-3 - 7$ ?", "choices": ["$4$", "$-4$", "$10$", "$-10$"], "answer": 3, "explain": "$-3 - 7 = -3 + (-7) = -10$." },
+          { "q": "Combien fait $(-2)\\times3\\times(-1)\\times(-5)$ ?", "choices": ["$30$", "$-30$", "$-5$", "$5$"], "answer": 1, "explain": "Il y a trois facteurs négatifs (nombre impair), donc le produit est négatif : $-(2\\times3\\times1\\times5) = -30$." }
+        ]
+      },
+      {
+        "concept": "Distributivité",
+        "reminder": "<p>On distribue le facteur sur chaque terme : $k(a+b) = ka + kb$. Pour deux parenthèses : $(a+b)(c+d) = ac + ad + bc + bd$.</p><p>Exemple : $3(x+4) = 3x + 12$ et $(x+1)(x+2) = x^2 + 2x + x + 2 = x^2 + 3x + 2$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "Développe $5(x+3)$.", "choices": ["$5x+3$", "$5x+15$", "$5x+8$", "$x+15$"], "answer": 1, "explain": "On multiplie chaque terme par 5 : $5\\times x + 5\\times3 = 5x + 15$." },
+          { "q": "Développe $-2(x-5)$.", "choices": ["$-2x-10$", "$-2x-5$", "$-2x+10$", "$2x+10$"], "answer": 2, "explain": "$-2\\times x = -2x$ et $-2\\times(-5) = +10$. Donc $-2x + 10$." },
+          { "q": "Développe $(x+2)(x+3)$.", "choices": ["$x^2+6$", "$x^2+5x+6$", "$x^2+6x+5$", "$2x+5$"], "answer": 1, "explain": "$x^2 + 3x + 2x + 6 = x^2 + 5x + 6$. Le résultat $x^2+6$ oublie les produits $3x$ et $2x$." }
+        ]
+      },
+      {
+        "concept": "Décomposition en facteurs premiers",
+        "reminder": "<p>On écrit un entier comme un produit de nombres premiers, en divisant par 2, puis par 3, puis par 5, etc. Cela aide à simplifier les fractions et les racines carrées.</p><p>Exemple : $12 = 2^2\\times3$, donc $\\sqrt{12} = \\sqrt{2^2\\times3} = 2\\sqrt{3}$.</p>",
+        "from": "ch01",
+        "questions": [
+          { "q": "La décomposition de 50 en facteurs premiers est :", "choices": ["$2^2\\times5$", "$5\\times10$", "$2\\times5^2$", "$2\\times25$"], "answer": 2, "explain": "$50 = 2\\times25 = 2\\times5\\times5 = 2\\times5^2$. Les nombres 10 et 25 ne sont pas premiers, et $2^2\\times5 = 20$." },
+          { "q": "La décomposition de 48 en facteurs premiers est :", "choices": ["$2^4\\times3$", "$2^3\\times3$", "$2^3\\times6$", "$4^2\\times3$"], "answer": 0, "explain": "$48 = 2\\times2\\times2\\times2\\times3 = 2^4\\times3$. $4^2\\times3$ vaut aussi 48, mais 4 n'est pas premier. Et $2^3\\times3 = 24$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "Quelle affirmation est vraie ?", "choices": ["$-7 \\in \\mathbb{N}$", "$-7 \\in \\mathbb{Z}$", "$\\frac{6}{2} \\notin \\mathbb{N}$", "$0 \\notin \\mathbb{Z}$"], "answer": 1, "explain": "$-7$ est un entier négatif : il est dans $\\mathbb{Z}$ mais pas dans $\\mathbb{N}$. $\\frac{6}{2} = 3 \\in \\mathbb{N}$ et $0 \\in \\mathbb{Z}$." },
+        { "q": "Que signifie $\\mathbb{N} \\subset \\mathbb{Z}$ ?", "choices": ["Tout entier relatif est un entier naturel.", "Tout entier naturel est un entier relatif.", "$\\mathbb{N}$ et $\\mathbb{Z}$ n'ont aucun élément commun.", "$\\mathbb{Z}$ est contenu dans $\\mathbb{N}$."], "answer": 1, "explain": "$\\mathbb{N} \\subset \\mathbb{Z}$ veut dire que chaque élément de $\\mathbb{N}$ est aussi dans $\\mathbb{Z}$. L'inverse est faux : $-1 \\in \\mathbb{Z}$ mais $-1 \\notin \\mathbb{N}$." }
+      ],
+      [
+        { "q": "Parmi ces nombres, lequel appartient à $\\mathbb{D}$ ?", "choices": ["$\\frac{2}{3}$", "$\\frac{1}{6}$", "$\\frac{7}{20}$", "$\\frac{1}{7}$"], "answer": 2, "explain": "$\\frac{7}{20} = \\frac{35}{100} = 0{,}35$ : il a un nombre fini de chiffres après la virgule. Les trois autres ont une infinité de chiffres." },
+        { "q": "Quelle écriture est égale à $0{,}125$ et de la forme $\\frac{a}{10^n}$ avec $a \\in \\mathbb{Z}$ ?", "choices": ["$\\frac{125}{10^3}$", "$\\frac{125}{10^2}$", "$\\frac{12{,}5}{10^2}$", "$\\frac{1}{8}$"], "answer": 0, "explain": "$\\frac{125}{10^3} = \\frac{125}{1000} = 0{,}125$ et $125 \\in \\mathbb{Z}$. $\\frac{125}{10^2} = 1{,}25$. Dans $\\frac{12{,}5}{10^2}$, le numérateur n'est pas entier. $\\frac{1}{8}$ est égal à $0{,}125$ mais son dénominateur n'est pas une puissance de 10." }
+      ],
+      [
+        { "q": "Quelle affirmation est vraie ?", "choices": ["$\\frac{1}{3} \\in \\mathbb{D}$", "$\\frac{1}{3} \\notin \\mathbb{Q}$", "$\\frac{1}{3} \\in \\mathbb{Q}$ et $\\frac{1}{3} \\notin \\mathbb{D}$", "$-\\frac{2}{7} \\notin \\mathbb{Q}$"], "answer": 2, "explain": "$\\frac{1}{3}$ est une fraction d'entiers, donc il est rationnel. Mais $\\frac{1}{3} = 0{,}333\\dots$ a une infinité de chiffres : il n'est pas décimal." },
+        { "q": "Quelle fraction est égale à $0{,}6$ ?", "choices": ["$\\frac{6}{100}$", "$\\frac{1}{6}$", "$\\frac{5}{3}$", "$\\frac{3}{5}$"], "answer": 3, "explain": "$0{,}6 = \\frac{6}{10} = \\frac{3}{5}$. $\\frac{6}{100} = 0{,}06$." }
+      ],
+      [
+        { "q": "Parmi ces nombres, lequel n'est pas rationnel ?", "choices": ["$\\sqrt{36}$", "$\\sqrt{5}$", "$\\frac{22}{7}$", "$0{,}75$"], "answer": 1, "explain": "$\\sqrt{5}$ est irrationnel (5 n'est pas un carré parfait). $\\sqrt{36} = 6$, $\\frac{22}{7}$ est une fraction et $0{,}75 = \\frac{3}{4}$." },
+        { "q": "Quel est le plus petit ensemble qui contient $-\\sqrt{25}$ ?", "choices": ["$\\mathbb{N}$", "$\\mathbb{Z}$", "$\\mathbb{D}$", "$\\mathbb{R}$"], "answer": 1, "explain": "$-\\sqrt{25} = -5$. C'est un entier négatif : il est dans $\\mathbb{Z}$ mais pas dans $\\mathbb{N}$." }
+      ],
+      [
+        { "q": "Simplifie $(5^2)^3$.", "choices": ["$5^5$", "$5^6$", "$5^9$", "$10^3$"], "answer": 1, "explain": "$(a^n)^m = a^{n\\times m}$, donc $(5^2)^3 = 5^{2\\times3} = 5^6$. On n'additionne pas les exposants ici : $5^5$ est faux." },
+        { "q": "Combien vaut $2^{-3}$ ?", "choices": ["$-8$", "$-6$", "$\\frac{1}{8}$", "$\\frac{1}{6}$"], "answer": 2, "explain": "$a^{-n} = \\frac{1}{a^n}$, donc $2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$. Un exposant négatif ne rend pas le nombre négatif." }
+      ],
+      [
+        { "q": "Simplifie $\\sqrt{18}$.", "choices": ["$9\\sqrt{2}$", "$2\\sqrt{3}$", "$3\\sqrt{2}$", "$6\\sqrt{3}$"], "answer": 2, "explain": "$\\sqrt{18} = \\sqrt{9\\times2} = \\sqrt{9}\\times\\sqrt{2} = 3\\sqrt{2}$. Le 9 sort de la racine sous la forme $\\sqrt{9} = 3$, pas 9." },
+        { "q": "Combien vaut $\\sqrt{16+9}$ ?", "choices": ["$7$", "$5$", "$25$", "$\\sqrt{7}$"], "answer": 1, "explain": "$\\sqrt{16+9} = \\sqrt{25} = 5$. Le résultat 7 vient de $\\sqrt{16}+\\sqrt{9}$, mais $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$." }
+      ],
+      [
+        { "q": "Développe $(2x+3)^2$.", "choices": ["$4x^2+9$", "$2x^2+12x+9$", "$4x^2+6x+9$", "$4x^2+12x+9$"], "answer": 3, "explain": "$(a+b)^2 = a^2+2ab+b^2$ avec $a = 2x$ et $b = 3$ : $4x^2 + 2\\times2x\\times3 + 9 = 4x^2+12x+9$." },
+        { "q": "Factorise $x^2 - 10x + 25$.", "choices": ["$(x-5)^2$", "$(x+5)^2$", "$(x-5)(x+5)$", "$(x-25)^2$"], "answer": 0, "explain": "$x^2 - 2\\times x\\times5 + 5^2 = (x-5)^2$. $(x-5)(x+5) = x^2 - 25$." }
+      ],
+      [
+        { "q": "Quelle est l'écriture scientifique de $52\\,000$ ?", "choices": ["$52\\times10^3$", "$5{,}2\\times10^4$", "$5{,}2\\times10^3$", "$0{,}52\\times10^5$"], "answer": 1, "explain": "On veut $1 \\le a \\lt 10$ : $a = 5{,}2$, et la virgule se déplace de 4 rangs vers la gauche, donc $5{,}2\\times10^4$. $52\\times10^3$ et $0{,}52\\times10^5$ ont la bonne valeur, mais $a$ n'est pas entre 1 et 10." },
+        { "q": "Quelle est l'écriture décimale de $3{,}1\\times10^{-2}$ ?", "choices": ["$0{,}31$", "$310$", "$0{,}031$", "$0{,}0031$"], "answer": 2, "explain": "$10^{-2} = 0{,}01$, donc $3{,}1\\times0{,}01 = 0{,}031$. La virgule se déplace de 2 rangs vers la gauche." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "Combien vaut $10^{-4}$ ?", "choices": ["$-10\\,000$", "$0{,}001$", "$0{,}0001$", "$-40$"], "answer": 2, "explain": "$10^{-4} = \\frac{1}{10^4} = \\frac{1}{10\\,000} = 0{,}0001$." },
+      { "level": 1, "q": "Combien vaut $(-3)^4$ ?", "choices": ["$81$", "$-81$", "$-12$", "$12$"], "answer": 0, "explain": "L'exposant 4 est pair, donc le résultat est positif : $(-3)\\times(-3)\\times(-3)\\times(-3) = 81$." },
+      { "level": 1, "q": "Combien vaut $\\sqrt{7}\\times\\sqrt{7}$ ?", "choices": ["$49$", "$\\sqrt{14}$", "$14$", "$7$"], "answer": 3, "explain": "$\\sqrt{7}\\times\\sqrt{7} = (\\sqrt{7})^2 = 7$." },
+      { "level": 2, "q": "Quel nombre appartient à $\\mathbb{Q}$ mais pas à $\\mathbb{D}$ ?", "choices": ["$\\frac{2}{9}$", "$\\frac{3}{8}$", "$-4$", "$\\sqrt{2}$"], "answer": 0, "explain": "$\\frac{2}{9} = 0{,}222\\dots$ : rationnel mais non décimal. $\\frac{3}{8} = 0{,}375$ et $-4$ sont décimaux. $\\sqrt{2}$ n'est pas rationnel." },
+      { "level": 2, "q": "En utilisant une identité remarquable, combien vaut $103\\times97$ ?", "choices": ["$10\\,009$", "$9\\,991$", "$9\\,999$", "$9\\,900$"], "answer": 1, "explain": "$103\\times97 = (100+3)(100-3) = 100^2 - 3^2 = 10\\,000 - 9 = 9\\,991$." },
+      { "level": 2, "q": "Combien vaut $\\frac{2^5\\times2^{-2}}{2^4}$ ?", "choices": ["$2$", "$\\frac{1}{2}$", "$8$", "$\\frac{1}{8}$"], "answer": 1, "explain": "$2^{5+(-2)-4} = 2^{-1} = \\frac{1}{2}$." },
+      { "level": 2, "q": "Simplifie $\\sqrt{75} - \\sqrt{27}$.", "choices": ["$8\\sqrt{3}$", "$4\\sqrt{3}$", "$2\\sqrt{3}$", "$2$"], "answer": 2, "explain": "$\\sqrt{75} = \\sqrt{25\\times3} = 5\\sqrt{3}$ et $\\sqrt{27} = \\sqrt{9\\times3} = 3\\sqrt{3}$. Donc $5\\sqrt{3} - 3\\sqrt{3} = 2\\sqrt{3}$. Attention : $\\sqrt{75} - \\sqrt{27} \\ne \\sqrt{48}$." },
+      { "level": 3, "q": "Développe $(x+2)^3$.", "choices": ["$x^3+8$", "$x^3+3x^2+3x+8$", "$x^3+6x^2+12x+8$", "$x^3+6x^2+6x+8$"], "answer": 2, "explain": "$(a+b)^3 = a^3+3a^2b+3ab^2+b^3$ : $x^3 + 3x^2\\times2 + 3x\\times4 + 8 = x^3+6x^2+12x+8$." },
+      { "level": 3, "q": "Écris $\\frac{2}{\\sqrt{5}+1}$ sans racine au dénominateur.", "choices": ["$\\frac{\\sqrt{5}+1}{2}$", "$\\frac{\\sqrt{5}-1}{2}$", "$\\frac{2\\sqrt{5}-2}{6}$", "$\\sqrt{5}-1$"], "answer": 1, "explain": "On multiplie par le conjugué $\\sqrt{5}-1$ : $\\frac{2(\\sqrt{5}-1)}{(\\sqrt{5})^2 - 1^2} = \\frac{2(\\sqrt{5}-1)}{4} = \\frac{\\sqrt{5}-1}{2}$." },
+      { "level": 3, "q": "Quelle est l'écriture scientifique de $(3\\times10^{5})\\times(4\\times10^{-2})$ ?", "choices": ["$1{,}2\\times10^{3}$", "$7\\times10^{3}$", "$1{,}2\\times10^{-10}$", "$1{,}2\\times10^{4}$"], "answer": 3, "explain": "$3\\times4 = 12$ et $10^{5}\\times10^{-2} = 10^{3}$. Donc $12\\times10^3 = 1{,}2\\times10^1\\times10^3 = 1{,}2\\times10^4$." },
+      { "level": 3, "q": "Factorise $8x^3 + 1$.", "choices": ["$(2x+1)(4x^2-2x+1)$", "$(2x+1)(4x^2+2x+1)$", "$(2x-1)(4x^2+2x+1)$", "$(2x+1)^3$"], "answer": 0, "explain": "$8x^3 + 1 = (2x)^3 + 1^3$. Avec $a^3+b^3 = (a+b)(a^2-ab+b^2)$ et $a = 2x$, $b = 1$ : $(2x+1)(4x^2-2x+1)$." }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "العمليات على الكسور",
+        "reminder": "<p>لجمع كسرين، نوحد المقامات. للضرب، نضرب البسط في البسط والمقام في المقام. القسمة هي الضرب في المقلوب.</p><p>مثال: $\\frac{1}{2}+\\frac{1}{3} = \\frac{3}{6}+\\frac{2}{6} = \\frac{5}{6}$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $\\frac{2}{3}+\\frac{1}{4}$؟", "choices": ["$\\frac{3}{7}$", "$\\frac{11}{12}$", "$\\frac{3}{12}$", "$\\frac{9}{12}$"], "answer": 1, "explain": "$\\frac{2}{3}+\\frac{1}{4} = \\frac{8}{12}+\\frac{3}{12} = \\frac{11}{12}$. لا نجمع المقامات: $\\frac{3}{7}$ خطأ." },
+          { "q": "كم يساوي $\\frac{3}{5}\\times\\frac{10}{9}$؟", "choices": ["$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{13}{14}$", "$\\frac{1}{3}$"], "answer": 0, "explain": "$\\frac{3\\times10}{5\\times9} = \\frac{30}{45} = \\frac{2}{3}$." },
+          { "q": "كم يساوي $\\frac{4}{7}\\div\\frac{2}{3}$؟", "choices": ["$\\frac{8}{21}$", "$\\frac{7}{6}$", "$\\frac{6}{7}$", "$\\frac{12}{7}$"], "answer": 2, "explain": "القسمة على $\\frac{2}{3}$ هي الضرب في $\\frac{3}{2}$: $\\frac{4}{7}\\times\\frac{3}{2} = \\frac{12}{14} = \\frac{6}{7}$. النتيجة $\\frac{8}{21}$ هي الجداء وليست الخارج." }
+        ]
+      },
+      {
+        "concept": "الأعداد النسبية",
+        "reminder": "<p>جداء عددين لهما نفس الإشارة موجب. جداء عددين مختلفين في الإشارة سالب. طرح عدد هو إضافة مقابله.</p><p>مثال: $(-3)\\times(-2) = 6$ و $-3 - 7 = -10$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "كم يساوي $(-4)\\times(-5)$؟", "choices": ["$-20$", "$20$", "$-9$", "$9$"], "answer": 1, "explain": "عاملان سالبان: الجداء موجب. $(-4)\\times(-5) = 20$." },
+          { "q": "كم يساوي $-3 - 7$؟", "choices": ["$4$", "$-4$", "$10$", "$-10$"], "answer": 3, "explain": "$-3 - 7 = -3 + (-7) = -10$." },
+          { "q": "كم يساوي $(-2)\\times3\\times(-1)\\times(-5)$؟", "choices": ["$30$", "$-30$", "$-5$", "$5$"], "answer": 1, "explain": "توجد ثلاثة عوامل سالبة (عدد فردي)، إذن الجداء سالب: $-(2\\times3\\times1\\times5) = -30$." }
+        ]
+      },
+      {
+        "concept": "التوزيعية",
+        "reminder": "<p>نوزع العامل على كل حد: $k(a+b) = ka + kb$. بالنسبة لقوسين: $(a+b)(c+d) = ac + ad + bc + bd$.</p><p>مثال: $3(x+4) = 3x + 12$ و $(x+1)(x+2) = x^2 + 2x + x + 2 = x^2 + 3x + 2$.</p>",
+        "from": null,
+        "questions": [
+          { "q": "انشر $5(x+3)$.", "choices": ["$5x+3$", "$5x+15$", "$5x+8$", "$x+15$"], "answer": 1, "explain": "نضرب كل حد في 5: $5\\times x + 5\\times3 = 5x + 15$." },
+          { "q": "انشر $-2(x-5)$.", "choices": ["$-2x-10$", "$-2x-5$", "$-2x+10$", "$2x+10$"], "answer": 2, "explain": "$-2\\times x = -2x$ و $-2\\times(-5) = +10$. إذن $-2x + 10$." },
+          { "q": "انشر $(x+2)(x+3)$.", "choices": ["$x^2+6$", "$x^2+5x+6$", "$x^2+6x+5$", "$2x+5$"], "answer": 1, "explain": "$x^2 + 3x + 2x + 6 = x^2 + 5x + 6$. النتيجة $x^2+6$ تنسى الجداءين $3x$ و $2x$." }
+        ]
+      },
+      {
+        "concept": "التفكيك إلى جداء عوامل أولية",
+        "reminder": "<p>نكتب عددا صحيحا على شكل جداء أعداد أولية، بالقسمة على 2، ثم على 3، ثم على 5، وهكذا. هذا يساعد على تبسيط الكسور والجذور المربعة.</p><p>مثال: $12 = 2^2\\times3$، إذن $\\sqrt{12} = \\sqrt{2^2\\times3} = 2\\sqrt{3}$.</p>",
+        "from": "ch01",
+        "questions": [
+          { "q": "تفكيك العدد 50 إلى جداء عوامل أولية هو:", "choices": ["$2^2\\times5$", "$5\\times10$", "$2\\times5^2$", "$2\\times25$"], "answer": 2, "explain": "$50 = 2\\times25 = 2\\times5\\times5 = 2\\times5^2$. العددان 10 و 25 ليسا أوليين، و $2^2\\times5 = 20$." },
+          { "q": "تفكيك العدد 48 إلى جداء عوامل أولية هو:", "choices": ["$2^4\\times3$", "$2^3\\times3$", "$2^3\\times6$", "$4^2\\times3$"], "answer": 0, "explain": "$48 = 2\\times2\\times2\\times2\\times3 = 2^4\\times3$. الكتابة $4^2\\times3$ تساوي أيضا 48، لكن 4 ليس أوليا. و $2^3\\times3 = 24$." }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        { "q": "أي عبارة صحيحة؟", "choices": ["$-7 \\in \\mathbb{N}$", "$-7 \\in \\mathbb{Z}$", "$\\frac{6}{2} \\notin \\mathbb{N}$", "$0 \\notin \\mathbb{Z}$"], "answer": 1, "explain": "$-7$ عدد صحيح سالب: ينتمي إلى $\\mathbb{Z}$ ولا ينتمي إلى $\\mathbb{N}$. $\\frac{6}{2} = 3 \\in \\mathbb{N}$ و $0 \\in \\mathbb{Z}$." },
+        { "q": "ماذا تعني الكتابة $\\mathbb{N} \\subset \\mathbb{Z}$؟", "choices": ["كل عدد صحيح نسبي هو عدد صحيح طبيعي.", "كل عدد صحيح طبيعي هو عدد صحيح نسبي.", "المجموعتان $\\mathbb{N}$ و $\\mathbb{Z}$ ليس لهما أي عنصر مشترك.", "المجموعة $\\mathbb{Z}$ محتواة في $\\mathbb{N}$."], "answer": 1, "explain": "$\\mathbb{N} \\subset \\mathbb{Z}$ تعني أن كل عنصر من $\\mathbb{N}$ ينتمي أيضا إلى $\\mathbb{Z}$. العكس خطأ: $-1 \\in \\mathbb{Z}$ لكن $-1 \\notin \\mathbb{N}$." }
+      ],
+      [
+        { "q": "من بين هذه الأعداد، أيها ينتمي إلى $\\mathbb{D}$؟", "choices": ["$\\frac{2}{3}$", "$\\frac{1}{6}$", "$\\frac{7}{20}$", "$\\frac{1}{7}$"], "answer": 2, "explain": "$\\frac{7}{20} = \\frac{35}{100} = 0{,}35$: له عدد منته من الأرقام بعد الفاصلة. الأعداد الثلاثة الأخرى لها عدد لا منته من الأرقام." },
+        { "q": "أي كتابة تساوي $0{,}125$ وهي على شكل $\\frac{a}{10^n}$ مع $a \\in \\mathbb{Z}$؟", "choices": ["$\\frac{125}{10^3}$", "$\\frac{125}{10^2}$", "$\\frac{12{,}5}{10^2}$", "$\\frac{1}{8}$"], "answer": 0, "explain": "$\\frac{125}{10^3} = \\frac{125}{1000} = 0{,}125$ و $125 \\in \\mathbb{Z}$. $\\frac{125}{10^2} = 1{,}25$. في $\\frac{12{,}5}{10^2}$ البسط ليس عددا صحيحا. $\\frac{1}{8}$ يساوي $0{,}125$ لكن مقامه ليس قوة للعدد 10." }
+      ],
+      [
+        { "q": "أي عبارة صحيحة؟", "choices": ["$\\frac{1}{3} \\in \\mathbb{D}$", "$\\frac{1}{3} \\notin \\mathbb{Q}$", "$\\frac{1}{3} \\in \\mathbb{Q}$ و $\\frac{1}{3} \\notin \\mathbb{D}$", "$-\\frac{2}{7} \\notin \\mathbb{Q}$"], "answer": 2, "explain": "$\\frac{1}{3}$ خارج عددين صحيحين، إذن هو عدد جذري. لكن $\\frac{1}{3} = 0{,}333\\dots$ له عدد لا منته من الأرقام: ليس عشريا." },
+        { "q": "أي كسر يساوي $0{,}6$؟", "choices": ["$\\frac{6}{100}$", "$\\frac{1}{6}$", "$\\frac{5}{3}$", "$\\frac{3}{5}$"], "answer": 3, "explain": "$0{,}6 = \\frac{6}{10} = \\frac{3}{5}$. أما $\\frac{6}{100} = 0{,}06$." }
+      ],
+      [
+        { "q": "من بين هذه الأعداد، أيها ليس جذريا؟", "choices": ["$\\sqrt{36}$", "$\\sqrt{5}$", "$\\frac{22}{7}$", "$0{,}75$"], "answer": 1, "explain": "$\\sqrt{5}$ عدد لاجذري (5 ليس مربعا كاملا). $\\sqrt{36} = 6$، و $\\frac{22}{7}$ كسر، و $0{,}75 = \\frac{3}{4}$." },
+        { "q": "ما هي أصغر مجموعة تحتوي على $-\\sqrt{25}$؟", "choices": ["$\\mathbb{N}$", "$\\mathbb{Z}$", "$\\mathbb{D}$", "$\\mathbb{R}$"], "answer": 1, "explain": "$-\\sqrt{25} = -5$. إنه عدد صحيح سالب: ينتمي إلى $\\mathbb{Z}$ ولا ينتمي إلى $\\mathbb{N}$." }
+      ],
+      [
+        { "q": "بسّط $(5^2)^3$.", "choices": ["$5^5$", "$5^6$", "$5^9$", "$10^3$"], "answer": 1, "explain": "$(a^n)^m = a^{n\\times m}$، إذن $(5^2)^3 = 5^{2\\times3} = 5^6$. لا نجمع الأسس هنا: $5^5$ خطأ." },
+        { "q": "كم يساوي $2^{-3}$؟", "choices": ["$-8$", "$-6$", "$\\frac{1}{8}$", "$\\frac{1}{6}$"], "answer": 2, "explain": "$a^{-n} = \\frac{1}{a^n}$، إذن $2^{-3} = \\frac{1}{2^3} = \\frac{1}{8}$. الأس السالب لا يجعل العدد سالبا." }
+      ],
+      [
+        { "q": "بسّط $\\sqrt{18}$.", "choices": ["$9\\sqrt{2}$", "$2\\sqrt{3}$", "$3\\sqrt{2}$", "$6\\sqrt{3}$"], "answer": 2, "explain": "$\\sqrt{18} = \\sqrt{9\\times2} = \\sqrt{9}\\times\\sqrt{2} = 3\\sqrt{2}$. العدد 9 يخرج من الجذر على شكل $\\sqrt{9} = 3$، وليس 9." },
+        { "q": "كم يساوي $\\sqrt{16+9}$؟", "choices": ["$7$", "$5$", "$25$", "$\\sqrt{7}$"], "answer": 1, "explain": "$\\sqrt{16+9} = \\sqrt{25} = 5$. النتيجة 7 تأتي من $\\sqrt{16}+\\sqrt{9}$، لكن $\\sqrt{a+b} \\ne \\sqrt{a}+\\sqrt{b}$." }
+      ],
+      [
+        { "q": "انشر $(2x+3)^2$.", "choices": ["$4x^2+9$", "$2x^2+12x+9$", "$4x^2+6x+9$", "$4x^2+12x+9$"], "answer": 3, "explain": "$(a+b)^2 = a^2+2ab+b^2$ مع $a = 2x$ و $b = 3$: $4x^2 + 2\\times2x\\times3 + 9 = 4x^2+12x+9$." },
+        { "q": "عمّل $x^2 - 10x + 25$.", "choices": ["$(x-5)^2$", "$(x+5)^2$", "$(x-5)(x+5)$", "$(x-25)^2$"], "answer": 0, "explain": "$x^2 - 2\\times x\\times5 + 5^2 = (x-5)^2$. أما $(x-5)(x+5) = x^2 - 25$." }
+      ],
+      [
+        { "q": "ما هي الكتابة العلمية للعدد $52\\,000$؟", "choices": ["$52\\times10^3$", "$5{,}2\\times10^4$", "$5{,}2\\times10^3$", "$0{,}52\\times10^5$"], "answer": 1, "explain": "نريد $1 \\le a \\lt 10$: $a = 5{,}2$، والفاصلة تنتقل 4 مراتب نحو اليسار، إذن $5{,}2\\times10^4$. الكتابتان $52\\times10^3$ و $0{,}52\\times10^5$ لهما القيمة الصحيحة، لكن $a$ ليس بين 1 و 10." },
+        { "q": "ما هي الكتابة العشرية للعدد $3{,}1\\times10^{-2}$؟", "choices": ["$0{,}31$", "$310$", "$0{,}031$", "$0{,}0031$"], "answer": 2, "explain": "$10^{-2} = 0{,}01$، إذن $3{,}1\\times0{,}01 = 0{,}031$. الفاصلة تنتقل مرتبتين نحو اليسار." }
+      ]
+    ],
+    "quizMore": [
+      { "level": 1, "q": "كم يساوي $10^{-4}$؟", "choices": ["$-10\\,000$", "$0{,}001$", "$0{,}0001$", "$-40$"], "answer": 2, "explain": "$10^{-4} = \\frac{1}{10^4} = \\frac{1}{10\\,000} = 0{,}0001$." },
+      { "level": 1, "q": "كم يساوي $(-3)^4$؟", "choices": ["$81$", "$-81$", "$-12$", "$12$"], "answer": 0, "explain": "الأس 4 زوجي، إذن النتيجة موجبة: $(-3)\\times(-3)\\times(-3)\\times(-3) = 81$." },
+      { "level": 1, "q": "كم يساوي $\\sqrt{7}\\times\\sqrt{7}$؟", "choices": ["$49$", "$\\sqrt{14}$", "$14$", "$7$"], "answer": 3, "explain": "$\\sqrt{7}\\times\\sqrt{7} = (\\sqrt{7})^2 = 7$." },
+      { "level": 2, "q": "أي عدد ينتمي إلى $\\mathbb{Q}$ ولا ينتمي إلى $\\mathbb{D}$؟", "choices": ["$\\frac{2}{9}$", "$\\frac{3}{8}$", "$-4$", "$\\sqrt{2}$"], "answer": 0, "explain": "$\\frac{2}{9} = 0{,}222\\dots$: عدد جذري وليس عشريا. $\\frac{3}{8} = 0{,}375$ و $-4$ عددان عشريان. $\\sqrt{2}$ ليس جذريا." },
+      { "level": 2, "q": "باستعمال متطابقة هامة، كم يساوي $103\\times97$؟", "choices": ["$10\\,009$", "$9\\,991$", "$9\\,999$", "$9\\,900$"], "answer": 1, "explain": "$103\\times97 = (100+3)(100-3) = 100^2 - 3^2 = 10\\,000 - 9 = 9\\,991$." },
+      { "level": 2, "q": "كم يساوي $\\frac{2^5\\times2^{-2}}{2^4}$؟", "choices": ["$2$", "$\\frac{1}{2}$", "$8$", "$\\frac{1}{8}$"], "answer": 1, "explain": "$2^{5+(-2)-4} = 2^{-1} = \\frac{1}{2}$." },
+      { "level": 2, "q": "بسّط $\\sqrt{75} - \\sqrt{27}$.", "choices": ["$8\\sqrt{3}$", "$4\\sqrt{3}$", "$2\\sqrt{3}$", "$2$"], "answer": 2, "explain": "$\\sqrt{75} = \\sqrt{25\\times3} = 5\\sqrt{3}$ و $\\sqrt{27} = \\sqrt{9\\times3} = 3\\sqrt{3}$. إذن $5\\sqrt{3} - 3\\sqrt{3} = 2\\sqrt{3}$. انتبه: $\\sqrt{75} - \\sqrt{27} \\ne \\sqrt{48}$." },
+      { "level": 3, "q": "انشر $(x+2)^3$.", "choices": ["$x^3+8$", "$x^3+3x^2+3x+8$", "$x^3+6x^2+12x+8$", "$x^3+6x^2+6x+8$"], "answer": 2, "explain": "$(a+b)^3 = a^3+3a^2b+3ab^2+b^3$: $x^3 + 3x^2\\times2 + 3x\\times4 + 8 = x^3+6x^2+12x+8$." },
+      { "level": 3, "q": "اكتب $\\frac{2}{\\sqrt{5}+1}$ بدون جذر في المقام.", "choices": ["$\\frac{\\sqrt{5}+1}{2}$", "$\\frac{\\sqrt{5}-1}{2}$", "$\\frac{2\\sqrt{5}-2}{6}$", "$\\sqrt{5}-1$"], "answer": 1, "explain": "نضرب في المرافق $\\sqrt{5}-1$: $\\frac{2(\\sqrt{5}-1)}{(\\sqrt{5})^2 - 1^2} = \\frac{2(\\sqrt{5}-1)}{4} = \\frac{\\sqrt{5}-1}{2}$." },
+      { "level": 3, "q": "ما هي الكتابة العلمية للعدد $(3\\times10^{5})\\times(4\\times10^{-2})$؟", "choices": ["$1{,}2\\times10^{3}$", "$7\\times10^{3}$", "$1{,}2\\times10^{-10}$", "$1{,}2\\times10^{4}$"], "answer": 3, "explain": "$3\\times4 = 12$ و $10^{5}\\times10^{-2} = 10^{3}$. إذن $12\\times10^3 = 1{,}2\\times10^1\\times10^3 = 1{,}2\\times10^4$." },
+      { "level": 3, "q": "عمّل $8x^3 + 1$.", "choices": ["$(2x+1)(4x^2-2x+1)$", "$(2x+1)(4x^2+2x+1)$", "$(2x-1)(4x^2+2x+1)$", "$(2x+1)^3$"], "answer": 0, "explain": "$8x^3 + 1 = (2x)^3 + 1^3$. باستعمال $a^3+b^3 = (a+b)(a^2-ab+b^2)$ مع $a = 2x$ و $b = 1$: $(2x+1)(4x^2-2x+1)$." }
+    ]
+  }
+}

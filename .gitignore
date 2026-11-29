@@ -3,3 +3,4 @@
 raw/*
 !raw/manifest.json
 tools/node_modules/
+tools/levels/

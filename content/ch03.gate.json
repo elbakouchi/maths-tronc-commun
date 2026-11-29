@@ -18,7 +18,7 @@
         "from": null,
         "questions": [
           { "q": "Combien fait $\\frac{2}{3} - \\frac{3}{5}$ ?", "choices": ["$\\frac{1}{15}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{15}$"], "answer": 0, "explain": "$\\frac{2}{3} - \\frac{3}{5} = \\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$. On ne soustrait pas les dénominateurs entre eux." },
-          { "q": "Combien fait $\\frac{5}{6} - \\frac{3}{4}$ ?", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{24}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "Dénominateur commun 12 : $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. Le choix $\\frac{2}{2}$ vient de la soustraction des numérateurs et des dénominateurs." }
+          { "q": "Combien fait $\\frac{5}{6} - \\frac{3}{4}$ ?", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{10}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "Dénominateur commun 12 : $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. Le choix $\\frac{2}{2}$ vient de la soustraction des numérateurs et des dénominateurs." }
         ]
       },
       {
@@ -108,7 +108,7 @@
         "from": null,
         "questions": [
           { "q": "كم يساوي $\\frac{2}{3} - \\frac{3}{5}$؟", "choices": ["$\\frac{1}{15}$", "$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-\\frac{1}{15}$"], "answer": 0, "explain": "$\\frac{2}{3} - \\frac{3}{5} = \\frac{10}{15} - \\frac{9}{15} = \\frac{1}{15}$. لا نطرح المقامات فيما بينها." },
-          { "q": "كم يساوي $\\frac{5}{6} - \\frac{3}{4}$؟", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{24}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "المقام المشترك هو 12: $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. الاختيار $\\frac{2}{2}$ يأتي من طرح البسطين وطرح المقامين." }
+          { "q": "كم يساوي $\\frac{5}{6} - \\frac{3}{4}$؟", "choices": ["$\\frac{2}{2}$", "$\\frac{1}{12}$", "$\\frac{2}{10}$", "$-\\frac{1}{12}$"], "answer": 1, "explain": "المقام المشترك هو 12: $\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}$. الاختيار $\\frac{2}{2}$ يأتي من طرح البسطين وطرح المقامين." }
         ]
       },
       {

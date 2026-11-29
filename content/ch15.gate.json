@@ -1,0 +1,571 @@
+{
+  "id": "ch15",
+  "fr": {
+    "prereqs": [
+      {
+        "concept": "Fractions et pourcentages",
+        "reminder": "<p>Une fraction $\\frac{a}{b}$ s'écrit en nombre décimal en divisant $a$ par $b$, puis en pourcentage en multipliant par $100$. Prendre $p$ % d'un nombre, c'est le multiplier par $\\frac{p}{100}$. Exemple : $\\frac{6}{24} = 0{,}25 = 25$ %, et $30$ % de $40$ vaut $0{,}3 \\times 40 = 12$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "La fraction $\\frac{6}{24}$ en pourcentage est :",
+            "choices": ["$6$ %", "$24$ %", "$25$ %", "$40$ %"],
+            "answer": 2,
+            "explain": "$\\frac{6}{24} = \\frac{1}{4} = 0{,}25$, et $0{,}25 \\times 100 = 25$ %."
+          },
+          {
+            "q": "$30$ % de $40$ est égal à :",
+            "choices": ["$12$", "$30$", "$1{,}2$", "$10$"],
+            "answer": 0,
+            "explain": "$\\frac{30}{100} \\times 40 = 0{,}3 \\times 40 = 12$."
+          },
+          {
+            "q": "La fraction $\\frac{9}{20}$ en nombre décimal est :",
+            "choices": ["$0{,}9$", "$0{,}45$", "$2{,}22$", "$4{,}5$"],
+            "answer": 1,
+            "explain": "$\\frac{9}{20} = \\frac{45}{100} = 0{,}45$. La valeur $2{,}22$ vient de la division inverse $\\frac{20}{9}$."
+          }
+        ]
+      },
+      {
+        "concept": "Ranger dans l'ordre croissant",
+        "reminder": "<p>Ranger dans l'ordre croissant, c'est écrire les nombres du plus petit au plus grand, en gardant les valeurs répétées. Pour comparer des décimaux, on compare chiffre par chiffre après la virgule. Exemple : $12$, $7$, $15$, $9$, $7$ rangés donnent $7$, $7$, $9$, $12$, $15$ ; et $2{,}05 \\lt 2{,}15 \\lt 2{,}5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "La série $12$ ; $7$ ; $15$ ; $9$ ; $7$ rangée dans l'ordre croissant est :",
+            "choices": ["$7$ ; $9$ ; $12$ ; $15$", "$15$ ; $12$ ; $9$ ; $7$ ; $7$", "$7$ ; $9$ ; $7$ ; $12$ ; $15$", "$7$ ; $7$ ; $9$ ; $12$ ; $15$"],
+            "answer": 3,
+            "explain": "On écrit du plus petit au plus grand et on garde les deux $7$ : la série a toujours $5$ valeurs."
+          },
+          {
+            "q": "Quel est le plus petit de ces nombres ?",
+            "choices": ["$2{,}5$", "$2{,}05$", "$2{,}15$", "$2{,}105$"],
+            "answer": 1,
+            "explain": "Tous commencent par $2$. Le premier chiffre après la virgule est $0$ pour $2{,}05$, et $1$ ou $5$ pour les autres. Donc $2{,}05$ est le plus petit."
+          }
+        ]
+      },
+      {
+        "concept": "Racines carrées",
+        "reminder": "<p>$\\sqrt{a}$ est le nombre positif dont le carré est $a$. On simplifie avec $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$. Exemple : $\\sqrt{8} = \\sqrt{4 \\times 2} = 2\\sqrt{2} \\approx 2{,}83$, et $\\sqrt{2{,}25} = 1{,}5$ car $1{,}5^2 = 2{,}25$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{8}$ est égal à :",
+            "choices": ["$4$", "$4\\sqrt{2}$", "$2\\sqrt{2}$", "$2\\sqrt{3}$"],
+            "answer": 2,
+            "explain": "$\\sqrt{8} = \\sqrt{4 \\times 2} = \\sqrt{4} \\times \\sqrt{2} = 2\\sqrt{2}$. La racine carrée n'est pas la moitié : $\\sqrt{8} \\neq 4$."
+          },
+          {
+            "q": "$\\sqrt{2{,}25}$ est égal à :",
+            "choices": ["$1{,}5$", "$1{,}125$", "$0{,}15$", "$15$"],
+            "answer": 0,
+            "explain": "$1{,}5^2 = 2{,}25$, donc $\\sqrt{2{,}25} = 1{,}5$. La valeur $1{,}125$ est la moitié de $2{,}25$."
+          },
+          {
+            "q": "$\\sqrt{0{,}49}$ est égal à :",
+            "choices": ["$0{,}07$", "$0{,}245$", "$7$", "$0{,}7$"],
+            "answer": 3,
+            "explain": "$0{,}7^2 = 0{,}49$, donc $\\sqrt{0{,}49} = 0{,}7$. Attention : $0{,}07^2 = 0{,}0049$."
+          }
+        ]
+      },
+      {
+        "concept": "Moyenne simple",
+        "reminder": "<p>La moyenne de plusieurs nombres est leur somme divisée par le nombre de valeurs. Exemple : la moyenne de $10$, $12$ et $17$ est $\\frac{10 + 12 + 17}{3} = \\frac{39}{3} = 13$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "La moyenne de $10$, $12$ et $17$ est :",
+            "choices": ["$39$", "$13$", "$12$", "$14$"],
+            "answer": 1,
+            "explain": "$\\frac{10 + 12 + 17}{3} = \\frac{39}{3} = 13$. Il ne faut pas oublier de diviser la somme par $3$."
+          },
+          {
+            "q": "Un élève a les notes $8$, $14$ et $x$. Sa moyenne est $12$. Alors $x$ est égal à :",
+            "choices": ["$12$", "$10$", "$14$", "$16$"],
+            "answer": 2,
+            "explain": "La somme doit être $3 \\times 12 = 36$. Donc $x = 36 - 8 - 14 = 14$."
+          },
+          {
+            "q": "La moyenne de $2$, $4$, $4$ et $10$ est :",
+            "choices": ["$5$", "$4$", "$20$", "$6$"],
+            "answer": 0,
+            "explain": "$\\frac{2 + 4 + 4 + 10}{4} = \\frac{20}{4} = 5$. La valeur $4$ est la plus fréquente, mais ce n'est pas la moyenne."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "La couleur préférée des élèves d'une classe est un caractère :",
+          "choices": ["quantitatif discret", "qualitatif", "quantitatif continu", "quantitatif, car on peut compter les élèves"],
+          "answer": 1,
+          "explain": "Une couleur n'est pas un nombre : le caractère est qualitatif. Compter les élèves donne des effectifs, pas les valeurs du caractère."
+        },
+        {
+          "q": "On mesure le poids des $30$ élèves d'une classe. Un individu est :",
+          "choices": ["un élève", "le poids", "les $30$ élèves", "le nombre $30$"],
+          "answer": 0,
+          "explain": "Un individu est un élément de la population : un élève. Le poids est le caractère, les $30$ élèves forment la population et $30$ est l'effectif total."
+        }
+      ],
+      [
+        {
+          "q": "Dans une classe de $40$ élèves, $10$ viennent à vélo. La fréquence de « vélo » est :",
+          "choices": ["$0{,}4$", "$0{,}1$", "$0{,}25$", "$4$"],
+          "answer": 2,
+          "explain": "$f = \\frac{n_i}{N} = \\frac{10}{40} = 0{,}25$, soit $25$ %. La valeur $4$ vient de $\\frac{40}{10}$ : la division est inversée."
+        },
+        {
+          "q": "Une série a quatre valeurs de fréquences $0{,}15$ ; $0{,}35$ ; $f$ ; $0{,}2$. Alors $f$ est égal à :",
+          "choices": ["$0{,}3$", "$0{,}7$", "$0{,}25$", "$0{,}35$"],
+          "answer": 0,
+          "explain": "La somme des fréquences vaut $1$ : $f = 1 - (0{,}15 + 0{,}35 + 0{,}2) = 1 - 0{,}7 = 0{,}3$."
+        }
+      ],
+      [
+        {
+          "q": "Valeurs $1$, $2$, $3$, $4$ avec les effectifs $3$, $5$, $8$, $4$. L'effectif cumulé croissant de la valeur $3$ est :",
+          "choices": ["$8$", "$12$", "$20$", "$16$"],
+          "answer": 3,
+          "explain": "On additionne les effectifs des valeurs $\\le 3$ : $3 + 5 + 8 = 16$. La valeur $12$ est l'effectif cumulé décroissant de $3$."
+        },
+        {
+          "q": "Valeurs $1$, $2$, $3$, $4$ avec les effectifs $3$, $5$, $8$, $4$. Combien d'individus ont une valeur supérieure ou égale à $2$ ?",
+          "choices": ["$8$", "$17$", "$5$", "$12$"],
+          "answer": 1,
+          "explain": "C'est l'effectif cumulé décroissant de $2$ : $5 + 8 + 4 = 17$. La valeur $8$ est l'effectif cumulé croissant de $2$."
+        }
+      ],
+      [
+        {
+          "q": "L'amplitude de la classe $[12, 20[$ est :",
+          "choices": ["$16$", "$20$", "$8$", "$32$"],
+          "answer": 2,
+          "explain": "Amplitude : $b - a = 20 - 12 = 8$. La valeur $16$ est le centre $\\frac{12 + 20}{2}$."
+        },
+        {
+          "q": "Les classes sont $[40, 60[$ et $[60, 80[$. La valeur $60$ appartient :",
+          "choices": ["à la classe $[60, 80[$", "à la classe $[40, 60[$", "aux deux classes", "à aucune des deux classes"],
+          "answer": 0,
+          "explain": "Dans $[40, 60[$, le crochet ouvert exclut $60$. Dans $[60, 80[$, le crochet fermé inclut $60$."
+        }
+      ],
+      [
+        {
+          "q": "Dans un diagramme circulaire, l'angle du secteur d'une valeur de fréquence $15$ % est :",
+          "choices": ["$15^\\circ$", "$36^\\circ$", "$45^\\circ$", "$54^\\circ$"],
+          "answer": 3,
+          "explain": "Angle $= f \\times 360^\\circ = 0{,}15 \\times 360^\\circ = 54^\\circ$."
+        },
+        {
+          "q": "Pour représenter les effectifs d'un caractère continu regroupé en classes, on utilise :",
+          "choices": ["un diagramme en bâtons", "un histogramme", "un diagramme circulaire", "un pictogramme"],
+          "answer": 1,
+          "explain": "L'histogramme est formé de rectangles collés ; la base de chaque rectangle est une classe. Le diagramme en bâtons sert pour un caractère discret."
+        }
+      ],
+      [
+        {
+          "q": "Valeurs $2$ et $5$ avec les effectifs $3$ et $1$. La moyenne est :",
+          "choices": ["$3{,}5$", "$11$", "$2{,}75$", "$2$"],
+          "answer": 2,
+          "explain": "$\\bar{x} = \\frac{3 \\times 2 + 1 \\times 5}{4} = \\frac{11}{4} = 2{,}75$. La valeur $3{,}5$ oublie les effectifs."
+        },
+        {
+          "q": "Valeurs $10$, $12$, $14$ avec les effectifs $4$, $9$, $7$. Le mode est :",
+          "choices": ["$12$", "$9$", "$14$", "$10$"],
+          "answer": 0,
+          "explain": "Le mode est la valeur qui a le plus grand effectif : $12$ (effectif $9$). Le mode est une valeur, pas un effectif."
+        }
+      ],
+      [
+        {
+          "q": "La médiane de la série $2$ ; $1$ ; $15$ ; $4$ ; $9$ est :",
+          "choices": ["$15$", "$6{,}2$", "$9$", "$4$"],
+          "answer": 3,
+          "explain": "On range d'abord : $1$ ; $2$ ; $4$ ; $9$ ; $15$. $N = 5$, rang $3$ : $Me = 4$. La valeur $15$ est au milieu de la série non rangée ; $6{,}2$ est la moyenne."
+        },
+        {
+          "q": "La médiane de la série $3$ ; $6$ ; $8$ ; $10$ ; $13$ ; $20$ est :",
+          "choices": ["$8$", "$9$", "$10$", "$11{,}5$"],
+          "answer": 1,
+          "explain": "$N = 6$ est pair : $Me$ est la moyenne des valeurs de rangs $3$ et $4$, soit $\\frac{8 + 10}{2} = 9$."
+        }
+      ],
+      [
+        {
+          "q": "L'étendue de la série $7$ ; $3$ ; $12$ ; $5$ est :",
+          "choices": ["$12$", "$2$", "$9$", "$6{,}75$"],
+          "answer": 2,
+          "explain": "$e = x_{max} - x_{min} = 12 - 3 = 9$. Il faut prendre la plus grande et la plus petite valeur, pas la dernière et la première."
+        },
+        {
+          "q": "La variance de la série $1$ ; $3$ ; $5$ ; $7$ est :",
+          "choices": ["$5$", "$\\sqrt{5}$", "$20$", "$4$"],
+          "answer": 0,
+          "explain": "$\\bar{x} = 4$. Écarts au carré : $9$, $1$, $1$, $9$. $V = \\frac{20}{4} = 5$. La valeur $\\sqrt{5}$ est l'écart-type."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "La taille d'un élève est un caractère :",
+        "choices": ["quantitatif discret", "qualitatif", "quantitatif continu", "sans valeur numérique"],
+        "answer": 2,
+        "explain": "Une taille peut prendre toutes les valeurs d'un intervalle ($165$ cm, $165{,}4$ cm, …) : le caractère est quantitatif continu."
+      },
+      {
+        "level": 1,
+        "q": "La somme des fréquences d'une série statistique est égale à :",
+        "choices": ["$N$", "$1$", "$10$", "$0$"],
+        "answer": 1,
+        "explain": "$\\sum f_i = \\sum \\frac{n_i}{N} = \\frac{N}{N} = 1$ (soit $100$ %). C'est la somme des effectifs qui vaut $N$."
+      },
+      {
+        "level": 1,
+        "q": "Le mode de la série $4$ ; $7$ ; $7$ ; $2$ ; $9$ ; $4$ ; $7$ est :",
+        "choices": ["$7$", "$4$", "$9$", "$2$"],
+        "answer": 0,
+        "explain": "$7$ apparaît $3$ fois, $4$ apparaît $2$ fois, $2$ et $9$ une seule fois. Le mode est $7$."
+      },
+      {
+        "level": 2,
+        "q": "Classes $[0, 10[$ et $[10, 20[$ avec les effectifs $4$ et $6$. La moyenne (calculée avec les centres) est :",
+        "choices": ["$10$", "$15$", "$5{,}5$", "$11$"],
+        "answer": 3,
+        "explain": "Centres : $5$ et $15$. $\\bar{x} = \\frac{4 \\times 5 + 6 \\times 15}{10} = \\frac{20 + 90}{10} = 11$."
+      },
+      {
+        "level": 2,
+        "q": "Valeurs $0$, $1$, $2$ avec les fréquences $0{,}2$ ; $0{,}5$ ; $0{,}3$. La moyenne est :",
+        "choices": ["$1$", "$1{,}1$", "$0{,}5$", "$3{,}3$"],
+        "answer": 1,
+        "explain": "$\\bar{x} = f_1 x_1 + f_2 x_2 + f_3 x_3 = 0{,}2 \\times 0 + 0{,}5 \\times 1 + 0{,}3 \\times 2 = 0{,}5 + 0{,}6 = 1{,}1$."
+      },
+      {
+        "level": 2,
+        "q": "Valeurs $1$, $2$, $3$, $4$ avec les effectifs $3$, $5$, $8$, $4$. La médiane est :",
+        "choices": ["$2$", "$2{,}5$", "$3$", "$8$"],
+        "answer": 2,
+        "explain": "$N = 20$ : on cherche les rangs $10$ et $11$. Les effectifs cumulés croissants sont $3$, $8$, $16$, $20$ : les rangs $9$ à $16$ ont la valeur $3$. Donc $Me = 3$. La valeur $2{,}5$ est la médiane des seules valeurs, sans les effectifs."
+      },
+      {
+        "level": 2,
+        "q": "L'effectif total est $50$ et une valeur a une fréquence de $0{,}12$. Son effectif est :",
+        "choices": ["$6$", "$12$", "$60$", "$24$"],
+        "answer": 0,
+        "explain": "$n_i = f_i \\times N = 0{,}12 \\times 50 = 6$."
+      },
+      {
+        "level": 3,
+        "q": "L'écart-type de la série $2$ ; $2$ ; $8$ est :",
+        "choices": ["$8$", "$6$", "$4$", "$2\\sqrt{2}$"],
+        "answer": 3,
+        "explain": "$\\bar{x} = \\frac{12}{3} = 4$. Écarts au carré : $4$, $4$, $16$. $V = \\frac{24}{3} = 8$ et $\\sigma = \\sqrt{8} = 2\\sqrt{2}$. La valeur $8$ est la variance, pas l'écart-type."
+      },
+      {
+        "level": 3,
+        "q": "Une série a pour moyenne $10$ et pour écart-type $3$. On multiplie chaque valeur par $2$. La nouvelle série a :",
+        "choices": ["une moyenne de $20$ et un écart-type de $3$", "une moyenne de $20$ et un écart-type de $6$", "une moyenne de $20$ et un écart-type de $12$", "une moyenne de $12$ et un écart-type de $5$"],
+        "answer": 1,
+        "explain": "Chaque valeur et la moyenne sont multipliées par $2$, donc chaque écart à la moyenne aussi. La variance est multipliée par $4$ et l'écart-type par $2$ : $\\sigma = 6$."
+      },
+      {
+        "level": 3,
+        "q": "Classes $[0, 5[$, $[5, 10[$, $[10, 15[$, $[15, 20[$ avec les effectifs $7$, $9$, $12$, $2$. La classe médiane est :",
+        "choices": ["$[5, 10[$", "$[10, 15[$", "$[0, 5[$", "$[15, 20[$"],
+        "answer": 0,
+        "explain": "$N = 30$, donc $\\frac{N}{2} = 15$. Les effectifs cumulés croissants sont $7$, $16$, $28$, $30$. La première classe qui atteint $15$ est $[5, 10[$. La classe $[10, 15[$ est la classe modale."
+      }
+    ]
+  },
+  "ar": {
+    "prereqs": [
+      {
+        "concept": "الكسور والنسب المئوية",
+        "reminder": "<p>نكتب الكسر $\\frac{a}{b}$ عددا عشريا بقسمة $a$ على $b$، ثم نسبة مئوية بالضرب في $100$. أخذ $p$ % من عدد هو ضربه في $\\frac{p}{100}$. مثال: $\\frac{6}{24} = 0{,}25 = 25$ %، و $30$ % من $40$ تساوي $0{,}3 \\times 40 = 12$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "الكسر $\\frac{6}{24}$ بالنسبة المئوية هو:",
+            "choices": ["$6$ %", "$24$ %", "$25$ %", "$40$ %"],
+            "answer": 2,
+            "explain": "$\\frac{6}{24} = \\frac{1}{4} = 0{,}25$، و $0{,}25 \\times 100 = 25$ %."
+          },
+          {
+            "q": "$30$ % من $40$ تساوي:",
+            "choices": ["$12$", "$30$", "$1{,}2$", "$10$"],
+            "answer": 0,
+            "explain": "$\\frac{30}{100} \\times 40 = 0{,}3 \\times 40 = 12$."
+          },
+          {
+            "q": "الكسر $\\frac{9}{20}$ على شكل عدد عشري هو:",
+            "choices": ["$0{,}9$", "$0{,}45$", "$2{,}22$", "$4{,}5$"],
+            "answer": 1,
+            "explain": "$\\frac{9}{20} = \\frac{45}{100} = 0{,}45$. القيمة $2{,}22$ تأتي من القسمة المعكوسة $\\frac{20}{9}$."
+          }
+        ]
+      },
+      {
+        "concept": "الترتيب التزايدي",
+        "reminder": "<p>الترتيب التزايدي هو كتابة الأعداد من الأصغر إلى الأكبر، مع الاحتفاظ بالقيم المكررة. لمقارنة أعداد عشرية نقارن رقما برقم بعد الفاصلة. مثال: $12$ و $7$ و $15$ و $9$ و $7$ بعد الترتيب تعطي $7$، $7$، $9$، $12$، $15$؛ و $2{,}05 \\lt 2{,}15 \\lt 2{,}5$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "المتسلسلة $12$ ؛ $7$ ؛ $15$ ؛ $9$ ؛ $7$ مرتبة ترتيبا تزايديا هي:",
+            "choices": ["$7$ ؛ $9$ ؛ $12$ ؛ $15$", "$15$ ؛ $12$ ؛ $9$ ؛ $7$ ؛ $7$", "$7$ ؛ $9$ ؛ $7$ ؛ $12$ ؛ $15$", "$7$ ؛ $7$ ؛ $9$ ؛ $12$ ؛ $15$"],
+            "answer": 3,
+            "explain": "نكتب من الأصغر إلى الأكبر ونحتفظ بالعددين $7$: المتسلسلة تبقى لها $5$ قيم."
+          },
+          {
+            "q": "ما أصغر عدد من هذه الأعداد؟",
+            "choices": ["$2{,}5$", "$2{,}05$", "$2{,}15$", "$2{,}105$"],
+            "answer": 1,
+            "explain": "كلها تبدأ بـ $2$. أول رقم بعد الفاصلة هو $0$ بالنسبة لـ $2{,}05$، و $1$ أو $5$ بالنسبة للباقي. إذن $2{,}05$ هو الأصغر."
+          }
+        ]
+      },
+      {
+        "concept": "الجذور المربعة",
+        "reminder": "<p>$\\sqrt{a}$ هو العدد الموجب الذي مربعه $a$. نبسط باستعمال $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$. مثال: $\\sqrt{8} = \\sqrt{4 \\times 2} = 2\\sqrt{2} \\approx 2{,}83$، و $\\sqrt{2{,}25} = 1{,}5$ لأن $1{,}5^2 = 2{,}25$.</p>",
+        "from": "ch02",
+        "questions": [
+          {
+            "q": "$\\sqrt{8}$ يساوي:",
+            "choices": ["$4$", "$4\\sqrt{2}$", "$2\\sqrt{2}$", "$2\\sqrt{3}$"],
+            "answer": 2,
+            "explain": "$\\sqrt{8} = \\sqrt{4 \\times 2} = \\sqrt{4} \\times \\sqrt{2} = 2\\sqrt{2}$. الجذر المربع ليس النصف: $\\sqrt{8} \\neq 4$."
+          },
+          {
+            "q": "$\\sqrt{2{,}25}$ يساوي:",
+            "choices": ["$1{,}5$", "$1{,}125$", "$0{,}15$", "$15$"],
+            "answer": 0,
+            "explain": "$1{,}5^2 = 2{,}25$، إذن $\\sqrt{2{,}25} = 1{,}5$. القيمة $1{,}125$ هي نصف $2{,}25$."
+          },
+          {
+            "q": "$\\sqrt{0{,}49}$ يساوي:",
+            "choices": ["$0{,}07$", "$0{,}245$", "$7$", "$0{,}7$"],
+            "answer": 3,
+            "explain": "$0{,}7^2 = 0{,}49$، إذن $\\sqrt{0{,}49} = 0{,}7$. انتبه: $0{,}07^2 = 0{,}0049$."
+          }
+        ]
+      },
+      {
+        "concept": "المعدل البسيط",
+        "reminder": "<p>معدل عدة أعداد هو مجموعها مقسوما على عدد القيم. مثال: معدل $10$ و $12$ و $17$ هو $\\frac{10 + 12 + 17}{3} = \\frac{39}{3} = 13$.</p>",
+        "from": null,
+        "questions": [
+          {
+            "q": "معدل $10$ و $12$ و $17$ هو:",
+            "choices": ["$39$", "$13$", "$12$", "$14$"],
+            "answer": 1,
+            "explain": "$\\frac{10 + 12 + 17}{3} = \\frac{39}{3} = 13$. لا ننسى قسمة المجموع على $3$."
+          },
+          {
+            "q": "حصل تلميذ على النقط $8$ و $14$ و $x$. معدله $12$. إذن $x$ يساوي:",
+            "choices": ["$12$", "$10$", "$14$", "$16$"],
+            "answer": 2,
+            "explain": "يجب أن يكون المجموع $3 \\times 12 = 36$. إذن $x = 36 - 8 - 14 = 14$."
+          },
+          {
+            "q": "معدل $2$ و $4$ و $4$ و $10$ هو:",
+            "choices": ["$5$", "$4$", "$20$", "$6$"],
+            "answer": 0,
+            "explain": "$\\frac{2 + 4 + 4 + 10}{4} = \\frac{20}{4} = 5$. القيمة $4$ هي الأكثر تكرارا، لكنها ليست المعدل."
+          }
+        ]
+      }
+    ],
+    "stepChecks": [
+      [
+        {
+          "q": "اللون المفضل لتلاميذ قسم هو ميزة:",
+          "choices": ["كمية متقطعة", "نوعية", "كمية متصلة", "كمية، لأننا نستطيع عد التلاميذ"],
+          "answer": 1,
+          "explain": "اللون ليس عددا: الميزة نوعية. عد التلاميذ يعطي حصيصات، وليس قيم الميزة."
+        },
+        {
+          "q": "نقيس وزن $30$ تلميذا من قسم. الفرد هو:",
+          "choices": ["التلميذ", "الوزن", "التلاميذ الـ $30$", "العدد $30$"],
+          "answer": 0,
+          "explain": "الفرد عنصر من الساكنة: تلميذ. الوزن هو الميزة، والتلاميذ الـ $30$ يكونون الساكنة، و $30$ هو الحصيص الإجمالي."
+        }
+      ],
+      [
+        {
+          "q": "في قسم من $40$ تلميذا، يأتي $10$ بالدراجة. تردد «الدراجة» هو:",
+          "choices": ["$0{,}4$", "$0{,}1$", "$0{,}25$", "$4$"],
+          "answer": 2,
+          "explain": "$f = \\frac{n_i}{N} = \\frac{10}{40} = 0{,}25$، أي $25$ %. القيمة $4$ تأتي من $\\frac{40}{10}$: القسمة معكوسة."
+        },
+        {
+          "q": "متسلسلة لها أربع قيم تردداتها $0{,}15$ ؛ $0{,}35$ ؛ $f$ ؛ $0{,}2$. إذن $f$ يساوي:",
+          "choices": ["$0{,}3$", "$0{,}7$", "$0{,}25$", "$0{,}35$"],
+          "answer": 0,
+          "explain": "مجموع الترددات يساوي $1$: $f = 1 - (0{,}15 + 0{,}35 + 0{,}2) = 1 - 0{,}7 = 0{,}3$."
+        }
+      ],
+      [
+        {
+          "q": "القيم $1$ و $2$ و $3$ و $4$ حصيصاتها $3$ و $5$ و $8$ و $4$. الحصيص المتراكم التزايدي للقيمة $3$ هو:",
+          "choices": ["$8$", "$12$", "$20$", "$16$"],
+          "answer": 3,
+          "explain": "نجمع حصيصات القيم $\\le 3$: $3 + 5 + 8 = 16$. القيمة $12$ هي الحصيص المتراكم التناقصي للقيمة $3$."
+        },
+        {
+          "q": "القيم $1$ و $2$ و $3$ و $4$ حصيصاتها $3$ و $5$ و $8$ و $4$. كم عدد الأفراد الذين لهم قيمة أكبر من أو تساوي $2$؟",
+          "choices": ["$8$", "$17$", "$5$", "$12$"],
+          "answer": 1,
+          "explain": "إنه الحصيص المتراكم التناقصي للقيمة $2$: $5 + 8 + 4 = 17$. القيمة $8$ هي الحصيص المتراكم التزايدي للقيمة $2$."
+        }
+      ],
+      [
+        {
+          "q": "سعة الفئة $[12, 20[$ هي:",
+          "choices": ["$16$", "$20$", "$8$", "$32$"],
+          "answer": 2,
+          "explain": "السعة: $b - a = 20 - 12 = 8$. القيمة $16$ هي المركز $\\frac{12 + 20}{2}$."
+        },
+        {
+          "q": "الفئتان هما $[40, 60[$ و $[60, 80[$. إلى أين تنتمي القيمة $60$؟",
+          "choices": ["إلى الفئة $[60, 80[$ فقط", "إلى الفئة $[40, 60[$ فقط", "إلى الفئتين معا", "لا تنتمي إلى أي من الفئتين"],
+          "answer": 0,
+          "explain": "في $[40, 60[$، المعقوف المفتوح يستثني $60$. في $[60, 80[$، المعقوف المغلق يضم $60$."
+        }
+      ],
+      [
+        {
+          "q": "في مخطط دائري، زاوية قطاع قيمة ترددها $15$ % هي:",
+          "choices": ["$15^\\circ$", "$36^\\circ$", "$45^\\circ$", "$54^\\circ$"],
+          "answer": 3,
+          "explain": "الزاوية $= f \\times 360^\\circ = 0{,}15 \\times 360^\\circ = 54^\\circ$."
+        },
+        {
+          "q": "لتمثيل حصيصات ميزة متصلة مجمعة في فئات، نستعمل:",
+          "choices": ["مخططا بالعصي", "مدراجا", "مخططا دائريا", "مخططا بالرموز"],
+          "answer": 1,
+          "explain": "المدراج يتكون من مستطيلات متلاصقة؛ قاعدة كل مستطيل فئة. المخطط بالعصي خاص بالميزة المتقطعة."
+        }
+      ],
+      [
+        {
+          "q": "القيمتان $2$ و $5$ حصيصاهما $3$ و $1$. المعدل الحسابي هو:",
+          "choices": ["$3{,}5$", "$11$", "$2{,}75$", "$2$"],
+          "answer": 2,
+          "explain": "$\\bar{x} = \\frac{3 \\times 2 + 1 \\times 5}{4} = \\frac{11}{4} = 2{,}75$. القيمة $3{,}5$ تهمل الحصيصات."
+        },
+        {
+          "q": "القيم $10$ و $12$ و $14$ حصيصاتها $4$ و $9$ و $7$. المنوال هو:",
+          "choices": ["$12$", "$9$", "$14$", "$10$"],
+          "answer": 0,
+          "explain": "المنوال هو القيمة التي لها أكبر حصيص: $12$ (الحصيص $9$). المنوال قيمة وليس حصيصا."
+        }
+      ],
+      [
+        {
+          "q": "وسيط المتسلسلة $2$ ؛ $1$ ؛ $15$ ؛ $4$ ؛ $9$ هو:",
+          "choices": ["$15$", "$6{,}2$", "$9$", "$4$"],
+          "answer": 3,
+          "explain": "نرتب أولا: $1$ ؛ $2$ ؛ $4$ ؛ $9$ ؛ $15$. $N = 5$، الرتبة $3$: $Me = 4$. القيمة $15$ توجد في وسط المتسلسلة غير المرتبة؛ و $6{,}2$ هو المعدل."
+        },
+        {
+          "q": "وسيط المتسلسلة $3$ ؛ $6$ ؛ $8$ ؛ $10$ ؛ $13$ ؛ $20$ هو:",
+          "choices": ["$8$", "$9$", "$10$", "$11{,}5$"],
+          "answer": 1,
+          "explain": "$N = 6$ زوجي: $Me$ هو معدل القيمتين ذواتي الرتبتين $3$ و $4$، أي $\\frac{8 + 10}{2} = 9$."
+        }
+      ],
+      [
+        {
+          "q": "مدى المتسلسلة $7$ ؛ $3$ ؛ $12$ ؛ $5$ هو:",
+          "choices": ["$12$", "$2$", "$9$", "$6{,}75$"],
+          "answer": 2,
+          "explain": "$e = x_{max} - x_{min} = 12 - 3 = 9$. نأخذ أكبر قيمة وأصغر قيمة، وليس القيمة الأخيرة والأولى."
+        },
+        {
+          "q": "مغايرة المتسلسلة $1$ ؛ $3$ ؛ $5$ ؛ $7$ هي:",
+          "choices": ["$5$", "$\\sqrt{5}$", "$20$", "$4$"],
+          "answer": 0,
+          "explain": "$\\bar{x} = 4$. مربعات الفروق: $9$ و $1$ و $1$ و $9$. $V = \\frac{20}{4} = 5$. القيمة $\\sqrt{5}$ هي الانحراف الطرازي."
+        }
+      ]
+    ],
+    "quizMore": [
+      {
+        "level": 1,
+        "q": "قامة التلميذ ميزة:",
+        "choices": ["كمية متقطعة", "نوعية", "كمية متصلة", "بدون قيمة عددية"],
+        "answer": 2,
+        "explain": "القامة يمكن أن تأخذ جميع قيم مجال ($165$ cm، $165{,}4$ cm، …): الميزة كمية متصلة."
+      },
+      {
+        "level": 1,
+        "q": "مجموع ترددات متسلسلة إحصائية يساوي:",
+        "choices": ["$N$", "$1$", "$10$", "$0$"],
+        "answer": 1,
+        "explain": "$\\sum f_i = \\sum \\frac{n_i}{N} = \\frac{N}{N} = 1$ (أي $100$ %). مجموع الحصيصات هو الذي يساوي $N$."
+      },
+      {
+        "level": 1,
+        "q": "منوال المتسلسلة $4$ ؛ $7$ ؛ $7$ ؛ $2$ ؛ $9$ ؛ $4$ ؛ $7$ هو:",
+        "choices": ["$7$", "$4$", "$9$", "$2$"],
+        "answer": 0,
+        "explain": "$7$ تتكرر $3$ مرات، و $4$ مرتين، و $2$ و $9$ مرة واحدة. المنوال هو $7$."
+      },
+      {
+        "level": 2,
+        "q": "الفئتان $[0, 10[$ و $[10, 20[$ حصيصاهما $4$ و $6$. المعدل الحسابي (المحسوب بالمراكز) هو:",
+        "choices": ["$10$", "$15$", "$5{,}5$", "$11$"],
+        "answer": 3,
+        "explain": "المركزان: $5$ و $15$. $\\bar{x} = \\frac{4 \\times 5 + 6 \\times 15}{10} = \\frac{20 + 90}{10} = 11$."
+      },
+      {
+        "level": 2,
+        "q": "القيم $0$ و $1$ و $2$ تردداتها $0{,}2$ ؛ $0{,}5$ ؛ $0{,}3$. المعدل الحسابي هو:",
+        "choices": ["$1$", "$1{,}1$", "$0{,}5$", "$3{,}3$"],
+        "answer": 1,
+        "explain": "$\\bar{x} = f_1 x_1 + f_2 x_2 + f_3 x_3 = 0{,}2 \\times 0 + 0{,}5 \\times 1 + 0{,}3 \\times 2 = 0{,}5 + 0{,}6 = 1{,}1$."
+      },
+      {
+        "level": 2,
+        "q": "القيم $1$ و $2$ و $3$ و $4$ حصيصاتها $3$ و $5$ و $8$ و $4$. الوسيط هو:",
+        "choices": ["$2$", "$2{,}5$", "$3$", "$8$"],
+        "answer": 2,
+        "explain": "$N = 20$: نبحث عن الرتبتين $10$ و $11$. الحصيصات المتراكمة التزايدية هي $3$ و $8$ و $16$ و $20$: الرتب من $9$ إلى $16$ لها القيمة $3$. إذن $Me = 3$. القيمة $2{,}5$ هي وسيط القيم وحدها، بدون الحصيصات."
+      },
+      {
+        "level": 2,
+        "q": "الحصيص الإجمالي $50$ وقيمة ترددها $0{,}12$. حصيصها هو:",
+        "choices": ["$6$", "$12$", "$60$", "$24$"],
+        "answer": 0,
+        "explain": "$n_i = f_i \\times N = 0{,}12 \\times 50 = 6$."
+      },
+      {
+        "level": 3,
+        "q": "الانحراف الطرازي للمتسلسلة $2$ ؛ $2$ ؛ $8$ هو:",
+        "choices": ["$8$", "$6$", "$4$", "$2\\sqrt{2}$"],
+        "answer": 3,
+        "explain": "$\\bar{x} = \\frac{12}{3} = 4$. مربعات الفروق: $4$ و $4$ و $16$. $V = \\frac{24}{3} = 8$ و $\\sigma = \\sqrt{8} = 2\\sqrt{2}$. القيمة $8$ هي المغايرة، وليست الانحراف الطرازي."
+      },
+      {
+        "level": 3,
+        "q": "متسلسلة معدلها $10$ وانحرافها الطرازي $3$. نضرب كل قيمة في $2$. المتسلسلة الجديدة لها:",
+        "choices": ["معدل $20$ وانحراف طرازي $3$", "معدل $20$ وانحراف طرازي $6$", "معدل $20$ وانحراف طرازي $12$", "معدل $12$ وانحراف طرازي $5$"],
+        "answer": 1,
+        "explain": "كل قيمة والمعدل يضربان في $2$، إذن كل فرق عن المعدل أيضا. المغايرة تضرب في $4$ والانحراف الطرازي في $2$: $\\sigma = 6$."
+      },
+      {
+        "level": 3,
+        "q": "الفئات $[0, 5[$ و $[5, 10[$ و $[10, 15[$ و $[15, 20[$ حصيصاتها $7$ و $9$ و $12$ و $2$. الفئة الوسيطية هي:",
+        "choices": ["$[5, 10[$", "$[10, 15[$", "$[0, 5[$", "$[15, 20[$"],
+        "answer": 0,
+        "explain": "$N = 30$، إذن $\\frac{N}{2} = 15$. الحصيصات المتراكمة التزايدية هي $7$ و $16$ و $28$ و $30$. أول فئة تبلغ $15$ هي $[5, 10[$. الفئة $[10, 15[$ هي الفئة المنوالية."
+      }
+    ]
+  }
+}

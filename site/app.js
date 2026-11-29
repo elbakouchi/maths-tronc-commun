@@ -9,7 +9,10 @@
   const $app = document.getElementById('app');
   const NAME = { fr: 'Abderahman', ar: 'عبد الرحمان' };
   const PASS = 80;                 // mastery threshold, %
-  const STAGES = ['prereq', 'learn', 'examples', 'practice', 'quiz'];
+  const STAGES = ['prereq', 'learn', 'examples', 'practice', 'quiz', 'pdfex'];
+  const S1_EXAMS = D.sections.findIndex(s => /فروض الدورة الأولى/.test(s.name));   // must be solved before semester 2
+  const S2_EXAMS = D.sections.findIndex(s => /فروض الدورة الثانية/.test(s.name));
+  const OLYMPIAD = D.sections.findIndex(s => /أولمبياد/.test(s.name));             // bonus, not required
 
   /* ---------- UI text ---------- */
   const T = {
@@ -75,7 +78,17 @@
       progWeak: 'Points faibles à travailler', progNoWeak: 'Aucun point faible détecté pour l\'instant.', progDays: 'Activité des 14 derniers jours',
       progTrendUp: n => `${n} progresse : ses réponses sont plus justes que la semaine dernière.`, progTrendDown: n => `Attention : ${n} a moins de bonnes réponses que la semaine dernière.`,
       weakPrereq: 'Prérequis à revoir', weakBox: 'questions souvent ratées', stageNames: { prereq: 'Prérequis', learn: 'Leçon', examples: 'Exemples', practice: 'Exercices', quiz: 'Test', done: 'Maîtrisé' },
-      coachName: 'Ton coach'
+      coachName: 'Ton coach',
+      pdfex: 'Exercices PDF', pdfProgress: (d, n) => `${d} exercices résolus sur ${n}`,
+      lvl: { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' }, lvlEstimated: 'Niveau estimé d\'après le type de document.',
+      stDone: 'Résolu seul', stHelp: 'Résolu avec de l\'aide', stStuck: 'Je bloque', openPdf: 'Ouvrir l\'exercice', solution: 'Correction', solAfter: 'Ouvre la correction seulement après avoir fini sur ton cahier.',
+      helpTitle: 'Tu bloques ? C\'est normal, voici quoi faire', helpTeacher: 'Montre ton cahier à ton professeur et pose-lui ta question. Les professeurs aiment les élèves qui demandent.',
+      helpLesson: 'Relis le mémo et les exemples du chapitre.', helpWeb: 'Cherche toi-même sur Internet :',
+      helpAlways: 'Si un exercice te bloque : relis la leçon, demande à ton professeur, et cherche des explications sur Internet (Google, YouTube). Chercher par soi-même est une vraie compétence.',
+      pdfIntro: n => `${n}, voici tous les exercices du chapitre sur alloschool. Fais chacun sur ton cahier. Le chapitre suivant s'ouvre quand tous sont résolus, seul ou avec l'aide de ton professeur.`,
+      examNeedS1: 'S\'ouvre quand tous les chapitres du semestre 1 sont terminés.', examNeedS2: 'S\'ouvre quand tous les chapitres du semestre 2 sont terminés.',
+      examRoleS1: 'Obligatoire : il faut résoudre tous ces devoirs pour ouvrir le semestre 2.', examRoleS2: 'Obligatoire pour terminer l\'année.', examRoleOl: 'Bonus pour aller plus loin : ces sujets sont difficiles.',
+      examLock: (n, k) => `${n}, le semestre 2 s'ouvre quand tous les devoirs du semestre 1 sont résolus. Il en reste ${k}.`
     },
     ar: {
       brand: 'رياضيات الجذع المشترك', home: 'الرئيسية', review: 'المراجعة', mixed: 'اختبار مختلط', plan: 'البرنامج الزمني', tests: 'الفروض',
@@ -139,7 +152,17 @@
       progWeak: 'نقط ضعف يجب العمل عليها', progNoWeak: 'لا توجد نقط ضعف حاليا.', progDays: 'النشاط في آخر 14 يوما',
       progTrendUp: n => `${n} يتقدم: أجوبته أصح من الأسبوع الماضي.`, progTrendDown: n => `انتباه: أجوبة ${n} الصحيحة أقل من الأسبوع الماضي.`,
       weakPrereq: 'مكتسبات قبلية للمراجعة', weakBox: 'أسئلة يخطئ فيها كثيرا', stageNames: { prereq: 'المكتسبات', learn: 'الدرس', examples: 'الأمثلة', practice: 'التمارين', quiz: 'الاختبار', done: 'متقن' },
-      coachName: 'مدربك'
+      coachName: 'مدربك',
+      pdfex: 'تمارين PDF', pdfProgress: (d, n) => `${d} تمارين محلولة من ${n}`,
+      lvl: { 1: 'سهل', 2: 'متوسط', 3: 'صعب' }, lvlEstimated: 'مستوى تقديري حسب نوع الوثيقة.',
+      stDone: 'حللته وحدي', stHelp: 'حللته بمساعدة', stStuck: 'أنا عالق', openPdf: 'افتح التمرين', solution: 'التصحيح', solAfter: 'افتح التصحيح فقط بعد أن تنهي التمرين في دفترك.',
+      helpTitle: 'أنت عالق؟ هذا عادي، إليك ما تفعله', helpTeacher: 'أرِ دفترك لأستاذك واطرح عليه سؤالك. الأساتذة يحبون التلاميذ الذين يسألون.',
+      helpLesson: 'أعد قراءة الملخص وأمثلة الدرس.', helpWeb: 'ابحث بنفسك في الإنترنت:',
+      helpAlways: 'إذا كان تمرين صعبا عليك: أعد قراءة الدرس، واسأل أستاذك، وابحث عن شروح في الإنترنت (Google، YouTube). البحث الذاتي مهارة حقيقية.',
+      pdfIntro: n => `يا ${n}، هذه كل تمارين الدرس في موقع alloschool. أنجز كل تمرين في دفترك. يُفتح الدرس الموالي عندما تحل كل التمارين، وحدك أو بمساعدة أستاذك.`,
+      examNeedS1: 'يُفتح عندما تنهي كل دروس الدورة الأولى.', examNeedS2: 'يُفتح عندما تنهي كل دروس الدورة الثانية.',
+      examRoleS1: 'إجباري: يجب حل كل هذه الفروض لفتح الدورة الثانية.', examRoleS2: 'إجباري لإنهاء السنة.', examRoleOl: 'إضافي للتعمق: هذه المواضيع صعبة.',
+      examLock: (n, k) => `يا ${n}، تُفتح الدورة الثانية عندما تحل كل فروض الدورة الأولى. بقي ${k}.`
     }
   };
 
@@ -155,7 +178,10 @@
       lowAcc: '{n}, seulement {p} % de tes dernières réponses sont justes. Ralentis, relis les leçons et lis chaque explication.',
       streakDays: '{d} jours de travail de suite, {n} ! La régularité, c\'est la clé. Bravo.',
       repeatedFail: '{n}, c\'est ton {k}e échec à ce test. Stop : retourne au mémo et aux exercices avant de réessayer.',
-      mastered: 'Chapitre maîtrisé, {n} ! Le chapitre suivant est ouvert. Je suis fier de toi.',
+      mastered: 'Test réussi, {n} ! Je suis fier de toi. Dernière étape : les exercices PDF du chapitre.',
+      chapterDone: 'Tous les exercices sont résolus, {n} ! Le chapitre est terminé et le suivant est ouvert. Bravo !',
+      helpPraise: 'Bien {n} ! Demander de l\'aide à son professeur, c\'est intelligent.',
+      stuck: '{n}, ne reste pas bloqué : relis la leçon, demande à ton professeur demain, et cherche sur Internet.',
       failed: '{n}, il faut {p} % et tu as {s} %. Ce n\'est pas encore la maîtrise. Travaille tes erreurs et reviens.',
       welcome: 'Bienvenue {n} ! On avance pas à pas : chaque partie s\'ouvre quand tu as réussi la précédente.',
       today: 'Tu as déjà travaillé aujourd\'hui, {n}. Bien joué !'
@@ -170,7 +196,10 @@
       lowAcc: 'يا {n}، {p}% فقط من أجوبتك الأخيرة صحيحة. تمهل، وأعد قراءة الدروس، واقرأ كل شرح.',
       streakDays: '{d} أيام عمل متتالية يا {n}! الانتظام هو المفتاح. أحسنت.',
       repeatedFail: 'يا {n}، هذا فشلك رقم {k} في هذا الاختبار. توقف: ارجع إلى الملخص والتمارين قبل إعادة المحاولة.',
-      mastered: 'أتقنت الدرس يا {n}! الدرس الموالي مفتوح. أنا فخور بك.',
+      mastered: 'نجحت في الاختبار يا {n}! أنا فخور بك. المرحلة الأخيرة: تمارين PDF الخاصة بالدرس.',
+      chapterDone: 'حللت كل التمارين يا {n}! انتهى الدرس وفُتح الدرس الموالي. أحسنت!',
+      helpPraise: 'جيد يا {n}! طلب المساعدة من الأستاذ تصرف ذكي.',
+      stuck: 'يا {n}، لا تبق عالقا: أعد قراءة الدرس، واسأل أستاذك غدا، وابحث في الإنترنت.',
       failed: 'يا {n}، يلزم {p}% وحصلت على {s}%. هذا ليس إتقانا بعد. اشتغل على أخطائك ثم عد.',
       welcome: 'مرحبا يا {n}! نتقدم خطوة بخطوة: كل جزء يُفتح عندما تنجح في الجزء السابق.',
       today: 'لقد اشتغلت اليوم يا {n}. أحسنت!'
@@ -258,14 +287,29 @@
     });
   }
   function toast(msg, mood) {
+    document.querySelectorAll('.toast').forEach(x => x.remove());
     const d = document.createElement('div'); d.className = 'toast ' + (mood || ''); d.textContent = msg; document.body.appendChild(d);
     setTimeout(() => d.remove(), 2600);
   }
 
   /* ---------- Mastery logic ---------- */
+  // isMastered = mastery test passed. chapterComplete = test passed AND every PDF exercise of the chapter solved.
   const isMastered = c => { const s = S.ch[c.id]; return !!(s && s.best !== null && s.best >= PASS); };
-  const chapterOpen = c => { const i = CH.indexOf(c); return i <= 0 || isMastered(CH[i - 1]); };
+  const exercises = sec => (D.sections[sec] && D.sections[sec].exercises) || [];
+  const pdfStatus = id => (S.pdf = S.pdf || {})[id];
+  const exSolved = e => ['done', 'help'].includes(pdfStatus(e.id));
+  const sectionSolved = sec => exercises(sec).every(exSolved);
+  const chapterComplete = c => isMastered(c) && sectionSolved(c.section);
+  const firstS2 = () => CH.find(c => c.semester === 2);
+  function chapterOpen(c) {
+    const i = CH.indexOf(c); if (i <= 0) return true;
+    if (!chapterComplete(CH[i - 1])) return false;
+    if (c === firstS2() && S1_EXAMS >= 0 && !sectionSolved(S1_EXAMS)) return false;
+    return true;
+  }
+  const examsBlockS2 = c => c === firstS2() && chapterComplete(CH[CH.indexOf(c) - 1]) && S1_EXAMS >= 0 && !sectionSolved(S1_EXAMS);
   function stageDone(c, stage) {
+    if (stage === 'pdfex') return sectionSolved(c.section);
     if (isMastered(c)) return true;
     const s = chState(c.id), l = L(c);
     switch (stage) {
@@ -281,18 +325,19 @@
   function stageOpen(c, stage) {
     if (!chapterOpen(c)) return false;
     if (isMastered(c)) return true;
+    if (stage === 'pdfex') return isMastered(c);
     const i = STAGES.indexOf(stage);
     return STAGES.slice(0, i).every(st => stageDone(c, st));
   }
   function status(c) {
-    if (isMastered(c)) return 'mastered';
+    if (chapterComplete(c)) return 'mastered';
     if (!chapterOpen(c)) return 'locked';
     const s = S.ch[c.id];
     if (s && (s.prereq && Object.keys(s.prereq.concepts || {}).length || s.lessonStep > 0 || s.attempts && s.attempts.length)) return 'progress';
     return 'new';
   }
   function percent(c) {
-    if (isMastered(c)) return 100;
+    if (chapterComplete(c)) return 100;
     const done = STAGES.filter(st => stageDone(c, st)).length;
     return Math.round(100 * done / STAGES.length);
   }
@@ -303,7 +348,7 @@
     const lab = { mastered: t('masteredOne'), progress: t('inProgress'), locked: '🔒 ' + t('locked'), new: t('notStarted') }[st];
     return `<span class="badge ${cls}">${lab}</span>`;
   }
-  const currentChapter = () => CH.find(c => !isMastered(c)) || CH[CH.length - 1];
+  const currentChapter = () => CH.find(c => !chapterComplete(c)) || CH[CH.length - 1];
 
   /* ---------- One QCM, used everywhere ---------- */
   // Renders question + shuffled choices in el. cb(ok, conf) runs once he answers. Extra buttons go in opts.after(ok).
@@ -431,8 +476,8 @@
       <div class="hero">
         <div class="card"><div class="stat-label">${t('nextUp')}</div>
           <div class="row" style="margin:6px 0 4px"><span style="font-size:26px">${cur.icon}</span><b>${esc(L(cur).title)}</b></div>
-          <div class="small muted" style="margin-bottom:12px">${t('progStage')} : ${t(stage)}</div>
-          <a class="btn primary" href="#/ch/${cur.id}/${stage}">${t('continue')} →</a></div>
+          <div class="small muted" style="margin-bottom:12px">${t('progStage')} : ${examsBlockS2(cur) ? t('tests') : t(stage)}</div>
+          <a class="btn primary" href="${examsBlockS2(cur) ? '#/tests' : `#/ch/${cur.id}/${stage}`}">${t('continue')} →</a></div>
         <a class="card" href="#/review" style="text-decoration:none;color:inherit"><div class="stat">${due}</div><div class="stat-label">${t('cardsDue')}</div></a>
         <a class="card" href="#/progress" style="text-decoration:none;color:inherit"><div class="stat">${masteredN}/${CH.length}</div><div class="stat-label">${t('mastered')}</div></a>
         <div class="card"><div class="stat">${S.xp}</div><div class="stat-label">${t('xp')}</div></div>
@@ -443,7 +488,7 @@
 
   /* ---------- Chapter ---------- */
   function chapterHeader(c, tab) {
-    const tabs = ['prereq', 'learn', 'examples', 'practice', 'quiz', 'cards', 'memo', 'docs'];
+    const tabs = ['prereq', 'learn', 'examples', 'practice', 'quiz', 'pdfex', 'cards', 'memo', 'docs'];
     const i = CH.indexOf(c); const s = chState(c.id);
     return `<div class="row small"><a href="#/">← ${t('home')}</a><span class="spacer"></span>
         ${i > 0 ? `<a href="#/ch/${CH[i - 1].id}/memo">‹ ${CH[i - 1].icon}</a>` : ''}
@@ -456,6 +501,12 @@
       }).join('')}</nav>`;
   }
   function lockedView(c, tab) {
+    if (examsBlockS2(c)) {
+      const left = exercises(S1_EXAMS).filter(e => !exSolved(e)).length;
+      $app.innerHTML = chapterHeader(c, tab) + `<div class="card lock-card"><div class="lock-icon">🔒</div><h2>${t('lockedTitle')}</h2>
+        <p>${t('examLock')(name(), left)}</p><a class="btn primary" href="#/tests">${t('tests')} →</a></div>`;
+      return;
+    }
     if (!chapterOpen(c)) {
       const prev = CH[CH.indexOf(c) - 1];
       $app.innerHTML = chapterHeader(c, tab) + `<div class="card lock-card"><div class="lock-icon">🔒</div><h2>${t('lockedTitle')}</h2>
@@ -517,7 +568,7 @@
     const s = chState(c.id), l = L(c), lesson = l.lesson;
     let i = Math.min(s.lessonStep, lesson.length - 1);
     const draw = () => {
-      const st = lesson[i]; const passed = i < s.lessonStep;
+      const st = lesson[i]; const passed = i < s.lessonStep || isMastered(c);
       const checks = (l.stepChecks || [])[i] || [];
       $app.innerHTML = chapterHeader(c, 'learn') + `
         <div class="row small muted" style="margin:4px 0 6px"><span>${t('step')} ${i + 1} ${t('of')} ${lesson.length}</span></div>
@@ -676,7 +727,7 @@
           ${pct >= PASS ? coachBox('mastered', 'good') : s.fails >= 2 ? coachBox('repeatedFail', 'bad', { k: s.fails }) : coachBox('failed', 'bad', { p: PASS, s: pct })}
           ${res.some(r => !r.ok) ? `<p class="small muted">${t('toReview')}</p>` : ''}
           <div class="row" style="justify-content:center">
-            ${pct >= PASS && next ? `<a class="btn good" href="#/ch/${next.id}/prereq">${next.icon} ${esc(L(next).title)} →</a>` : ''}
+            ${pct >= PASS ? `<a class="btn good" href="#/ch/${c.id}/pdfex">📚 ${t('pdfex')} →</a>` : ''}
             ${pct < PASS ? `<a class="btn primary" href="#/ch/${c.id}/memo">${t('memo')}</a><a class="btn" href="#/review">${t('review')}</a>` : ''}
             <button class="btn ghost" id="again">${t('redo')}</button></div></div>`;
         document.getElementById('again').onclick = intro;
@@ -741,6 +792,60 @@
       const icon = a.previousElementSibling; if (icon) icon.innerHTML = '<span class="done">✓</span>';
     }));
   }
+  /* ---------- PDF exercises and exams to solve ---------- */
+  const pdfHref = f => (location.protocol === 'file:' || !f.r) ? f.l : f.r;
+  const LEVEL_CLS = { 1: 'good', 2: 'warn', 3: 'bad' };
+  // topic = words for the internet search links (chapter title, or exam section name)
+  function exerciseList(sec, topic) {
+    const list = exercises(sec);
+    if (!list.length) return `<p class="muted">${t('noDocs')}</p>`;
+    const done = list.filter(exSolved).length;
+    const q = encodeURIComponent(topic);
+    return `<div class="row small"><span>${t('pdfProgress')(done, list.length)}</span></div>
+      <div class="progress" style="margin:6px 0 14px"><div style="width:${100 * done / list.length}%"></div></div>
+      <div class="stack">${list.map((e, k) => {
+        const st = pdfStatus(e.id);
+        return `<div class="card exo ${st || ''}" id="exo-${e.id}">
+          <div class="row"><span class="badge ${LEVEL_CLS[e.level]}">${t('lvl')[e.level]}${e.estimated ? ' *' : ''}</span>
+            <span class="spacer"></span>${st === 'done' ? `<span class="badge good">✓ ${t('stDone')}</span>` : st === 'help' ? `<span class="badge good">✓ ${t('stHelp')}</span>` : st === 'stuck' ? `<span class="badge bad">✋ ${t('stStuck')}</span>` : ''}</div>
+          <div style="margin-top:6px"><b>${k + 1}.</b> <span dir="rtl">${esc(e.title)}</span></div>
+          <div class="row" style="margin-top:8px">${e.files.map((f, fi) => `<a class="btn" href="${esc(pdfHref(f))}" target="_blank" rel="noopener">📄 ${t('openPdf')}${e.files.length > 1 ? ' ' + (fi + 1) : ''}</a>`).join('')}
+            ${e.solution ? e.solution.map(f => `<a class="btn ghost" href="${esc(pdfHref(f))}" target="_blank" rel="noopener" title="${t('solAfter')}">🔑 ${t('solution')}</a>`).join('') : ''}</div>
+          ${st !== 'done' && st !== 'help' ? `<div class="row" style="margin-top:10px">
+            <button class="btn good" data-e="${e.id}" data-s="done">✓ ${t('stDone')}</button>
+            <button class="btn" data-e="${e.id}" data-s="help">👨‍🏫 ${t('stHelp')}</button>
+            <button class="btn bad" data-e="${e.id}" data-s="stuck">✋ ${t('stStuck')}</button></div>` : `<div class="row" style="margin-top:8px"><button class="btn ghost small" data-e="${e.id}" data-s="">↺ ${t('reset')}</button></div>`}
+          ${st === 'stuck' ? `<div class="helpbox"><b>💡 ${t('helpTitle')}</b><ul>
+            <li>${t('helpTeacher')}</li><li>${t('helpLesson')}</li>
+            <li>${t('helpWeb')} <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google</a> ·
+              <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a> ·
+              <a href="https://${S.lang === 'ar' ? 'ar' : 'fr'}.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener">Wikipedia</a></li></ul></div>` : ''}
+        </div>`;
+      }).join('')}</div>
+      <p class="small muted">* ${t('lvlEstimated')}</p>`;
+  }
+  function bindExercises(redraw) {
+    $app.querySelectorAll('button[data-e]').forEach(b => b.onclick = () => {
+      const id = b.dataset.e, st = b.dataset.s; S.pdf = S.pdf || {};
+      if (st) S.pdf[id] = st; else delete S.pdf[id];
+      if (st === 'done') { addXP(15); logAnswer('pdf', 'pdf', true); toast(coachText('praise'), 'good'); }
+      if (st === 'help') { addXP(10); logAnswer('pdf', 'pdf', true); toast(coachText('helpPraise'), 'good'); }
+      if (st === 'stuck') { logAnswer('pdf', 'pdf', false); toast(coachText('stuck'), 'bad'); }
+      save(); const y = scrollY; redraw(); scrollTo(0, y);
+    });
+  }
+  function viewPdfEx(c) {
+    const draw = () => {
+      const allDone = sectionSolved(c.section), next = CH[CH.indexOf(c) + 1];
+      $app.innerHTML = chapterHeader(c, 'pdfex') + `<p>${t('pdfIntro')(name())}</p>
+        <div class="card"><b>🧭 ${t('helpTitle')}</b><div class="small">${t('helpAlways')}</div></div>
+        <h2>📚 ${t('pdfex')}</h2>${exerciseList(c.section, L(c).title)}
+        ${allDone ? `${coachBox('chapterDone', 'good')}${next ? `<div class="row"><a class="btn good" href="#/ch/${next.id}/prereq">${next.icon} ${esc(L(next).title)} →</a></div>` : ''}` : ''}`;
+      bindExercises(draw);
+    };
+    draw();
+  }
+
   function viewDocs(c) {
     $app.innerHTML = chapterHeader(c, 'docs') + `<p class="muted">${t('docsIntro')}</p><div class="card">${docsList(c.section)}</div>`;
     bindDocs();
@@ -846,10 +951,10 @@
       <h2>${t('progWeak')}</h2>
       <div class="card">${weak.length ? `<ul>${weak.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : `<p class="muted" style="margin:0">${t('progNoWeak')}</p>`}</div>
       <h2>${t('progChapter')}s</h2>
-      <div class="card" style="overflow-x:auto"><table class="prog-table"><tr><th>${t('progChapter')}</th><th>${t('progStage')}</th><th>${t('progBest')}</th><th>${t('progTries')}</th><th>${t('progLast')}</th></tr>
+      <div class="card" style="overflow-x:auto"><table class="prog-table"><tr><th>${t('progChapter')}</th><th>${t('progStage')}</th><th>${t('pdfex')}</th><th>${t('progBest')}</th><th>${t('progTries')}</th><th>${t('progLast')}</th></tr>
         ${CH.map(c => { const s = S.ch[c.id] || {}; const st = stageOf(c); const at = s.attempts || [];
           return `<tr><td style="text-align:start"><a href="#/ch/${c.id}/${st && st !== 'done' ? st : 'memo'}">${chapterOpen(c) ? c.icon : '🔒'} ${esc(L(c).title)}</a></td>
-            <td>${st ? t('stageNames')[st] : '—'}</td><td>${s.best != null ? s.best + '%' : '—'}</td><td>${at.length || '—'}</td><td>${at.length ? at[at.length - 1].pct + '%' : '—'}</td></tr>`; }).join('')}
+            <td>${st ? t('stageNames')[st] : '—'}</td><td>${exercises(c.section).filter(exSolved).length}/${exercises(c.section).length}</td><td>${s.best != null ? s.best + '%' : '—'}</td><td>${at.length || '—'}</td><td>${at.length ? at[at.length - 1].pct + '%' : '—'}</td></tr>`; }).join('')}
       </table></div>`;
   }
 
@@ -879,12 +984,24 @@
     document.getElementById('sd').onchange = e => { if (e.target.value) { S.planStart = e.target.value; save(); viewPlan(); } };
   }
 
-  function viewTests() {
-    const secs = D.sections.filter(s => /فروض/.test(s.name));
-    $app.innerHTML = `<h1>📝 ${t('testsTitle')}</h1><p class="muted">${t('testsIntro')}</p>
-      <div class="card"><h3>${t('testMethod')}</h3><ol>${t('testSteps').map(s => `<li>${s}</li>`).join('')}</ol></div>
-      ${secs.map(s => `<h2 dir="rtl">${esc(s.name)}</h2><div class="card">${docsList(s.index)}</div>`).join('')}`;
-    bindDocs();
+  // Exams: semester 1 tests open semester 2; semester 2 tests close the year; olympiads are a bonus.
+  function viewTests(which) {
+    const s1Ready = CH.filter(c => c.semester === 1).every(chapterComplete);
+    const s2Ready = CH.filter(c => c.semester === 2).every(chapterComplete);
+    const parts = [
+      { sec: S1_EXAMS, key: 's1', open: s1Ready, need: t('examNeedS1'), role: t('examRoleS1') },
+      { sec: S2_EXAMS, key: 's2', open: s2Ready, need: t('examNeedS2'), role: t('examRoleS2') },
+      { sec: OLYMPIAD, key: 'ol', open: s1Ready, need: t('examNeedS1'), role: t('examRoleOl') }
+    ].filter(p => p.sec >= 0);
+    const draw = () => {
+      $app.innerHTML = `<h1>📝 ${t('testsTitle')}</h1><p class="muted">${t('testsIntro')}</p>
+        <div class="card"><h3>${t('testMethod')}</h3><ol>${t('testSteps').map(s => `<li>${s}</li>`).join('')}</ol></div>
+        ${parts.map(p => `<h2 dir="rtl">${sectionSolved(p.sec) ? '✅ ' : p.open ? '' : '🔒 '}${esc(D.sections[p.sec].name)}</h2>
+          <p class="small muted">${p.role}</p>
+          ${p.open ? exerciseList(p.sec, D.sections[p.sec].name) : `<div class="card lock-card"><div class="lock-icon">🔒</div><p>${p.need}</p></div>`}`).join('')}`;
+      bindExercises(draw);
+    };
+    draw();
   }
 
   function viewHowto() {
@@ -902,7 +1019,7 @@
       if (tab === 'testout') { if (chapterOpen(c)) return viewQuiz(c, true); tab = 'quiz'; }
       if (STAGES.includes(tab) && !stageOpen(c, tab)) return lockedView(c, tab);
       if (!STAGES.includes(tab) && !chapterOpen(c)) return lockedView(c, tab);
-      ({ prereq: viewPrereq, learn: viewLearn, examples: viewExamples, practice: viewPractice, quiz: viewQuiz, cards: viewCards, memo: viewMemo, docs: viewDocs }[tab] || viewPrereq)(c);
+      ({ prereq: viewPrereq, learn: viewLearn, examples: viewExamples, practice: viewPractice, quiz: viewQuiz, pdfex: viewPdfEx, cards: viewCards, memo: viewMemo, docs: viewDocs }[tab] || viewPrereq)(c);
     } else ({ progress: viewProgress, review: viewReview, mixed: viewMixed, plan: viewPlan, tests: viewTests, howto: viewHowto }[p[0]] || viewHome)();
     $app.focus({ preventScroll: true });
   }

@@ -1,8 +1,11 @@
 // Walks chapter 1 through the full mastery path and checks the locks, the coach and the progress page.
 // Run: node browser.mjs "file:///.../site/index.html?qa" --script flow.mjs
 export default async function run(page) {
-  const base = page.url().split('#')[0]; const out = {}; const errs = [];
-  const go = async h => { await page.goto(base + h); await page.waitForTimeout(120); };
+  const o = {}; try { return await inner(page, o); } catch (e) { return { failedAt: page.url().split('#')[1], error: e.message.split(String.fromCharCode(10))[0], partial: o, text: (await page.locator('#app').innerText()).slice(0, 400) }; }
+}
+async function inner(page, out) {
+  const base = page.url().split('#')[0]; const errs = [];
+  const go = async h => { await page.goto(base + '#/blank'); await page.goto(base + h); await page.waitForTimeout(120); };
   const shot = n => page.screenshot({ path: `C:/Users/hamza/AppData/Local/Temp/claude/119f1c40eb19f697/1be62745-b27b-4f36-8f51-8032957ad88f/scratchpad/${n}.png` });
   // Answer the visible QCM: right (true) or wrong (false).
   const answer = async right => {
@@ -26,7 +29,7 @@ export default async function run(page) {
   // 2. Lesson: first check wrong, then right on each step.
   await go('#/ch/ch01/learn');
   for (let i = 0; i < 15; i++) {
-    if (!(await page.locator('.gate .choice').count())) break;
+    if (!(await page.locator('.gate .choice:not([disabled])').count())) break;
     if (i === 0) { await answer(false); out.stepWrongCoach = await page.locator('.coach.bad').innerText(); await shot('step-wrong'); await page.click('#again'); }
     await answer(true);
     const nx = page.locator('#go'); if (await nx.count()) await nx.click();
@@ -52,10 +55,18 @@ export default async function run(page) {
   await go('#/ch/ch01/quiz'); await page.click('#go'); await quizRun(() => true);
   out.passCoach = await page.locator('.coach.good').innerText();
   await go('#/'); await page.waitForSelector('.chap-card');
+  out.lockedAfterTestOnly = await page.locator('.chap-card.is-locked').count();
+  await go('#/ch/ch01/pdfex');
+  await page.locator('button[data-s=stuck]').first().click(); out.helpbox = await page.locator('.helpbox').count();
+  await shot('pdfex-stuck');
+  for (let n = 0; n < 40; n++) { const b = page.locator('button[data-s=done]').first(); if (!(await b.count())) break; await b.click(); }
+  out.chapterDoneCoach = await page.locator('.coach.good').last().innerText();
+  await go('#/'); await page.waitForSelector('.chap-card');
   out.lockedAfter = await page.locator('.chap-card.is-locked').count();
 
   // 6. Test-out of chapter 2 directly.
   await go('#/ch/ch02/testout'); await page.click('#go'); await quizRun(() => true);
+  await go('#/ch/ch02/pdfex'); for (let n = 0; n < 40; n++) { const b = page.locator('button[data-s=done]').first(); if (!(await b.count())) break; await b.click(); }
   await go('#/'); await page.waitForSelector('.chap-card');
   out.lockedAfterTestout = await page.locator('.chap-card.is-locked').count();
   await shot('home-after');

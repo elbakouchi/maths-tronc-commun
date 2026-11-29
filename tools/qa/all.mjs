@@ -1,10 +1,17 @@
+import fs from 'fs';
 export default async function run(page) {
   const base = page.url().split('#')[0]; const bad = []; let pages = 0, katex = 0;
+  // Unlock everything in this throwaway profile: every test passed, every PDF exercise solved.
+  const D = JSON.parse(fs.readFileSync('C:/Users/hamza/projects/maths/site/data.js', 'utf8').replace(/^window.DATA = /, '').replace(/;\s*$/, ''));
+  const st = { lang: 'ar', ch: {}, pdf: {}, days: [], srs: {}, log: [] };
+  D.chapters.forEach(c => st.ch[c.id] = { best: 100, attempts: [{ d: '2026-11-28', pct: 100 }] });
+  D.sections.forEach(s => (s.exercises || []).forEach(e => st.pdf[e.id] = 'done'));
+  await page.evaluate(s => localStorage.setItem('tc-maths-v1', s), JSON.stringify(st));
   for (const lang of ['ar', 'fr']) {
-    await page.evaluate(l => { const s = JSON.parse(localStorage.getItem('tc-maths-v1') || '{}'); s.lang = l; localStorage.setItem('tc-maths-v1', JSON.stringify(s)); }, lang);
+    await page.evaluate(l => { const s = JSON.parse(localStorage.getItem('tc-maths-v1')); s.lang = l; localStorage.setItem('tc-maths-v1', JSON.stringify(s)); }, lang);
     for (let i = 1; i <= 15; i++) {
       const id = 'ch' + String(i).padStart(2, '0');
-      for (const tab of ['learn', 'examples', 'practice', 'quiz', 'cards', 'memo', 'docs']) {
+      for (const tab of ['prereq', 'learn', 'examples', 'practice', 'quiz', 'pdfex', 'cards', 'memo', 'docs']) {
         await page.goto(`${base}#/ch/${id}/${tab}`); await page.reload(); await page.waitForSelector('.tabs');
         if (tab === 'examples') for (const b of await page.locator('button[data-a=step]').all()) { for (let k = 0; k < 6; k++) { const x = page.locator('button[data-a=step]').first(); if (await x.count()) await x.click(); } }
         if (tab === 'practice') { for (let k = 0; k < 8; k++) { const x = page.locator('button[data-a=show]').first(); if (await x.count()) await x.click(); } }
